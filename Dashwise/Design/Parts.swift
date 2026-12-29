@@ -146,6 +146,16 @@ extension ButtonStyle where Self == MainButton {
     static var onDark: MainButton { MainButton(kind: .onDark) }
 }
 
+/// Two buttons side by side, or one above the other when the letters are very large.
+struct Pair<Content: View>: View {
+    @Environment(\.dynamicTypeSize) private var textSize
+    @ViewBuilder var content: Content
+    var body: some View {
+        let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 10))
+        layout { content }
+    }
+}
+
 /// Words that can be tapped.
 struct TextButton: ButtonStyle {
     var color = Look.link
@@ -158,9 +168,15 @@ struct Quiet: ButtonStyle { func makeBody(configuration: Configuration) -> some 
 struct IconLabel: View {
     let icon: Glyph.Kind
     let text: String
-    var color: Color? = nil
-    init(_ icon: Glyph.Kind, _ text: String, color: Color? = nil) { self.icon = icon; self.text = text; self.color = color }
-    var body: some View { HStack(spacing: 10) { Image(systemName: icon.name).font(.system(size: 20, weight: .medium)).foregroundStyle(color.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.foreground)); Text(text) } }
+    init(_ icon: Glyph.Kind, _ text: String) { self.icon = icon; self.text = text }
+    @Environment(\.dynamicTypeSize) private var textSize
+    var body: some View {
+        HStack(spacing: 10) {
+            // With very large letters the words need the room.
+            if !textSize.isAccessibilitySize { Image(systemName: icon.name).font(.system(size: 20, weight: .medium)) }
+            Text(text)
+        }
+    }
 }
 
 /// A line of text that opens something.
@@ -339,7 +355,7 @@ struct Glyph: View {
             case .camera: "camera"; case .mic: "mic"; case .close: "xmark"; case .photo: "photo"; case .plus: "plus"; case .check: "checkmark"
             case .speaker: "speaker.wave.2"; case .stop: "stop.fill"; case .pin: "location"; case .phone: "phone"; case .flash: "bolt"
             case .words: "text.bubble"; case .wheel: "steeringwheel"; case .warning: "exclamationmark.octagon"; case .search: "magnifyingglass"
-            case .note: "square.and.pencil"; case .page: "doc.text"; case .message: "rectangle.and.text.magnifyingglass"; case .sound: "ear"; case .question: "questionmark.circle"; case .gear: "gearshape"; case .car: "car"; case .save: "bookmark"; case .saved: "bookmark.fill"
+            case .note: "square.and.pencil"; case .page: "doc.text"; case .message: "text.alignleft"; case .sound: "ear"; case .question: "questionmark.circle"; case .gear: "gearshape"; case .car: "car"; case .save: "bookmark"; case .saved: "bookmark.fill"
             }
         }
     }

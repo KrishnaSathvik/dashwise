@@ -45,8 +45,8 @@ struct Lamp: View {
                     if noFlashing || isCalm || Launch.isStill { lit(art) } else {
                         TimelineView(.animation(minimumInterval: 1 / 30)) { t in lit(art).opacity(level(t.date.timeIntervalSinceReferenceDate)) }
                     }
-                case .off: ArtShape(art: art).fill(Look.off)
-                case .dim: ArtShape(art: art).fill(Color(hex: 0x42567C))
+                case .off: drawing(art, Look.off)
+                case .dim: drawing(art, Color(hex: 0x42567C))
                 case .steady: lit(art)
                 }
             }
@@ -59,7 +59,10 @@ struct Lamp: View {
         if let m = maxWidth, w > m { w = m; h = m * a.height / a.width }
         return CGSize(width: w, height: h)
     }
-    private func lit(_ a: SignArt) -> some View { ArtShape(art: a).fill(color.color) }
+    private func lit(_ a: SignArt) -> some View { drawing(a, color.color) }
+    @ViewBuilder private func drawing(_ a: SignArt, _ c: Color) -> some View {
+        if a.isThin, height < 50 { ArtShape(art: a).fill(c).overlay { ArtShape(art: a).stroke(c, lineWidth: 0.9) } } else { ArtShape(art: a).fill(c) }
+    }
     /// Slow is about once a second, fast about three times.
     private func level(_ t: Double) -> Double {
         switch beat {

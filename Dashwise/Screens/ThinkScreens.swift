@@ -102,7 +102,7 @@ struct PartPicture: View {
             draw(c)
         }
         .frame(height: 170)
-        .overlay(alignment: .topTrailing) { if let name { Text(name).font(Letters.fixed(15, 600)).foregroundStyle(Look.ink).frame(width: 104, alignment: .leading).padding(.top, 62).padding(.trailing, 14) } }
+        .overlay(alignment: .topTrailing) { if let name { Text(name).font(Letters.fixed(15, 600)).foregroundStyle(Look.ink).frame(width: 100, alignment: .leading).padding(.top, 62) } }
         .accessibilityElement().accessibilityLabel(name.map { "The shared part: \($0)" } ?? "")
     }
     private func draw(_ c: GraphicsContext) {
@@ -205,7 +205,7 @@ struct NextScreen: View {
             if isStop { SaveRow(saved: $saved) { save(o) }.padding(.top, 16) }
         }, foot: {
             if isStop { HelpButtons() } else {
-                HStack(spacing: 10) {
+                Pair {
                     CallButton()
                     Button { let id = saved ?? save(o); saved = id; app.open(.saved(id, isNew: true)) } label: { IconLabel(saved == nil ? .save : .saved, saved == nil ? "Save this" : "Saved") }.buttonStyle(.main).accessibilityIdentifier("save")
                 }

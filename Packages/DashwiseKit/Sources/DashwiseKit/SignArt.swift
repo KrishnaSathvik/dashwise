@@ -9,6 +9,8 @@ public struct SignArt: Sendable, Hashable {
     public let width: Double
     public let height: Double
     public let steps: [Step]
+    /// Made of fine lines that need more weight when the drawing is small.
+    public let isThin: Bool
 
     /// Reads the small part of the SVG path language that our drawings use: M L Q C Z with absolute numbers.
     public static func steps(_ d: String) -> [Step] {
@@ -46,7 +48,7 @@ public struct SignArt: Sendable, Hashable {
         struct Raw: Decodable { let w: Double?; let h: Double?; let d: String?; let same: String? }
         let raw = try JSONDecoder().decode([String: Raw].self, from: data)
         var out: [String: SignArt] = [:]
-        for (k, v) in raw { if let d = v.d, let w = v.w, let h = v.h { out[k] = SignArt(width: w, height: h, steps: steps(d)) } }
+        for (k, v) in raw { if let d = v.d, let w = v.w, let h = v.h { out[k] = SignArt(width: w, height: h, steps: steps(d), isThin: k == "engine") } }
         for (k, v) in raw { if let s = v.same, let art = out[s] { out[k] = art } }
         return out
     }

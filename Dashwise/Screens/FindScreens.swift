@@ -62,7 +62,7 @@ struct PickLightsScreen: View {
     @State private var chosen: [String] = []
     var body: some View {
         Screen("Tap every light that is on", page: {
-            LightGrid(chosen: Set(chosen)) { s in if let i = chosen.firstIndex(of: s) { chosen.remove(at: i) } else { chosen.append(s) } }.padding(.top, -14)
+            VStack(alignment: .leading, spacing: 0) { LightGrid(chosen: Set(chosen)) { s in if let i = chosen.firstIndex(of: s) { chosen.remove(at: i) } else { chosen.append(s) } } }.padding(.top, -14)
         }, foot: {
             Button(chosen.count < 2 ? "Show what it means" : "Show what these \(chosen.count) mean") {
                 let lit = chosen.map { LitLight($0) }

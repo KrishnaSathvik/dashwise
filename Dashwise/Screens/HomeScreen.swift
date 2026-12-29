@@ -53,7 +53,7 @@ struct HomeScreen: View {
         HStack(spacing: 8) {
             Button { app.open(.car) } label: {
                 HStack(spacing: 8) {
-                    CarPicture(car: app.car)
+                    if !textSize.isAccessibilitySize { CarPicture(car: app.car) }
                     Text(app.car?.shortName ?? "Choose your car").type(17, 600).lineLimit(1).minimumScaleFactor(0.7)
                     Image(systemName: "chevron.down").font(.system(size: 13, weight: .semibold)).foregroundStyle(Look.soft)
                 }

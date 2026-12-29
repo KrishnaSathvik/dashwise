@@ -67,6 +67,8 @@ struct StopPanel: View {
 struct AdviceScreen<Head: View, More: View>: View {
     @Environment(AppModel.self) private var app
     let advice: Advice
+    /// What the head already says, so that it isn't said twice.
+    var subject = ""
     var save: (() -> UUID)? = nil
     @ViewBuilder var head: Head
     @ViewBuilder var more: More
@@ -82,7 +84,7 @@ struct AdviceScreen<Head: View, More: View>: View {
     }
 
     @ViewBuilder private var stop: some View {
-        StopPanel(title: advice.title).padding(.top, 14)
+        StopPanel(title: "This can\u{2019}t wait").padding(.top, 14)
         SectionTitle("Do this")
         Steps(steps: advice.steps, isStop: true)
         SectionTitle("What it means")
@@ -99,7 +101,8 @@ struct AdviceScreen<Head: View, More: View>: View {
     }
     private var meaning: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Para((advice.urgency == .stop || advice.title.isEmpty ? "" : advice.title + ". ") + advice.meaning)
+            if !advice.title.isEmpty, advice.title != subject { Text(advice.title).type(17, 600).fixedSize(horizontal: false, vertical: true) }
+            Para(advice.meaning)
             if advice.urgency == .stop, let n = advice.note { Para(n).padding(.top, 6) }
             SourceLines(sources: advice.sources)
             if advice.isGeneral { GeneralNote() }
@@ -124,7 +127,7 @@ struct AdviceScreen<Head: View, More: View>: View {
     @ViewBuilder private var foot: some View {
         if advice.urgency == .stop { HelpButtons() }
         else if let save, advice.urgency != .info {
-            HStack(spacing: 10) {
+            Pair {
                 CallButton()
                 Button { if let saved { app.open(.saved(saved, isNew: true)) } else { let id = save(); saved = id; app.open(.saved(id, isNew: true)) } } label: { IconLabel(saved == nil ? .save : .saved, saved == nil ? "Save this" : "Saved") }.buttonStyle(.main).accessibilityIdentifier("save")
             }
@@ -221,6 +224,9 @@ struct CheckScreen: View {
     var match: PhotoMatch? = nil
     var body: some View {
         let found = app.library.light(sign, guide: app.guide), states = found?.light.states ?? [], color = found?.light.color ?? app.color(sign)
+        // What a light does only while the car starts or stops comes last. It is rarely what someone is asking about.
+        let all = Array(states.enumerated()), hasOther = states.contains { $0.when != .startup }
+        let main = all.filter { !hasOther || $0.element.when != .startup }, rare = all.filter { hasOther && $0.element.when == .startup }
         Screen(bar: { if match != nil { Button("Retake") { app.cover = .camera }.buttonStyle(TextButton()).accessibilityIdentifier("retake") } }, page: {
             Text("Is it this one?").headline().padding(.top, 6).padding(.bottom, 16).accessibilityAddTraits(.isHeader).accessibilityIdentifier("title")
             panel(color)
@@ -228,7 +234,7 @@ struct CheckScreen: View {
             Color.clear.frame(height: 14)
             Card {
                 if states.count > 1 {
-                    ForEach(Array(states.enumerated()), id: \.offset) { i, s in
+                    ForEach(main, id: \.offset) { i, s in
                         let w = Self.words(s, among: states)
                         Row(id: "state-\(i)") { app.open(.answer(sign, i)) } label: { RowLabel(title: w.title, detail: w.detail) { BeatTile(art: app.art(sign), color: s.color ?? color, beat: s.when.beat) } }
                     }
@@ -244,6 +250,10 @@ struct CheckScreen: View {
                 Button("More than one light is on") { app.cover = .pickLights([sign]) }.buttonStyle(TextButton()).accessibilityIdentifier("more-lights")
             }
             .padding(.horizontal, 16 - Look.side).padding(.top, 16)
+            if !rare.isEmpty {
+                SectionTitle("Something else?")
+                Card { ForEach(rare, id: \.offset) { i, s in Row(id: "state-\(i)") { app.open(.answer(sign, i)) } label: { RowLabel(s.label) } } }
+            }
         })
     }
     @ViewBuilder private func panel(_ color: LightColor) -> some View {
@@ -286,7 +296,7 @@ struct LightAnswer: View {
         if let found = app.library.light(sign, guide: app.guide) {
             let light = found.light, i = index(light), s = light.states[i], steps = s.steps ?? []
             let flash = s.urgency != .stop && s.when != .flashing && app.library.whenFlashing(sign, guide: app.guide) == .stop
-            AdviceScreen(advice: Advice(urgency: s.urgency, title: s.title, meaning: s.meaning, steps: steps, note: s.note, sources: [s.source], isGeneral: found.isGeneral, drive: Drive.advice(s.urgency, steps: steps), stopsIfFlashing: flash),
+            AdviceScreen(advice: Advice(urgency: s.urgency, title: s.title, meaning: s.meaning, steps: steps, note: s.note, sources: [s.source], isGeneral: found.isGeneral, drive: Drive.advice(s.urgency, steps: steps), stopsIfFlashing: flash), subject: light.name,
                          save: { app.save(lights: [LitLight(sign, state: state == nil ? nil : i)], urgency: s.urgency) }) {
                 AnswerHead(title: light.name, detail: state == nil && light.states.count > 1 ? "Not sure, so this is the safer advice" : light.states.count > 1 ? s.label : nil) { LampTile(art: app.art(sign), color: s.color ?? light.color, beat: s.when.beat) }
             } more: { more(light, s, i) }

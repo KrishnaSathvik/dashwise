@@ -62,7 +62,7 @@ struct SavedScreen: View {
                 Hint("What you looked up, ready for when you talk to a mechanic.").padding(.top, -8).padding(.bottom, 16)
                 Card {
                     ForEach(all) { i in
-                        Row(id: "saved-item") { app.open(.saved(i.id, isNew: false)) } label: { RowLabel(title: app.title(i), detail: [app.seen(i) + ". " + i.date.spoken, carName(i)].compactMap { $0 }.joined(separator: "\n")) { SavedTile(item: i, size: 50) } }
+                        Row(id: "saved-item") { app.open(.saved(i.id, isNew: false)) } label: { RowLabel(title: app.title(i), detail: app.seen(i) + "\n" + [i.date.spoken, carName(i)].compactMap { $0 }.joined(separator: ", ")) { SavedTile(item: i, size: 50) } }
                     }
                 }
                 Button { app.open(.report(nil)) } label: { IconLabel(.page, "Show a mechanic") }.buttonStyle(.tinted).padding(.horizontal, 16 - Look.side).padding(.top, 16).accessibilityIdentifier("make-report")
@@ -89,8 +89,8 @@ struct SavedItemScreen: View {
     var body: some View {
         if let i = app.garage.incidents.first(where: { $0.id == id }) {
             Screen(page: { content(i) }, foot: {
-                HStack(spacing: 10) {
-                    if isNew { Button("Done") { store(); app.home() }.buttonStyle(.tinted).accessibilityIdentifier("done") }
+                Pair {
+                    if isNew { Button("Done") { store(); app.home() }.buttonStyle(.tinted).frame(maxWidth: 150).accessibilityIdentifier("done") }
                     Button { store(); app.open(.report(id)) } label: { IconLabel(.page, "Show a mechanic") }.buttonStyle(.main).accessibilityIdentifier("item-report")
                 }
             })

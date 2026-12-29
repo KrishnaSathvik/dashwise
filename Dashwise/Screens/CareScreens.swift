@@ -204,7 +204,7 @@ struct ReaderScreen: View {
     @ViewBuilder private var content: some View {
         switch plug.status {
         case .idle:
-            DashPanel { PlugPicture().padding(.top, 14) }
+            DashPanel { PlugPicture().padding(.top, 14).padding(.bottom, 8) }
             Para("When the check engine light is on, the car keeps a code that says why. A small Bluetooth reader, sold at car part stores, lets your phone read it.").padding(.top, 18).padding(.bottom, 8)
             Steps(steps: ["Get a reader that says it works with iPhone", "Park, and set the parking brake", "Plug it in under the dash, near your knees", "Switch the car on, then search"])
             Hint("Dashwise only reads. It can\u{2019}t change or clear anything in your car.").padding(.top, 12)
