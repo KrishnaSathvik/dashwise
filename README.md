@@ -14,7 +14,7 @@ Open `Dashwise.xcodeproj` in Xcode 26, pick an iPhone and press Run. There are n
 - `Dashwise/Resources/Content/`: the answers, one file for each car
 - `Packages/DashwiseKit/`: search, lights that belong together, questions, service dates, the plug-in reader and the photo finder, with tests that also run without a simulator
 - `DashwiseUITests/`: walks through every flow as a new driver
-- `scripts/screenshots.sh`: takes a picture of every screen
+- `scripts/screenshots.sh`: takes a picture of every screen, in light and dark
 - `scripts/content/build.py`: makes the content files from `research/`
 
 GitHub runs the package tests on every push. Its Macs are used only when a commit message asks: `[build]`, `[tests]`, `[pictures]`, `[release]` or `[all]`.
@@ -39,7 +39,7 @@ For the privacy questions: the app collects nothing. Looking up a car number or 
 
 ## What has been tested
 
-- The app builds with Xcode 26.3 and 26.6. Eleven walk-throughs of every flow pass in a simulator, also with no car, no connection, permissions refused and large text.
+- The app builds with Xcode 26.3 and 26.6. Sixteen walk-throughs in a simulator cover every flow, also flashing, not sure, setup skipped, the wrong light, no connection, permissions refused and large text. One of them checks that no screen says how the car is.
 - The facts and logic have their own tests, which run on every push.
 - The photo finder noticed about 7 of 10 lights in 12 real photos kept aside for the test. When it called a match clear, it was right 37 of 38 times with the car known, and 34 of 34 without. The driver confirms every match. See `scripts/finder/README.md`.
 
