@@ -37,6 +37,14 @@ This needs a paid Apple Developer account, so it is yours to do:
 
 For the privacy questions: the app collects nothing. Looking up a car number or recalls sends the number, or the year, make and model, to the US road safety agency (NHTSA), after the driver asks for it.
 
+## What has been tested
+
+- The app builds with Xcode 26.3 and 26.6. Eleven walk-throughs of every flow pass in a simulator, also with no car, no connection, permissions refused and large text.
+- The facts and logic have their own tests, which run on every push.
+- The photo finder noticed 71% of the lights in 12 real photos it had never seen. Whenever it called a match clear, it was right. The driver confirms every match. See `scripts/finder/README.md`.
+
 ## What has not been tested
 
-The plug-in reader is tested against a made-up reader, never a real one. No light or answer has been checked in a real car.
+- A real iPhone: camera, microphone, location and calls were only tried in a simulator.
+- The plug-in reader works with a made-up reader in the tests, never yet with a real one.
+- No light or answer has been checked in a real car.
