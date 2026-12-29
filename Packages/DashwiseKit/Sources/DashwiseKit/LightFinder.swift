@@ -114,7 +114,9 @@ public struct LightFinder: Sendable {
         for hit in hits where hit.score >= head.faint && !hit.guesses.isEmpty {
             if taken.contains(where: { hit.cut.covers($0) }) { continue }
             let second = hit.guesses.count > 1 ? hit.guesses[1].score : 0
-            let certainty: Certainty = hit.score >= head.clear && hit.score - second >= head.gap && hit.cut.longest >= head.small ? .clear
+            // White pictures beside a gauge are not warnings, so they are never called clear.
+            let drawn = hit.color == .white && head.usual[hit.guesses[0].art]?.contains("white") != true
+            let certainty: Certainty = !drawn && hit.score >= head.clear && hit.score - second >= head.gap && hit.cut.longest >= head.small ? .clear
                 : hit.score >= head.unsure ? .unsure : .unreadable
             let w = Double(view.width), h = Double(view.height)
             let box = Box(x: Double(hit.cut.x0) / w, y: Double(hit.cut.y0) / h,
