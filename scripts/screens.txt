@@ -10,7 +10,7 @@
 09-home-no-car 6 home
 10-home-any-car 6 home -dwExample YES -dwCar other
 11-all-lights 5 lights -dwExample YES
-12-describe 5 describe -dwExample YES
+12-describe 8 describe -dwExample YES
 13-describe-found 5 describe:yellow_car_with_squiggly_lines -dwExample YES
 14-describe-nothing 5 describe:purple_banana -dwExample YES
 15-describe-no-mic 6 describe:mic -dwExample YES -dwDenied YES
@@ -41,7 +41,7 @@
 40-help-steps 5 emergency:flat -dwExample YES
 41-help-overheat 5 emergency:overheat -dwExample YES
 42-location-refused 6 location -dwExample YES -dwDenied YES
-43-your-dash 5 dash -dwExample YES
+43-your-dash 5 gauge:strip -dwExample YES
 44-dash-temperature 5 gauge:temp -dwExample YES
 45-dash-any-car 5 dash
 46-startup 5 startup -dwExample YES
@@ -77,5 +77,6 @@
 76-settings 5 settings -dwExample YES
 77-about 5 about -dwExample YES
 78-home-tesla 6 home -dwExample YES -dwCar tesla-model-y-2020
+78b-dash-tesla 5 dash -dwExample YES -dwCar tesla-model-y-2020
 79-home-honda 6 home -dwExample YES -dwCar honda-cr-v-2024
 80-home-toyota 6 home -dwExample YES -dwCar toyota-rav4-2024
