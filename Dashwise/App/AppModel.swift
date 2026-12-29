@@ -91,6 +91,13 @@ struct PhotoSession: Identifiable {
     func art(_ sign: String) -> SignArt? { library.art[library.artName(sign, guide: guide)] }
     func color(_ sign: String) -> LightColor { library.light(sign, guide: guide)?.light.color ?? library.sign(sign)?.color ?? .white }
     func name(_ sign: String) -> String { library.name(sign, guide: guide) }
+    /// "From the 2019 Altima manual"
+    func from(_ s: Source) -> String {
+        let g = s.car.flatMap { id in library.guides.first { $0.id == id } } ?? guide
+        if g.isGeneral { return s.car.flatMap { library.general.sources?[$0]?.title }.map { "From: \($0)" } ?? "What several manuals agree on" }
+        let name = car?.guide == g.id ? car.map { "\($0.year) \($0.model)" } : nil
+        return "From the \(name ?? "\(g.make ?? "") \(g.model ?? "")") manual"
+    }
     /// ". Stop now if it flashes." for lights that mean something worse then.
     func flashNote(_ sign: String) -> String { library.whenFlashing(sign, guide: guide) == .stop ? ". Stop now if it flashes." : "" }
     /// Where a light named on another page leads: straight to the answer when it can only mean one thing.

@@ -25,7 +25,7 @@ struct CarPicture: View {
     let car: Car?
     var width: CGFloat = 92
     var body: some View {
-        if let m = car?.model, ["Altima", "Civic"].contains(where: m.contains) { Image("CarSedan").resizable().scaledToFit().frame(width: width) }
+        if let m = car?.model, ["Altima", "Civic"].contains(where: { m.contains($0) }) { Image("CarSedan").resizable().scaledToFit().frame(width: width) }
         else { Image(systemName: ["RAV4", "CR-V", "Model Y"].contains { car?.model.contains($0) == true } ? "suv.side" : "car.side").font(.system(size: width * 0.28, weight: .regular)).foregroundStyle(Look.soft).frame(minWidth: width * 0.5) }
     }
 }
