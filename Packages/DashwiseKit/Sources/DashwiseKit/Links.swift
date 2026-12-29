@@ -1,0 +1,72 @@
+import Foundation
+
+/// How several lights that are on together belong together.
+public struct Link: Codable, Hashable, Sendable, Identifiable {
+    public struct Also: Codable, Hashable, Sendable { public let sign: String; public let text: String }
+    public let id: String
+    public let signs: [String]
+    public let needs: Int
+    public let must: [String]?
+    public let title: String
+    public let why: String
+    public let works: String?
+    public let lost: String?
+    public let urgency: Urgency
+    public let steps: [String]
+    public let part: String
+    public let partName: String?
+    /// "manual" when a manual says so, "likely" when it is our own best guess.
+    public let certainty: String
+    public let cars: [String]
+    public let also: [Also]?
+    public let sources: [Source]
+    public var isGuess: Bool { certainty != "manual" }
+
+    public func fits(_ lit: Set<String>, guide: String) -> Bool {
+        (cars.contains("*") || cars.contains(guide)) && signs.filter(lit.contains).count >= needs && (must ?? []).allSatisfy(lit.contains)
+    }
+}
+
+/// What to say when more than one light is on.
+public struct Together: Sendable {
+    public let link: Link?
+    /// Every light with its most urgent possible meaning, most urgent first.
+    public let lights: [(sign: String, urgency: Urgency)]
+    /// Never less urgent than any single light.
+    public let urgency: Urgency
+    /// Lights the link doesn't explain.
+    public let unexplained: [String]
+    /// The light that must be handled first when it is more urgent than what the link says.
+    public let first: String?
+}
+
+extension Library {
+    public func together(_ lit: [LitLight], guide: Guide) -> Together {
+        let set = Set(lit.map(\.sign))
+        let link = links.first { $0.fits(set, guide: guide.id) }
+        let list = lit.map { l in (sign: l.sign, urgency: urgency(of: l, guide: guide, together: set)) }
+            .enumerated().sorted { ($0.element.urgency, $0.offset) < ($1.element.urgency, $1.offset) }.map(\.element)
+        let worst = min(list.map(\.urgency).min() ?? .unsure, link?.urgency ?? .info)
+        let first = list.first.flatMap { f in link.map { f.urgency < $0.urgency } ?? true ? f.sign : nil }
+        return Together(link: link, lights: list, urgency: worst, unexplained: lit.map(\.sign).filter { s in !(link?.signs.contains(s) ?? false) }, first: first)
+    }
+
+    /// The urgency of one light, using how it acts when that is known and the careful answer when it isn't.
+    public func urgency(of lit: LitLight, guide: Guide, together: Set<String> = []) -> Urgency {
+        guard let light = light(lit.sign, guide: guide)?.light else { return .unsure }
+        if let i = lit.state, light.states.indices.contains(i) { return light.states[i].urgency }
+        let fitting = light.states.filter { s in
+            let with = s.with ?? []
+            return s.when != .startup && (with.isEmpty || with.allSatisfy(together.contains))
+        }
+        // Cases like "you switched it off yourself" don't apply when nothing is known, so the careful one counts.
+        return (fitting.isEmpty ? light.states : fitting).map(\.urgency).min() ?? .unsure
+    }
+}
+
+/// A light the driver says is on, and which of its meanings they picked.
+public struct LitLight: Codable, Hashable, Sendable {
+    public var sign: String
+    public var state: Int?
+    public init(_ sign: String, state: Int? = nil) { self.sign = sign; self.state = state }
+}
