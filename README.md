@@ -40,6 +40,7 @@ For the privacy questions: the app collects nothing. Looking up a car number or 
 ## What has been tested
 
 - The app builds with Xcode 26.3 and 26.6. Fifteen walk-throughs in a simulator cover every flow, also flashing, not sure, setup skipped, the wrong light, no connection, permissions refused and large text. One of them checks that no screen says how the car is.
+- Every screen was photographed in light and in dark and looked at one by one. `scripts/screens.txt` lists all 87.
 - The facts and logic have their own tests, which run on every push.
 - The photo finder noticed about 7 of 10 lights in 12 real photos kept aside for the test. When it called a match clear, it was right 37 of 38 times with the car known, and 34 of 34 without. The driver confirms every match. See `scripts/finder/README.md`.
 
