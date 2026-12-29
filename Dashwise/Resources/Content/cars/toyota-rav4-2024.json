@@ -1,0 +1,3360 @@
+{
+ "id": "toyota-rav4-2024",
+ "make": "Toyota",
+ "model": "RAV4",
+ "years": [
+  2024
+ ],
+ "fuel": "gas",
+ "versions": [
+  "2.5 engine, front-wheel drive",
+  "2.5 engine, all-wheel drive"
+ ],
+ "manual": {
+  "title": "2024 Toyota RAV4 owner's manual",
+  "edition": "OM42F42U, cars built in Japan through June 2024, digital version on toyota.com",
+  "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/rav4/2024",
+  "read": "2026-12-29"
+ },
+ "lights": [
+  {
+   "sign": "oil",
+   "name": "Low oil pressure",
+   "official": "Low engine oil pressure warning light",
+   "color": "red",
+   "colorSure": false,
+   "looks": "An old-fashioned oil can with a drip",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on, with a message and a buzzer",
+     "urgency": "stop",
+     "title": "Low oil pressure",
+     "meaning": "The oil that protects your engine is not under enough pressure.",
+     "steps": [
+      "Pull over somewhere safe right away",
+      "Don't drive on",
+      "Call your Toyota dealer"
+     ],
+     "note": "This light shows on the screen in front of you, together with a message.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "temp",
+   "name": "Engine too hot",
+   "official": "High coolant temperature warning light",
+   "color": "red",
+   "colorSure": false,
+   "looks": "A thermometer standing in wavy liquid",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on, with a message and a buzzer",
+     "urgency": "stop",
+     "title": "Engine is overheating",
+     "meaning": "Your engine is too hot.",
+     "steps": [
+      "Pull over somewhere safe right away",
+      "Turn the engine off",
+      "Keep the hood shut while it steams",
+      "Let the engine cool down fully"
+     ],
+     "note": "This light shows on the screen in front of you, together with a message.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "charge",
+   "name": "Battery not charging",
+   "official": "Charging system warning light",
+   "color": "red",
+   "colorSure": false,
+   "looks": "A car battery with a minus and a plus",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "stop",
+     "title": "Battery is not charging",
+     "meaning": "The part that keeps your battery charged has a problem.",
+     "steps": [
+      "Pull over somewhere safe right away",
+      "Call your Toyota dealer"
+     ],
+     "note": "On cars with the 12.3 inch screen, it shows on the screen with a message.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "brake",
+   "name": "Brake problem",
+   "official": "Brake system warning light",
+   "color": "red",
+   "colorSure": true,
+   "looks": "The word BRAKE",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on, with a buzzer",
+     "urgency": "stop",
+     "title": "Brake problem",
+     "meaning": "The brake fluid is low or the brakes have a problem. Toyota says driving on may be dangerous.",
+     "steps": [
+      "Pull over somewhere safe right away",
+      "Don't drive on",
+      "Call your Toyota dealer"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "parkFault",
+   "name": "Parking brake problem",
+   "official": "Brake system warning light (yellow)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A circle with an exclamation mark between two curved lines, in yellow",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on in yellow",
+     "urgency": "soon",
+     "title": "Problem with the parking brake",
+     "meaning": "Something in the parking brake is not working right.",
+     "steps": [
+      "Have it checked right away"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "engine",
+   "name": "Check engine",
+   "official": "Malfunction indicator lamp",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "An engine outline, with the word CHECK",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on while driving",
+     "urgency": "soon",
+     "title": "Something in the engine needs checking",
+     "meaning": "The engine or the system that cleans its exhaust has a problem. An empty tank or a loose gas cap can also turn it on.",
+     "steps": [
+      "Fill up if the tank is empty",
+      "Tighten the fuel cap",
+      "Have the car checked right away"
+     ],
+     "note": "If gas or a loose cap was the cause, the light goes off after several trips. If it stays on, contact a dealer as soon as possible.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "airbag",
+   "name": "Airbag problem",
+   "official": "SRS warning light",
+   "color": "red",
+   "colorSure": false,
+   "looks": "A seated person with a round airbag in front",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Airbag or belt problem",
+     "meaning": "The airbags, the front passenger seat sensor or the seat belt tighteners have a problem. They may not protect you in a crash.",
+     "steps": [
+      "Have it checked right away"
+     ],
+     "note": "If this light never comes on when you start the car, have that checked right away too.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "abs",
+   "name": "Anti-lock brakes",
+   "official": "ABS warning light",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "The letters ABS",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Problem with the anti-lock brakes",
+     "meaning": "The anti-lock brakes, or the system that adds force when you brake hard, have a problem.",
+     "steps": [
+      "Have the brakes checked right away"
+     ],
+     "note": "If this light never comes on when you start the car, have that checked right away too.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "steering",
+   "name": "Steering help",
+   "official": "Electric power steering system warning light (red)",
+   "color": "red",
+   "colorSure": true,
+   "looks": "A steering wheel with an exclamation mark",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on in red, with a buzzer",
+     "urgency": "soon",
+     "title": "Steering help is off",
+     "meaning": "The steering wheel gets extremely heavy to turn.",
+     "steps": [
+      "Hold the wheel firmly",
+      "Turn it with more force",
+      "Have it checked right away"
+     ],
+     "note": "A weak battery can also turn this light on.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "steeringYellow",
+   "name": "Steering help reduced",
+   "official": "Electric power steering system warning light (yellow)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A steering wheel with an exclamation mark, in yellow",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on in yellow, with a buzzer",
+     "urgency": "soon",
+     "title": "Steering help is reduced",
+     "meaning": "The steering wheel may feel heavier than usual.",
+     "steps": [
+      "Hold the wheel firmly",
+      "Turn it with more force",
+      "Have it checked right away"
+     ],
+     "note": "A weak battery can also turn this light on.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "tire",
+   "name": "Low tire pressure",
+   "official": "Tire pressure warning light",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A tire seen from the front with an exclamation mark inside",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "Comes on and stays on",
+     "urgency": "care",
+     "title": "A tire is low on air",
+     "meaning": "At least one tire is low or flat. Driving on a low tire can make you lose control.",
+     "steps": [
+      "Slow down and avoid sudden moves",
+      "Pull over somewhere safe",
+      "Look at all four tires",
+      "Change a flat tire, or add air"
+     ],
+     "note": "Let the tires cool before you set the air.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    },
+    {
+     "when": "flashThenSteady",
+     "label": "Blinks for 1 minute, then stays on",
+     "urgency": "soon",
+     "title": "Tire sensor problem",
+     "meaning": "The system that watches your tire air has a problem. It may not warn you about a low tire.",
+     "steps": [
+      "Check all four tires with a gauge",
+      "Have the system checked"
+     ],
+     "note": "Different wheels or tires can cause this. The small spare has no sensor, so the light stays on while you use it.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "slip",
+   "name": "Skid control",
+   "official": "Slip indicator light",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A car with wavy skid marks behind it",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashes while you drive",
+     "urgency": "info",
+     "title": "Skid control is working",
+     "meaning": "The car is helping you keep grip.",
+     "steps": [
+      "Ease off and drive gently"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    },
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Skid control needs checking",
+     "meaning": "The system that helps stop skids, or the one that helps on hills, has a problem.",
+     "steps": [
+      "Drive gently",
+      "Have it checked right away"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "emergencyBrakeOff",
+   "name": "Emergency braking off",
+   "official": "PCS warning light",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "A car with impact lines in front and the word OFF",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "On or flashing, with a buzzer",
+     "urgency": "soon",
+     "title": "Emergency braking has a problem",
+     "meaning": "The system that can brake for you before a crash is not working right.",
+     "steps": [
+      "Leave more room ahead",
+      "Have it checked right away"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    },
+    {
+     "when": "any",
+     "label": "On or flashing, no buzzer",
+     "urgency": "care",
+     "title": "Emergency braking is paused",
+     "meaning": "It can't work for the moment. It also shows when you turned it, or skid control, off.",
+     "steps": [
+      "Read the message on the screen",
+      "Do what the message says"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "laneFault",
+   "name": "Lane help problem",
+   "official": "LTA indicator (orange)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A car between two lane lines, in orange",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Comes on in orange, with a buzzer",
+     "urgency": "care",
+     "title": "Lane help has a problem",
+     "meaning": "The system that helps you stay in your lane is not working right.",
+     "steps": [
+      "Steer as normal yourself",
+      "Read the message on the screen",
+      "Do what the message says"
+     ],
+     "note": "Toyota calls the color orange.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "autoStopFault",
+   "name": "Engine pause problem",
+   "official": "Stop & Start cancel indicator (flashing)",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "The letter A in a circle arrow, with the word OFF",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashes",
+     "urgency": "soon",
+     "title": "Engine pause has a problem",
+     "meaning": "The system that turns the engine off at stops has a problem.",
+     "steps": [
+      "Have it checked right away"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "parkSensors",
+   "name": "Parking sensors off",
+   "official": "Intuitive parking assist OFF indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "A letter P with sound waves and the word OFF",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashes, with a buzzer",
+     "urgency": "soon",
+     "title": "Parking sensors have a problem",
+     "meaning": "The sensors that beep when something is close are not working right.",
+     "steps": [
+      "Look around yourself when parking",
+      "Have it checked right away"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashes, no buzzer",
+     "urgency": "care",
+     "title": "Parking sensors are blocked",
+     "meaning": "A sensor may be dirty or covered with ice.",
+     "steps": [
+      "Clean the bumper sensors",
+      "Read the message on the screen"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    },
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Parking sensors are off",
+     "meaning": "The parking sensors are switched off.",
+     "steps": [
+      "Look around yourself when parking"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "parkBrakeOff",
+   "name": "Parking crash help off",
+   "official": "PKSB OFF indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "A car with an arrow behind it and the word OFF",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashes, with a buzzer",
+     "urgency": "soon",
+     "title": "Parking crash help has a problem",
+     "meaning": "The system that can brake for you while parking is not working right.",
+     "steps": [
+      "Brake yourself when parking",
+      "Have it checked right away"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashes, no buzzer",
+     "urgency": "care",
+     "title": "Parking crash help is paused",
+     "meaning": "A sensor may be dirty or covered with ice.",
+     "steps": [
+      "Clean the bumper sensors",
+      "Read the message on the screen"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    },
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Parking crash help is off",
+     "meaning": "The system that can brake for you while parking is switched off.",
+     "steps": [
+      "Brake yourself when parking"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "rearCrossOff",
+   "name": "Rear traffic alert off",
+   "official": "RCTA OFF indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "The letters RCTA and the word OFF",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashes, with a buzzer",
+     "urgency": "soon",
+     "title": "Rear traffic alert has a problem",
+     "meaning": "The system that warns you about cars crossing behind is not working right.",
+     "steps": [
+      "Look both ways when backing up",
+      "Have it checked right away"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashes, no buzzer",
+     "urgency": "care",
+     "title": "Rear bumper is dirty",
+     "meaning": "Dirt on the rear bumper is blocking the sensor.",
+     "steps": [
+      "Clean the rear bumper",
+      "Read the message on the screen"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    },
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Rear traffic alert is off",
+     "meaning": "The alert for cars crossing behind you is switched off.",
+     "steps": [
+      "Look both ways when backing up"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "pedals",
+   "name": "Wrong pedal warning",
+   "official": "Inappropriate pedal operation warning light",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "A foot above two pedals",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on, no buzzer",
+     "urgency": "care",
+     "title": "Both pedals are pressed",
+     "meaning": "The car is holding back the engine because the gas and brake are pressed together.",
+     "steps": [
+      "Take your foot off the gas",
+      "Press the brake"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    },
+    {
+     "when": "any",
+     "label": "Comes on, with a buzzer",
+     "urgency": "care",
+     "title": "Pedal safety system message",
+     "meaning": "The car limited its power, or the pedal safety system has a problem. The message on the screen says which.",
+     "steps": [
+      "Read the message on the screen",
+      "Do what the message says"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "hold",
+   "name": "Brake hold on",
+   "official": "Brake hold operated indicator",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "The word HOLD",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on while stopped",
+     "urgency": "info",
+     "title": "The car is holding the brakes",
+     "meaning": "The brakes are keeping the car still for you.",
+     "steps": [
+      "Press the gas to go"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashes, with a buzzer",
+     "urgency": "soon",
+     "title": "Brake hold has a problem",
+     "meaning": "The system that holds the car at a stop is not working right.",
+     "steps": [
+      "Keep your foot on the brake",
+      "Have it checked right away"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "park",
+   "name": "Parking brake on",
+   "official": "Parking brake indicator",
+   "color": "red",
+   "colorSure": false,
+   "looks": "The word PARK",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Parking brake is on",
+     "meaning": "The parking brake is set. The light goes off once it is fully released.",
+     "steps": [
+      "Release it before you drive"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashes",
+     "urgency": "care",
+     "title": "Parking brake isn't fully on or off",
+     "meaning": "The parking brake may not be fully set or fully released.",
+     "steps": [
+      "Use the parking brake switch again"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "fuel",
+   "name": "Low fuel",
+   "official": "Low fuel level warning light",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "A gas pump",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "care",
+     "title": "Fuel is low",
+     "meaning": "You have about 2.2 gallons or less left.",
+     "steps": [
+      "Fill up soon"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "belt",
+   "name": "Seat belt",
+   "official": "Driver's and front passenger's seat belt reminder light",
+   "color": "red",
+   "colorSure": false,
+   "looks": "A seated person with a belt across the chest",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "On or flashing",
+     "urgency": "care",
+     "title": "Someone is not buckled up",
+     "meaning": "You or your front passenger is not buckled up.",
+     "steps": [
+      "Buckle up",
+      "Move heavy bags off the seat"
+     ],
+     "note": "A bag on the front seat can set it off. A buzzer joins in once you drive.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "beltRear",
+   "name": "Rear seat belts",
+   "official": "Rear passengers' seat belt reminder lights",
+   "color": "red",
+   "colorSure": false,
+   "looks": "Small figures for the back seats, with the word REAR",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "care",
+     "title": "Someone in back isn't buckled",
+     "meaning": "A person in the back seat is not buckled up.",
+     "steps": [
+      "Ask them to buckle up"
+     ],
+     "note": "It shows on the screen in front of you.",
+     "with": [],
+     "pages": [],
+     "section": "If a warning light turns on or a warning buzzer sounds",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+    }
+   ]
+  },
+  {
+   "sign": "turn",
+   "name": "Turn signals and hazards",
+   "official": "Turn signal indicator",
+   "color": "green",
+   "colorSure": true,
+   "looks": "Two arrows pointing left and right",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Blinks",
+     "urgency": "info",
+     "title": "Turn signal is on",
+     "meaning": "It blinks when you signal a turn.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "side",
+   "name": "Outside lights on",
+   "official": "Headlight indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "A small lamp with rays",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Your lights are on",
+     "meaning": "Your outside lights are switched on.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "high",
+   "name": "High beams on",
+   "official": "Headlight high beam indicator",
+   "color": "blue",
+   "colorSure": true,
+   "looks": "A headlight with straight beams",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "High beams are on",
+     "meaning": "Your bright lights are on.",
+     "steps": [
+      "Dim them for other cars"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "highAuto",
+   "name": "Auto high beams on",
+   "official": "Automatic High Beam indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "A headlight with the letter A",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Auto high beams are on",
+     "meaning": "The car is set to switch the bright lights by itself.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "fog",
+   "name": "Fog lights on",
+   "official": "Fog light indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "A lamp with slanted beams and a wavy line",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Fog lights are on",
+     "meaning": "Your front fog lights are on.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "keyMissing",
+   "name": "Key message",
+   "official": "Smart key system indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "A key with radio waves",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Shows with a message",
+     "urgency": "info",
+     "title": "Message about your key",
+     "meaning": "It shows on the screen with a message about the key or starting the car.",
+     "steps": [
+      "Read the message on the screen"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "cruise",
+   "name": "Cruise control",
+   "official": "Cruise control indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "A speed dial with an arrow",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Cruise control is on",
+     "meaning": "The car is ready to hold a set speed.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "cruiseFollow",
+   "name": "Cruise that follows traffic",
+   "official": "Dynamic radar cruise control indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "A car with a speed dial",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Cruise is on",
+     "meaning": "This kind of cruise control also keeps a gap to the car ahead.",
+     "steps": [
+      "Stay ready to brake"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "cruiseSet",
+   "name": "Cruise speed set",
+   "official": "Cruise control SET indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "The word SET",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Cruise speed is set",
+     "meaning": "Cruise control is holding the speed you chose.",
+     "steps": [
+      "Stay ready to brake"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "snow",
+   "name": "Snow mode",
+   "official": "Snow mode indicator",
+   "color": "white",
+   "colorSure": false,
+   "looks": "The word SNOW",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Snow mode is on",
+     "meaning": "The car is set for slippery roads, such as snow.",
+     "steps": [],
+     "note": "Press the snow switch again to turn it off. It also goes off when you turn the engine off.",
+     "with": [],
+     "pages": [],
+     "section": "Snow mode switch (AWD vehicles)",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050415"
+    }
+   ]
+  },
+  {
+   "sign": "eco",
+   "name": "Eco mode",
+   "official": "Eco drive mode indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "The word ECO",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Fuel saving mode is on",
+     "meaning": "The car is set to save gas.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "ecoGood",
+   "name": "Driving gently",
+   "official": "Eco Driving Indicator Light",
+   "color": "green",
+   "colorSure": false,
+   "looks": "The word ECO on a leaf shape",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "You're driving gently",
+     "meaning": "It lights up while you drive in a gas-saving way.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "sport",
+   "name": "Sport mode",
+   "official": "Sport mode indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "The word SPORT",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Sport mode is on",
+     "meaning": "The car is set to react faster.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "mudSand",
+   "name": "Mud and sand mode",
+   "official": "Mud & sand mode indicator",
+   "color": "white",
+   "colorSure": false,
+   "looks": "The words MUD and SAND",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Mud and sand setting is on",
+     "meaning": "The car is set for mud or sand, where the tires could get stuck.",
+     "steps": [],
+     "note": "The skid control off and emergency braking lights come on with it. All three go off in the normal setting.",
+     "with": [],
+     "pages": [],
+     "section": "Multi-terrain Select (AWD vehicles)",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050414"
+    }
+   ]
+  },
+  {
+   "sign": "rockDirt",
+   "name": "Rock and dirt mode",
+   "official": "Rock & dirt mode indicator",
+   "color": "white",
+   "colorSure": false,
+   "looks": "The words ROCK and DIRT",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Rock and dirt setting is on",
+     "meaning": "The car is set for bumpy roads that are not paved.",
+     "steps": [],
+     "note": "Go back to the normal setting for everyday roads.",
+     "with": [],
+     "pages": [],
+     "section": "Multi-terrain Select (AWD vehicles)",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050414"
+    }
+   ]
+  },
+  {
+   "sign": "autoStop",
+   "name": "Engine paused at a stop",
+   "official": "Stop & Start indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "The letter A in a circle arrow",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on while stopped",
+     "urgency": "info",
+     "title": "Engine is paused to save gas",
+     "meaning": "The engine turned itself off at the stop. It starts again by itself.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "autoStopOff",
+   "name": "Engine pause turned off",
+   "official": "Stop & Start cancel indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "The letter A in a circle arrow, with the word OFF",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "The engine pause is turned off",
+     "meaning": "The engine will keep running at stops.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "holdReady",
+   "name": "Brake hold ready",
+   "official": "Brake hold standby indicator",
+   "color": "green",
+   "colorSure": true,
+   "looks": "A circle in brackets with the word HOLD",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Brake hold is ready",
+     "meaning": "The car will hold itself still after you stop.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "slipOff",
+   "name": "Skid control off",
+   "official": "VSC OFF indicator",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A skidding car with the word OFF",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Skid control is off",
+     "meaning": "You switched off the system that helps stop skids.",
+     "steps": [
+      "Turn it back on for normal roads"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "blindSpot",
+   "name": "Blind spot warning",
+   "official": "BSM outside rear view mirror indicators",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "Two cars side by side, on the side mirror",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on in the side mirror",
+     "urgency": "info",
+     "title": "A car is beside you",
+     "meaning": "There may be a car in your blind spot.",
+     "steps": [
+      "Look before you change lanes"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "blindSpotOn",
+   "name": "Blind spot warning on",
+   "official": "BSM indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "The letters BSM",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Blind spot warning is on",
+     "meaning": "The system that watches your blind spots is on.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  },
+  {
+   "sign": "hillDescent",
+   "name": "Downhill speed control",
+   "official": "Downhill assist control system indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "A car on a steep slope",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Downhill speed control is on",
+     "meaning": "It helps hold your speed down on steep hills, under 15 mph with your feet off both pedals.",
+     "steps": [],
+     "note": "It may not work on wet, muddy, icy or unpaved roads. The skid control light may flash and you may hear a sound.",
+     "with": [],
+     "pages": [],
+     "section": "Downhill assist control system",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050416"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashes",
+     "urgency": "care",
+     "title": "Downhill help is not holding you",
+     "meaning": "You may be over 15 mph, touching a pedal or in the wrong gear, or the brakes may be too hot. It also flashes while it switches off.",
+     "steps": [
+      "Slow down with the brake pedal",
+      "Wait until the light stays on"
+     ],
+     "note": "It works in 1 of S mode or in Reverse.",
+     "with": [],
+     "pages": [],
+     "section": "Downhill assist control system",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050416"
+    }
+   ]
+  },
+  {
+   "sign": "security",
+   "name": "Security light",
+   "official": "Security indicator",
+   "color": "red",
+   "colorSure": false,
+   "looks": "A car with a lock",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Flashes when the car is off",
+     "urgency": "info",
+     "title": "Theft protection is on",
+     "meaning": "The engine only starts with a key your car knows.",
+     "steps": [],
+     "note": "It goes off when you switch the car on.",
+     "with": [],
+     "pages": [],
+     "section": "Engine immobilizer system",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch01se040401"
+    }
+   ]
+  },
+  {
+   "sign": "passengerAirbag",
+   "name": "Passenger airbag off",
+   "official": "AIR BAG ON/OFF indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "A seated person with an airbag, and ON or OFF",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on for a few seconds when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "ON stays lit",
+     "urgency": "info",
+     "title": "Passenger airbag is on",
+     "meaning": "The front passenger airbag is ready to work.",
+     "steps": [],
+     "with": [],
+     "pages": [],
+     "section": "Front passenger occupant classification system",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch01se010405"
+    },
+    {
+     "when": "steady",
+     "label": "OFF stays lit with an adult in the seat",
+     "urgency": "care",
+     "title": "Passenger airbag is off",
+     "meaning": "The front passenger airbags will not work in a crash. The seat may not be sensing the adult right.",
+     "steps": [
+      "Ask them to sit up straight, well back",
+      "Have them buckle up, feet down",
+      "If OFF stays, move them to the back"
+     ],
+     "note": "If they can't sit in the back, slide the front seat all the way back. OFF is expected with a baby seat there.",
+     "with": [],
+     "pages": [],
+     "section": "Front passenger occupant classification system",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch01se010405"
+    }
+   ]
+  },
+  {
+   "sign": "lane",
+   "name": "Lane help",
+   "official": "LTA indicator",
+   "color": "green",
+   "colorSure": true,
+   "looks": "A car between two lane lines",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on in white or green",
+     "urgency": "info",
+     "title": "Lane help is on",
+     "meaning": "White means it is on. Green means it is turning the wheel a little for you.",
+     "steps": [
+      "Keep both hands on the wheel"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "LTA (Lane Tracing Assist)",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050403"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashes in orange",
+     "urgency": "care",
+     "title": "You're drifting out of your lane",
+     "meaning": "The car thinks you are leaving your lane.",
+     "steps": [
+      "Look around you",
+      "Steer gently back into your lane"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "LTA (Lane Tracing Assist)",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050403"
+    }
+   ]
+  },
+  {
+   "sign": "ice",
+   "name": "Cold road",
+   "official": "Low outside temperature indicator",
+   "color": "white",
+   "colorSure": false,
+   "looks": "A road with a snowflake-like mark",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "flashThenSteady",
+     "label": "Flashes 10 seconds, then stays on",
+     "urgency": "care",
+     "title": "Roads may be icy",
+     "meaning": "It is about 37 degrees Fahrenheit or colder outside.",
+     "steps": [
+      "Slow down",
+      "Leave more room ahead"
+     ],
+     "with": [],
+     "pages": [],
+     "section": "Warning lights and indicators",
+     "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010401"
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "text": "Oil Pressure Low",
+   "sign": "oil",
+   "urgency": "stop",
+   "title": "Low oil pressure",
+   "meaning": "The oil that protects your engine may not have enough pressure. Toyota says driving on may be dangerous.",
+   "steps": [
+    "Pull over somewhere safe right away",
+    "Don't drive on",
+    "Call your Toyota dealer"
+   ],
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "Braking Power Low",
+   "sign": "brake",
+   "urgency": "stop",
+   "title": "Brakes are weak",
+   "meaning": "Your brakes may not be working right. Toyota says driving on may be dangerous.",
+   "steps": [
+    "Pull over somewhere safe right away",
+    "Don't drive on",
+    "Call your Toyota dealer"
+   ],
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "Engine Coolant Temp High Stop in a Safe Place See Owner's Manual",
+   "sign": "temp",
+   "urgency": "stop",
+   "title": "Engine is overheating",
+   "meaning": "Your engine is too hot.",
+   "steps": [
+    "Pull over somewhere safe right away",
+    "Turn the engine off",
+    "Let the engine cool down fully",
+    "Have the car checked right away"
+   ],
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "Charging System Malfunction",
+   "sign": "charge",
+   "urgency": "stop",
+   "title": "Battery is not charging",
+   "meaning": "The part that keeps your battery charged may have a problem.",
+   "steps": [
+    "Pull over somewhere safe right away",
+    "Call your Toyota dealer"
+   ],
+   "note": "On the 12.3 inch screen, the battery light shows with the message.",
+   "pages": [],
+   "section": "If a warning light turns on or a warning buzzer sounds",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020404"
+  },
+  {
+   "text": "Smart Key System Malfunction",
+   "sign": "keyMissing",
+   "urgency": "soon",
+   "title": "Key system problem",
+   "meaning": "The system that senses your key may not be working right.",
+   "steps": [
+    "Have it checked right away"
+   ],
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "Engine Maintenance Required Visit Your Dealer",
+   "sign": "engine",
+   "urgency": "soon",
+   "title": "Engine has a problem",
+   "meaning": "The engine, or a part of it, is not working right.",
+   "steps": [
+    "Have it checked right away"
+   ],
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "A message that tells you to visit your dealer",
+   "urgency": "soon",
+   "title": "Something needs a repair",
+   "meaning": "The part named in the message is not working right.",
+   "steps": [
+    "Read which part it names",
+    "Have it checked right away"
+   ],
+   "note": "The exact words on your screen name the part.",
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405",
+   "sign": "master"
+  },
+  {
+   "text": "High Power Consumption Partial Limit On AC/Heater Operation",
+   "sign": "charge",
+   "urgency": "soon",
+   "title": "The car is saving power",
+   "meaning": "The battery may be wearing out, or it may not be charging right.",
+   "steps": [
+    "Have it checked if it comes often"
+   ],
+   "note": "Toyota says to have it checked when you see it often.",
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "Engine Oil Level Low Add or Replace",
+   "sign": "oil",
+   "urgency": "care",
+   "title": "Engine oil may be low",
+   "meaning": "Your engine may need more oil. Parking on a slope can also set this off.",
+   "steps": [
+    "Park on level ground",
+    "See if the message goes away",
+    "Check the oil with the dipstick",
+    "Add oil if it is low"
+   ],
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "Maintenance Required Soon",
+   "sign": "service",
+   "urgency": "care",
+   "title": "Service is due soon",
+   "meaning": "It comes on about 4,500 miles after the reminder was last reset.",
+   "steps": [
+    "Plan your next service"
+   ],
+   "note": "The reminder has to be reset after the service.",
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "Maintenance Required Visit Your Dealer",
+   "sign": "service",
+   "urgency": "care",
+   "title": "Service is due now",
+   "meaning": "It comes on about 5,000 miles after the reminder was last reset.",
+   "steps": [
+    "Book the service",
+    "Ask them to reset the reminder"
+   ],
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "Shift to P when Parked",
+   "sign": "gearbox",
+   "urgency": "care",
+   "title": "Car is not in Park",
+   "meaning": "You opened your door with the car still on and not in Park.",
+   "steps": [
+    "Shift to P"
+   ],
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "Auto Power OFF to Conserve Battery",
+   "sign": "charge",
+   "urgency": "care",
+   "title": "The car turned itself off",
+   "meaning": "It switched off to save the battery.",
+   "steps": [
+    "Start the engine",
+    "Hold the engine speed slightly up",
+    "Keep it there about 5 minutes"
+   ],
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "Radar Cruise Control Unavailable See Owner's Manual",
+   "sign": "cruiseFollow",
+   "urgency": "care",
+   "title": "Cruise is paused",
+   "meaning": "The cruise control that follows traffic is off until the problem in the message is solved.",
+   "steps": [
+    "Keep your own distance",
+    "Read the message on the screen"
+   ],
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "Radar Cruise Control Unavailable",
+   "sign": "cruiseFollow",
+   "urgency": "care",
+   "title": "Cruise is paused",
+   "meaning": "The cruise control that follows traffic can't be used for the moment.",
+   "steps": [
+    "Keep your own distance",
+    "Try it again later"
+   ],
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "A message about the front camera",
+   "sign": "emergencyBrakeOff",
+   "urgency": "care",
+   "title": "Front camera can't see",
+   "meaning": "Emergency braking, lane help, auto high beams, sign reading and cruise that follows traffic may stop working for now.",
+   "steps": [
+    "Drive as if they are off",
+    "Do what the message says"
+   ],
+   "note": "The exact words on your screen say what to do.",
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "A message about the radar sensor",
+   "sign": "emergencyBrakeOff",
+   "urgency": "care",
+   "title": "Front sensor can't see",
+   "meaning": "Emergency braking, lane help and cruise that follows traffic may stop working for now.",
+   "steps": [
+    "Drive as if they are off",
+    "Do what the message says"
+   ],
+   "note": "The exact words on your screen say what to do.",
+   "pages": [],
+   "section": "If a warning message is displayed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
+  },
+  {
+   "text": "AWD System Overheated Switching to 2WD Mode",
+   "urgency": "stop",
+   "title": "All-wheel drive is too hot",
+   "meaning": "The parts that drive all four wheels need to cool down.",
+   "steps": [
+    "Pull over somewhere safe",
+    "Keep the engine running",
+    "Wait for the message to go away"
+   ],
+   "note": "If the message goes away, there is no problem. If it stays, have the car checked right away.",
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417",
+   "sign": "awd"
+  },
+  {
+   "text": "AWD System Overheated 2WD Mode Engaged",
+   "urgency": "stop",
+   "title": "All-wheel drive is too hot",
+   "meaning": "The car is using only its front wheels for now, because the all-wheel drive parts got too hot.",
+   "steps": [
+    "Pull over somewhere safe",
+    "Keep the engine running",
+    "Wait for the message to go away"
+   ],
+   "note": "All-wheel drive comes back by itself when the message goes away. If it stays, have the car checked right away.",
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417",
+   "sign": "awd"
+  },
+  {
+   "text": "AWD System Malfunction 2WD Mode Engaged Visit Your Dealer",
+   "urgency": "soon",
+   "title": "All-wheel drive has a problem",
+   "meaning": "The all-wheel drive is not working right.",
+   "steps": [
+    "Have it checked right away"
+   ],
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417",
+   "sign": "awd"
+  },
+  {
+   "text": "Traction Control Turned OFF",
+   "sign": "slipOff",
+   "urgency": "stop",
+   "title": "Wheel spin help is off",
+   "meaning": "You may have pressed the skid control button. In the mud or rock setting, it can mean the brakes got too hot.",
+   "steps": [
+    "Stop somewhere safe if you picked mud or rock",
+    "Wait there until the message goes away",
+    "Otherwise press the skid control off button"
+   ],
+   "note": "If you didn't press the button and the message stays, contact your dealer.",
+   "pages": [],
+   "section": "Multi-terrain Select (AWD vehicles)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050414"
+  },
+  {
+   "text": "Parking Brake Temporarily Unavailable",
+   "sign": "park",
+   "urgency": "care",
+   "title": "Parking brake needs a short rest",
+   "meaning": "You used it many times in a row, so it is cooling down.",
+   "steps": [
+    "Don't use the switch for 1 minute"
+   ],
+   "pages": [],
+   "section": "Parking brake",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020405"
+  },
+  {
+   "text": "Parking Brake Unavailable",
+   "sign": "parkFault",
+   "urgency": "soon",
+   "title": "Parking brake may have a problem",
+   "meaning": "The parking brake is not responding.",
+   "steps": [
+    "Use the parking brake switch a few times",
+    "If the message stays, have it checked"
+   ],
+   "pages": [],
+   "section": "Parking brake",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020405"
+  },
+  {
+   "text": "Parking Brake ON",
+   "sign": "park",
+   "urgency": "care",
+   "title": "Parking brake is still on",
+   "meaning": "The parking brake is still set while the car is moving.",
+   "steps": [
+    "Stop and release the parking brake"
+   ],
+   "pages": [],
+   "section": "Parking brake",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020405"
+  },
+  {
+   "text": "Brake Hold Malfunction Press Brake to Deactivate Visit Your Dealer",
+   "sign": "hold",
+   "urgency": "soon",
+   "title": "Brake hold has a problem",
+   "meaning": "The system that holds the car at a stop may not be working right.",
+   "steps": [
+    "Press the brake pedal",
+    "Have it checked"
+   ],
+   "pages": [],
+   "section": "Brake Hold",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020406"
+  },
+  {
+   "text": "Press Brake More to Activate",
+   "sign": "autoStop",
+   "urgency": "info",
+   "title": "Press the brake harder",
+   "meaning": "The engine will turn off at the stop if you press the brake pedal further.",
+   "steps": [],
+   "pages": [],
+   "section": "Stop & Start system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050412"
+  },
+  {
+   "text": "Non-Dedicated Battery",
+   "sign": "autoStopFault",
+   "urgency": "soon",
+   "title": "Wrong battery may be fitted",
+   "meaning": "The battery may not be the kind made for cars that turn the engine off at stops.",
+   "steps": [
+    "Have it checked"
+   ],
+   "pages": [],
+   "section": "Stop & Start system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050412"
+  },
+  {
+   "text": "Battery Charging",
+   "sign": "autoStop",
+   "urgency": "info",
+   "title": "Battery is charging up",
+   "meaning": "The engine keeps running at stops so the battery can charge. This can take up to an hour.",
+   "steps": [],
+   "note": "If you keep seeing it for more than an hour, the battery may be wearing out. Contact your dealer.",
+   "pages": [],
+   "section": "Stop & Start system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050412"
+  },
+  {
+   "text": "Stop & Start System Unavailable",
+   "sign": "autoStopOff",
+   "urgency": "info",
+   "title": "The engine pause is not available",
+   "meaning": "The engine will keep running at stops for now.",
+   "steps": [
+    "Keep driving as normal"
+   ],
+   "note": "You may also see it if the engine was started with the hood open.",
+   "pages": [],
+   "section": "Stop & Start system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050412"
+  },
+  {
+   "text": "Blind Spot Monitor Unavailable",
+   "sign": "blindSpot",
+   "urgency": "care",
+   "title": "Blind spot warning is blocked",
+   "meaning": "Ice, snow or mud may be on the back bumper, where the sensors are.",
+   "steps": [
+    "Clean the back bumper",
+    "Look before you change lanes"
+   ],
+   "note": "It can take about an hour of driving to come back. If the message stays, have it checked.",
+   "pages": [],
+   "section": "BSM (Blind Spot Monitor)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050406"
+  },
+  {
+   "text": "Blind Spot Monitor Malfunction Visit Your Dealer",
+   "sign": "blindSpot",
+   "urgency": "soon",
+   "title": "Blind spot warning has a problem",
+   "meaning": "A sensor in the back bumper may be broken or out of place.",
+   "steps": [
+    "Have it checked",
+    "Look before you change lanes"
+   ],
+   "pages": [],
+   "section": "BSM (Blind Spot Monitor)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050406"
+  },
+  {
+   "text": "Headlight System Malfunction Visit Your Dealer",
+   "sign": "headlightFault",
+   "urgency": "soon",
+   "title": "Headlights have a problem",
+   "meaning": "The headlight system may not be working right.",
+   "steps": [
+    "Have it checked"
+   ],
+   "pages": [],
+   "section": "AHB (Automatic High Beam)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se030402"
+  }
+ ],
+ "gauges": [
+  {
+   "id": "speed",
+   "name": "Speed",
+   "what": "Shows how fast you are going. You can pick a dial or plain numbers. Its color changes with the drive mode.",
+   "rows": [],
+   "pages": [],
+   "section": "Gauges and meters (with 7-inch multi-information display)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010402"
+  },
+  {
+   "id": "rpm",
+   "name": "Engine speed",
+   "what": "Shows how fast the engine is turning.",
+   "rows": [
+    {
+     "label": "Red zone",
+     "text": "The fastest the engine can go. Don't let the needle get there."
+    }
+   ],
+   "pages": [],
+   "section": "Gauges and meters (with 7-inch multi-information display)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010402"
+  },
+  {
+   "id": "temp",
+   "name": "Engine temperature",
+   "what": "Shows how hot the engine is. H means hot.",
+   "rows": [
+    {
+     "label": "Below the red zone",
+     "text": "Not in the overheating range."
+    },
+    {
+     "label": "Red zone at H",
+     "text": "The engine may be too hot. Stop somewhere safe right away and let it cool down fully."
+    }
+   ],
+   "pages": [],
+   "section": "Gauges and meters (with 7-inch multi-information display)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010402"
+  },
+  {
+   "id": "fuel",
+   "name": "Fuel level",
+   "what": "Shows how much gas is left.",
+   "rows": [
+    {
+     "label": "Near F when you add gas",
+     "text": "The dial may not change right away."
+    },
+    {
+     "label": "On a hill or in a curve",
+     "text": "The dial can be wrong for a while."
+    },
+    {
+     "label": "After adding only a little gas",
+     "text": "The dial may not change at first."
+    }
+   ],
+   "pages": [],
+   "section": "Gauges and meters (with 7-inch multi-information display)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010402"
+  },
+  {
+   "id": "screen",
+   "name": "Screen",
+   "what": "Shows warning messages and trip details, like the miles driven, the gear you are in and the outside temperature.",
+   "rows": [
+    {
+     "label": "Outside temperature shows -- or E",
+     "text": "The temperature reading may not be working. Have your dealer look at it."
+    },
+    {
+     "label": "Outside temperature seems off",
+     "text": "It can lag when you are stopped, going under 12 mph, or leaving a garage or tunnel."
+    },
+    {
+     "label": "Very cold weather",
+     "text": "The screen can be slow to change until the car warms up."
+    }
+   ],
+   "pages": [],
+   "section": "Gauges and meters (with 7-inch multi-information display)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010402"
+  }
+ ],
+ "buttons": [
+  {
+   "id": "trip-reset",
+   "name": "Trip reset",
+   "official": "ODO TRIP switch",
+   "where": "Near the dash screen",
+   "label": "ODO TRIP",
+   "what": "Switches between total miles and two trip counters, A and B.",
+   "how": "Press it to switch. Hold it while a trip counter is showing to set it back to zero.",
+   "pages": [],
+   "section": "Gauges and meters (with 7-inch multi-information display)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010402"
+  },
+  {
+   "id": "brightness",
+   "name": "Brightness",
+   "official": "Instrument panel light control",
+   "where": "Near the dash",
+   "label": "A small dial",
+   "what": "Makes the dash lights brighter or dimmer.",
+   "how": "Turn the dial.",
+   "limits": "In bright daylight, turning on your lights does not change the dash brightness.",
+   "pages": [],
+   "section": "Gauges and meters (with 7-inch multi-information display)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch02se010402"
+  },
+  {
+   "id": "skid-off",
+   "name": "Skid control off",
+   "official": "VSC OFF switch",
+   "where": "Near the driver",
+   "label": "A car with wavy lines and OFF",
+   "what": "Turns off the help that stops the wheels spinning, which can help you rock the car out of mud or snow.",
+   "how": "Press it once quickly to turn off the wheel spin help. Stop and hold it for more than 3 seconds to turn off all of it. Press again to turn it back on.",
+   "limits": "Holding it also stops the car from braking for you before a crash. Everything comes back when you turn the engine off. Leave it on for normal driving.",
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
+  },
+  {
+   "id": "parking-brake",
+   "name": "Parking brake",
+   "official": "Parking brake switch",
+   "where": "Near the shift lever",
+   "label": "A circled P or the word PARK",
+   "what": "Keeps the car from rolling after you park.",
+   "how": "Pull it to set the brake. Hold the brake pedal and press it to let go. To have it set by itself in Park, stop the car, then pull and hold until you hear a buzzer.",
+   "limits": "It only lets go with the car switched on. It won't work with a dead battery.",
+   "pages": [],
+   "section": "Parking brake",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020405"
+  },
+  {
+   "id": "auto-hold",
+   "name": "Brake hold",
+   "official": "Brake hold switch",
+   "where": "Near the shift lever",
+   "label": "HOLD",
+   "what": "Keeps the car still at a stop so you can take your foot off the brake.",
+   "how": "Press it with the door closed and your seat belt on. A green light means ready and a yellow light means it is holding. Press the gas to go.",
+   "limits": "Don't use it on slippery roads. It may not hold on a steep hill. After about 3 minutes the parking brake sets itself.",
+   "pages": [],
+   "section": "Brake Hold",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020406"
+  },
+  {
+   "id": "lane-help",
+   "name": "Lane help",
+   "official": "LTA switch",
+   "where": "Steering wheel",
+   "label": "A car between two lane lines",
+   "what": "Turns the help that keeps you in your lane on or off.",
+   "how": "Press it to turn it on. Press it again to turn it off. It stays the way you left it the next time you start the car.",
+   "limits": "Turn it off on slippery roads, in road work, with a trailer or on the spare tire.",
+   "pages": [],
+   "section": "LTA (Lane Tracing Assist)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050403"
+  },
+  {
+   "id": "cruise",
+   "name": "Cruise control",
+   "official": "Cruise control main switch",
+   "where": "Steering wheel",
+   "label": "+RES and -SET next to it",
+   "what": "Turns on the cruise control that keeps a gap to the car ahead.",
+   "how": "Press it, drive at the speed you want (20 mph or more), then press -SET. Use +RES and -SET to change the speed. Press the main switch again to turn it off.",
+   "limits": "If you hold the main switch for 1.5 seconds or more, you get plain cruise control, which only holds your speed.",
+   "pages": [],
+   "section": "Dynamic radar cruise control with full-speed range",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050405"
+  },
+  {
+   "id": "cruise-gap",
+   "name": "Following gap",
+   "official": "Vehicle-to-vehicle distance switch",
+   "where": "Steering wheel",
+   "label": "A car with bars behind it",
+   "what": "Picks how much room the cruise control leaves to the car ahead.",
+   "how": "Press it to go from long to medium to short.",
+   "limits": "The gap can get smaller on downhills.",
+   "pages": [],
+   "section": "Dynamic radar cruise control with full-speed range",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050405"
+  },
+  {
+   "id": "auto-stop-off",
+   "name": "Engine pause off",
+   "official": "Stop & Start cancel switch",
+   "where": "Near the driver",
+   "label": "A circled A with an arrow and OFF",
+   "what": "Keeps the engine running when you stop. Only some cars have it.",
+   "how": "Press it to keep the engine on at stops. Press it again to go back.",
+   "limits": "It goes back to normal the next time you start the car.",
+   "pages": [],
+   "section": "Stop & Start system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050412"
+  },
+  {
+   "id": "eco",
+   "name": "Eco mode",
+   "official": "Driving mode select switch",
+   "where": "Near the shift lever",
+   "label": "ECO",
+   "what": "Saves gas. The gas pedal reacts more gently and the heating and cooling work less hard.",
+   "how": "Press it to turn it on. Press the normal switch to go back.",
+   "limits": "It stays on after you turn the car off. If you feel too hot or cold, raise the fan speed or leave eco.",
+   "pages": [],
+   "section": "Driving mode select switch",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050413"
+  },
+  {
+   "id": "sport",
+   "name": "Sport mode",
+   "official": "Driving mode select switch",
+   "where": "Near the shift lever",
+   "label": "SPORT",
+   "what": "Makes the steering and the gas pedal react more sharply, for example on mountain roads.",
+   "how": "Press it to turn it on. Press the normal switch to go back.",
+   "limits": "It turns itself off when you turn the car off.",
+   "pages": [],
+   "section": "Driving mode select switch",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050413"
+  },
+  {
+   "id": "defrost-front",
+   "name": "Windshield defroster",
+   "official": "Windshield defogger switch",
+   "where": "Climate buttons in the middle of the dash",
+   "label": "A curved window with wavy arrows",
+   "what": "Clears fog from the windshield and the front side windows.",
+   "how": "Press it, then turn up the fan and the heat to clear it faster. Press it again when the glass is clear.",
+   "limits": "Don't use it with cold air in very humid weather. The outside of the glass can fog up and block your view.",
+   "pages": [],
+   "section": "Automatic air conditioning system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch05se010402"
+  },
+  {
+   "id": "defrost-rear",
+   "name": "Rear window defroster",
+   "official": "Rear window and outside rear view mirror defoggers switch",
+   "where": "Climate buttons in the middle of the dash",
+   "label": "A square window with wavy arrows",
+   "what": "Clears fog from the back window, and from the side mirrors on some cars.",
+   "how": "Press it to turn it on. A small light on the button shows it is on.",
+   "limits": "It turns off by itself after 15 to 60 minutes. Don't touch the side mirrors while it is on.",
+   "pages": [],
+   "section": "Automatic air conditioning system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch05se010402"
+  },
+  {
+   "id": "recirculate",
+   "name": "Reuse inside air",
+   "official": "Outside/recirculated air mode switch",
+   "where": "Climate buttons in the middle of the dash",
+   "label": "A car with a curved arrow inside",
+   "what": "Keeps outside air out, for example behind a smoky truck. It also helps cool the car on a hot day.",
+   "how": "Press it to switch between inside air and outside air. The light on the button means inside air.",
+   "limits": "Your windows can fog up if you leave it on. Above 75 degrees the car may switch to it by itself.",
+   "pages": [],
+   "section": "Automatic air conditioning system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch05se010402"
+  },
+  {
+   "id": "ac",
+   "name": "Air conditioning",
+   "official": "A/C switch",
+   "where": "Climate buttons in the middle of the dash",
+   "label": "A/C",
+   "what": "Cools and dries the air. Dry air also helps clear foggy windows.",
+   "how": "Press it. The light on the button shows it is on.",
+   "limits": "It may not dry the air when it is near freezing outside. Don't leave it running long with the engine off.",
+   "pages": [],
+   "section": "Automatic air conditioning system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch05se010402"
+  },
+  {
+   "id": "auto-climate",
+   "name": "Automatic climate",
+   "official": "AUTO switch",
+   "where": "Climate buttons in the middle of the dash",
+   "label": "AUTO",
+   "what": "Picks the fan speed and the vents for you.",
+   "how": "Press it, then set the temperature you want. Press OFF to stop.",
+   "limits": "The fan may pause at first while the air warms up or cools down.",
+   "pages": [],
+   "section": "Automatic air conditioning system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch05se010402"
+  },
+  {
+   "id": "hazard",
+   "name": "Hazard lights",
+   "official": "Emergency flashers",
+   "where": "Middle of the dash",
+   "label": "A triangle",
+   "what": "Makes all the turn signals blink to warn other drivers when you have to stop in the road.",
+   "how": "Press it. Press it again to turn it off.",
+   "limits": "Long use with the engine off can drain the battery. After a crash they may come on by themselves, and you press twice to stop them.",
+   "pages": [],
+   "section": "Emergency flashers",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se010401"
+  },
+  {
+   "id": "auto-high-beam",
+   "name": "Auto high beams",
+   "official": "Automatic High Beam switch",
+   "where": "Near the steering wheel",
+   "label": "A headlight with the letter A",
+   "what": "Switches between high and low beams for you, using a camera at the front.",
+   "how": "Press it, then turn the headlight switch to auto or headlights. High beams come on above about 21 mph when the road is dark and no cars are ahead.",
+   "limits": "It can be slow or wrong on curves, in bad weather or near bicycles. Switch by hand when you need to.",
+   "pages": [],
+   "section": "AHB (Automatic High Beam)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se030402"
+  },
+  {
+   "id": "snow-mode",
+   "name": "Snow mode",
+   "official": "Snow mode switch",
+   "where": "Near the shift lever",
+   "label": "Snow",
+   "what": "Sets the car up for slippery roads, such as snow. Only cars with all-wheel drive have it.",
+   "how": "Press it. The snow light comes on. Press it again to turn it off.",
+   "limits": "It goes off when you turn the engine off or pick another ground setting.",
+   "pages": [],
+   "section": "Snow mode switch (AWD vehicles)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050415"
+  },
+  {
+   "id": "hill-descent",
+   "name": "Downhill speed control",
+   "official": "DAC switch",
+   "where": "Near the shift lever",
+   "label": "DAC",
+   "what": "Helps stop the car from going too fast down a steep hill. Only some cars have it.",
+   "how": "Shift to 1 of S mode or to Reverse, then press it. It works under 15 mph with your feet off both pedals. Press it again to turn it off.",
+   "limits": "It may not work on wet, muddy, icy or unpaved roads. Don't depend on it.",
+   "pages": [],
+   "section": "Downhill assist control system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050416"
+  },
+  {
+   "id": "terrain",
+   "name": "Mud and rock settings",
+   "official": "Multi-terrain Select switch",
+   "where": "Near the shift lever",
+   "label": "MUD & SAND and ROCK & DIRT",
+   "what": "Sets the car up for mud, sand or bumpy dirt roads. Only cars with all-wheel drive have it.",
+   "how": "Press or turn the switch to pick a setting. Check that its light is on before you drive.",
+   "limits": "Use the normal setting on everyday roads. Don't use the others for a long time without a break.",
+   "pages": [],
+   "section": "Multi-terrain Select (AWD vehicles)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050414"
+  }
+ ],
+ "systems": [
+  {
+   "id": "antilock",
+   "name": "Anti-lock brakes",
+   "what": "They help stop the wheels from locking when you brake hard or on a slippery road.",
+   "how": "The car eases and presses the brakes for you. Keep pressing the pedal.",
+   "normal": "A shaking pedal, a sinking pedal or a motor sound during or after a hard stop is normal. So is a sound from the front when you start the car.",
+   "limits": "It does not make you stop in a shorter distance. Leave more room on dirt, gravel, snow and bumpy roads.",
+   "signs": [
+    "abs"
+   ],
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
+  },
+  {
+   "id": "skid",
+   "name": "Skid control",
+   "what": "It helps you keep control when you swerve or turn on a slippery road. It also helps stop the wheels from spinning.",
+   "how": "It works by itself. A light blinks while it is helping.",
+   "normal": "Shaking in the body or steering wheel and a motor sound are normal while it works.",
+   "off": "You lose this help until you turn it back on or restart the car. The car also no longer brakes for you before a crash and only warns you.",
+   "limits": "It can't beat a very slippery road. Drive gently whenever the light blinks.",
+   "signs": [
+    "slip",
+    "slipOff"
+   ],
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
+  },
+  {
+   "id": "hill-start",
+   "name": "Hill start help",
+   "what": "It helps stop the car from rolling back when you start off uphill.",
+   "how": "When you let go of the brake on a hill, it holds the car for up to 2 seconds.",
+   "limits": "It may not hold on steep or icy hills. Don't use it to stay parked on a slope.",
+   "signs": [],
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
+  },
+  {
+   "id": "steering",
+   "name": "Steering help",
+   "what": "A motor makes the wheel easy to turn.",
+   "how": "If you turn the wheel a lot over a long time, the help drops so the motor can cool.",
+   "normal": "The wheel can feel heavy after a lot of turning, for example when parking. It should be normal again within 10 minutes.",
+   "limits": "If the help is lost, the wheel gets very heavy to turn.",
+   "signs": [
+    "steering"
+   ],
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
+  },
+  {
+   "id": "awd",
+   "name": "All-wheel drive",
+   "what": "It sends power to all four wheels when the front ones need help. Only some cars have it.",
+   "how": "It switches between front-wheel drive and all-wheel drive by itself, for example in snow, in rain and on hills.",
+   "normal": "You may hear or feel it when it switches. That is normal.",
+   "off": "If it gets too hot, the car drives with the front wheels only.",
+   "limits": "All four tires must match in size and brand.",
+   "signs": [],
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
+  },
+  {
+   "id": "crash-brake",
+   "name": "Braking after a crash",
+   "what": "After a crash that the airbag sensors notice, the car brakes by itself to help avoid a second hit.",
+   "how": "It stops braking below 6 mph, after a short time, or if you press the gas hard.",
+   "limits": "It may not work if its parts were damaged in the crash.",
+   "signs": [],
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
+  },
+  {
+   "id": "trailer",
+   "name": "Trailer sway help",
+   "what": "If a trailer starts to swing from side to side, the car brakes single wheels and cuts power to calm it.",
+   "how": "It works by itself and a light blinks.",
+   "off": "It is off whenever skid control is off.",
+   "limits": "It can't stop every swing. Hold the wheel straight, ease off the gas slowly and don't brake.",
+   "signs": [
+    "slip",
+    "slipOff"
+   ],
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
+  },
+  {
+   "id": "parking-brake",
+   "name": "Parking brake",
+   "what": "It keeps the car from rolling after you park.",
+   "how": "A switch sets it. It lets go by itself when you wear your seat belt, close your door and press the gas slowly.",
+   "normal": "A whirring motor sound is normal. The light can stay on for about 15 seconds after you turn the car off.",
+   "off": "If it won't let go, don't drive on it. The brakes can overheat, so have the dealer look right away.",
+   "limits": "If you use it many times in a row, it stops for about 1 minute to cool. It can't be set with a dead battery.",
+   "signs": [
+    "park",
+    "parkFault",
+    "brake"
+   ],
+   "pages": [],
+   "section": "Parking brake",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020405"
+  },
+  {
+   "id": "brake-hold",
+   "name": "Brake hold",
+   "what": "It keeps the brakes on after you stop, until you press the gas.",
+   "how": "Your door must be closed and your seat belt on. If you open the door or take the belt off, a buzzer sounds and the parking brake sets itself.",
+   "off": "If the green light doesn't come on when you press the switch with your belt on and door closed, have it checked.",
+   "limits": "Not for steep hills, slippery roads or parking. Before you turn the car off, hold the brake and shift to Park.",
+   "signs": [
+    "hold",
+    "holdReady"
+   ],
+   "pages": [],
+   "section": "Brake Hold",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020406"
+  },
+  {
+   "id": "emergency-braking",
+   "name": "Emergency braking",
+   "what": "It warns you when you are about to hit something ahead, and brakes hard if you don't react.",
+   "how": "A sensor and a front camera look for cars, bikes and people from about 7 mph. You hear a buzzer first. It can also help you steer around a person.",
+   "normal": "It may go off when nothing is there, for example near guardrails, tunnels, parking gates or in a car wash.",
+   "off": "You get no warning and no automatic braking, so you must do all of it.",
+   "limits": "It can't stop every crash. After it stops the car, it lets go in about 2 seconds, so press the brake. Turn it off for towing and car lifts.",
+   "signs": [
+    "emergencyBrakeOff"
+   ],
+   "pages": [],
+   "section": "PCS (Pre-Collision System)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050402"
+  },
+  {
+   "id": "lane",
+   "name": "Lane help",
+   "what": "It warns you when you drift out of your lane and can turn the wheel a little to bring you back.",
+   "how": "A front camera reads the lane lines from about 32 mph. With the cruise control that follows traffic on, it also helps keep you in the middle.",
+   "normal": "The light is white when it is on, green when it is turning the wheel, and blinks orange when you drift. It stays quiet when you signal.",
+   "limits": "It does not drive for you. Turn it off on wet, snowy or icy roads, in road work, with a trailer or on the spare tire.",
+   "signs": [
+    "lane",
+    "laneFault"
+   ],
+   "pages": [],
+   "section": "LTA (Lane Tracing Assist)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050403"
+  },
+  {
+   "id": "cruise",
+   "name": "Cruise that follows traffic",
+   "what": "It holds the speed you choose and slows down or stops when the car ahead does.",
+   "how": "A sensor looks up to about 328 feet ahead. When the car ahead moves again after a stop, press +RES or the gas to go.",
+   "normal": "The car can speed up a little when you signal to pass at 50 mph or more. It can go faster than your set speed on steep downhills.",
+   "limits": "It does not prevent crashes. Use it only on highways, never in heavy traffic, on sharp or slippery roads, in bad weather or with a trailer.",
+   "signs": [
+    "cruiseFollow",
+    "cruiseSet"
+   ],
+   "pages": [],
+   "section": "Dynamic radar cruise control with full-speed range",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050405"
+  },
+  {
+   "id": "auto-stop",
+   "name": "Engine pause at stops",
+   "what": "It turns the engine off when you stop, for example at a red light, to save gas. Only some cars have it.",
+   "how": "It works in Drive with your seat belt on. Let go of the brake and the engine starts again by itself.",
+   "normal": "It often leaves the engine running, for example with the air conditioning on, a cold engine or in slow traffic. The wheel can feel heavy for a moment as the engine starts.",
+   "limits": "For a longer stop, turn the car off fully.",
+   "signs": [
+    "autoStop",
+    "autoStopOff",
+    "autoStopFault"
+   ],
+   "pages": [],
+   "section": "Stop & Start system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050412"
+  },
+  {
+   "id": "blind-spot",
+   "name": "Blind spot warning",
+   "what": "It warns you about cars beside you that your mirrors can't show. Only some cars have it.",
+   "how": "Sensors in the back bumper watch from about 7 mph. A light comes on in the mirror on that side, and it blinks if you signal that way.",
+   "normal": "The mirror light can be hard to see in strong sun.",
+   "off": "You get no light when a car is beside you. Dirt, snow or ice on the back bumper can stop it.",
+   "limits": "It can miss small motorcycles, bikes and people. Always look before you change lanes.",
+   "signs": [
+    "blindSpot",
+    "blindSpotOn"
+   ],
+   "pages": [],
+   "section": "BSM (Blind Spot Monitor)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050406"
+  },
+  {
+   "id": "lights",
+   "name": "Lights",
+   "what": "They switch between high and low beams for you at night.",
+   "how": "A front camera looks for other cars and streetlights. High beams come on above about 21 mph and go off below about 17 mph.",
+   "normal": "They may change when you don't expect it, for example near bright signs.",
+   "limits": "They may stay on when a car comes around a curve, and may not see bicycles. Switch by hand in bad weather.",
+   "signs": [
+    "highAuto"
+   ],
+   "pages": [],
+   "section": "AHB (Automatic High Beam)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se030402"
+  }
+ ],
+ "hood": [
+  {
+   "id": "oil-stick",
+   "name": "Engine oil dipstick",
+   "what": "A thin metal stick that shows how much oil the engine has.",
+   "check": "Park on level ground and warm the engine up. Turn it off and wait about 5 minutes. Pull the stick out, wipe it, push it all the way in and pull it out again. The oil should be above the low mark.",
+   "never": "Don't fill above the upper mark. Too much oil can damage the engine.",
+   "spot": "Left of the middle, toward the windshield, seen from the front of the car",
+   "x": 0.42,
+   "y": 0.4,
+   "engine": "2.5 engine",
+   "pages": [],
+   "section": "Engine compartment",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch06se030404"
+  },
+  {
+   "id": "oil-cap",
+   "name": "Engine oil cap",
+   "what": "Where you add engine oil.",
+   "check": "Turn it left to open. Add oil slowly and check the dipstick as you go. Turn it right until it is tight.",
+   "never": "Don't let oil go over the upper mark. Too much can damage the engine.",
+   "spot": "Left of the middle, toward the windshield, seen from the front of the car",
+   "x": 0.33,
+   "y": 0.4,
+   "engine": "2.5 engine",
+   "pages": [],
+   "section": "Engine compartment",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch06se030404"
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant tank",
+   "what": "Holds the liquid that keeps the engine from getting too hot.",
+   "check": "Look when the engine is cold. The liquid should be between FULL and LOW on the tank.",
+   "never": "Never open the cap while the engine is hot. Hot coolant can spray out and burn you.",
+   "spot": "Far left side, seen from the front of the car",
+   "x": 0.14,
+   "y": 0.5,
+   "engine": "2.5 engine",
+   "pages": [],
+   "section": "Engine compartment",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch06se030404"
+  },
+  {
+   "id": "brake-fluid",
+   "name": "Brake fluid tank",
+   "what": "Holds the liquid that makes your brakes work.",
+   "check": "The liquid should be between MAX and MIN on the tank.",
+   "never": "Brake fluid can hurt your eyes and hands. If the tank needs filling often, there may be a serious problem, so have the brakes checked.",
+   "spot": "Right side, near the windshield, seen from the front of the car",
+   "x": 0.73,
+   "y": 0.25,
+   "engine": "2.5 engine",
+   "pages": [],
+   "section": "Engine compartment",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch06se030404"
+  },
+  {
+   "id": "washer",
+   "name": "Washer fluid tank",
+   "what": "Holds the liquid that cleans your windshield.",
+   "check": "Add washer fluid if the washers stop spraying or a message shows.",
+   "never": "Don't add it while the engine is hot or running, because it can catch fire. Don't use soapy water or coolant.",
+   "spot": "Left side, near the front, seen from the front of the car",
+   "x": 0.19,
+   "y": 0.7,
+   "engine": "2.5 engine",
+   "pages": [],
+   "section": "Engine compartment",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch06se030404"
+  },
+  {
+   "id": "battery",
+   "name": "Car battery",
+   "what": "Starts the car and powers the lights and electronics.",
+   "check": "Look for loose clamps, cracks and crusty buildup on the metal posts.",
+   "never": "Keep flames, sparks and children away. The liquid inside burns skin and eyes.",
+   "spot": "Right side, seen from the front of the car",
+   "x": 0.69,
+   "y": 0.45,
+   "engine": "2.5 engine",
+   "pages": [],
+   "section": "Engine compartment",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch06se030404"
+  },
+  {
+   "id": "fuses",
+   "name": "Fuse box",
+   "what": "Two boxes of fuses that protect the car's electrical parts.",
+   "spot": "One on the far left and one on the far right, seen from the front of the car",
+   "x": 0.85,
+   "y": 0.4,
+   "engine": "2.5 engine",
+   "pages": [],
+   "section": "Engine compartment",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch06se030404"
+  },
+  {
+   "id": "radiator",
+   "name": "Radiator and fan",
+   "what": "Cools the engine. The fan blows air through it.",
+   "check": "Look for leaves and dirt blocking the front.",
+   "never": "Don't touch it when the engine is hot. The fan can start by itself while the car is on.",
+   "spot": "Across the very front of the car",
+   "x": 0.5,
+   "y": 0.9,
+   "engine": "2.5 engine",
+   "pages": [],
+   "section": "Engine compartment",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch06se030404"
+  }
+ ],
+ "specs": [
+  {
+   "id": "tire-pressure",
+   "name": "Tire pressure",
+   "value": "17 inch wheels: 35 or 36 psi. 18 inch: 33 psi. 19 inch: 33 or 35 psi",
+   "note": "Front and back are the same. Some wheels come in two types, so go by the label on your car, with cold tires.",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  },
+  {
+   "id": "spare-pressure",
+   "name": "Spare tire pressure",
+   "value": "60 psi",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  },
+  {
+   "id": "fuel-type",
+   "name": "Fuel",
+   "value": "Regular unleaded, 87 or higher",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  },
+  {
+   "id": "tank",
+   "name": "Fuel tank",
+   "value": "About 14.5 gallons",
+   "note": "The low fuel light comes on with about 2.2 gallons left.",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  },
+  {
+   "id": "oil-type",
+   "name": "Engine oil",
+   "value": "0W-16",
+   "note": "If you can't get it, you can use 0W-20 once. Go back to 0W-16 at the next oil change.",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  },
+  {
+   "id": "oil-capacity",
+   "name": "Oil needed for a change",
+   "value": "About 4.5 quarts with a new filter",
+   "note": "Always check with the dipstick.",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  },
+  {
+   "id": "oil-topup",
+   "name": "Oil from low to full",
+   "value": "About 1.6 quarts",
+   "note": "That is the amount between the two marks on the dipstick.",
+   "pages": [],
+   "section": "Engine compartment",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch06se030404"
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant",
+   "value": "Toyota Super Long Life Coolant, or an equal one",
+   "note": "Don't use plain water alone. Water is only for emergencies, and the car then needs a check.",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  },
+  {
+   "id": "brake-fluid",
+   "name": "Brake fluid",
+   "value": "DOT 3 or DOT 4",
+   "note": "Use only new fluid from a freshly opened bottle.",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  },
+  {
+   "id": "transmission-fluid",
+   "name": "Transmission fluid",
+   "value": "Toyota ATF WS only",
+   "note": "Leave changing it to a dealer. The wrong one can damage the transmission.",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  },
+  {
+   "id": "tire-size",
+   "name": "Tire size",
+   "value": "225/65R17, 225/60R18 or 235/55R19",
+   "note": "It depends on whether your wheels are 17, 18 or 19 inches.",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  },
+  {
+   "id": "wheel-nuts",
+   "name": "Wheel nut tightness",
+   "value": "76 foot-pounds",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  },
+  {
+   "id": "load",
+   "name": "Most the car can carry",
+   "value": "900 pounds, people and bags together",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  },
+  {
+   "id": "tow",
+   "name": "Pulling a trailer",
+   "value": "1,500 pounds, or 3,500 pounds with the towing package",
+   "pages": [],
+   "section": "Maintenance data (fuel, oil level, etc.)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
+  }
+ ],
+ "emergencies": [
+  {
+   "id": "overheat",
+   "name": "Engine too hot",
+   "steps": [
+    "Pull over somewhere safe.",
+    "Turn off the air conditioning, then turn the engine off.",
+    "If you see steam, wait until it is gone before you lift the hood.",
+    "Let the engine cool down fully.",
+    "Look at the hoses and the radiator at the front for leaks.",
+    "If a lot of coolant leaked, call your Toyota dealer.",
+    "If the coolant in its tank is below LOW, add some slowly.",
+    "Start the engine, turn on the air conditioning and check that the fan runs.",
+    "If the fan doesn't run or the message stays, turn the engine off and call your dealer.",
+    "If the fan runs and the message is gone, have the car checked at the nearest dealer."
+   ],
+   "warn": "Never loosen the coolant cap while the engine is hot. Boiling coolant can spray out and burn you.",
+   "pages": [],
+   "section": "If your vehicle overheats",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020411"
+  },
+  {
+   "id": "dead-battery",
+   "name": "Dead battery",
+   "steps": [
+    "Keep your key with you, because the alarm may lock the doors.",
+    "Bring a second car with a 12 volt battery close and open both hoods.",
+    "Clip one end of the red cable to plus (+) on your battery.",
+    "Clip the other end to plus (+) on the good battery.",
+    "Clip the black cable to minus (-) on the good battery.",
+    "Clip its other end to the bare metal point the manual shows on your car, not to your battery.",
+    "Run the other car's engine slightly fast for about 5 minutes.",
+    "Keep it running and start your car.",
+    "Take the cables off in the reverse order.",
+    "Have the car checked as soon as possible."
+   ],
+   "warn": "The clips must not touch each other or other metal. Keep flames and sparks away, because battery gas can explode.",
+   "pages": [],
+   "section": "If the vehicle battery is discharged",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020410"
+  },
+  {
+   "id": "flat",
+   "name": "Flat tire",
+   "steps": [
+    "Don't keep driving on the flat tire.",
+    "Stop somewhere safe on hard, flat ground.",
+    "Set the parking brake and shift to Park.",
+    "Turn the engine off.",
+    "Turn on the hazard lights.",
+    "Call roadside help if you have not changed a tire before.",
+    "The small spare tire, jack and tools are under the cargo floor.",
+    "With the small spare on, stay under 50 mph.",
+    "Put a normal tire back on as soon as possible."
+   ],
+   "warn": "Never get under the car while it is on the jack. Parts near the wheels can be very hot after driving.",
+   "pages": [],
+   "section": "If you have a flat tire",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020406"
+  },
+  {
+   "id": "key-dead",
+   "name": "Key battery is dead",
+   "steps": [
+    "Use the metal key inside your smart key to open the driver's door.",
+    "Check that the shift lever is in Park.",
+    "Hold the brake pedal down.",
+    "Touch the start button with the Toyota logo side of the key.",
+    "Wait for the buzzer.",
+    "Press the brake firmly.",
+    "Press the start button with one short, firm push.",
+    "Replace the key battery right away."
+   ],
+   "warn": "If the car still won't start, call your Toyota dealer. This is for cars with a start button.",
+   "pages": [],
+   "section": "If the electronic key does not operate properly (vehicles with smart key system)",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020409"
+  },
+  {
+   "id": "stuck",
+   "name": "Stuck in snow, mud or sand",
+   "steps": [
+    "Turn the engine off, set the parking brake and shift to Park.",
+    "Clear the mud, snow or sand away from the stuck tire.",
+    "Put wood or stones under the tires for grip.",
+    "Start the engine again.",
+    "Check that nobody is near the car.",
+    "Shift to Drive or Reverse and release the parking brake.",
+    "Press the gas gently and don't spin the wheels.",
+    "If it is still stuck, press the skid control off button once and try again.",
+    "If nothing works, call for a tow."
+   ],
+   "warn": "The car can jump forward or back when it comes free. Never shift with your foot on the gas.",
+   "pages": [],
+   "section": "If the vehicle becomes stuck",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020412"
+  },
+  {
+   "id": "tow",
+   "name": "Getting towed",
+   "steps": [
+    "Call your Toyota dealer or a tow service.",
+    "Ask for a flatbed truck or a truck that lifts the wheels.",
+    "With all-wheel drive, all four wheels must be off the ground.",
+    "With front-wheel drive, the front wheels must be off the ground.",
+    "On a flatbed, set the parking brake and turn the car off."
+   ],
+   "warn": "Never let them use a sling truck, because it damages the body. If the engine runs but the car won't move, or it makes strange sounds, say so before the tow.",
+   "pages": [],
+   "section": "If your vehicle needs to be towed",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020401"
+  },
+  {
+   "id": "brake-trouble",
+   "name": "Brake trouble",
+   "steps": [
+    "Press the brake hard with both feet and keep it down.",
+    "Don't pump the pedal.",
+    "Shift to Neutral.",
+    "Slow down and pull over somewhere safe.",
+    "Turn the engine off.",
+    "If it won't go into Neutral, keep braking and slow down as much as you can.",
+    "Then turn the engine off while you brake. Hold the start button for 2 seconds or press it 3 times quickly."
+   ],
+   "warn": "With the engine off, the brake pedal gets harder to press and the wheel gets heavier to turn. If your car uses a metal key, turn it to ACC and never pull it out while moving.",
+   "pages": [],
+   "section": "If your vehicle has to be stopped in an emergency",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se010402"
+  },
+  {
+   "id": "engine-stop",
+   "name": "Turn the engine off while moving",
+   "steps": [
+    "Slow down as much as you can first.",
+    "Hold the start button for 2 seconds, or press it 3 times quickly.",
+    "If your car uses a metal key, turn it to ACC.",
+    "Stop somewhere safe by the road."
+   ],
+   "warn": "Only do this in an emergency. The brakes and steering get much harder to use.",
+   "pages": [],
+   "section": "If your vehicle has to be stopped in an emergency",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se010402"
+  },
+  {
+   "id": "wont-start",
+   "name": "Car won't start",
+   "steps": [
+    "Check that there is gas in the tank.",
+    "Try starting it again.",
+    "Dim lights or a weak horn mean the battery may be low. Follow the dead battery steps.",
+    "Nothing happens when you press the start button? Set the parking brake and shift to Park.",
+    "Press the start button once without the brake.",
+    "Now hold the brake hard and hold the start button for about 15 seconds.",
+    "If it starts this way, still have the car checked.",
+    "If it doesn't start, call your Toyota dealer."
+   ],
+   "warn": "The 15 second start is only for getting going once. It is for cars with a start button.",
+   "pages": [],
+   "section": "If the engine will not start",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020407"
+  }
+ ],
+ "service": [],
+ "symptoms": [
+  {
+   "id": "abs-pulse",
+   "name": "Brake pedal shakes in a hard stop",
+   "sense": "feel",
+   "urgency": "info",
+   "title": "This is normal",
+   "meaning": "The car is keeping the wheels from locking. The pedal may shake or sink a little.",
+   "steps": [
+    "Keep pressing the brake"
+   ],
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
+  },
+  {
+   "id": "start-sound",
+   "name": "Sound from the front when starting off",
+   "sense": "sound",
+   "urgency": "info",
+   "title": "This is normal",
+   "meaning": "You may hear it when you start the car, just as you drive off, or when you press the brake again and again.",
+   "steps": [],
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
+  },
+  {
+   "id": "heavy-steering",
+   "name": "Steering wheel gets heavy after a lot of turning",
+   "sense": "feel",
+   "urgency": "care",
+   "title": "Steering help is cooling down",
+   "meaning": "The motor that helps you steer cuts back so it doesn't get too hot. It should be normal again within 10 minutes.",
+   "steps": [
+    "Turn the wheel less",
+    "Or stop and turn the engine off"
+   ],
+   "note": "If a steering wheel light is on, follow that light instead.",
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
+  },
+  {
+   "id": "awd-clunk",
+   "name": "Sound or shake when power moves between wheels",
+   "sense": "feel",
+   "urgency": "info",
+   "title": "This is normal",
+   "meaning": "On cars with all-wheel drive, you may notice the switch between two and four driven wheels.",
+   "steps": [],
+   "pages": [],
+   "section": "Driving assist systems",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
+  },
+  {
+   "id": "steam",
+   "name": "Steam from under the hood",
+   "sense": "see",
+   "urgency": "stop",
+   "title": "Engine is too hot",
+   "meaning": "This is a sign of overheating. Opening the hood while steam is coming out can burn you.",
+   "steps": [
+    "Stop somewhere safe",
+    "Turn off the air conditioning",
+    "Turn the engine off",
+    "Wait for the steam to go"
+   ],
+   "note": "Call for help and have the car checked.",
+   "pages": [],
+   "section": "If your vehicle overheats",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020411"
+  },
+  {
+   "id": "parkbrake-sound",
+   "name": "Whirring sound when you park",
+   "sense": "sound",
+   "urgency": "info",
+   "title": "This is normal",
+   "meaning": "It is the motor that sets or lets go of the parking brake.",
+   "steps": [],
+   "pages": [],
+   "section": "Parking brake",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020405"
+  },
+  {
+   "id": "parkbrake-stuck",
+   "name": "Parking brake won't let go",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "Don't drive with it on",
+   "meaning": "Driving with the parking brake on can overheat the brakes, and then they may not stop the car as well.",
+   "steps": [
+    "Hold the brake pedal and press the switch",
+    "If it stays on, call your dealer"
+   ],
+   "pages": [],
+   "section": "Parking brake",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020405"
+  },
+  {
+   "id": "leak",
+   "name": "Puddle under the car",
+   "sense": "see",
+   "urgency": "soon",
+   "title": "Something may be leaking",
+   "meaning": "Water from the air conditioning is normal. Any other fluid is not.",
+   "steps": [
+    "Contact your dealer as soon as you can"
+   ],
+   "pages": [],
+   "section": "If you think something is wrong",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
+  },
+  {
+   "id": "flat-look",
+   "name": "Tire looks flat or worn unevenly",
+   "sense": "see",
+   "urgency": "soon",
+   "title": "Tire needs a look",
+   "meaning": "Toyota lists this as a sign that the car needs adjusting or fixing.",
+   "steps": [
+    "Contact your dealer as soon as you can"
+   ],
+   "note": "Don't keep driving on a flat tire.",
+   "pages": [],
+   "section": "If you think something is wrong",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
+  },
+  {
+   "id": "runs-hot",
+   "name": "Temperature needle stays higher than usual",
+   "sense": "see",
+   "urgency": "soon",
+   "title": "Engine is running warmer than usual",
+   "meaning": "A needle that keeps pointing higher than normal is a sign that something needs fixing.",
+   "steps": [
+    "Contact your dealer as soon as you can"
+   ],
+   "note": "If it reaches the red zone at H, stop somewhere safe right away.",
+   "pages": [],
+   "section": "If you think something is wrong",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
+  },
+  {
+   "id": "exhaust-sound",
+   "name": "Exhaust sounds different",
+   "sense": "sound",
+   "urgency": "soon",
+   "title": "Exhaust needs a look",
+   "meaning": "A change in the exhaust sound is a sign that something needs fixing.",
+   "steps": [
+    "Contact your dealer as soon as you can"
+   ],
+   "pages": [],
+   "section": "If you think something is wrong",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
+  },
+  {
+   "id": "tire-squeal",
+   "name": "Tires squeal a lot in turns",
+   "sense": "sound",
+   "urgency": "soon",
+   "title": "Tires or wheels need a look",
+   "meaning": "A lot of squeal in turns is a sign that something needs adjusting or fixing.",
+   "steps": [
+    "Contact your dealer as soon as you can"
+   ],
+   "pages": [],
+   "section": "If you think something is wrong",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
+  },
+  {
+   "id": "bump-noise",
+   "name": "Strange noise from around the wheels",
+   "sense": "sound",
+   "urgency": "soon",
+   "title": "Suspension may need a look",
+   "meaning": "The suspension is the set of parts that smooths out bumps. A strange noise from it is a sign that it needs fixing.",
+   "steps": [
+    "Contact your dealer as soon as you can"
+   ],
+   "pages": [],
+   "section": "If you think something is wrong",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
+  },
+  {
+   "id": "engine-ping",
+   "name": "Pinging or odd noise from the engine",
+   "sense": "sound",
+   "urgency": "soon",
+   "title": "Engine needs a look",
+   "meaning": "Pinging or other new engine noises are a sign that something needs fixing.",
+   "steps": [
+    "Contact your dealer as soon as you can"
+   ],
+   "pages": [],
+   "section": "If you think something is wrong",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
+  },
+  {
+   "id": "rough",
+   "name": "Engine stumbles or runs rough",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "Engine is not running right",
+   "meaning": "An engine that skips, stumbles or runs rough needs a look.",
+   "steps": [
+    "Contact your dealer as soon as you can"
+   ],
+   "pages": [],
+   "section": "If you think something is wrong",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
+  },
+  {
+   "id": "weak",
+   "name": "Car has much less power",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "Engine has lost power",
+   "meaning": "A clear loss of power is a sign that something needs fixing.",
+   "steps": [
+    "Contact your dealer as soon as you can"
+   ],
+   "note": "Losing power can also mean the engine is too hot. Check the temperature dial.",
+   "pages": [],
+   "section": "If you think something is wrong",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
+  },
+  {
+   "id": "pulls-braking",
+   "name": "Car pulls to one side when you brake",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "Brakes need a look",
+   "meaning": "A strong pull to one side while braking is a sign that something needs fixing.",
+   "steps": [
+    "Contact your dealer as soon as you can"
+   ],
+   "pages": [],
+   "section": "If you think something is wrong",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
+  },
+  {
+   "id": "pulls",
+   "name": "Car pulls to one side on a flat road",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "The car doesn't go straight",
+   "meaning": "A strong pull to one side is a sign that something needs adjusting or fixing.",
+   "steps": [
+    "Contact your dealer as soon as you can"
+   ],
+   "pages": [],
+   "section": "If you think something is wrong",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
+  },
+  {
+   "id": "brake-spongy",
+   "name": "Brake pedal feels soft or sinks low",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "Brakes are not working as they should",
+   "meaning": "Weak brakes, a soft pedal or a pedal that almost touches the floor all need a look.",
+   "steps": [
+    "Contact your dealer as soon as you can"
+   ],
+   "note": "If the brake warning light is on too, stop somewhere safe and don't drive on.",
+   "pages": [],
+   "section": "If you think something is wrong",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
+  },
+  {
+   "id": "engine-cuts-stop",
+   "name": "Engine goes quiet at a red light",
+   "sense": "sound",
+   "urgency": "info",
+   "title": "This can be normal",
+   "meaning": "Some cars turn the engine off at a stop to save gas. It starts again when you let go of the brake.",
+   "steps": [],
+   "note": "A small light with a circled A shows while the engine is paused.",
+   "pages": [],
+   "section": "Stop & Start system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050412"
+  },
+  {
+   "id": "slow-crank",
+   "name": "Engine turns slowly and won't start",
+   "sense": "sound",
+   "urgency": "soon",
+   "title": "Battery may be low",
+   "meaning": "The battery may be empty, or its cables may be loose or dirty. Dim lights and a weak horn are signs too.",
+   "steps": [
+    "Follow the dead battery steps",
+    "Have the car checked"
+   ],
+   "pages": [],
+   "section": "If the engine will not start",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020407"
+  },
+  {
+   "id": "foggy-windows",
+   "name": "Windows keep fogging up",
+   "sense": "see",
+   "urgency": "info",
+   "title": "Damp air is inside the car",
+   "meaning": "This happens easily when the air in the car is humid, or when the car is reusing inside air.",
+   "steps": [
+    "Press the windshield defroster",
+    "Turn on A/C",
+    "Switch to outside air"
+   ],
+   "pages": [],
+   "section": "Automatic air conditioning system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch05se010402"
+  },
+  {
+   "id": "musty-vents",
+   "name": "Odd smell from the air vents",
+   "sense": "smell",
+   "urgency": "info",
+   "title": "Smells can build up in the vents",
+   "meaning": "Smells from inside and outside the car can collect in the air system.",
+   "steps": [
+    "Switch to outside air before you park"
+   ],
+   "pages": [],
+   "section": "Automatic air conditioning system",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch05se010402"
+  }
+ ],
+ "gaps": [
+  "Toyota's own file server refused the PDF manuals, so everything here comes from the public digital manual on toyota.com. That version has no page numbers, so sections and links are given instead.",
+  "This is the 2024 book for cars built in Japan through June 2024 (OM42F42U). Toyota has separate 2024 books for cars built in Canada (OM0R147U and OM0R069U) and for Japan from July 2024 (OM42L49U). They were not read.",
+  "The RAV4 Hybrid and RAV4 Prime have their own manuals and are not covered.",
+  "The manual names the color of only a few lights. Where colorSure is false, the color is not from the text.",
+  "Where a button sits and what is printed on it were taken from small drawings or are the usual place. Check them against a real car.",
+  "The spots under the hood are estimates from one small drawing.",
+  "The long pages on emergency braking, lane help, following cruise and engine stop and start were read only in part. Some of their messages are missing.",
+  "Not read: parking sensors, parking brake help, rear traffic alert, camera, child lock, mirrors, alarm, locked-out help, flooded roads and changing a tire step by step.",
+  "The front passenger seat sensor page was read in part, so what the light shows for each kind of child seat is not covered.",
+  "Service intervals are in a separate Toyota booklet that was not read, so service is empty. The two service messages carry the miles this manual gives.",
+  "The message Traction Control Turned OFF has more than one meaning in this manual, so its entry uses the most urgent one."
+ ]
+}

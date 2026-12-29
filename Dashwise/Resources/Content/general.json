@@ -1,0 +1,2356 @@
+{
+ "id": "general",
+ "name": "Any car",
+ "note": "Your car's own manual may say something different.",
+ "sources": {
+  "honda-civic-2024": {
+   "title": "2024 Honda Civic Sedan owner's manual (web version)",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202424IOM/enu/index.HTM",
+   "read": "2026-12-29"
+  },
+  "honda-cr-v-2024": {
+   "title": "2024 Honda CR-V owner's manual (web version)",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/index.html",
+   "read": "2026-12-29"
+  },
+  "nissan-altima-2019": {
+   "title": "2019 Nissan Altima owner's manual",
+   "url": "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/altima/2019/2019-nissan-altima-owner-manual.pdf",
+   "read": "2026-12-29"
+  },
+  "tesla-model-y-2020": {
+   "title": "2020-2024 Tesla Model Y owner's manual",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/",
+   "read": "2026-12-29"
+  },
+  "toyota-rav4-2024": {
+   "title": "2024 Toyota RAV4 owner's manual",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/rav4/2024",
+   "read": "2026-12-29"
+  },
+  "nhtsa-tires": {
+   "title": "NHTSA page on tires",
+   "url": "https://www.nhtsa.gov/tires",
+   "read": "2026-12-29"
+  },
+  "cfr-571-138": {
+   "title": "US rule on tire pressure lights, 49 CFR 571.138",
+   "url": "https://www.law.cornell.edu/cfr/text/49/571.138",
+   "read": "2026-12-29"
+  },
+  "cfr-571-126": {
+   "title": "US rule on skid control, 49 CFR 571.126",
+   "url": "https://www.law.cornell.edu/cfr/text/49/571.126",
+   "read": "2026-12-29"
+  },
+  "cfr-571-135": {
+   "title": "US rule on brakes, 49 CFR 571.135",
+   "url": "https://www.law.cornell.edu/cfr/text/49/571.135",
+   "read": "2026-12-29"
+  }
+ },
+ "lights": [
+  {
+   "sign": "oil",
+   "name": "Low oil pressure",
+   "looks": "An old-fashioned oil can with a drip",
+   "color": "red",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on or flickers",
+     "urgency": "stop",
+     "title": "Low oil pressure",
+     "meaning": "The oil that protects your engine may not have enough pressure. The engine can be badly damaged almost at once.",
+     "steps": [
+      "Pull over somewhere safe",
+      "Turn the engine off right away",
+      "Call a dealer or repair shop"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "brake",
+   "name": "Brake problem",
+   "looks": "The word BRAKE, or a circle with an exclamation mark between two curved lines",
+   "color": "red",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "any",
+     "label": "On with the parking brake off",
+     "urgency": "stop",
+     "title": "Brake problem or low brake fluid",
+     "meaning": "Something may be wrong with the brakes, or the brake fluid may be low. Stopping may take longer.",
+     "steps": [
+      "Press the brake pedal firmly",
+      "Stop somewhere safe",
+      "Check the parking brake is off",
+      "Call for help if it stays on"
+     ],
+     "with": []
+    },
+    {
+     "when": "steady",
+     "label": "On while the parking brake is set",
+     "urgency": "care",
+     "title": "Parking brake is on",
+     "meaning": "On some cars this light also shows that the parking brake is set. It should go off when you release it.",
+     "steps": [
+      "Release the parking brake before driving",
+      "If it stays on, don't drive"
+     ],
+     "with": []
+    },
+    {
+     "when": "any",
+     "label": "On together with the anti-lock brake light",
+     "urgency": "stop",
+     "title": "Problem with the brakes",
+     "meaning": "The brakes may not work well in a hard stop.",
+     "steps": [
+      "Avoid hard braking",
+      "Stop somewhere safe",
+      "Call for help"
+     ],
+     "with": [
+      "abs"
+     ]
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024",
+    "cfr-571-135"
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "temp",
+   "name": "Engine too hot",
+   "looks": "A thermometer standing in wavy water",
+   "color": "red",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Red light, message, or needle at H",
+     "urgency": "stop",
+     "title": "The engine is too hot",
+     "meaning": "The engine may be overheating. Driving on can ruin it, and steam can burn you.",
+     "steps": [
+      "Pull over somewhere safe",
+      "If you see steam, turn the engine off",
+      "Keep the hood shut while it steams",
+      "Call for help"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "charge",
+   "name": "Battery not charging",
+   "looks": "A car battery with a minus and a plus",
+   "color": "red",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "On while the engine runs",
+     "urgency": "stop",
+     "title": "Battery is not charging",
+     "meaning": "The part that charges the battery may not be working. The car can run out of power.",
+     "steps": [
+      "Pull over somewhere safe",
+      "Call a dealer or repair shop"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "steering",
+   "name": "Steering help",
+   "looks": "A steering wheel, often with an exclamation mark",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "On while the engine runs",
+     "urgency": "stop",
+     "title": "Steering help may be off",
+     "meaning": "The steering wheel may get much harder to turn. You can still steer.",
+     "steps": [
+      "Hold the wheel firmly",
+      "Stop somewhere safe",
+      "Have it checked right away"
+     ],
+     "with": [],
+     "note": "Honda says to stop and restart the engine. Nissan and Toyota say to have it checked."
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "steeringYellow",
+   "name": "Steering help reduced",
+   "looks": "A steering wheel with an exclamation mark, in yellow",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on in yellow",
+     "urgency": "soon",
+     "title": "Steering help may be weaker",
+     "meaning": "The steering wheel may get harder to turn. You can still steer.",
+     "steps": [
+      "Hold the wheel firmly",
+      "Have it checked right away"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "electric",
+   "name": "Electric system problem",
+   "looks": "The outline of a car with an exclamation mark or a lightning bolt",
+   "color": "red",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "engine",
+   "name": "Check engine",
+   "looks": "The outline of an engine",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Something in the engine needs checking",
+     "meaning": "The system that keeps the exhaust clean has found a problem.",
+     "steps": [
+      "Check the fuel cap is tight",
+      "Fill up if the tank is almost empty",
+      "Have it checked soon"
+     ],
+     "with": [],
+     "note": "After you tighten the cap, the light can take a few trips to go off."
+    },
+    {
+     "when": "flashing",
+     "label": "Flashes",
+     "urgency": "stop",
+     "title": "The engine isn't burning fuel properly",
+     "meaning": "Driving on like this can ruin the parts that clean the exhaust.",
+     "steps": [
+      "Pull over somewhere safe",
+      "Don't keep driving like this",
+      "Have it checked right away"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "gearbox",
+   "name": "Transmission",
+   "looks": "A gear wheel with an exclamation mark",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "On or flashing",
+     "urgency": "soon",
+     "title": "Transmission problem",
+     "meaning": "The part that sends engine power to the wheels has a problem.",
+     "steps": [
+      "Speed up gently",
+      "Have it checked right away"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024"
+   ]
+  },
+  {
+   "sign": "tempCold",
+   "name": "Engine still cold",
+   "looks": "A blue thermometer in wavy water",
+   "color": "blue",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On after a cold start",
+     "urgency": "info",
+     "title": "The engine is warming up",
+     "meaning": "The engine is still cold. The light goes off once it warms up.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "honda-cr-v-2024",
+    "honda-civic-2024"
+   ]
+  },
+  {
+   "sign": "fuel",
+   "name": "Low fuel",
+   "looks": "A gas pump",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "care",
+     "title": "Fuel is low",
+     "meaning": "Your tank is getting low.",
+     "steps": [
+      "Fill up as soon as you can"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "fuelCap",
+   "name": "Loose fuel cap",
+   "looks": "A gas pump or a cap with an arrow or a cross",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "care",
+     "title": "Fuel cap is loose",
+     "meaning": "The fuel cap may not be tight.",
+     "steps": [
+      "Park somewhere safe",
+      "Tighten the fuel cap"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "service",
+   "name": "Service due",
+   "looks": "A wrench, or the words SERVICE or MAINTENANCE",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "care",
+     "title": "Service is due",
+     "meaning": "The car counts how long the engine oil lasts. It is time to plan a service.",
+     "steps": [
+      "Book a service soon"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "autoStop",
+   "name": "Engine paused at a stop",
+   "looks": "A letter A inside a circle arrow",
+   "color": "green",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On while you are stopped",
+     "urgency": "info",
+     "title": "The engine paused to save fuel",
+     "meaning": "The engine turned itself off and starts again when you are about to move.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "autoStopOff",
+   "name": "Engine pause turned off",
+   "looks": "A letter A in a circle arrow with the word OFF",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "The engine pause is turned off",
+     "meaning": "The engine keeps running when you stop.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "autoStopFault",
+   "name": "Engine pause problem",
+   "looks": "A letter A in a circle arrow, flashing or in yellow",
+   "color": "yellow",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "any",
+     "label": "Flashes or stays on in yellow",
+     "urgency": "soon",
+     "title": "Engine pause has a problem",
+     "meaning": "The system that pauses the engine at stops is not working properly.",
+     "steps": [
+      "Have it checked"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "glow",
+   "name": "Diesel engine warming",
+   "looks": "A coiled wire that looks like a spring",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "exhaustFilter",
+   "name": "Exhaust filter full",
+   "looks": "A box with dots inside and pipes on both sides",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "exhaustFluid",
+   "name": "Exhaust fluid low",
+   "looks": "A bottle or a pump with the word DEF or AdBlue, or wavy fluid with drops",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "tire",
+   "name": "Low tire pressure",
+   "looks": "A tire seen from the front with an exclamation mark inside",
+   "color": "yellow",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "care",
+     "title": "A tire is low on air",
+     "meaning": "At least one tire is low. Driving on a low tire can overheat it or make it fail.",
+     "steps": [
+      "Slow down and avoid sudden moves",
+      "Pull over somewhere safe",
+      "Look at all four tires",
+      "Add air to the door label number"
+     ],
+     "with": [],
+     "note": "If a tire looks flat, don't drive on it."
+    },
+    {
+     "when": "flashThenSteady",
+     "label": "Flashes for a minute, then stays on",
+     "urgency": "soon",
+     "title": "Tire sensor problem",
+     "meaning": "The system that watches your tires is not working. It can't warn you about low air right now.",
+     "steps": [
+      "Check all four tires with a gauge",
+      "Have the system checked"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024",
+    "nhtsa-tires",
+    "cfr-571-138"
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "abs",
+   "name": "Anti-lock brakes",
+   "looks": "The letters ABS, often inside a circle",
+   "color": "yellow",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on while driving",
+     "urgency": "soon",
+     "title": "Anti-lock brakes are off",
+     "meaning": "Your normal brakes still work, but the wheels could lock if you brake hard.",
+     "steps": [
+      "Leave more room and brake gently",
+      "Have it checked right away"
+     ],
+     "with": [],
+     "note": "If the red brake light is on too, stop somewhere safe."
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024",
+    "cfr-571-135"
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "park",
+   "name": "Parking brake on",
+   "looks": "The word PARK, or a P in a circle between two curved lines",
+   "color": "red",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "care",
+     "title": "Parking brake is on",
+     "meaning": "The parking brake is set.",
+     "steps": [
+      "Release the parking brake",
+      "Check the light is off before driving"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "parkFault",
+   "name": "Parking brake problem",
+   "looks": "The parking brake picture or a circle with an exclamation mark, in yellow",
+   "color": "yellow",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on in yellow",
+     "urgency": "soon",
+     "title": "Problem with the parking brake",
+     "meaning": "The electric parking brake may not be working properly. It might not hold the car.",
+     "steps": [
+      "Have the brakes checked"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "brakeYellow",
+   "name": "Brake help problem",
+   "looks": "The word BRAKE, or the brake circle, in yellow",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Yellow brake light",
+     "urgency": "stop",
+     "title": "A brake system has a problem",
+     "meaning": "Something that helps the brakes may not be working.",
+     "steps": [
+      "Press the brake pedal firmly",
+      "Stop somewhere safe",
+      "Have it checked right away"
+     ],
+     "with": [],
+     "note": "Tesla says to stop when this light shows. Honda says to avoid high speeds and see a dealer right away."
+    }
+   ],
+   "basis": [
+    "tesla-model-y-2020",
+    "honda-cr-v-2024"
+   ]
+  },
+  {
+   "sign": "hold",
+   "name": "Brake hold on",
+   "looks": "The word HOLD, often with a circled letter A or H",
+   "color": "green",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on while stopped",
+     "urgency": "info",
+     "title": "The car is holding the brakes",
+     "meaning": "You can take your foot off the brake pedal while you are stopped.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "holdReady",
+   "name": "Brake hold ready",
+   "looks": "The word HOLD, often with a circled letter A, in white",
+   "color": "white",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on in white",
+     "urgency": "info",
+     "title": "Brake hold is ready",
+     "meaning": "Brake hold is switched on. It is not holding the car yet.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "holdFault",
+   "name": "Brake hold problem",
+   "looks": "The brake hold picture in yellow, or a message about it",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Message or yellow light",
+     "urgency": "soon",
+     "title": "Brake hold isn't working",
+     "meaning": "Your car won't hold itself still when you stop.",
+     "steps": [
+      "Keep your foot on the brake when stopped",
+      "Have it checked"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "brakePedal",
+   "name": "Press the brake pedal",
+   "looks": "A foot pressing a pedal, often in a circle",
+   "color": "green",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "care",
+     "title": "Press the brake pedal",
+     "meaning": "The car wants your foot on the brake before it starts or changes gear.",
+     "steps": [
+      "Press and hold the brake",
+      "Then start or change gear"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "tesla-model-y-2020"
+   ]
+  },
+  {
+   "sign": "slip",
+   "name": "Skid control",
+   "looks": "A car with two wavy skid marks behind it",
+   "color": "yellow",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashes while driving",
+     "urgency": "care",
+     "title": "Skid control is helping you",
+     "meaning": "Your tires are slipping and the car is helping you keep control.",
+     "steps": [
+      "Slow down and steer gently"
+     ],
+     "with": []
+    },
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Skid control may be off",
+     "meaning": "The car may not help you if it starts to slide.",
+     "steps": [
+      "Drive gently",
+      "Have it checked"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024",
+    "cfr-571-126"
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "slipOff",
+   "name": "Skid control off",
+   "looks": "A car with wavy skid marks and the word OFF",
+   "color": "yellow",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "care",
+     "title": "Skid control is off or turned down",
+     "meaning": "The car helps less when the wheels spin.",
+     "steps": [
+      "Turn skid control back on"
+     ],
+     "with": [],
+     "note": "It also comes back on when you restart the car."
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024",
+    "cfr-571-126"
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "airbag",
+   "name": "Airbag problem",
+   "looks": "A person with a seat belt and a large round ball in front",
+   "color": "red",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on, or never comes on",
+     "urgency": "stop",
+     "title": "Airbags may not work",
+     "meaning": "The airbags may not work in a crash.",
+     "steps": [
+      "Keep every seat belt fastened",
+      "Stop somewhere safe",
+      "Have it checked right away"
+     ],
+     "with": [],
+     "note": "Tesla says not to drive until it is checked. Other carmakers say to have it checked as soon as possible."
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "passengerAirbag",
+   "name": "Passenger airbag off",
+   "looks": "A person with an airbag and the word OFF",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On with an empty seat or a child",
+     "urgency": "info",
+     "title": "Passenger airbag is off",
+     "meaning": "The car turns this airbag off when the seat is empty or holds someone small. It will not open in a crash.",
+     "steps": [],
+     "with": []
+    },
+    {
+     "when": "steady",
+     "label": "On with an adult in the seat",
+     "urgency": "care",
+     "title": "Airbag is off for your passenger",
+     "meaning": "The seat may not be reading your passenger correctly.",
+     "steps": [
+      "Stop when it is safe",
+      "Have them sit upright, belt on",
+      "If it stays on, change seats"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "belt",
+   "name": "Seat belt",
+   "looks": "A person wearing a seat belt",
+   "color": "red",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "On or flashing, with a chime",
+     "urgency": "care",
+     "title": "Someone is not buckled up",
+     "meaning": "Someone in the car is not wearing a seat belt.",
+     "steps": [
+      "Fasten every seat belt"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "master",
+   "name": "General warning",
+   "looks": "A triangle with an exclamation mark",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "care",
+     "title": "Read the message on the screen",
+     "meaning": "This light comes with a message. What to do depends on that message.",
+     "steps": [
+      "Read the message on the screen",
+      "Do what the message says"
+     ],
+     "with": [],
+     "note": "If the message says do not drive, stop somewhere safe."
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024"
+   ]
+  },
+  {
+   "sign": "door",
+   "name": "Door open",
+   "looks": "A car seen from above with its doors open",
+   "color": "red",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "care",
+     "title": "A door is open",
+     "meaning": "A door is open or not fully shut.",
+     "steps": [
+      "Stop somewhere safe",
+      "Close every door firmly"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "tesla-model-y-2020"
+   ]
+  },
+  {
+   "sign": "trunk",
+   "name": "Trunk open",
+   "looks": "A car with its trunk lid up",
+   "color": "red",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "care",
+     "title": "The trunk is open",
+     "meaning": "The trunk is open or not fully shut.",
+     "steps": [
+      "Stop somewhere safe",
+      "Close the trunk firmly"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "tesla-model-y-2020"
+   ]
+  },
+  {
+   "sign": "hood",
+   "name": "Hood open",
+   "looks": "A car with its hood up",
+   "color": "red",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "security",
+   "name": "Security light",
+   "looks": "A car with a key or a padlock inside it",
+   "color": "red",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Blinks while the car is parked",
+     "urgency": "info",
+     "title": "Theft protection is on",
+     "meaning": "The blinking shows that the car is on guard.",
+     "steps": [],
+     "with": []
+    },
+    {
+     "when": "flashing",
+     "label": "Flashes when you try to start",
+     "urgency": "care",
+     "title": "Your key is not recognized",
+     "meaning": "The engine may not start until the car knows your key.",
+     "steps": [
+      "Switch the car off",
+      "Switch it on again"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024"
+   ]
+  },
+  {
+   "sign": "keyMissing",
+   "name": "Key problem",
+   "looks": "A key or a key fob, often with an exclamation mark",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "care",
+     "title": "The car can't sense your key",
+     "meaning": "The key may be outside the car, or its battery may be weak.",
+     "steps": [
+      "Check you have the right key",
+      "Hold the key at the start button",
+      "Replace the key battery soon"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "attention",
+   "name": "Tired driver alert",
+   "looks": "A coffee cup",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Shows on the screen",
+     "urgency": "care",
+     "title": "You may be getting tired",
+     "meaning": "The car thinks your driving looks tired.",
+     "steps": [
+      "Stop somewhere safe",
+      "Take a break"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024"
+   ]
+  },
+  {
+   "sign": "collision",
+   "name": "Crash warning",
+   "looks": "A car with a star or lines in front of it, or two cars close together",
+   "color": "red",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Shows with a warning sound",
+     "urgency": "care",
+     "title": "You may hit something ahead",
+     "meaning": "The car thinks you are about to hit something in front of you.",
+     "steps": [
+      "Brake now"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "emergencyBrake",
+   "name": "Emergency braking",
+   "looks": "Two cars nose to nose with a star between them",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Emergency braking has a problem",
+     "meaning": "The car may not brake for you if you are about to hit something. Your normal brakes still work.",
+     "steps": [
+      "Leave more room in front",
+      "If it stays on, have it checked"
+     ],
+     "with": [],
+     "note": "Dirt, snow or heat on the camera or sensor can also cause this."
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "emergencyBrakeOff",
+   "name": "Emergency braking off",
+   "looks": "Two cars nose to nose with the word OFF",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on",
+     "urgency": "care",
+     "title": "Emergency braking is off",
+     "meaning": "The car won't brake for you in an emergency. Your normal brakes still work.",
+     "steps": [
+      "Leave more room in front",
+      "Turn it back on in the settings"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "rearBrake",
+   "name": "Rear emergency braking",
+   "looks": "The back of a car with a star and a cone behind it",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on or flashes",
+     "urgency": "soon",
+     "title": "Rear emergency braking has a problem",
+     "meaning": "The car may not brake for you when you back up or park.",
+     "steps": [
+      "Look behind you when backing up",
+      "If it stays on, have it checked"
+     ],
+     "with": [],
+     "note": "Dirt or ice on the bumper can also cause this."
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "lane",
+   "name": "Lane help",
+   "looks": "A car between two dashed lane lines",
+   "color": "green",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on in green or white",
+     "urgency": "info",
+     "title": "Lane help is on",
+     "meaning": "The car watches the lane lines for you. Keep your hands on the wheel.",
+     "steps": [],
+     "with": []
+    },
+    {
+     "when": "flashing",
+     "label": "Flashes, or the wheel shakes",
+     "urgency": "care",
+     "title": "You are leaving your lane",
+     "meaning": "The car thinks you are crossing a lane line.",
+     "steps": [
+      "Steer gently back into your lane"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "laneFault",
+   "name": "Lane help problem",
+   "looks": "The lane help picture in yellow",
+   "color": "yellow",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on in yellow",
+     "urgency": "soon",
+     "title": "Lane help has a problem",
+     "meaning": "The car can't help you stay in your lane right now.",
+     "steps": [
+      "Watch the lane yourself",
+      "Have it checked"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "blindSpot",
+   "name": "Blind spot warning",
+   "looks": "Two cars side by side, or a small light in a side mirror",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "On in the mirror or on the screen",
+     "urgency": "care",
+     "title": "A car is beside you",
+     "meaning": "There is a car in the next lane where it is hard to see.",
+     "steps": [
+      "Don't move over yet",
+      "Look over your shoulder"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "cruise",
+   "name": "Cruise control",
+   "looks": "A speed dial with an arrow",
+   "color": "green",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Cruise control is on or ready",
+     "meaning": "The car can hold a speed for you. You still need to watch the road.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "cruiseFollow",
+   "name": "Cruise that follows traffic",
+   "looks": "A car with a speed dial, or the back of a car with lines below it",
+   "color": "green",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Cruise is on or ready",
+     "meaning": "The car holds your speed and keeps a gap to the car ahead. Be ready to brake yourself.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "cruiseFault",
+   "name": "Cruise control problem",
+   "looks": "The cruise picture in yellow",
+   "color": "yellow",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on in yellow",
+     "urgency": "soon",
+     "title": "Cruise has a problem",
+     "meaning": "Cruise control is not working.",
+     "steps": [
+      "Control your speed yourself",
+      "Have it checked"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024"
+   ]
+  },
+  {
+   "sign": "hillDescent",
+   "name": "Downhill speed control",
+   "looks": "A car on a steep slope",
+   "color": "green",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Downhill speed control is on",
+     "meaning": "The car can keep a slow speed for you down a steep hill.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "honda-cr-v-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "turn",
+   "name": "Turn signals and hazards",
+   "looks": "Two arrows, one left and one right",
+   "color": "green",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "One arrow, or both arrows",
+     "urgency": "info",
+     "title": "Your signals are on",
+     "meaning": "One arrow is your turn signal. Both arrows are your hazard lights.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "side",
+   "name": "Outside lights on",
+   "looks": "Two small lamps facing away from each other",
+   "color": "green",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Outside lights are on",
+     "meaning": "Your parking lights or headlights are switched on.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "low",
+   "name": "Headlights on",
+   "looks": "A headlight with beams angled down",
+   "color": "green",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Headlights are on",
+     "meaning": "Your normal headlights are switched on.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "tesla-model-y-2020"
+   ]
+  },
+  {
+   "sign": "high",
+   "name": "High beams on",
+   "looks": "A headlight with straight beams",
+   "color": "blue",
+   "colorSure": true,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "High beams are on",
+     "meaning": "Your brightest headlights are on.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "highAuto",
+   "name": "Auto high beams on",
+   "looks": "A headlight with straight beams and a letter A",
+   "color": "green",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Auto high beams are on",
+     "meaning": "The car switches between high and low beams for you.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "fog",
+   "name": "Fog lights on",
+   "looks": "A lamp with slanted beams crossed by a wavy line",
+   "color": "green",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Fog lights are on",
+     "meaning": "Your front fog lights are switched on.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "fogRear",
+   "name": "Rear fog light on",
+   "looks": "A lamp with straight beams crossed by a wavy line, facing right",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "bulb",
+   "name": "Light bulb out",
+   "looks": "A light bulb with an exclamation mark or a cross",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "headlightFault",
+   "name": "Headlight problem",
+   "looks": "A headlight with an exclamation mark",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "batteryLow",
+   "name": "Low battery charge",
+   "looks": "A battery that is almost empty",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "limited",
+   "name": "Reduced power",
+   "looks": "A turtle",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "plug",
+   "name": "Charging",
+   "looks": "A plug, or a light by the charging socket",
+   "color": "green",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "ready",
+   "name": "Ready to drive",
+   "looks": "The word READY, or a car with two arrows",
+   "color": "green",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "evMode",
+   "name": "Running on electricity",
+   "looks": "The letters EV",
+   "color": "green",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "unsure",
+     "title": "Look this one up",
+     "meaning": "We haven't read enough manuals to say how urgent this light is.",
+     "steps": [
+      "Look it up in your owner's manual",
+      "If the car feels wrong, stop somewhere safe"
+     ],
+     "with": []
+    }
+   ]
+  },
+  {
+   "sign": "ice",
+   "name": "Cold road",
+   "looks": "A snowflake",
+   "color": "blue",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "care",
+     "title": "The road may be icy",
+     "meaning": "It is close to freezing outside.",
+     "steps": [
+      "Slow down",
+      "Leave more room to stop"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "washer",
+   "name": "Low washer fluid",
+   "looks": "A windshield with a spray of water",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "care",
+     "title": "Washer fluid is low",
+     "meaning": "The fluid that cleans your windshield is running out.",
+     "steps": [
+      "Top up the washer fluid"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "tesla-model-y-2020"
+   ]
+  },
+  {
+   "sign": "awd",
+   "name": "All-wheel drive",
+   "looks": "The letters AWD or 4WD, or the wheels of a car joined by lines",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "stop",
+     "title": "All-wheel drive may be too hot",
+     "meaning": "The all-wheel drive can overheat when the wheels keep spinning. It can also have a problem.",
+     "steps": [
+      "Stop somewhere safe",
+      "Let it cool",
+      "If it stays on, have it checked"
+     ],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "sport",
+   "name": "Sport mode",
+   "looks": "The word SPORT, or a small S by the gear letter",
+   "color": "yellow",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Sport mode is on",
+     "meaning": "The car drives in a sportier way.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "eco",
+   "name": "Eco mode",
+   "looks": "The word ECO or ECON, or a green leaf",
+   "color": "green",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Fuel saving mode is on",
+     "meaning": "The car saves fuel. It may speed up more gently.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "snow",
+   "name": "Snow mode",
+   "looks": "The word SNOW, or a snowflake",
+   "color": "white",
+   "colorSure": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Snow mode is on",
+     "meaning": "The car is set for slippery snow. You still need to slow down.",
+     "steps": [],
+     "with": []
+    }
+   ],
+   "basis": [
+    "honda-cr-v-2024",
+    "toyota-rav4-2024"
+   ]
+  }
+ ],
+ "startup": [
+  {
+   "sign": "charge",
+   "text": "Comes on for a moment, then goes off.",
+   "basis": [
+    "nissan-altima-2019",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "steering",
+   "text": "Comes on for a moment, then goes off.",
+   "basis": [
+    "nissan-altima-2019",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "airbag",
+   "text": "On for a few seconds, then goes off.",
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "engine",
+   "text": "Comes on when you switch on, then goes off once the engine runs.",
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "brake",
+   "text": "Comes on for a moment, then goes off.",
+   "basis": [
+    "nissan-altima-2019",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "abs",
+   "text": "Comes on for a moment, then goes off.",
+   "basis": [
+    "nissan-altima-2019",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "sign": "slip",
+   "text": "Comes on for a moment, then goes off.",
+   "basis": [
+    "nissan-altima-2019",
+    "toyota-rav4-2024",
+    "cfr-571-126"
+   ]
+  },
+  {
+   "sign": "tire",
+   "text": "Comes on for a moment, then goes off.",
+   "basis": [
+    "nissan-altima-2019",
+    "toyota-rav4-2024",
+    "cfr-571-138"
+   ]
+  }
+ ],
+ "systems": [
+  {
+   "id": "brakes",
+   "name": "Brakes",
+   "what": "They slow and stop the car.",
+   "how": "The car helps you press the pedal. If that help stops, push harder.",
+   "off": "The pedal can be hard to press and stopping can take longer.",
+   "signs": [
+    "brake",
+    "brakeYellow",
+    "parkFault"
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "antilock",
+   "name": "Anti-lock brakes",
+   "what": "They stop the wheels from locking when you brake hard, so you can still steer.",
+   "how": "Press the pedal hard and keep it down. Don't pump it.",
+   "normal": "The pedal can shake and you may hear a noise. That is normal.",
+   "off": "Your normal brakes still work, but the wheels could lock in a hard stop.",
+   "signs": [
+    "abs"
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "skid",
+   "name": "Skid control",
+   "what": "It helps the car go where you steer when the road is slippery.",
+   "how": "It brakes single wheels and lowers engine power.",
+   "normal": "The light flashes while it is helping.",
+   "off": "The car may not help you if it starts to slide.",
+   "limits": "It can't beat speeding or very slippery roads.",
+   "signs": [
+    "slip",
+    "slipOff"
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024",
+    "cfr-571-126"
+   ]
+  },
+  {
+   "id": "tires",
+   "name": "Tire pressure warning",
+   "what": "It warns you when a tire is much too low on air.",
+   "normal": "Cold weather can lower the air enough to turn the light on.",
+   "off": "You won't be warned about a low tire.",
+   "limits": "It doesn't replace checking the tires yourself.",
+   "signs": [
+    "tire"
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "tesla-model-y-2020",
+    "nhtsa-tires",
+    "cfr-571-138"
+   ]
+  },
+  {
+   "id": "airbags",
+   "name": "Airbags",
+   "what": "They cushion you in a serious crash. They work together with your seat belt.",
+   "how": "Sensors decide which airbags to open. The passenger airbag can turn off when the seat is empty.",
+   "normal": "The light comes on for a few seconds when you start the car.",
+   "off": "The airbags may not work in a crash.",
+   "limits": "They don't open in every crash.",
+   "signs": [
+    "airbag",
+    "passengerAirbag"
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "steering",
+   "name": "Steering help",
+   "what": "It makes the steering wheel easy to turn.",
+   "normal": "It can get weaker for a while after a lot of turning when you park.",
+   "off": "You can still steer, but the wheel is much harder to turn.",
+   "signs": [
+    "steering"
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "oil",
+   "name": "Engine oil",
+   "what": "Oil protects the moving parts inside the engine.",
+   "how": "The dipstick shows how much oil there is.",
+   "off": "Low oil pressure can badly damage the engine almost at once.",
+   "signs": [
+    "oil",
+    "service"
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "cooling",
+   "name": "Engine cooling",
+   "what": "It keeps the engine from getting too hot.",
+   "how": "A liquid called coolant and a fan carry the heat away.",
+   "off": "The engine can overheat and be ruined.",
+   "limits": "Never open the cap while the engine is hot. Hot liquid can burn you.",
+   "signs": [
+    "temp",
+    "tempCold"
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "battery",
+   "name": "Battery",
+   "what": "It starts the car and runs the electrical parts.",
+   "how": "While you drive, the engine charges it.",
+   "off": "A car with an empty battery won't start.",
+   "limits": "A battery can explode. Keep sparks and flames away.",
+   "signs": [
+    "charge"
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "emergency-braking",
+   "name": "Emergency braking",
+   "what": "It warns you and can brake if you are about to hit something.",
+   "how": "A camera or sensor at the front watches the road.",
+   "normal": "You may hear a chime and feel the car brake.",
+   "off": "The car won't brake for you. Your normal brakes still work.",
+   "limits": "It can't prevent every crash. Bad weather and dirt can blind it.",
+   "signs": [
+    "emergencyBrake",
+    "emergencyBrakeOff",
+    "collision"
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  }
+ ],
+ "emergencies": [
+  {
+   "id": "flat",
+   "name": "Flat tire",
+   "steps": [
+    "Slow down gently and hold the wheel firmly.",
+    "Stop on firm, level ground, away from traffic.",
+    "Turn on the hazard lights.",
+    "Set the parking brake and shift to Park.",
+    "Get everyone out, away from traffic.",
+    "Call for roadside help if you are not sure how to change a tire.",
+    "If you use a spare, follow the steps in your car's manual.",
+    "Stay under 50 mph on a small spare."
+   ],
+   "warn": "Never get under a car that is held up only by a jack.",
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "dead-battery",
+   "name": "Dead battery",
+   "steps": [
+    "Turn off the lights and everything electric in both cars.",
+    "Clip the red cable to plus on your battery.",
+    "Clip its other end to plus on the good battery.",
+    "Clip the black cable to minus on the good battery.",
+    "Clip its other end to bare metal under your hood, not to your battery.",
+    "Start the other car and let it run a few minutes.",
+    "Try to start your car.",
+    "Take the cables off in the reverse order.",
+    "Have the battery checked."
+   ],
+   "warn": "A battery can explode. Keep sparks and flames away. These steps are for gas cars, so check the manual first if yours is electric or hybrid.",
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "overheat",
+   "name": "Engine too hot",
+   "steps": [
+    "Stop somewhere safe and shift to Park.",
+    "Turn off the air conditioning.",
+    "If you see steam, turn the engine off and stand back.",
+    "Keep the hood shut while it steams.",
+    "Turn the engine off if the fan is not running, or if you are not sure.",
+    "Let the engine cool down fully.",
+    "Call for help."
+   ],
+   "warn": "Steam can burn you badly. Never open the radiator cap while it is hot.",
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "brake-trouble",
+   "name": "Brake trouble",
+   "steps": [
+    "Press the brake pedal firmly and keep it down.",
+    "Shift to a lower gear to slow down if you can.",
+    "Stop somewhere safe.",
+    "Shift to Park.",
+    "Call for help."
+   ],
+   "warn": "Don't drive on until the brakes are checked.",
+   "basis": [
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "nissan-altima-2019",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "stuck",
+   "name": "Stuck in snow, mud or sand",
+   "steps": [
+    "Check that nobody is in front of or behind the car.",
+    "Press the gas gently.",
+    "Turn skid control off if the wheels need to spin.",
+    "Try to rock the car free.",
+    "Turn skid control back on once you are free.",
+    "If you are still stuck, call for a tow."
+   ],
+   "warn": "Don't spin the wheels fast. It can damage the car.",
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "locked-out",
+   "name": "Key won't unlock the car",
+   "steps": [
+    "Look for a small catch on your key.",
+    "Pull out the metal key hidden inside.",
+    "Find the lock by the driver's door handle.",
+    "Turn the metal key to unlock."
+   ],
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "tow",
+   "name": "Getting towed",
+   "steps": [
+    "Call a tow truck.",
+    "Say if your car has all-wheel drive or is electric.",
+    "Ask for a flatbed truck."
+   ],
+   "warn": "Towing with the wrong wheels on the road can damage the car.",
+   "basis": [
+    "nissan-altima-2019",
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020",
+    "toyota-rav4-2024"
+   ]
+  },
+  {
+   "id": "crash",
+   "name": "After a crash",
+   "steps": [
+    "If there is a fire, move away and call 911.",
+    "Don't touch wires or airbag parts.",
+    "Have the seat belts and airbags checked before you drive again."
+   ],
+   "warn": "Airbags and belts that worked once will not protect you again.",
+   "basis": [
+    "honda-cr-v-2024",
+    "honda-civic-2024",
+    "tesla-model-y-2020"
+   ]
+  }
+ ]
+}

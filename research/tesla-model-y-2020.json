@@ -1,0 +1,3430 @@
+{
+ "id": "tesla-model-y-2020",
+ "make": "Tesla",
+ "model": "Model Y",
+ "years": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "fuel": "electric",
+ "versions": [
+  "Rear-wheel drive",
+  "All-wheel drive with two motors",
+  "Performance",
+  "5 seats",
+  "7 seats"
+ ],
+ "manual": {
+  "title": "2020-2024 Tesla Model Y owner's manual",
+  "edition": "Software version 2026.44.25, North America",
+  "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/",
+  "read": "2026-12-29"
+ },
+ "lights": [
+  {
+   "sign": "brake",
+   "name": "Brake problem",
+   "official": "Brake system indicator (red)",
+   "color": "red",
+   "colorSure": true,
+   "looks": "The word BRAKE in red",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Shows for a moment when you first start the car, then goes away.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Red, any time after starting up",
+     "urgency": "stop",
+     "title": "Brake problem or low brake fluid",
+     "meaning": "Your car has found a problem with the brakes, or the brake fluid is low.",
+     "steps": [
+      "Press the brake pedal firmly and steadily",
+      "Stop when it is safe",
+      "Do not pump the pedal",
+      "Contact Tesla right away"
+     ],
+     "note": "Do not add brake fluid yourself. Tesla says only it or a professional repair shop should check it.",
+     "with": [],
+     "pages": [],
+     "section": "Braking and Stopping",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html"
+    }
+   ]
+  },
+  {
+   "sign": "brakeYellow",
+   "name": "Brake help problem",
+   "official": "Brake system indicator (amber), brake booster fault",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "The word BRAKE in amber",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Amber BRAKE on the screen",
+     "urgency": "stop",
+     "title": "Brake help is not working",
+     "meaning": "The part that makes the brake pedal easy to press has a problem. The pedal can feel stiffer and stopping can take longer.",
+     "steps": [
+      "Press the brake pedal firmly and steadily",
+      "Stop when it is safe",
+      "Do not pump the pedal",
+      "Contact Tesla"
+     ],
+     "note": "Tesla also says this light can show when slowing by the motor is not available.",
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "abs",
+   "name": "Anti-lock brakes problem",
+   "official": "ABS indicator",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "The letters ABS in amber",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Flashes for a moment when you first start the car, then goes away.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on or comes on later",
+     "urgency": "soon",
+     "title": "Anti-lock brakes are not working",
+     "meaning": "Your normal brakes still work, but the wheels can lock up in a hard stop. Stopping can take longer.",
+     "steps": [
+      "Drive carefully",
+      "Avoid hard braking",
+      "Contact Tesla to have it checked"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "park",
+   "name": "Parking brake on",
+   "official": "Parking brake indicator (red)",
+   "color": "red",
+   "colorSure": true,
+   "looks": "The word PARK in red",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Red PARK on the screen",
+     "urgency": "info",
+     "title": "The parking brake is on",
+     "meaning": "The parking brake is holding the back wheels.",
+     "steps": [
+      "Shift out of Park to release it"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "parkFault",
+   "name": "Parking brake problem",
+   "official": "Parking brake indicator (amber)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "The word PARK in amber",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Amber PARK on the screen",
+     "urgency": "soon",
+     "title": "Problem with the parking brake",
+     "meaning": "Your car has found an electrical problem with the parking brake. A message on the screen says more.",
+     "steps": [
+      "Read the message on the screen",
+      "Contact Tesla to have it checked"
+     ],
+     "note": "The manual gives no steps for this light itself. It says to contact Tesla about a problem with any part of the brakes.",
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "tire",
+   "name": "Tire pressure",
+   "official": "Tire Pressure Monitoring System indicator",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A tire shape with an exclamation mark inside",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "care",
+     "title": "Check your tire pressure",
+     "meaning": "The air pressure in one or more tires is off.",
+     "steps": [
+      "Stop and look at your tires soon",
+      "Check the pressure when tires are cold",
+      "Fill to the driver's door label",
+      "Drive above 15 mph to update it"
+     ],
+     "note": "The light does not go off right after you add air. If a tire is flat or has a hole, do not drive on it.",
+     "with": [],
+     "pages": [],
+     "section": "Tire Care and Maintenance",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html"
+    },
+    {
+     "when": "flashThenSteady",
+     "label": "Flashes for about a minute, then stays on",
+     "urgency": "soon",
+     "title": "Tire pressure sensor problem",
+     "meaning": "Your car can't check the tire pressure right now, so it may not warn you about a low tire.",
+     "steps": [
+      "Check your tires with a gauge",
+      "Book service in the Tesla app"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Tire Care and Maintenance",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html"
+    }
+   ]
+  },
+  {
+   "sign": "belt",
+   "name": "Seat belt",
+   "official": "Seat belt reminder",
+   "color": "red",
+   "colorSure": true,
+   "looks": "A person with a seat belt",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Red on the screen",
+     "urgency": "care",
+     "title": "Someone is not buckled up",
+     "meaning": "A seat with someone or something on it has no belt fastened.",
+     "steps": [
+      "Fasten every seat belt",
+      "Take heavy things off empty seats"
+     ],
+     "note": "If everyone is buckled and it stays on, book service and don't use that seat.",
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "airbag",
+   "name": "Airbag problem",
+   "official": "Airbag indicator",
+   "color": "red",
+   "colorSure": true,
+   "looks": "A person with a seat belt and an airbag",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Shows for a few seconds at the start of every drive, then goes away.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "stop",
+     "title": "Problem with the airbags",
+     "meaning": "Your car has found a problem with the airbags. They might not work as they should in a crash.",
+     "steps": [
+      "Pull over somewhere safe",
+      "Do not drive the car",
+      "Contact Tesla right away"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Airbags",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-A927360F-08D3-4F85-A0B8-C9DB7D1373CA.html"
+    },
+    {
+     "when": "startup",
+     "label": "Never comes on when you start",
+     "urgency": "soon",
+     "title": "The airbag light did not show",
+     "meaning": "This light should show for a moment each time you get ready to drive. If it doesn't, something may be wrong.",
+     "steps": [
+      "Contact Tesla right away"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "passengerAirbag",
+   "name": "Passenger airbag",
+   "official": "Passenger front airbag status",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A person and airbag with the words PASSENGER AIRBAG OFF",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Shows OFF at the top of the screen",
+     "urgency": "info",
+     "title": "Front passenger airbag is off",
+     "meaning": "The car turns this airbag off when the seat is empty or holds a small person or some child seats. It won't open in a crash.",
+     "steps": [
+      "Check that it matches who sits there",
+      "If it looks wrong, leave that seat empty"
+     ],
+     "note": "If it doesn't turn on or off as expected, Tesla says not to seat anyone there.",
+     "with": [],
+     "pages": [],
+     "section": "Airbags",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-A927360F-08D3-4F85-A0B8-C9DB7D1373CA.html"
+    }
+   ]
+  },
+  {
+   "sign": "fog",
+   "name": "Front fog lights",
+   "official": "Front fog lights indicator",
+   "color": "green",
+   "colorSure": true,
+   "looks": "A green oval lamp with a wavy line through its beams",
+   "ifFitted": true,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Green on the screen",
+     "urgency": "info",
+     "title": "Front fog lights are on",
+     "meaning": "The low lights in the front bumper are switched on.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "side",
+   "name": "Parking lights on",
+   "official": "Parking lights indicator",
+   "color": "green",
+   "colorSure": true,
+   "looks": "Two green ovals, each with three short lines",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Green on the screen",
+     "urgency": "info",
+     "title": "The small outside lights are on",
+     "meaning": "The parking, side, tail and license plate lights are on.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "low",
+   "name": "Headlights on",
+   "official": "Low beam headlight indicator",
+   "color": "green",
+   "colorSure": true,
+   "looks": "A headlight with beams angled down",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Green on the screen",
+     "urgency": "info",
+     "title": "Your normal headlights are on",
+     "meaning": "The normal headlights are switched on.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "high",
+   "name": "High beams on",
+   "official": "High beam headlight indicator",
+   "color": "blue",
+   "colorSure": true,
+   "looks": "A headlight with straight beams",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Blue on the screen",
+     "urgency": "info",
+     "title": "High beams are on",
+     "meaning": "The brightest headlights are on. The car won't dim them for you.",
+     "steps": [
+      "Push the left stalk away to switch off"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "highAuto",
+   "name": "Auto high beams on",
+   "official": "Adaptive Headlights or Auto High Beam indicator (blue)",
+   "color": "blue",
+   "colorSure": true,
+   "looks": "A headlight with straight beams and the letter A",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Blue on the screen",
+     "urgency": "info",
+     "title": "Auto high beams are on",
+     "meaning": "The high beams are on. The car can switch them off when it sees light ahead.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "highAutoWait",
+   "name": "Auto high beams waiting",
+   "official": "Adaptive Headlights or Auto High Beam indicator (grey)",
+   "color": "white",
+   "colorSure": true,
+   "looks": "A gray headlight with straight beams and the letter A",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Gray on the screen",
+     "urgency": "info",
+     "title": "Auto high beams are waiting",
+     "meaning": "The car sees light ahead, so the high beams are off for now. They come back when the light ahead is gone.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "slip",
+   "name": "Skid control",
+   "official": "Electronic stability control and traction control indicator",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A car seen from behind with wavy tire marks",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashes",
+     "urgency": "info",
+     "title": "Skid control is helping you",
+     "meaning": "A wheel is slipping. Your car is easing the power and using the brakes to get grip back.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    },
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Problem with skid control",
+     "meaning": "Your car has found a problem with skid control. It may not help you if the wheels slip.",
+     "steps": [
+      "Contact Tesla right away"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "slipOff",
+   "name": "Skid control turned down",
+   "official": "Electronic stability control OFF indicator",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A car with wavy tire marks and the word OFF",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Amber on the screen",
+     "urgency": "care",
+     "title": "Skid control is turned down",
+     "meaning": "The setting for getting unstuck is on, so the wheels are allowed to spin.",
+     "steps": [
+      "Open Controls, then Dynamics",
+      "Turn off Slip Start or Off-Road Assist"
+     ],
+     "note": "If you leave it, skid control comes back by itself on your next drive.",
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "trailer",
+   "name": "Trailer mode on",
+   "official": "Trailer Mode indicator (blue)",
+   "color": "blue",
+   "colorSure": true,
+   "looks": "A trailer",
+   "ifFitted": true,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Blue on the screen",
+     "urgency": "info",
+     "title": "Trailer mode is on",
+     "meaning": "Your car is set up for pulling a trailer.",
+     "steps": [
+      "Leave it on while you tow"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Towing and Accessories",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-F5C80FF5-8DE3-4750-8BAF-0DCC0CFA0C5C.html"
+    }
+   ]
+  },
+  {
+   "sign": "trailerOff",
+   "name": "Trailer mode off",
+   "official": "Trailer Mode indicator (yellow)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A small trailer",
+   "ifFitted": true,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Yellow on the screen",
+     "urgency": "care",
+     "title": "Trailer lights found, trailer mode off",
+     "meaning": "Something is plugged into the trailer socket, but trailer mode is off. This usually means a bike rack or carrier.",
+     "steps": [
+      "Turn on trailer mode if you're towing"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Towing and Accessories",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-F5C80FF5-8DE3-4750-8BAF-0DCC0CFA0C5C.html"
+    }
+   ]
+  },
+  {
+   "sign": "trailerFault",
+   "name": "Trailer light problem",
+   "official": "Trailer Mode indicator (red)",
+   "color": "red",
+   "colorSure": true,
+   "looks": "A small trailer",
+   "ifFitted": true,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Red on the screen",
+     "urgency": "stop",
+     "title": "Trailer lights may not be working",
+     "meaning": "Your car has found a bad connection to the trailer lights.",
+     "steps": [
+      "Pull over as soon as it is safe",
+      "Check the trailer plug and cable",
+      "Turn trailer mode off, then on"
+     ],
+     "note": "Only switch trailer mode off and on while stopped, if the plug is fixed but red stays.",
+     "with": [],
+     "pages": [],
+     "section": "Towing and Accessories",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-F5C80FF5-8DE3-4750-8BAF-0DCC0CFA0C5C.html"
+    }
+   ]
+  },
+  {
+   "sign": "hold",
+   "name": "Brake hold on",
+   "official": "Vehicle Hold indicator",
+   "color": "white",
+   "colorSure": true,
+   "looks": "A gray letter H inside a circle",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Gray on the screen",
+     "urgency": "info",
+     "title": "Your car is holding the brakes",
+     "meaning": "The brakes stay on while you're stopped, even with your foot off the pedal.",
+     "steps": [
+      "Press the accelerator to move off"
+     ],
+     "note": "After about ten minutes the car shifts into Park by itself.",
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "door",
+   "name": "Door open",
+   "official": "Door or trunk open indicator",
+   "color": "red",
+   "colorSure": true,
+   "looks": "A car with its doors open",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Red on the screen",
+     "urgency": "care",
+     "title": "A door or trunk is open",
+     "meaning": "At least one door, the trunk or the front trunk isn't fully closed.",
+     "steps": [
+      "Stop somewhere safe",
+      "Close every door and trunk"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "batteryCold",
+   "name": "Cold battery",
+   "official": "Blue snowflake",
+   "color": "blue",
+   "colorSure": true,
+   "looks": "A snowflake",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Blue on the screen",
+     "urgency": "info",
+     "title": "The big battery is cold",
+     "meaning": "Some of the battery's energy can't be used until it warms up. Charging, speeding up and slowing by the motor may be weaker.",
+     "steps": [
+      "Turn on climate in the Tesla app"
+     ],
+     "note": "It goes away when the battery is warm.",
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "regenLimited",
+   "name": "Weaker slowing",
+   "official": "Regenerative braking limited indicator",
+   "color": "green",
+   "colorSure": true,
+   "looks": "A lightning bolt",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Green on the screen",
+     "urgency": "info",
+     "title": "The car slows less by itself",
+     "meaning": "When you lift off the accelerator, your car slows down less than usual. This can happen when the battery is cold or full.",
+     "steps": [
+      "Use the brake pedal to slow down"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "limited",
+   "name": "Reduced power",
+   "official": "Vehicle power limited indicator",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A turtle inside a circle",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Amber on the screen",
+     "urgency": "unsure",
+     "title": "Your car has less power",
+     "meaning": "The battery is low, the car is being heated or cooled, or it found a problem with the motor electronics.",
+     "steps": [
+      "Read the message on the screen",
+      "Check how much charge is left"
+     ],
+     "note": "The manual sends you to the message on the screen for what to do.",
+     "with": [],
+     "pages": [],
+     "section": "Car Status",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+    }
+   ]
+  },
+  {
+   "sign": "cruise",
+   "name": "Cruise control",
+   "official": "Traffic-Aware Cruise Control set speed",
+   "color": "blue",
+   "colorSure": true,
+   "looks": "A small number showing the set speed",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Blue number on the screen",
+     "urgency": "info",
+     "title": "Cruise control is driving the speed",
+     "meaning": "Your car is keeping the set speed and a gap to the car ahead.",
+     "steps": [
+      "Press the brake to cancel it"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Traffic-Aware Cruise Control",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-DA920829-F1FA-44F9-8754-6D914C524A79.html"
+    }
+   ]
+  },
+  {
+   "sign": "cruiseReady",
+   "name": "Cruise control ready",
+   "official": "Traffic-Aware Cruise Control set speed",
+   "color": "white",
+   "colorSure": true,
+   "looks": "A gray number showing the speed it would use",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Gray number on the screen",
+     "urgency": "info",
+     "title": "Cruise control is ready but off",
+     "meaning": "The number is the speed it will use if you switch it on.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Traffic-Aware Cruise Control",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-DA920829-F1FA-44F9-8754-6D914C524A79.html"
+    }
+   ]
+  },
+  {
+   "sign": "cruiseHold",
+   "name": "Cruise control waiting",
+   "official": "Traffic-Aware Cruise Control HOLD state",
+   "color": "white",
+   "colorSure": false,
+   "looks": "An H in a circle with half circles on both sides",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Shown while stopped",
+     "urgency": "info",
+     "title": "Cruise control has stopped the car",
+     "meaning": "The car is stopped and waiting for you.",
+     "steps": [
+      "Check that the road is clear",
+      "Press the accelerator briefly to go"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Traffic-Aware Cruise Control",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-DA920829-F1FA-44F9-8754-6D914C524A79.html"
+    }
+   ]
+  },
+  {
+   "sign": "lane",
+   "name": "Steering help",
+   "official": "Autosteer indicator",
+   "color": "blue",
+   "colorSure": true,
+   "looks": "A steering wheel",
+   "ifFitted": true,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Blue wheel on the screen",
+     "urgency": "info",
+     "title": "Your car is helping to steer",
+     "meaning": "It keeps the car in its lane. You must keep your hands on the wheel and watch the road.",
+     "steps": [
+      "Keep your hands on the wheel",
+      "Press the brake to cancel it"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Autosteer",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-20F2262F-CDF6-408E-A752-2AD9B0CC2FD6.html"
+    }
+   ]
+  },
+  {
+   "sign": "laneReady",
+   "name": "Steering help ready",
+   "official": "Autosteer indicator",
+   "color": "white",
+   "colorSure": true,
+   "looks": "A gray steering wheel",
+   "ifFitted": true,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Gray wheel on the screen",
+     "urgency": "info",
+     "title": "Steering help is ready but off",
+     "meaning": "You can switch it on, but right now you're steering.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Autosteer",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-20F2262F-CDF6-408E-A752-2AD9B0CC2FD6.html"
+    }
+   ]
+  },
+  {
+   "sign": "takeOver",
+   "name": "Take over now",
+   "official": "Take over immediately warning",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "A triangle with an exclamation mark",
+   "ifFitted": true,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Shown with a warning chime",
+     "urgency": "care",
+     "title": "Your car can't steer right now",
+     "meaning": "The steering help has stopped working. You need to steer.",
+     "steps": [
+      "Take the steering wheel now",
+      "Drive the car yourself"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Autosteer",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-20F2262F-CDF6-408E-A752-2AD9B0CC2FD6.html"
+    }
+   ]
+  },
+  {
+   "sign": "lock",
+   "name": "Door lock",
+   "official": "Lock icon",
+   "color": "white",
+   "colorSure": false,
+   "looks": "A small padlock",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "At the top of the screen",
+     "urgency": "info",
+     "title": "Shows whether doors are locked",
+     "meaning": "Touch it to lock or unlock all doors and trunks.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Touchscreen",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html"
+    }
+   ]
+  },
+  {
+   "sign": "security",
+   "name": "Sentry Mode",
+   "official": "Sentry Mode icon",
+   "color": "red",
+   "colorSure": true,
+   "looks": "A circle inside a circle",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Red icon",
+     "urgency": "info",
+     "title": "The car is watching for trouble",
+     "meaning": "While parked and locked, the cameras record if something suspicious happens nearby. This uses battery.",
+     "steps": [
+      "Touch it to switch it off"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Sentry Mode",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-56703182-8191-4DAE-AF07-2FDC0EB64663.html"
+    }
+   ]
+  },
+  {
+   "sign": "micOn",
+   "name": "Microphone in use",
+   "official": "Sound detection indicator",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "An orange dot",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Orange dot on the screen",
+     "urgency": "info",
+     "title": "The car is listening",
+     "meaning": "Something that uses sound is on, like voice commands.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Touchscreen",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html"
+    }
+   ]
+  },
+  {
+   "sign": "cabinCamera",
+   "name": "Inside camera in use",
+   "official": "Cabin camera monitoring indicator",
+   "color": "green",
+   "colorSure": true,
+   "looks": "A green dot",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Green dot on the screen",
+     "urgency": "info",
+     "title": "The camera checks you're paying attention",
+     "meaning": "The camera inside watches the driver while driving help is on.",
+     "steps": [
+      "Keep your eyes on the road"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Touchscreen",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html"
+    }
+   ]
+  },
+  {
+   "sign": "locationShared",
+   "name": "Location being viewed",
+   "official": "GPS location access icon",
+   "color": "white",
+   "colorSure": false,
+   "looks": "A phone with a location mark",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "At the top of the screen",
+     "urgency": "info",
+     "title": "Someone is viewing the car's location",
+     "meaning": "The Tesla app or another app is looking at where the car is.",
+     "steps": [
+      "Tap it to see more"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Touchscreen",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html"
+    }
+   ]
+  },
+  {
+   "sign": "noSignal",
+   "name": "No phone signal",
+   "official": "Cellular connectivity unavailable icon",
+   "color": "white",
+   "colorSure": false,
+   "looks": "Signal bars with a line through them",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "At the top of the screen",
+     "urgency": "info",
+     "title": "The car has no internet signal",
+     "meaning": "The car can't reach the phone network right now.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Touchscreen",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html"
+    }
+   ]
+  },
+  {
+   "sign": "plug",
+   "name": "Charging",
+   "official": "Charge port light (green)",
+   "color": "green",
+   "colorSure": true,
+   "looks": "The light by the charging socket",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Green, blinking",
+     "urgency": "info",
+     "title": "Your car is charging",
+     "meaning": "The blinking gets slower as the battery fills up.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Charging Instructions",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-BEE08D47-0CE0-4BDD-83F2-9854FB3D578F.html"
+    },
+    {
+     "when": "steady",
+     "label": "Green, steady",
+     "urgency": "info",
+     "title": "Charging is finished",
+     "meaning": "The battery has reached the level you set.",
+     "steps": [
+      "Unplug when you're ready"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Charging Instructions",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-BEE08D47-0CE0-4BDD-83F2-9854FB3D578F.html"
+    }
+   ]
+  },
+  {
+   "sign": "plugWaiting",
+   "name": "Plugged in, not charging",
+   "official": "Charge port light (blue)",
+   "color": "blue",
+   "colorSure": true,
+   "looks": "The light by the charging socket",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Blue, steady",
+     "urgency": "info",
+     "title": "Plugged in but not charging yet",
+     "meaning": "The charger is connected. The car may be waiting for the time you set.",
+     "steps": [
+      "Check your charging schedule"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Charging Instructions",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-BEE08D47-0CE0-4BDD-83F2-9854FB3D578F.html"
+    },
+    {
+     "when": "flashing",
+     "label": "Blue, blinking",
+     "urgency": "info",
+     "title": "Talking to the charger",
+     "meaning": "Charging hasn't started yet.",
+     "steps": [
+      "Wait a moment"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Charging Instructions",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-BEE08D47-0CE0-4BDD-83F2-9854FB3D578F.html"
+    }
+   ]
+  },
+  {
+   "sign": "plugLoose",
+   "name": "Plug loose or slow",
+   "official": "Charge port light (amber)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "The light by the charging socket",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Amber, steady",
+     "urgency": "care",
+     "title": "The plug isn't fully in",
+     "meaning": "The charger isn't fully connected.",
+     "steps": [
+      "Line the plug up with the socket",
+      "Push it all the way in"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Charging Instructions",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-BEE08D47-0CE0-4BDD-83F2-9854FB3D578F.html"
+    },
+    {
+     "when": "flashing",
+     "label": "Amber, blinking",
+     "urgency": "info",
+     "title": "Charging slower than usual",
+     "meaning": "The car is still charging, but with less power than usual.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Charging Instructions",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-BEE08D47-0CE0-4BDD-83F2-9854FB3D578F.html"
+    }
+   ]
+  },
+  {
+   "sign": "plugFault",
+   "name": "Charging problem",
+   "official": "Charge port light (red)",
+   "color": "red",
+   "colorSure": true,
+   "looks": "The light by the charging socket",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "Red",
+     "urgency": "care",
+     "title": "Charging has stopped",
+     "meaning": "The car found a problem while charging and stopped.",
+     "steps": [
+      "Read the message on the screen",
+      "Try a different charger if it says so"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Charging Instructions",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-BEE08D47-0CE0-4BDD-83F2-9854FB3D578F.html"
+    }
+   ]
+  },
+  {
+   "sign": "plugReady",
+   "name": "Ready to plug in",
+   "official": "Charge port light (white)",
+   "color": "white",
+   "colorSure": true,
+   "looks": "The light by the charging socket",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "White or light blue",
+     "urgency": "info",
+     "title": "The charging door is open",
+     "meaning": "You can plug the charger in now.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Charging Instructions",
+     "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-BEE08D47-0CE0-4BDD-83F2-9854FB3D578F.html"
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "text": "Power limited - OK to drive: Vehicle may not restart after this drive",
+   "sign": "electric",
+   "urgency": "stop",
+   "title": "Fault in the high-voltage battery system",
+   "meaning": "Your car has seen an electrical problem in the big battery system over several drives. It may not start again once you stop.",
+   "steps": [
+    "Pull over somewhere safe",
+    "Do not drive any further",
+    "Contact Tesla for service right away"
+   ],
+   "note": "The message says OK to drive, but the manual says not to drive until Tesla has looked at the car. Follow the manual.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, BMS_a027",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Battery charge level low: Charge now",
+   "sign": "batteryLow",
+   "urgency": "stop",
+   "title": "The battery is almost empty",
+   "meaning": "There isn't enough charge left to drive. If you're moving, the car needs to shut down and may do so suddenly.",
+   "steps": [
+    "Pull over somewhere safe",
+    "Charge the car right away",
+    "If you can't, call Roadside Assistance"
+   ],
+   "note": "If it comes back with 5% or more showing, book service.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, BMS_a069",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Front trunk open: Proceed with caution",
+   "sign": "hood",
+   "urgency": "stop",
+   "title": "The front trunk isn't latched",
+   "meaning": "One or both latches on the front trunk aren't closed. The lid could open while you drive.",
+   "steps": [
+    "Drive carefully until you can stop",
+    "Stop somewhere safe and shift to Park",
+    "Close the front trunk with both hands",
+    "Lift the edge to check it"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, UI_a004",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Powertrain issue detected - Schedule service: Issue may persist even if functionality is restored",
+   "sign": "electric",
+   "urgency": "soon",
+   "title": "Problem with the motor system",
+   "meaning": "Your car may have less power and speed up more slowly. It may also shut down while you drive.",
+   "steps": [
+    "Book service as soon as you can",
+    "Book it even if the message goes"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, PM_a092, PMF_a092 or PMR_a092",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Unable to charge: Service is required",
+   "sign": "electric",
+   "urgency": "soon",
+   "title": "Fault in the high-voltage battery system",
+   "meaning": "Your car found an electrical problem in the big battery system while parked. It may not charge or drive.",
+   "steps": [
+    "Do not charge the car",
+    "Strange smell, noise or damage? Stop",
+    "Then call Roadside Assistance",
+    "Otherwise book service if it stays"
+   ],
+   "note": "If you notice a strange smell, a strange sound or damage near the battery, stop using the car at once.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, BMS_a123",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Vehicle may not restart: Service is required (BMS_a151)",
+   "sign": "electric",
+   "urgency": "soon",
+   "title": "Fault in the high-voltage battery system",
+   "meaning": "Your car found an electrical problem in the big battery system. It may not charge, drive or start again.",
+   "steps": [
+    "Do not charge the car",
+    "Strange smell, noise or damage? Stop",
+    "Then call Roadside Assistance",
+    "Otherwise book service if it stays"
+   ],
+   "note": "If you notice a strange smell, a strange sound or damage near the battery, stop using the car at once.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, BMS_a151",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Vehicle may not restart: Service is required (BMS_a035)",
+   "sign": "electric",
+   "urgency": "soon",
+   "title": "Fault in the high-voltage battery system",
+   "meaning": "Your car found an electrical problem in the big battery system. It may not charge, drive or start again.",
+   "steps": [
+    "Book service if the message stays"
+   ],
+   "note": "The manual doesn't clearly say whether you can drive with this one.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, BMS_a035",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Vehicle may not restart: Service is required (BMS_a059)",
+   "sign": "electric",
+   "urgency": "soon",
+   "title": "The battery readings don't match",
+   "meaning": "The big battery isn't giving the reading your car expects. The car may not start again after you stop.",
+   "steps": [
+    "Book service if the message stays"
+   ],
+   "note": "Tesla says you can keep driving while this shows.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, BMS_a059",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "High voltage battery requires service: Acceleration and charging performance reduced",
+   "sign": "electric",
+   "urgency": "soon",
+   "title": "The big battery needs service",
+   "meaning": "Your car has less speed, power and range, and charges more slowly, because of a problem inside the battery.",
+   "steps": [
+    "Book service as soon as you can",
+    "Keep the battery above 30%"
+   ],
+   "note": "Tesla says you can keep driving while this shows.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, BMS_a068",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "High voltage battery performance limited: OK to drive - Schedule service soon",
+   "sign": "electric",
+   "urgency": "soon",
+   "title": "The big battery needs service",
+   "meaning": "A problem inside the battery is holding it back. You may get less range and charging may take longer.",
+   "steps": [
+    "Book service soon",
+    "Keep the battery above 30%"
+   ],
+   "note": "Tesla says you can keep driving while this shows.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, BMS_a067",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Maximum battery charge level reduced: OK to drive - Schedule service",
+   "sign": "electric",
+   "urgency": "soon",
+   "title": "The battery can't fill up fully",
+   "meaning": "A problem inside the battery limits how much it can charge, so you have less range. Charging won't start above 50%.",
+   "steps": [
+    "Book service if the message stays"
+   ],
+   "note": "Tesla says you can keep driving while this shows.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, BMS_a074",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Unable to charge - Maximum charge level reached: Reduced maximum charge level - Schedule service",
+   "sign": "electric",
+   "urgency": "soon",
+   "title": "The battery won't charge past 50%",
+   "meaning": "A problem inside the battery stops it from charging above half.",
+   "steps": [
+    "Book service if the message stays"
+   ],
+   "note": "Tesla says you can keep driving while this shows.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, BMS_a079",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Front motor disabled - OK to drive: Vehicle power may be limited",
+   "sign": "electric",
+   "urgency": "soon",
+   "title": "The front motor is off",
+   "meaning": "The rear motor keeps the car moving, but you may have less power and speed.",
+   "steps": [
+    "Drive on to where you're going",
+    "Book service if it comes back"
+   ],
+   "note": "Tesla says you can keep driving while this shows. If it's gone on the next drive, you don't need to do anything.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, DI_a138",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Gearbox fluid service recommended: Schedule Service",
+   "sign": "gearbox",
+   "urgency": "soon",
+   "title": "The gearbox oil needs checking",
+   "meaning": "Your car has seen something that means the oil in the gearbox should be checked.",
+   "steps": [
+    "Book service"
+   ],
+   "note": "Tesla says you can drive for now. Driving for a long time with this message can ruin the gearbox.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, DIF_a251 or DIR_a251",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Assist for low brake performance activated: To stop, keep brake pedal firmly pressed",
+   "sign": "brake",
+   "urgency": "care",
+   "title": "The car is adding brake force",
+   "meaning": "The brakes weren't slowing the car as well as they should, so the car is helping. The pedal may pull away from your foot and you may hear a pumping sound.",
+   "steps": [
+    "Keep the brake pedal pressed firmly",
+    "Do not pump the pedal"
+   ],
+   "note": "Tesla says the feel and sound are normal. If the brakes stay weak, contact Tesla to have them checked.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, ESP_a118",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Rear tire tread depth low - Schedule service: Inspect tires for rotation/replacement",
+   "sign": "tire",
+   "urgency": "soon",
+   "title": "The back tires are worn",
+   "meaning": "The back tires are more worn than the front ones. This isn't a flat tire.",
+   "steps": [
+    "Check the tread on all four tires",
+    "Book service to rotate the tires"
+   ],
+   "note": "The tires may need replacing if they're too worn. Worn tires grip less on wet roads.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, DI_a190",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Automatic Emergency Braking is unavailable: Feature may be restored on next drive",
+   "sign": "emergencyBrakeOff",
+   "urgency": "care",
+   "title": "Emergency braking is off",
+   "meaning": "Your car won't brake by itself in an emergency during this drive. The normal brakes aren't affected.",
+   "steps": [
+    "Check again on your next drive",
+    "Book service if it keeps coming back"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, APP_w009",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Self-Driving features temporarily unavailable: Features may be restored on next drive",
+   "sign": "lane",
+   "urgency": "care",
+   "title": "Driving help is off for now",
+   "meaning": "Steering help, cruise control, emergency braking and crash warnings may not work on this drive.",
+   "steps": [
+    "Drive the car yourself",
+    "Look for other messages on the screen",
+    "Book service if it keeps coming back"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, APP_w048",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Autosteer speed limit exceeded: Take control of steering wheel",
+   "sign": "lane",
+   "urgency": "care",
+   "title": "Too fast for steering help",
+   "meaning": "Steering help has switched off because you went over its speed limit.",
+   "steps": [
+    "Take the steering wheel now",
+    "Steer yourself for this whole drive"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, APP_w218",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Take over immediately",
+   "sign": "takeOver",
+   "urgency": "care",
+   "title": "Your car can't steer right now",
+   "meaning": "The steering help has stopped working. You need to steer.",
+   "steps": [
+    "Take the steering wheel now",
+    "Drive the car yourself"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Autosteer",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-20F2262F-CDF6-408E-A752-2AD9B0CC2FD6.html"
+  },
+  {
+   "text": "Cruise control unavailable: Reduced front camera visibility",
+   "sign": "cruise",
+   "urgency": "care",
+   "title": "The front camera can't see well",
+   "meaning": "Cruise control and steering help are off because the front camera is blocked or blinded.",
+   "steps": [
+    "Drive the car yourself",
+    "Clean the top middle of the windshield",
+    "Book service if it stays"
+   ],
+   "note": "Tesla says you can keep driving while this shows.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, APP_w222",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Cruise control unavailable: Continue driving to allow cameras to calibrate",
+   "sign": "cruise",
+   "urgency": "info",
+   "title": "The cameras are still learning",
+   "meaning": "Cruise control and steering help come on once the cameras are set. This usually takes 20 to 25 miles.",
+   "steps": [
+    "Keep driving as normal"
+   ],
+   "note": "If it isn't done after 100 miles, book service.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, APP_w224",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Cruise control unavailable",
+   "sign": "cruise",
+   "urgency": "care",
+   "title": "Cruise control is off",
+   "meaning": "Something is stopping cruise control from working right now.",
+   "steps": [
+    "Drive the car yourself",
+    "Book service if it keeps coming back"
+   ],
+   "note": "Tesla says you can keep driving while this shows.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, DI_a175",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Camera blocked or blinded: Clean camera or wait for it to regain visibility",
+   "sign": "camera",
+   "urgency": "care",
+   "title": "A camera can't see",
+   "meaning": "Dirt, rain, fog, snow, glare or darkness may be blocking a camera.",
+   "steps": [
+    "Drive on to where you're going",
+    "Clean the cameras before your next drive",
+    "Book service if it stays"
+   ],
+   "note": "Tesla says you can keep driving while this shows.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, APP_w304",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Front camera visibility limited: Self-Driving features may be limited",
+   "sign": "camera",
+   "urgency": "care",
+   "title": "Film on the windshield",
+   "meaning": "A hazy film on the glass is blocking the front camera, so driving help may be limited.",
+   "steps": [
+    "Drive on to where you're going",
+    "Book a cleaning if it comes back"
+   ],
+   "note": "The spot is inside the camera cover, so Tesla cleans it.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, APP_w396",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Vehicle Hold feature unavailable: Keep brake pedal pressed while stopped",
+   "sign": "holdFault",
+   "urgency": "care",
+   "title": "Brake hold isn't working",
+   "meaning": "Your car won't hold itself still when you stop.",
+   "steps": [
+    "Keep the brake pedal pressed when stopped",
+    "Book service if it stays"
+   ],
+   "note": "Tesla says you can keep driving while this shows.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, DI_a245",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Vehicle automatically parked to prevent rollaway: Fasten seatbelt and close door to stay in gear",
+   "sign": "park",
+   "urgency": "info",
+   "title": "The car put itself in Park",
+   "meaning": "It thought you were getting out, so it shifted to Park to keep the car from rolling.",
+   "steps": [
+    "Fasten your seat belt",
+    "Close the door",
+    "Press the brake and shift again"
+   ],
+   "note": "This is normal. Don't count on it, and always shift to Park yourself.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, DI_a166, EPBL_a195 or EPBR_a195",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Cabin occupancy radar obstructed: Remove obstruction near the dome lights",
+   "sign": "passengerAirbag",
+   "urgency": "care",
+   "title": "Something blocks the seat sensor",
+   "meaning": "Something near the inside roof lights is blocking the sensor that looks for people in the seats.",
+   "steps": [
+    "Remove anything near the roof lights",
+    "Book service if the message stays"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, ICR_a137",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Drive Disabled - Requires Authentication",
+   "sign": "keyMissing",
+   "urgency": "care",
+   "title": "The car can't find your key",
+   "meaning": "Your phone or key fob wasn't found, or it's been two minutes since you used the key card.",
+   "steps": [
+    "Place the key card behind the cup holders",
+    "Press the brake pedal again"
+   ],
+   "note": "A flat battery in your phone or key fob can cause this. The words on the screen may differ a little.",
+   "pages": [],
+   "section": "Starting and Powering Off",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E75DB1EC-A705-4784-9983-DE677D1BF7C1.html"
+  },
+  {
+   "text": "Charging adapter has electric arc flash hazard: Use different charging equipment",
+   "sign": "plug",
+   "urgency": "care",
+   "title": "Dangerous charging adapter",
+   "meaning": "The adapter you're using could cause a dangerous spark if you unplug it while charging. It can hurt you badly.",
+   "steps": [
+    "Check the screens show charging has stopped",
+    "Check the socket light isn't blinking",
+    "Unplug the adapter from the car first",
+    "Use a different charger"
+   ],
+   "note": "This is about some adapters not made by Tesla.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, CP_a143",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Unable to charge - Wall connection too hot: Outlet or Wall Connector wiring must be checked",
+   "sign": "plug",
+   "urgency": "soon",
+   "title": "Your home wiring is too hot",
+   "meaning": "The wiring behind your charger is overheating, so the car stopped charging.",
+   "steps": [
+    "Have an electrician check the wiring"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, CP_a102 or CC_a012",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Charge rate reduced - Wall connection hot: Outlet or Wall Connector wiring must be checked",
+   "sign": "plug",
+   "urgency": "soon",
+   "title": "Your home wiring is getting hot",
+   "meaning": "The wiring behind your charger is getting hot, so the car is charging more slowly.",
+   "steps": [
+    "Have an electrician check the wiring"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, CP_a101 or CC_a041",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Unable to charge - Charge handle too hot: Check charge handle or charge port for debris",
+   "sign": "plug",
+   "urgency": "care",
+   "title": "The charging plug is too hot",
+   "meaning": "The plug or socket overheated, so charging stopped.",
+   "steps": [
+    "Check for dirt in the plug",
+    "Push the plug all the way in"
+   ],
+   "note": "If it still overheats when it's under 100°F outside, it needs service.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, CC_a013",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Unable to charge - Wall Connector too hot: Let Wall Connector cool and try again",
+   "sign": "plug",
+   "urgency": "care",
+   "title": "The home charger is too hot",
+   "meaning": "The charger on the wall overheated, so charging stopped.",
+   "steps": [
+    "Take away anything covering it",
+    "Let it cool, then try again"
+   ],
+   "note": "If it still overheats when it's under 100°F outside, it needs service.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, CC_a011",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Charging equipment not recognized: Try again or try different equipment",
+   "sign": "plug",
+   "urgency": "care",
+   "title": "The car can't read the charger",
+   "meaning": "The car can't tell if a cable is plugged in, or which kind it is.",
+   "steps": [
+    "Try a different charger"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, CP_a004",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Charging equipment communication lost: Check power source and charging equipment",
+   "sign": "plug",
+   "urgency": "care",
+   "title": "The charger went quiet",
+   "meaning": "The car lost contact with the charger, so charging stopped.",
+   "steps": [
+    "Check that the charger has power",
+    "Try a different charger"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, CP_a046 or CP_a055",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Charging equipment not ready: See equipment instructions to start charging",
+   "sign": "plug",
+   "urgency": "care",
+   "title": "The charger is waiting",
+   "meaning": "The charger hasn't agreed to start. It may be on a timer or need you to sign in.",
+   "steps": [
+    "Follow the instructions on the charger"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, CP_a066",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Charge port latch not engaged: Fully insert charge cable or check for obstruction",
+   "sign": "plugLoose",
+   "urgency": "care",
+   "title": "The plug isn't locked in",
+   "meaning": "The car can't lock the plug, so charging is slow and fast chargers won't work.",
+   "steps": [
+    "Look for dirt in the socket",
+    "Push the plug all the way in"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, CP_a054",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Charging stopped - Charge cable disconnected: Close charge port - Press brake pedal and retry",
+   "sign": "plug",
+   "urgency": "care",
+   "title": "The cable came out while charging",
+   "meaning": "The charging cable was unplugged before charging was stopped.",
+   "steps": [
+    "Press the brake pedal",
+    "Plug in again"
+   ],
+   "note": "Next time, stop charging first, then unplug.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, CP_a056",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Cable blocked - Charge port latch may be frozen: Try using Defrost Car button in Mobile App",
+   "sign": "plug",
+   "urgency": "care",
+   "title": "The plug may be frozen",
+   "meaning": "Ice may be stopping the car from letting go of the cable.",
+   "steps": [
+    "Push the plug in and try again",
+    "Press Defrost Car in the Tesla app",
+    "Last, use the release in the trunk"
+   ],
+   "note": "Stop charging before you use the release in the trunk.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, CP_a078",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Charge rate reduced - Charge port may be frozen: Try using Defrost Car button in Mobile App",
+   "sign": "plug",
+   "urgency": "care",
+   "title": "Ice in the charging socket",
+   "meaning": "Ice may be stopping the plug from locking in, so charging is slower.",
+   "steps": [
+    "Push the plug all the way in",
+    "Press Defrost Car in the Tesla app"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, CP_a079",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Charge port error detected - Service is required: AC charging may not function / OK to Supercharge",
+   "sign": "plug",
+   "urgency": "soon",
+   "title": "Problem with the charging socket",
+   "meaning": "Some chargers may not work, like home chargers. Tesla fast chargers should still work.",
+   "steps": [
+    "Book service",
+    "Use a Tesla Supercharger until then"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, CP_a151",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Charge handle still detected after unlatch request: Use charge port manual release cable if needed",
+   "sign": "plug",
+   "urgency": "care",
+   "title": "The charging plug is stuck",
+   "meaning": "The car thinks the plug is still in, even after you asked it to let go.",
+   "steps": [
+    "Make sure charging has stopped",
+    "Open the trunk",
+    "Pull the release cable down",
+    "Then take the plug out"
+   ],
+   "note": "Pull the release cable first, then the plug. Never pull both together.",
+   "pages": [],
+   "section": "Troubleshooting Alerts, CP_a164",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Charging stopped - Power lost while charging: Check power source and charging equipment",
+   "sign": "plug",
+   "urgency": "care",
+   "title": "The charger lost power",
+   "meaning": "This is usually a problem with the outlet or charger, not your car.",
+   "steps": [
+    "Check the lights on the charger",
+    "Check the breaker for that outlet",
+    "Try another outlet or charger"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, PCS_a017",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "text": "Charging stopped due to large voltage drop: Remove extension cords / Have wiring inspected",
+   "sign": "plug",
+   "urgency": "care",
+   "title": "The outlet can't keep up",
+   "meaning": "The power from the outlet dropped too much, so charging stopped.",
+   "steps": [
+    "Take away any extension cords",
+    "Have an electrician check the wiring"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts, PCS_a054",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  }
+ ],
+ "gauges": [
+  {
+   "id": "speed",
+   "name": "Speed",
+   "what": "Your speed shows as a number on the touchscreen. The chosen gear and the speed limit the car has read show there too.",
+   "rows": [
+    {
+     "label": "Speed limit sign",
+     "text": "The limit the car thinks applies. It can be wrong, so trust the road signs."
+    }
+   ],
+   "pages": [],
+   "section": "Speed Assist",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-5D3D4014-4E98-45D7-8BBC-F76BCA9CEC05.html"
+  },
+  {
+   "id": "power",
+   "name": "Power meter",
+   "what": "A thin line that shows how much power you're using or getting back.",
+   "rows": [
+    {
+     "label": "Green side",
+     "text": "You're slowing down and putting power back in the battery."
+    },
+    {
+     "label": "Black or white side",
+     "text": "You're using power from the battery."
+    },
+    {
+     "label": "Gray",
+     "text": "The normal brakes are being used."
+    }
+   ],
+   "pages": [],
+   "section": "Car Status",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+  },
+  {
+   "id": "battery",
+   "name": "Battery and range",
+   "what": "Shows how much charge is left, as miles or as a percentage. Tap it to switch between the two.",
+   "rows": [
+    {
+     "label": "Everyday charging",
+     "text": "Keep it near the daily limit the car suggests. Save 100% for long trips."
+    },
+    {
+     "label": "Near 0",
+     "text": "Don't count on any miles left at 0. Charge right away."
+    },
+    {
+     "label": "Parked and unplugged",
+     "text": "The battery can lose about 1% a day."
+    }
+   ],
+   "pages": [],
+   "section": "Running Out of Range",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-CB07D968-612A-4FAB-977D-CD01C69464D0.html"
+  },
+  {
+   "id": "screen",
+   "name": "Touchscreen",
+   "what": "All warnings, speed and settings are on this one screen. Messages show at the bottom of the driving side.",
+   "rows": [
+    {
+     "label": "Frozen or black",
+     "text": "Stop and shift to Park. Hold both steering wheel scroll buttons until it goes black, then wait about 30 seconds."
+    },
+    {
+     "label": "Bell icon",
+     "text": "Lists the messages your car has shown."
+    }
+   ],
+   "pages": [],
+   "section": "Touchscreen",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html"
+  }
+ ],
+ "buttons": [
+  {
+   "id": "hazard",
+   "name": "Hazard lights",
+   "official": "Hazard warning flashers",
+   "where": "Above the inside mirror",
+   "label": "",
+   "what": "Makes all the turn signals flash to warn other drivers.",
+   "how": "Press once to turn on. Press again to turn off.",
+   "limits": "They come on by themselves and flash fast after a bad crash. Press once for normal flashing, twice for off.",
+   "pages": [],
+   "section": "Lights",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-371B94E9-E74F-4BBB-9A55-5F4182894B99.html"
+  },
+  {
+   "id": "park",
+   "name": "Park button",
+   "official": "Park button on the drive stalk",
+   "where": "End of the right stalk",
+   "label": "",
+   "what": "Puts the car in Park and sets the parking brake.",
+   "how": "Stop, then press the end of the stalk. To set the parking brake by hand in Park, press and hold.",
+   "limits": "If the brakes fail while moving, press and hold it to slow the car. Use this only in an emergency.",
+   "pages": [],
+   "section": "Shifting",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-41E02406-1983-4511-BBB4-158DD94796C6.html"
+  },
+  {
+   "id": "auto-hold",
+   "name": "Brake hold",
+   "official": "Vehicle Hold",
+   "where": "No button, it works by itself",
+   "label": "A gray H on the screen",
+   "what": "Keeps the car still after you stop, so you can lift your foot off the brake.",
+   "how": "Comes on when you stop fully. Press the accelerator, or press and let go of the brake, to release it.",
+   "limits": "After about ten minutes the car shifts to Park.",
+   "pages": [],
+   "section": "Vehicle Hold",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-4F680094-175E-44C3-8801-4965887055BE.html"
+  },
+  {
+   "id": "skid-off",
+   "name": "Getting unstuck",
+   "official": "Slip Start",
+   "where": "Touchscreen, under Controls, then Dynamics",
+   "label": "Slip Start",
+   "what": "Lets the wheels spin so you can get out of mud, snow or ice.",
+   "how": "Touch it to turn on. Turn it off as soon as you're free.",
+   "limits": "The car won't stop wheel spin while it's on. It switches off by itself on your next drive.",
+   "pages": [],
+   "section": "Traction Control",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-CC0F27E7-FD78-448D-B739-209EBBEDF2C3.html"
+  },
+  {
+   "id": "drive-mode",
+   "name": "Quick or gentle pickup",
+   "official": "Acceleration",
+   "where": "Touchscreen, under Controls, then Dynamics",
+   "label": "Acceleration",
+   "what": "Sets how strongly the car speeds up.",
+   "how": "Touch the setting you like.",
+   "limits": "Stronger settings use more battery.",
+   "pages": [],
+   "section": "Acceleration Modes",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-8EAFF5D8-7209-45ED-A7E0-508FFA60C530.html"
+  },
+  {
+   "id": "cruise",
+   "name": "Cruise control",
+   "official": "Traffic-Aware Cruise Control",
+   "where": "Right stalk",
+   "label": "Set speed on the screen",
+   "what": "Keeps your speed and a gap to the car ahead.",
+   "how": "Pull the right stalk down once, then let go of the accelerator. Roll the right wheel button to change speed.",
+   "limits": "It isn't there to prevent crashes. Press the brake or push the stalk up to cancel.",
+   "pages": [],
+   "section": "Traffic-Aware Cruise Control",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-DA920829-F1FA-44F9-8754-6D914C524A79.html"
+  },
+  {
+   "id": "lane",
+   "name": "Steering help",
+   "official": "Autosteer (Beta)",
+   "where": "Right stalk",
+   "label": "Steering wheel symbol on the screen",
+   "what": "Helps keep the car in its lane.",
+   "how": "Turn it on in Controls, then Self-Driving. Pull the right stalk down twice while driving.",
+   "limits": "Keep your hands on the wheel. Works from 18 to 85 mph.",
+   "pages": [],
+   "section": "Autosteer",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-20F2262F-CDF6-408E-A752-2AD9B0CC2FD6.html"
+  },
+  {
+   "id": "defrost-front",
+   "name": "Windshield defrost",
+   "official": "Windshield defroster",
+   "where": "Touchscreen, climate controls",
+   "label": "",
+   "what": "Clears mist or ice from the windshield.",
+   "how": "Touch once for mist. Touch again for ice. Touch a third time to go back.",
+   "limits": null,
+   "pages": [],
+   "section": "Operating Climate Controls",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-4F3599A1-20D9-4A49-B4A0-5261F957C096.html"
+  },
+  {
+   "id": "defrost-rear",
+   "name": "Rear window heater",
+   "official": "Rear window defroster",
+   "where": "Touchscreen, climate controls",
+   "label": "",
+   "what": "Warms the back window. The side mirrors and charging socket warm up too.",
+   "how": "Touch to turn on.",
+   "limits": "Turns off by itself after 15 minutes.",
+   "pages": [],
+   "section": "Operating Climate Controls",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-4F3599A1-20D9-4A49-B4A0-5261F957C096.html"
+  },
+  {
+   "id": "recirculate",
+   "name": "Inside air",
+   "official": "Recirculation",
+   "where": "Touchscreen, climate controls",
+   "label": "",
+   "what": "Chooses between outside air and reusing the air in the cabin.",
+   "how": "Touch to switch.",
+   "limits": null,
+   "pages": [],
+   "section": "Operating Climate Controls",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-4F3599A1-20D9-4A49-B4A0-5261F957C096.html"
+  },
+  {
+   "id": "wiper-heat",
+   "name": "Wiper heater",
+   "official": "Wiper defrosters",
+   "where": "Touchscreen, climate controls",
+   "label": "",
+   "what": "Melts ice off the wipers.",
+   "how": "Touch to turn on.",
+   "limits": "Only some cars have it. Turns off after 30 minutes.",
+   "pages": [],
+   "section": "Operating Climate Controls",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-4F3599A1-20D9-4A49-B4A0-5261F957C096.html"
+  },
+  {
+   "id": "high-beam",
+   "name": "High beams",
+   "official": "High beam headlights",
+   "where": "Left stalk",
+   "label": "",
+   "what": "Turns on your brightest headlights.",
+   "how": "Push the stalk away from you to turn on, and again to turn off. Pull it toward you to flash.",
+   "limits": null,
+   "pages": [],
+   "section": "Lights",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-371B94E9-E74F-4BBB-9A55-5F4182894B99.html"
+  },
+  {
+   "id": "auto-high-beam",
+   "name": "Auto high beams",
+   "official": "Adaptive Headlights or Auto High Beam",
+   "where": "Touchscreen, under Controls, then Lights",
+   "label": "Headlight with an A",
+   "what": "Dims the bright lights when it sees other cars.",
+   "how": "It's on at the start of each drive. Touch to turn off.",
+   "limits": "It has limits, so you're still in charge of your lights.",
+   "pages": [],
+   "section": "Lights",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-371B94E9-E74F-4BBB-9A55-5F4182894B99.html"
+  },
+  {
+   "id": "wipers",
+   "name": "Wipers and washer",
+   "official": "Wiper button",
+   "where": "End of the left stalk",
+   "label": "",
+   "what": "Wipes the windshield or sprays washer fluid.",
+   "how": "Press lightly for one wipe. Press all the way for washer fluid.",
+   "limits": "Turn the wipers off before a car wash.",
+   "pages": [],
+   "section": "Wipers and Washers",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-A5C33F3D-E41D-4671-ADE5-C2FB73203323.html"
+  },
+  {
+   "id": "mirror-fold",
+   "name": "Fold the mirrors",
+   "official": "Fold/Unfold Mirrors",
+   "where": "Touchscreen, under Controls",
+   "label": "Fold Mirrors",
+   "what": "Folds the side mirrors in for tight spots.",
+   "how": "Touch Fold Mirrors. Touch again to open them.",
+   "limits": "Can't fold above 31 mph. Turn off auto fold if ice is likely.",
+   "pages": [],
+   "section": "Mirrors",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3EFBA9D5-76B6-468D-BBD0-9090C0E05F22.html"
+  },
+  {
+   "id": "camera",
+   "name": "Backup camera",
+   "official": "Rear view camera",
+   "where": "Touchscreen, app launcher",
+   "label": "Camera",
+   "what": "Shows what is behind the car.",
+   "how": "Comes on in Reverse. To see it any time, open the Camera app.",
+   "limits": "It can miss things, so look around too.",
+   "pages": [],
+   "section": "Rear Facing Camera(s)",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3598EF55-6B1D-462B-88D8-704DB0896DD1.html"
+  },
+  {
+   "id": "trip",
+   "name": "Trip details",
+   "official": "Trips",
+   "where": "Touchscreen, Energy app or the cards at the bottom",
+   "label": "Trips",
+   "what": "Shows distance, time and energy used.",
+   "how": "Swipe the cards, or open the Energy app and touch Trips.",
+   "limits": null,
+   "pages": [],
+   "section": "Trip Information",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-CAE4B2A1-3608-4A05-8E37-A9C948733FEF.html"
+  },
+  {
+   "id": "brightness",
+   "name": "Screen brightness",
+   "official": "Display brightness",
+   "where": "Touchscreen, under Controls, then Display",
+   "label": "A slider",
+   "what": "Makes the screen brighter or darker.",
+   "how": "Drag the slider.",
+   "limits": null,
+   "pages": [],
+   "section": "Touchscreen",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html"
+  },
+  {
+   "id": "child-lock",
+   "name": "Child lock",
+   "official": "Child Lock",
+   "where": "Touchscreen, under Controls, then Locks",
+   "label": "Child Lock",
+   "what": "Stops the back doors from being opened from inside.",
+   "how": "Choose Both, Left or Right.",
+   "limits": null,
+   "pages": [],
+   "section": "Doors",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-7A32EC01-A17E-42CC-A15B-2E0A39FD07AB.html"
+  },
+  {
+   "id": "window-lock",
+   "name": "Rear window lock",
+   "official": "Window Lock",
+   "where": "Touchscreen, under Controls, then Locks",
+   "label": "Window Lock",
+   "what": "Stops passengers in the back from using the window switches.",
+   "how": "Touch to lock. Touch again to unlock.",
+   "limits": null,
+   "pages": [],
+   "section": "Windows",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-B4E78C91-BCD3-4713-90AA-F3E2406158CC.html"
+  },
+  {
+   "id": "door-button",
+   "name": "Open the door",
+   "official": "Door open button",
+   "where": "Top of the inside door handle",
+   "label": "",
+   "what": "Opens the door from inside.",
+   "how": "Press it while you push the door.",
+   "limits": "Doesn't work if the car has no power. Then use the lever in front of the window switches.",
+   "pages": [],
+   "section": "Opening Doors with No Power",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-AAD769C7-88A3-4695-987E-0E00025F64E0.html"
+  },
+  {
+   "id": "screen-restart",
+   "name": "Restart the screen",
+   "official": "Restarting the Touchscreen",
+   "where": "Both scroll buttons on the steering wheel",
+   "label": "",
+   "what": "Restarts a frozen screen.",
+   "how": "Stop and shift to Park. Hold both until the screen goes black, then wait about 30 seconds.",
+   "limits": "You won't see speed, warnings or the camera while it restarts.",
+   "pages": [],
+   "section": "Touchscreen",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html"
+  },
+  {
+   "id": "sentry",
+   "name": "Sentry Mode",
+   "official": "Sentry Mode",
+   "where": "Top of the touchscreen when parked",
+   "label": "A circle inside a circle",
+   "what": "Records with the cameras if something suspicious happens near your parked car.",
+   "how": "Touch the icon to turn it on or off.",
+   "limits": "Uses battery while parked.",
+   "pages": [],
+   "section": "Sentry Mode",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-56703182-8191-4DAE-AF07-2FDC0EB64663.html"
+  },
+  {
+   "id": "car-wash",
+   "name": "Car Wash Mode",
+   "official": "Car Wash Mode",
+   "where": "Touchscreen, under Controls, then Service, then Actions",
+   "label": "Car Wash Mode",
+   "what": "Closes the windows, locks the charging door and turns off the wipers.",
+   "how": "Stop the car first, then touch it.",
+   "limits": "Turns off above 9 mph.",
+   "pages": [],
+   "section": "Cleaning",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-65384C1F-86F2-44E8-A8BC-8A12E7E00A40.html"
+  },
+  {
+   "id": "power-off",
+   "name": "Turn the car off",
+   "official": "Power Off",
+   "where": "Touchscreen, under Controls, then Safety",
+   "label": "Power Off",
+   "what": "Turns the car off while you're sitting in it.",
+   "how": "Shift to Park, then touch Power Off. Pressing the brake turns it on again.",
+   "limits": "The car usually turns off by itself when you leave.",
+   "pages": [],
+   "section": "Starting and Powering Off",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E75DB1EC-A705-4784-9983-DE677D1BF7C1.html"
+  }
+ ],
+ "systems": [
+  {
+   "id": "antilock",
+   "name": "Anti-lock brakes",
+   "what": "Stops the wheels from locking up when you brake hard, so you can still steer.",
+   "how": "It changes the brake pressure at each wheel very quickly.",
+   "normal": "The brake pedal pulses under your foot. Keep pressing firmly.",
+   "off": "The normal brakes still work, but stopping can take longer.",
+   "limits": "It can't make up for driving too close or too fast.",
+   "signs": [
+    "abs"
+   ],
+   "pages": [],
+   "section": "Braking and Stopping",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html"
+  },
+  {
+   "id": "skid",
+   "name": "Skid control",
+   "what": "Helps keep the car from sliding or spinning its wheels.",
+   "how": "It watches the front and back wheels. When one slips, it brakes that wheel and eases the power.",
+   "normal": "The light flashes while it's helping.",
+   "off": "The wheels can spin or slide more easily.",
+   "limits": "It can't stop a crash caused by turning too sharply or going too fast.",
+   "signs": [
+    "slip",
+    "slipOff"
+   ],
+   "pages": [],
+   "section": "Traction Control",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-CC0F27E7-FD78-448D-B739-209EBBEDF2C3.html"
+  },
+  {
+   "id": "brakes",
+   "name": "Brakes",
+   "what": "Slow and stop the car when you press the pedal.",
+   "how": "The car boosts your foot's push. If the brakes start to weaken, it adds more force by itself.",
+   "normal": "A tick when leaving Park, or a faint sound at your feet when the car holds itself at a stop.",
+   "off": "If the boost fails, the pedal gets stiff and stopping can take longer.",
+   "limits": "Don't pump the pedal. That makes the stop longer.",
+   "signs": [
+    "brake",
+    "brakeYellow"
+   ],
+   "pages": [],
+   "section": "Braking and Stopping",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html"
+  },
+  {
+   "id": "parking-brake",
+   "name": "Parking brake",
+   "what": "Keeps the parked car from rolling.",
+   "how": "It works on the back wheels and comes on when you shift to Park.",
+   "normal": "A short whir or thump when you shift to Park.",
+   "off": null,
+   "limits": "On snow or ice, the back wheels may not hold the car on a hill.",
+   "signs": [
+    "park",
+    "parkFault"
+   ],
+   "pages": [],
+   "section": "Normal Operating Sounds",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-AA58ED67-9C93-4EE6-8B19-9FDABE018787.html"
+  },
+  {
+   "id": "tires",
+   "name": "Tire pressure check",
+   "what": "Warns you when a tire has too little or too much air.",
+   "how": "A sensor checks each tire and the screen shows the pressures.",
+   "normal": "Pressure drops about 1 psi for every 10°F colder it gets.",
+   "off": "You won't be warned about a low tire.",
+   "limits": "It doesn't replace checking the tires yourself.",
+   "signs": [
+    "tire"
+   ],
+   "pages": [],
+   "section": "Cold Weather Best Practices",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-F907200E-A619-4A95-A0CF-94E0D03BEBEF.html"
+  },
+  {
+   "id": "airbags",
+   "name": "Airbags",
+   "what": "Soft bags that pop open in a serious crash to protect people.",
+   "how": "Sensors feel the hit. The car also checks who sits in the front passenger seat and turns that airbag on or off.",
+   "normal": "The light shows for a few seconds at the start of each drive.",
+   "off": "Tesla says not to drive until it has checked the airbags.",
+   "limits": "They don't open in every crash. After they open, the car won't start until it's repaired.",
+   "signs": [
+    "airbag",
+    "passengerAirbag"
+   ],
+   "pages": [],
+   "section": "Airbags",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-A927360F-08D3-4F85-A0B8-C9DB7D1373CA.html"
+  },
+  {
+   "id": "belts",
+   "name": "Seat belts",
+   "what": "Hold you in your seat in a crash.",
+   "how": "In a crash, the front belts pull tight at once.",
+   "normal": "A chime sounds when someone isn't buckled.",
+   "off": null,
+   "limits": "Belts worn in a crash must be checked or replaced.",
+   "signs": [
+    "belt"
+   ],
+   "pages": [],
+   "section": "Seat Belts",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3319C55D-F148-4D9C-98A6-AD09BA7EED61.html"
+  },
+  {
+   "id": "electric-drive",
+   "name": "Electric motors",
+   "what": "Move the car using power from the big battery under the floor.",
+   "how": "When you lift off the accelerator, the motor slows the car and puts power back in the battery.",
+   "normal": "A soft whine when speeding up, or a click from the floor when you start.",
+   "off": "You may have less power, or the car may stop.",
+   "limits": "It slows the car less when the battery is cold or full, so be ready to brake.",
+   "signs": [
+    "electric",
+    "limited",
+    "regenLimited"
+   ],
+   "pages": [],
+   "section": "Car Status",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html"
+  },
+  {
+   "id": "battery",
+   "name": "Big battery",
+   "what": "Stores the energy that drives the car.",
+   "how": "The car heats or cools it to keep it in good shape.",
+   "normal": "Fans, humming and pumping sounds while parked or charging.",
+   "off": null,
+   "limits": "Never open or touch it. It carries dangerous high voltage, and only trained technicians may work on it.",
+   "signs": [
+    "batteryLow",
+    "batteryCold",
+    "electric"
+   ],
+   "pages": [],
+   "section": "High Voltage Battery Information",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-7FE78D73-0A17-47C4-B21B-54F641FFAEF4.html"
+  },
+  {
+   "id": "charging",
+   "name": "Charging",
+   "what": "Fills the battery from a home charger or a public one.",
+   "how": "Open the charging door, push the plug in and charging starts by itself.",
+   "normal": "Fans and humming are normal, mostly at fast chargers.",
+   "off": null,
+   "limits": "The car won't leave Park if it can't tell whether a cable is plugged in.",
+   "signs": [
+    "plug",
+    "plugWaiting",
+    "plugLoose",
+    "plugFault",
+    "plugReady"
+   ],
+   "pages": [],
+   "section": "Charging Instructions",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-BEE08D47-0CE0-4BDD-83F2-9854FB3D578F.html"
+  },
+  {
+   "id": "lights",
+   "name": "Automatic lights",
+   "what": "Turns the outside lights on when it gets dark.",
+   "how": "It's set to Auto at the start of each drive.",
+   "normal": null,
+   "off": null,
+   "limits": "In rain or fog, check yourself that the headlights are on.",
+   "signs": [
+    "side",
+    "low",
+    "high",
+    "highAuto",
+    "highAutoWait",
+    "fog"
+   ],
+   "pages": [],
+   "section": "Lights",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-371B94E9-E74F-4BBB-9A55-5F4182894B99.html"
+  },
+  {
+   "id": "cruise",
+   "name": "Cruise control",
+   "what": "Keeps your speed and a gap to the car ahead.",
+   "how": "Cameras watch the road, and the car speeds up and slows down for you.",
+   "normal": null,
+   "off": "You control the speed yourself.",
+   "limits": "It doesn't prevent crashes. It can't work if the front camera is blocked.",
+   "signs": [
+    "cruise",
+    "cruiseHold"
+   ],
+   "pages": [],
+   "section": "Traffic-Aware Cruise Control",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-DA920829-F1FA-44F9-8754-6D914C524A79.html"
+  },
+  {
+   "id": "emergency-braking",
+   "name": "Emergency braking",
+   "what": "Brakes by itself when a crash can't be avoided, to make the hit softer.",
+   "how": "Cameras watch for cars, bikes and people ahead. It works from about 3 to 124 mph.",
+   "normal": "A chime warns you first and the car ahead turns red on the screen.",
+   "off": "The car won't brake for you in an emergency. Your normal brakes still work.",
+   "limits": "It isn't made to avoid a crash. You still have to brake.",
+   "signs": [
+    "emergencyBrakeOff"
+   ],
+   "pages": [],
+   "section": "Collision Avoidance Assist",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-8EA7EF10-7D27-42AC-A31A-96BCE5BC0A85.html"
+  },
+  {
+   "id": "lane",
+   "name": "Lane help",
+   "what": "Warns you when you drift out of your lane.",
+   "how": "It shakes the steering wheel. Set to Assist, it also steers you back a little.",
+   "normal": "The steering wheel shakes when you cross a line.",
+   "off": null,
+   "limits": "Works from about 40 to 90 mph with clear lane lines. It stays quiet when your turn signal is on.",
+   "signs": [
+    "lane"
+   ],
+   "pages": [],
+   "section": "Lane Assist",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-ADA05DFF-963D-477D-9A51-FA8C8F6429F1.html"
+  },
+  {
+   "id": "blind-spot",
+   "name": "Blind spot warning",
+   "what": "Tells you when a car is beside you where you can't see it.",
+   "how": "Colored lines show on the screen, and a chime can sound if a crash is possible.",
+   "normal": null,
+   "off": null,
+   "limits": "It can miss cars, so always look over your shoulder.",
+   "signs": [],
+   "pages": [],
+   "section": "Lane Assist",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-ADA05DFF-963D-477D-9A51-FA8C8F6429F1.html"
+  },
+  {
+   "id": "security",
+   "name": "Alarm and keys",
+   "what": "Keeps the car locked and sounds an alarm if someone opens it without a key.",
+   "how": "Your phone, key card or key fob unlocks it.",
+   "normal": null,
+   "off": null,
+   "limits": "To stop the alarm, press any button in the Tesla app or tap your key card on the driver's door pillar.",
+   "signs": [
+    "security",
+    "keyMissing"
+   ],
+   "pages": [],
+   "section": "Safety & Security Settings",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-94B0E05E-F642-4C8E-8FED-E5EB45FA27DA.html"
+  },
+  {
+   "id": "wipers",
+   "name": "Wipers and washer",
+   "what": "Clean the windshield.",
+   "how": "On Auto, the car sees rain and sets the speed.",
+   "normal": null,
+   "off": null,
+   "limits": "Auto is still being tested, so set the speed yourself if it misses rain.",
+   "signs": [
+    "washer"
+   ],
+   "pages": [],
+   "section": "Wipers and Washers",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-A5C33F3D-E41D-4671-ADE5-C2FB73203323.html"
+  },
+  {
+   "id": "walker-sound",
+   "name": "Low speed sound",
+   "what": "Makes a sound so people walking can hear the car.",
+   "how": "It plays below about 19 mph and in Reverse.",
+   "normal": "A whirring sound at low speed.",
+   "off": "People may not hear you coming. Book service.",
+   "limits": "Don't count on people hearing it.",
+   "signs": [],
+   "pages": [],
+   "section": "Pedestrian Warning System",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-5D8F5B42-90F9-4ED7-9B36-A54BFED1030C.html"
+  }
+ ],
+ "hood": [
+  {
+   "id": "washer",
+   "name": "Washer fluid",
+   "what": "The only fluid you can add yourself. It cleans the windshield.",
+   "check": "Open the front trunk, wipe around the cap, open it and look. Fill until you see fluid just below the filler neck.",
+   "never": "Don't use plain water or fluid with water repellent or bug wash. Below 40°F, use fluid that won't freeze.",
+   "spot": "Behind the front trunk",
+   "x": null,
+   "y": null,
+   "engine": "All versions",
+   "pages": [],
+   "section": "Windshield Wiper Blades, Jets and Fluid",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-197C481B-B4D4-4973-9772-2AF488442CE1.html"
+  },
+  {
+   "id": "brake-fluid",
+   "name": "Brake fluid",
+   "what": "The liquid that makes the brakes work.",
+   "check": null,
+   "never": "Don't add any yourself. Only Tesla or a professional repair shop should check it.",
+   "spot": "The manual's text doesn't say where it is",
+   "x": null,
+   "y": null,
+   "engine": "All versions",
+   "pages": [],
+   "section": "Maintenance Service Intervals",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+  },
+  {
+   "id": "coolant",
+   "name": "Battery coolant",
+   "what": "The liquid that keeps the big battery at the right temperature.",
+   "check": null,
+   "never": "Don't open the cap or add any. If the screen says it's low, book service.",
+   "spot": "The manual's text doesn't say where it is",
+   "x": null,
+   "y": null,
+   "engine": "All versions",
+   "pages": [],
+   "section": "High Voltage Battery Information",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-7FE78D73-0A17-47C4-B21B-54F641FFAEF4.html"
+  },
+  {
+   "id": "battery",
+   "name": "Small battery",
+   "what": "A small battery that runs the screen, locks and lights.",
+   "check": null,
+   "never": "Never use it to jump start another car. That can damage your car.",
+   "spot": "Under a cover panel at the front, reached with the front trunk open",
+   "x": null,
+   "y": null,
+   "engine": "Older cars have a lead-acid battery, newer ones a lithium-ion one",
+   "pages": [],
+   "section": "Jump Starting",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3567D5F4-A5F4-4323-8BE0-023D5438FFC6.html"
+  },
+  {
+   "id": "jump-point",
+   "name": "Jump start posts",
+   "what": "Where helpers connect a portable jump starter.",
+   "check": null,
+   "never": "Don't let the red cable touch any other metal. The wrong post can damage the car.",
+   "spot": "Under the same cover panel. The red post has a red cover under a black seal",
+   "x": null,
+   "y": null,
+   "engine": "Cars with the lithium-ion small battery",
+   "pages": [],
+   "section": "Jump Starting",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3567D5F4-A5F4-4323-8BE0-023D5438FFC6.html"
+  },
+  {
+   "id": "front-trunk",
+   "name": "Front trunk lid",
+   "what": "The lid at the front. There is storage under it, and no engine.",
+   "check": "Lower it, then press down with both hands near the front. Lift the edge gently to check that it's shut.",
+   "never": "Don't press on the front edge. Don't leave your phone key inside.",
+   "spot": "The lid itself",
+   "x": null,
+   "y": null,
+   "engine": "All versions",
+   "pages": [],
+   "section": "Front Trunk",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-356E0168-47E5-400F-AD83-4F1B86C7D991.html"
+  }
+ ],
+ "specs": [
+  {
+   "id": "tire-pressure",
+   "name": "Tire pressure",
+   "value": "See the label on the driver's side center door pillar",
+   "note": "Check them cold. When towing, use 42 psi in all four tires.",
+   "pages": [],
+   "section": "Wheels and Tires",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
+  },
+  {
+   "id": "tire-size",
+   "name": "Tire size",
+   "value": "19 inch: 255/45R19. 20 inch: 255/40R20. 21 inch: 255/35R21 front, 275/35R21 rear",
+   "note": "Extra load (XL) tires.",
+   "pages": [],
+   "section": "Wheels and Tires",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
+  },
+  {
+   "id": "wheel-nuts",
+   "name": "Wheel nut tightness",
+   "value": "129 lb-ft",
+   "note": "For the shop. Uses a 21 mm socket.",
+   "pages": [],
+   "section": "Wheels and Tires",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
+  },
+  {
+   "id": "big-battery",
+   "name": "Big battery",
+   "value": "Lithium-ion, about 345 volts",
+   "note": "Don't leave the car above 140°F or below -22°F for more than 24 hours at a time.",
+   "pages": [],
+   "section": "Subsystems",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html"
+  },
+  {
+   "id": "battery",
+   "name": "Small battery",
+   "value": "Lead-acid 12 V, 45 Ah, or lithium-ion 15.5 V, 6.9 Ah",
+   "note": "Touch Controls, Software, then the extra car information to see which one you have. The lithium-ion size is listed for 5-seat cars.",
+   "pages": [],
+   "section": "Subsystems",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html"
+  },
+  {
+   "id": "key-battery",
+   "name": "Key fob battery",
+   "value": "CR2032 coin battery",
+   "note": "Lasts up to about a year. Keep it away from children, because swallowing one is dangerous.",
+   "pages": [],
+   "section": "Keys",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E004FAB7-1C71-448F-9492-CACF301304D2.html"
+  },
+  {
+   "id": "washer",
+   "name": "Washer fluid tank",
+   "value": "4.5 liters",
+   "note": "Use Tesla's recommended washer fluid.",
+   "pages": [],
+   "section": "Windshield Wiper Blades, Jets and Fluid",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-197C481B-B4D4-4973-9772-2AF488442CE1.html"
+  },
+  {
+   "id": "brake-fluid",
+   "name": "Brake fluid",
+   "value": "Don't add any yourself",
+   "note": "Tesla or a shop checks it every 4 years.",
+   "pages": [],
+   "section": "Maintenance Service Intervals",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+  },
+  {
+   "id": "coolant",
+   "name": "Battery coolant",
+   "value": "Doesn't normally need replacing",
+   "note": "Opening the coolant tank can cost you your warranty for that damage.",
+   "pages": [],
+   "section": "Maintenance Service Intervals",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+  },
+  {
+   "id": "tow",
+   "name": "Most it can tow",
+   "value": "3,500 lb with up to 3 people",
+   "note": "Less with more people or some wheels. With 4 or 5 people it's 3,300 lb on 19 or 21 inch wheels and 2,300 lb on 20 inch wheels.",
+   "pages": [],
+   "section": "Towing and Accessories",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-F5C80FF5-8DE3-4750-8BAF-0DCC0CFA0C5C.html"
+  },
+  {
+   "id": "wiper-size",
+   "name": "Wiper blades",
+   "value": "Driver 26 inches, passenger 20 inches",
+   "note": "Replace them at least once a year.",
+   "pages": [],
+   "section": "Windshield Wiper Blades, Jets and Fluid",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-197C481B-B4D4-4973-9772-2AF488442CE1.html"
+  }
+ ],
+ "emergencies": [
+  {
+   "id": "flat",
+   "name": "Flat tire",
+   "steps": [
+    "Slow down right away.",
+    "Avoid hard braking and sharp turns.",
+    "Stop when it's safe.",
+    "Have the car taken to a tire shop. Roadside Assistance is 1-877-798-3752.",
+    "For a small hole up to 1/4 inch, you can use Tesla's repair kit if you have one.",
+    "Leave any nail or screw in the tire.",
+    "After using the kit, drive gently and go straight to a tire shop."
+   ],
+   "warn": "Don't drive on a tire with a hole that hasn't been repaired. It can lose its air suddenly.",
+   "pages": [],
+   "section": "Tire Care and Maintenance",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html"
+  },
+  {
+   "id": "dead-battery",
+   "name": "Small battery is dead",
+   "steps": [
+    "Get a portable jump starter.",
+    "If the front trunk won't open, first do the steps under Open the front trunk with no power.",
+    "Pull up the cover panel under the lid.",
+    "Connect the red cable to the red terminal or red-capped post.",
+    "Connect the black cable to the black terminal, or to the bolt the manual shows on newer cars.",
+    "Turn on the jump starter.",
+    "Touch the screen and wait. It can take a few minutes.",
+    "Take the black cable off first, then the red one.",
+    "Put the panel back and close the lid."
+   ],
+   "warn": "Don't let the red cable touch other metal or the cables touch each other. Never use this car to jump start another one.",
+   "pages": [],
+   "section": "Jump Starting",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3567D5F4-A5F4-4323-8BE0-023D5438FFC6.html"
+  },
+  {
+   "id": "hood-no-power",
+   "name": "Open the front trunk with no power",
+   "steps": [
+    "Get a portable jump starter.",
+    "Press the top right edge of the tow hook cover on the front bumper.",
+    "Take the cover off and pull out the red and black wires.",
+    "Connect red to red.",
+    "Connect black to black.",
+    "Turn on the jump starter. The lid unlatches right away.",
+    "Take the black cable off first, then the red one."
+   ],
+   "warn": "Don't leave the cables on for more than 30 seconds. These wires only open the lid and can't charge the car.",
+   "pages": [],
+   "section": "Opening the Hood with No Power",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-34181E3A-B4A7-4658-906A-38C6647B5664.html"
+  },
+  {
+   "id": "out-of-charge",
+   "name": "Out of charge",
+   "steps": [
+    "Pull over when it's safe.",
+    "Call Roadside Assistance at 1-877-798-3752 or a tow company.",
+    "Have the car taken to the nearest charger.",
+    "Ask the driver to park it where the cable reaches.",
+    "The small battery needs a jump start before the car can charge.",
+    "Wait for the screen to come on, then plug in.",
+    "Keep the tow driver there until charging starts."
+   ],
+   "warn": "At 0 miles, don't count on any range left. Tesla's warranty doesn't cover towing for an empty battery.",
+   "pages": [],
+   "section": "Running Out of Range",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-CB07D968-612A-4FAB-977D-CD01C69464D0.html"
+  },
+  {
+   "id": "tow",
+   "name": "Getting towed",
+   "steps": [
+    "Call Roadside Assistance at 1-877-798-3752.",
+    "Ask for a flatbed truck.",
+    "Shift to Park.",
+    "Secure the car or block the tires.",
+    "Press and hold the brake.",
+    "Touch Controls, Service, then Tow Mode.",
+    "Let the truck pull the car on slowly.",
+    "Make sure all four tires are off the ground."
+   ],
+   "warn": "Never let the car be towed with its wheels turning. That can cause damage and overheating.",
+   "pages": [],
+   "section": "Instructions for Transporters",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-FA9E3DC9-805C-45BD-A64D-C4B3F491B8C0.html"
+  },
+  {
+   "id": "brake-trouble",
+   "name": "The brakes don't work",
+   "steps": [
+    "Press the brake pedal hard and keep it down.",
+    "Do not pump the pedal.",
+    "If that fails, press and hold the Park button on the right stalk.",
+    "Keep holding until the car stops.",
+    "Contact Tesla."
+   ],
+   "warn": "Use the Park button to stop only if there is no other way.",
+   "pages": [],
+   "section": "Braking and Stopping",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html"
+  },
+  {
+   "id": "crash",
+   "name": "After a crash",
+   "steps": [
+    "If there is a fire, move away and call 911.",
+    "Don't touch orange cables or any wiring you can see.",
+    "Don't touch airbag parts, because they can be hot.",
+    "Wash airbag powder off your eyes and any cuts.",
+    "If an airbag opened, the car won't start until it's repaired.",
+    "Have the seat belts and airbags checked."
+   ],
+   "warn": "This car carries dangerous high voltage. Never touch its wires or parts after a crash.",
+   "pages": [],
+   "section": "Maintenance Service Intervals",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+  },
+  {
+   "id": "stuck",
+   "name": "Stuck in mud or snow",
+   "steps": [
+    "Touch Controls, then Dynamics.",
+    "Turn on Slip Start.",
+    "Let the wheels spin and rock the car free.",
+    "Turn Slip Start off as soon as you're out."
+   ],
+   "warn": "The car won't stop wheel spin while Slip Start is on.",
+   "pages": [],
+   "section": "Traction Control",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-CC0F27E7-FD78-448D-B739-209EBBEDF2C3.html"
+  },
+  {
+   "id": "key-dead",
+   "name": "Phone or key fob is dead",
+   "steps": [
+    "Tap your key card on the driver's door pillar, just below the camera.",
+    "Hold it there for a second or two.",
+    "Get in and press the brake within two minutes.",
+    "If it won't drive, put the card behind the cup holders.",
+    "Press the brake again."
+   ],
+   "warn": "Always carry the key card in case your phone dies.",
+   "pages": [],
+   "section": "Keys",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E004FAB7-1C71-448F-9492-CACF301304D2.html"
+  },
+  {
+   "id": "doors-no-power",
+   "name": "Doors won't open from inside",
+   "steps": [
+    "In front, pull up the lever in front of the window switches.",
+    "In the back, take out the mat at the bottom of the door pocket.",
+    "Press the red tab to remove the small cover.",
+    "Pull the cable toward the front of the car."
+   ],
+   "warn": "Not every car has the release in the back doors. Use these only when there is no power, because they can damage the window.",
+   "pages": [],
+   "section": "Opening Doors with No Power",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-AAD769C7-88A3-4695-987E-0E00025F64E0.html"
+  },
+  {
+   "id": "flooded",
+   "name": "The car was in deep water",
+   "steps": [
+    "If you see smoke or fire, or hear popping or hissing, move away and call 911.",
+    "Don't drive or turn on the car.",
+    "Call your insurance company.",
+    "Have it towed at least 50 feet from buildings and other cars.",
+    "Have a shop check it before anyone uses it."
+   ],
+   "warn": "Don't use the car until an authorized shop has checked it.",
+   "pages": [],
+   "section": "Submerged Vehicle Guidance",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-5D2AF796-2052-4A24-9327-E3C0E2DB9B19.html"
+  }
+ ],
+ "service": [
+  {
+   "id": "tire-rotation",
+   "name": "Swap the tires around",
+   "everyMiles": 6250,
+   "everyMonths": null,
+   "firstMiles": null,
+   "kind": "rotate",
+   "hard": "Sooner if the tread differs by 2/32 inch or more between tires",
+   "pages": [],
+   "section": "Maintenance Service Intervals",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+  },
+  {
+   "id": "cabin-filter",
+   "name": "Cabin air filter",
+   "everyMiles": null,
+   "everyMonths": 24,
+   "firstMiles": null,
+   "kind": "replace",
+   "hard": null,
+   "pages": [],
+   "section": "Maintenance Service Intervals",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+  },
+  {
+   "id": "hepa-filter",
+   "name": "Large air filters, if your car has them",
+   "everyMiles": null,
+   "everyMonths": 36,
+   "firstMiles": null,
+   "kind": "replace",
+   "hard": null,
+   "pages": [],
+   "section": "Maintenance Service Intervals",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+  },
+  {
+   "id": "wiper-blades",
+   "name": "Wiper blades",
+   "everyMiles": null,
+   "everyMonths": 12,
+   "firstMiles": null,
+   "kind": "replace",
+   "hard": null,
+   "pages": [],
+   "section": "Maintenance Service Intervals",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+  },
+  {
+   "id": "brake-fluid",
+   "name": "Brake fluid",
+   "everyMiles": null,
+   "everyMonths": 48,
+   "firstMiles": null,
+   "kind": "check",
+   "hard": "More often if you tow, drive down mountains or drive hard, most of all where it's hot and humid",
+   "pages": [],
+   "section": "Maintenance Service Intervals",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+  },
+  {
+   "id": "brake-clean",
+   "name": "Clean and grease the brakes",
+   "everyMiles": 12500,
+   "everyMonths": 12,
+   "firstMiles": null,
+   "kind": "check",
+   "hard": "Only needed where roads are salted in winter",
+   "pages": [],
+   "section": "Maintenance Service Intervals",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+  },
+  {
+   "id": "tires-age",
+   "name": "Tires",
+   "everyMiles": null,
+   "everyMonths": 72,
+   "firstMiles": null,
+   "kind": "replace",
+   "hard": "Sooner if worn below 4/32 inch",
+   "pages": [],
+   "section": "Tire Care and Maintenance",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html"
+  },
+  {
+   "id": "washer-fluid",
+   "name": "Washer fluid",
+   "everyMiles": null,
+   "everyMonths": 1,
+   "firstMiles": null,
+   "kind": "check",
+   "hard": null,
+   "pages": [],
+   "section": "Maintenance Service Intervals",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+  }
+ ],
+ "symptoms": [
+  {
+   "id": "brake-squeal",
+   "sense": "sound",
+   "name": "High squeal when braking",
+   "urgency": "soon",
+   "title": "Brake pads may be worn out",
+   "meaning": "A small metal strip squeals when the pads are used up and need replacing.",
+   "steps": [
+    "Contact Tesla to replace the pads"
+   ],
+   "note": "Brakes can also squeal in rain, cold or damp weather, or with new pads. If the sound stays, have them checked.",
+   "pages": [],
+   "section": "Braking and Stopping",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html"
+  },
+  {
+   "id": "pedal-pulse",
+   "sense": "feel",
+   "name": "Brake pedal pulses in a hard stop",
+   "urgency": "info",
+   "title": "The anti-lock brakes are working",
+   "meaning": "This is normal. The car is keeping the wheels from locking.",
+   "steps": [
+    "Keep pressing firmly",
+    "Do not pump the pedal"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Braking and Stopping",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html"
+  },
+  {
+   "id": "pedal-pulls",
+   "sense": "feel",
+   "name": "Brake pedal pulls away from your foot",
+   "urgency": "care",
+   "title": "The car is adding brake force",
+   "meaning": "The car adds force when the brakes aren't slowing it enough. You may hear a pumping sound from the front.",
+   "steps": [
+    "Keep the pedal pressed firmly",
+    "Contact Tesla if the brakes stay weak"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "id": "stiff-pedal",
+   "sense": "feel",
+   "name": "Brake pedal feels stiff",
+   "urgency": "soon",
+   "title": "The brakes may lack boost",
+   "meaning": "If the boost fails, the pedal gets harder to press and stopping can take longer.",
+   "steps": [
+    "Press the pedal firmly",
+    "Look for a brake light",
+    "If one shows, stop when safe",
+    "Contact Tesla"
+   ],
+   "note": "The pedal can also feel stiffer when the car uses the normal brakes to help it slow down.",
+   "pages": [],
+   "section": "Braking and Stopping",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html"
+  },
+  {
+   "id": "sudden-shake",
+   "sense": "feel",
+   "name": "Sudden shaking or a rough ride",
+   "urgency": "stop",
+   "title": "A tire may be damaged",
+   "meaning": "A sudden change in how the car rides can mean a tire is damaged.",
+   "steps": [
+    "Slow down right away",
+    "Avoid hard braking and sharp turns",
+    "Stop when it is safe",
+    "Have the car taken to a tire shop"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Tire Care and Maintenance",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html"
+  },
+  {
+   "id": "wheel-shake",
+   "sense": "feel",
+   "name": "Steering wheel shakes",
+   "urgency": "soon",
+   "title": "The wheels may need balancing",
+   "meaning": "A shake you feel through the steering wheel can mean the wheels are out of balance.",
+   "steps": [
+    "Have the wheels balanced"
+   ],
+   "note": "A short shake as you cross a lane line is the lane warning, and it's normal.",
+   "pages": [],
+   "section": "Tire Care and Maintenance",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html"
+  },
+  {
+   "id": "pulls-side",
+   "sense": "feel",
+   "name": "Car pulls to one side",
+   "urgency": "soon",
+   "title": "Wheels may be out of line",
+   "meaning": "The car drifts left or right when you hold the wheel straight, or a tire wears more on one side.",
+   "steps": [
+    "Have the wheel alignment checked"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Tire Care and Maintenance",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html"
+  },
+  {
+   "id": "smoke-hiss",
+   "sense": "sound",
+   "name": "Popping, hissing, smoke or heat",
+   "urgency": "stop",
+   "title": "Possible battery fire",
+   "meaning": "After the car has been in water, these signs can mean a fire is starting.",
+   "steps": [
+    "Move away from the car",
+    "Call 911"
+   ],
+   "note": "The manual says this about cars that have been under water.",
+   "pages": [],
+   "section": "Submerged Vehicle Guidance",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-5D2AF796-2052-4A24-9327-E3C0E2DB9B19.html"
+  },
+  {
+   "id": "battery-smell",
+   "sense": "smell",
+   "name": "Strange smell or sound near the battery",
+   "urgency": "stop",
+   "title": "The big battery may be damaged",
+   "meaning": "With a battery message on the screen, a strange smell, sound or damage near the battery is serious.",
+   "steps": [
+    "Stop using the car",
+    "Call Roadside Assistance"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Troubleshooting Alerts",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+  },
+  {
+   "id": "no-walker-sound",
+   "sense": "sound",
+   "name": "No sound at low speed outside",
+   "urgency": "soon",
+   "title": "The low speed sound isn't working",
+   "meaning": "People walking may not hear your car coming.",
+   "steps": [
+    "Watch out for people walking",
+    "Book service"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Pedestrian Warning System",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-5D8F5B42-90F9-4ED7-9B36-A54BFED1030C.html"
+  },
+  {
+   "id": "floor-clunk",
+   "sense": "sound",
+   "name": "Clunk from the floor at start",
+   "urgency": "info",
+   "title": "The big battery is switching on",
+   "meaning": "This is normal. The car connects the battery when you start and disconnects it when parked.",
+   "steps": [],
+   "note": null,
+   "pages": [],
+   "section": "Normal Operating Sounds",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-AA58ED67-9C93-4EE6-8B19-9FDABE018787.html"
+  },
+  {
+   "id": "front-roar",
+   "sense": "sound",
+   "name": "Roaring or humming while parked",
+   "urgency": "info",
+   "title": "The battery is cooling or warming",
+   "meaning": "This is normal in hot or cold weather, after a long drive or while charging. It fades.",
+   "steps": [],
+   "note": null,
+   "pages": [],
+   "section": "Normal Operating Sounds",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-AA58ED67-9C93-4EE6-8B19-9FDABE018787.html"
+  },
+  {
+   "id": "creak",
+   "sense": "sound",
+   "name": "Creaking when you first drive off",
+   "urgency": "info",
+   "title": "The brakes are letting go",
+   "meaning": "This is normal after the car has been parked for a long time. It can be loud in the cold or after rain.",
+   "steps": [],
+   "note": null,
+   "pages": [],
+   "section": "Normal Operating Sounds",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-AA58ED67-9C93-4EE6-8B19-9FDABE018787.html"
+  },
+  {
+   "id": "low-clang",
+   "sense": "sound",
+   "name": "Clang when braking slowly",
+   "urgency": "info",
+   "title": "The brake pads are tapping",
+   "meaning": "This is normal and doesn't change how the brakes work.",
+   "steps": [],
+   "note": null,
+   "pages": [],
+   "section": "Normal Operating Sounds",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-AA58ED67-9C93-4EE6-8B19-9FDABE018787.html"
+  },
+  {
+   "id": "accel-whine",
+   "sense": "sound",
+   "name": "Whine when speeding up",
+   "urgency": "info",
+   "title": "The sound of the electric motor",
+   "meaning": "This is normal. You notice it more because the car is so quiet.",
+   "steps": [],
+   "note": null,
+   "pages": [],
+   "section": "Normal Operating Sounds",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-AA58ED67-9C93-4EE6-8B19-9FDABE018787.html"
+  },
+  {
+   "id": "foggy-lamps",
+   "sense": "see",
+   "name": "Mist inside a headlight or tail light",
+   "urgency": "info",
+   "title": "Water mist in the light",
+   "meaning": "This is normal after a wash or in damp weather. It often clears by itself.",
+   "steps": [
+    "Contact Tesla if water collects inside"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Lights",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-371B94E9-E74F-4BBB-9A55-5F4182894B99.html"
+  },
+  {
+   "id": "leak",
+   "sense": "see",
+   "name": "Fluid under the car",
+   "urgency": "unsure",
+   "title": "Something may be leaking",
+   "meaning": "Fluid under the car can mean a leak. A small pool of plain water is normal and comes from the air conditioning.",
+   "steps": [
+    "Look for messages on the screen",
+    "Contact Tesla if it isn't water"
+   ],
+   "note": "Don't touch or taste the fluid.",
+   "pages": [],
+   "section": "Maintenance Service Intervals",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+  },
+  {
+   "id": "window-stuck",
+   "sense": "see",
+   "name": "Window won't close or drops too far",
+   "urgency": "care",
+   "title": "The window has lost its position",
+   "meaning": "You can teach the window its position again.",
+   "steps": [
+    "Close the door",
+    "Raise the window until it stops",
+    "Lower it all the way",
+    "Raise it again"
+   ],
+   "note": "Use the switch on the driver's door. If it doesn't help after two tries, contact Tesla.",
+   "pages": [],
+   "section": "Windows",
+   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-B4E78C91-BCD3-4713-90AA-F3E2406158CC.html"
+  }
+ ],
+ "gaps": [
+  "The alerts page is cut off after UI_a004 (Front trunk open). All later alerts are missing, including the ones about the small battery and electrical power (codes starting UI and VCFRONT). The app must not suggest this list is complete.",
+  "Read through a tool that reads the page text and answers questions, so proofs are short quotes it returned, not checked against the raw page. A few proofs are empty because only a summary came back. The pictures were not seen. Icon looks come from the image descriptions.",
+  "Gray icons (brake hold, waiting auto high beams, cruise and steering help when ready) are stored as white because the list of colors has no gray. Amber and orange are stored as yellow.",
+  "Colors marked colorSure false (cruise hold, take over, lock, location, no signal) are not stated in the manual text.",
+  "Startup behavior is given only where the manual describes that light (red brake, ABS, airbag). It also says in general that lights flash briefly when you press the brake.",
+  "BMS_a027 contradicts itself: the message says OK to drive, the manual text says do not drive further. Marked stop.",
+  "Low tire pressure: the manual says stop and check your tires as soon as possible, then add air. Marked care because it is a driver check, though the word stop is there.",
+  "BMS_a123 and BMS_a151 say to stop using the car only if there is a strange smell, sound or damage. Marked soon, with that condition in the steps. BMS_a035 does not say whether driving is allowed.",
+  "Amber parking brake light: the manual gives no action for the light itself. Marked soon from the general line about any brake problem.",
+  "Three messages share the text 'Vehicle may not restart: Service is required'. The code in brackets was added to tell them apart and is not part of the message text.",
+  "The amber BRAKE light has two causes in the manual: brake boost problem, and slowing by the motor not available.",
+  "There is a low washer fluid message, but the manual doesn't give its words, so it isn't listed.",
+  "More charging messages exist in the manual (mostly wall charger wiring and grounding codes) and were left out to stay near 45.",
+  "Tire pressures in psi are not in the manual. It points to the label on the door pillar.",
+  "Hood positions x and y are empty because the pictures couldn't be seen. Button labels are empty where the text doesn't describe the symbol.",
+  "Versions come from mentions across pages (rear and all-wheel drive, Performance, 5 and 7 seats). The manual has no single list of versions.",
+  "The manual is updated with the car's software (2026.44.25 when read), so screens and names can change."
+ ]
+}

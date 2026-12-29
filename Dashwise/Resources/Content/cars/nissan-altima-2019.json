@@ -1,0 +1,4460 @@
+{
+ "id": "nissan-altima-2019",
+ "make": "Nissan",
+ "model": "Altima",
+ "years": [
+  2019
+ ],
+ "fuel": "gas",
+ "versions": [
+  "2.5 engine, front-wheel drive",
+  "2.5 engine, all-wheel drive",
+  "2.0 turbo engine"
+ ],
+ "manual": {
+  "title": "2019 Nissan Altima owner's manual",
+  "edition": "Supplement printed October 2018, publication no. SU19EA 0L34G0",
+  "url": "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/altima/2019/2019-nissan-altima-owner-manual.pdf",
+  "read": "2026-12-29"
+ },
+ "lights": [
+  {
+   "sign": "oil",
+   "name": "Low oil pressure",
+   "official": "Engine oil pressure warning light",
+   "color": "red",
+   "colorSure": false,
+   "looks": "An old-fashioned oil can with a drip",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "On until the engine starts, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on or flickers while driving",
+     "urgency": "stop",
+     "title": "Low oil pressure",
+     "meaning": "The oil that protects your engine may not have enough pressure. Running it like this can badly damage the engine almost at once.",
+     "steps": [
+      "Pull over somewhere safe",
+      "Turn the engine off right away",
+      "Call a dealer or repair shop"
+     ],
+     "note": "This light does not measure how much oil is left. The dipstick shows that.",
+     "with": [],
+     "pages": [
+      "2-12"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "charge",
+   "name": "Battery not charging",
+   "official": "Charge warning light",
+   "color": "red",
+   "colorSure": false,
+   "looks": "A car battery with a minus and a plus",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on briefly when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on while the engine runs",
+     "urgency": "stop",
+     "title": "Battery is not charging",
+     "meaning": "The part that keeps your battery charged may not be working. A belt on the engine may be loose, broken or missing.",
+     "steps": [
+      "Pull over somewhere safe",
+      "Turn the engine off",
+      "Look at the belt without touching it",
+      "Have it checked if the light stays"
+     ],
+     "note": "Nissan says not to keep driving if that belt is loose, broken or missing. If you can't tell, call for help.",
+     "with": [],
+     "pages": [
+      "2-11"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "brake",
+   "name": "Brake problem",
+   "official": "Brake warning light",
+   "color": "red",
+   "colorSure": true,
+   "looks": "The word BRAKE, or a circle with an exclamation mark between two curved lines",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on briefly when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "On with the parking brake released",
+     "urgency": "stop",
+     "title": "Brake problem",
+     "meaning": "The brake fluid may be low and your brakes may not work properly. Stopping may take longer and need a harder push.",
+     "steps": [
+      "Stop somewhere safe",
+      "Check the brake fluid level",
+      "Do not drive if fluid is low",
+      "Call for a tow"
+     ],
+     "note": "Nissan allows a careful drive to the nearest service station only if you judge it safe. If the fluid is below MIN, do not drive until the brakes are checked.",
+     "with": [],
+     "pages": [
+      "2-11"
+     ]
+    },
+    {
+     "when": "steady",
+     "label": "On while the parking brake is set",
+     "urgency": "care",
+     "title": "Parking brake is on",
+     "meaning": "On some cars this light also shows that the parking brake is set. It should go off when you release it.",
+     "steps": [
+      "Release the parking brake before driving",
+      "If it stays on, stop"
+     ],
+     "note": "This applies to cars with a foot or hand parking brake.",
+     "with": [],
+     "pages": [
+      "2-11"
+     ]
+    }
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "abs",
+   "name": "Anti-lock brakes",
+   "official": "Anti-lock Braking System (ABS) warning light",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "The letters ABS, often inside a circle",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on briefly when you switch the car on, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on while driving",
+     "urgency": "soon",
+     "title": "Anti-lock brakes are off",
+     "meaning": "Your normal brakes still work, but the anti-lock help is off. The wheels could lock if you brake hard.",
+     "steps": [
+      "Leave more room and brake gently",
+      "Have the brakes checked"
+     ],
+     "with": [],
+     "pages": [
+      "2-10"
+     ]
+    }
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "parkFault",
+   "name": "Parking brake problem",
+   "official": "Electronic parking brake warning light (yellow)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A circle with an exclamation mark between two curved lines, in yellow",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "soon",
+     "title": "Electric parking brake problem",
+     "meaning": "The electric parking brake may not be working properly.",
+     "steps": [
+      "Have the parking brake checked"
+     ],
+     "with": [],
+     "pages": [
+      "2-12"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "park",
+   "name": "Parking brake on",
+   "official": "Electronic parking brake indicator light (red)",
+   "color": "red",
+   "colorSure": true,
+   "looks": "The word PARK, or a P in a circle between two curved lines",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "Comes on when you switch the car on. Goes off once the engine is running and the parking brake is released.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "care",
+     "title": "Parking brake is on",
+     "meaning": "The electric parking brake is set.",
+     "steps": [
+      "Release the parking brake",
+      "Check the light is off before driving"
+     ],
+     "with": [],
+     "pages": [
+      "2-15"
+     ]
+    },
+    {
+     "when": "any",
+     "label": "On or flashing with the yellow brake light",
+     "urgency": "soon",
+     "title": "Electric parking brake problem",
+     "meaning": "The electric parking brake may not be working properly.",
+     "steps": [
+      "Have the parking brake checked"
+     ],
+     "with": [
+      "parkFault"
+     ],
+     "pages": [
+      "2-16"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "hold",
+   "name": "Brake hold on",
+   "official": "Automatic brake hold indicator light (green)",
+   "color": "green",
+   "colorSure": true,
+   "looks": "A circled A with the word HOLD",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Green",
+     "urgency": "info",
+     "title": "Brake hold is holding",
+     "meaning": "The car is keeping the brakes on for you while you are stopped.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "2-15"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "holdReady",
+   "name": "Brake hold ready",
+   "official": "Automatic brake hold indicator light (white)",
+   "color": "white",
+   "colorSure": true,
+   "looks": "A circled A with the word HOLD, in white",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "White",
+     "urgency": "info",
+     "title": "Brake hold is ready",
+     "meaning": "Brake hold is switched on and waiting. It is not holding the car yet.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "2-15"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "tire",
+   "name": "Low tire pressure",
+   "official": "Low tire pressure warning light",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A tire seen from the front with an exclamation mark inside",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "On for about 1 second, then goes off.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "Comes on while driving and stays on",
+     "urgency": "care",
+     "title": "A tire is low on air",
+     "meaning": "At least one tire is low. Driving on a low tire can ruin it or make it fail.",
+     "steps": [
+      "Slow down and avoid sudden moves",
+      "Pull over somewhere safe",
+      "Look at all four tires",
+      "Add air to the door label number"
+     ],
+     "note": "The light goes off only after you add air and drive above 16 mph. If it comes back, a tire may be flat.",
+     "with": [],
+     "pages": [
+      "2-12",
+      "2-13"
+     ]
+    },
+    {
+     "when": "flashThenSteady",
+     "label": "Flashes for a minute, then stays on",
+     "urgency": "soon",
+     "title": "Tire sensor problem",
+     "meaning": "The system that watches your tires is not working. It can't warn you about low air right now.",
+     "steps": [
+      "Check all four tires with a gauge",
+      "Have the system checked"
+     ],
+     "note": "This also happens after fitting the spare or a wheel without a sensor.",
+     "with": [],
+     "pages": [
+      "2-13"
+     ]
+    }
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "master",
+   "name": "General warning",
+   "official": "Master warning light",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "A triangle with an exclamation mark",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Comes on",
+     "urgency": "care",
+     "title": "Read the message on the screen",
+     "meaning": "This light comes with a message on the screen. It can be the key, washer fluid, parking brake, a door or trunk, the fuel cap or a low tire.",
+     "steps": [
+      "Read the message on the screen",
+      "Look that message up here"
+     ],
+     "with": [],
+     "pages": [
+      "2-14"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "steering",
+   "name": "Steering help",
+   "official": "Power steering warning light",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "A steering wheel with an exclamation mark",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "On until the engine starts, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "On while the engine runs",
+     "urgency": "soon",
+     "title": "Steering help is off",
+     "meaning": "You can still steer, but the wheel will be much harder to turn. You will feel it most in sharp turns and at low speed.",
+     "steps": [
+      "Hold the wheel firmly, take turns slowly",
+      "Have the steering checked"
+     ],
+     "note": "The same thing happens if the engine stops while you are moving.",
+     "with": [],
+     "pages": [
+      "2-14"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "belt",
+   "name": "Seat belt",
+   "official": "Seat belt warning light and chime",
+   "color": "red",
+   "colorSure": false,
+   "looks": "A person wearing a seat belt",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Light and chime",
+     "urgency": "care",
+     "title": "Someone is not buckled up",
+     "meaning": "It reminds you and your front passenger to fasten your seat belts.",
+     "steps": [
+      "Fasten the front seat belts"
+     ],
+     "with": [],
+     "pages": [
+      "2-14"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "airbag",
+   "name": "Airbag problem",
+   "official": "Supplemental air bag warning light",
+   "color": "red",
+   "colorSure": false,
+   "looks": "A person with a large round airbag in front",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "On for about 7 seconds, then goes off.",
+   "states": [
+    {
+     "when": "any",
+     "label": "Stays on, flashes, or never comes on",
+     "urgency": "soon",
+     "title": "Airbags may not work",
+     "meaning": "The airbags or the parts that tighten the seat belts may not work in a crash.",
+     "steps": [
+      "Keep every seat belt fastened",
+      "Have it checked as soon as possible"
+     ],
+     "note": "No light at all when you switch the car on is also a problem.",
+     "with": [],
+     "pages": [
+      "2-15"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "fog",
+   "name": "Fog lights on",
+   "official": "Front fog light indicator light",
+   "color": "green",
+   "colorSure": false,
+   "looks": "A lamp with slanted beams crossed by a wavy line",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On",
+     "urgency": "info",
+     "title": "Fog lights are on",
+     "meaning": "Your front fog lights are switched on.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "2-16"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "passengerAirbag",
+   "name": "Passenger airbag off",
+   "official": "Front passenger air bag status light",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "The word OFF next to a person with an airbag",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "On for about 7 seconds, then goes off or stays on, depending on who is in the seat.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "On with an empty seat, a bag or a child",
+     "urgency": "info",
+     "title": "Passenger airbag is off",
+     "meaning": "The car turned the front passenger airbags off because the seat is empty or holds something light. That is how it should work.",
+     "steps": [],
+     "note": "If a child is in this seat and the light is off, the airbag could go off. Move the child to the back seat.",
+     "with": [],
+     "pages": [
+      "1-56",
+      "2-16"
+     ]
+    },
+    {
+     "when": "steady",
+     "label": "On with an adult in the seat",
+     "urgency": "care",
+     "title": "Airbag is off for your passenger",
+     "meaning": "The seat may not be reading your passenger correctly, so the airbags in front of them would stay off. A small adult can also cause this.",
+     "steps": [
+      "Stop when it is safe",
+      "Have them sit upright, belt on",
+      "Clear things on or under the seat",
+      "Restart and wait 1 minute"
+     ],
+     "note": "If the light stays on, they should not ride in the front seat. Have the car checked as soon as possible.",
+     "with": [],
+     "pages": [
+      "1-57",
+      "1-59"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "highAuto",
+   "name": "Auto high beams on",
+   "official": "High Beam Assist indicator light (green)",
+   "color": "green",
+   "colorSure": true,
+   "looks": "A headlight with straight beams and a letter A",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On",
+     "urgency": "info",
+     "title": "Auto high beams are on",
+     "meaning": "The car will switch between high and low beams for you.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "2-16"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "high",
+   "name": "High beams on",
+   "official": "High beam indicator light (blue)",
+   "color": "blue",
+   "colorSure": true,
+   "looks": "A headlight with straight beams",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On",
+     "urgency": "info",
+     "title": "High beams are on",
+     "meaning": "Your high beams are on. The light also shows when you flash them.",
+     "steps": [
+      "Switch to low beams near other cars"
+     ],
+     "with": [],
+     "pages": [
+      "2-16"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "engine",
+   "name": "Check engine",
+   "official": "Malfunction Indicator Light (MIL)",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "The outline of an engine",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "On until the engine starts, then goes off.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Something in the engine needs checking",
+     "meaning": "The system that keeps the exhaust clean has found a problem. A loose fuel cap or running out of fuel can also cause it.",
+     "steps": [
+      "Check the fuel cap is tight",
+      "Add fuel if you are low",
+      "If it stays on, have it checked"
+     ],
+     "note": "After you tighten the cap, the light can take a few trips to go off. Nissan says the car does not need a tow for this.",
+     "with": [],
+     "pages": [
+      "2-16",
+      "2-17"
+     ]
+    },
+    {
+     "when": "flashing",
+     "label": "Flashes",
+     "urgency": "stop",
+     "title": "The engine isn't burning fuel properly",
+     "meaning": "Driving like this can overheat and ruin the parts that clean the exhaust.",
+     "steps": [
+      "Pull over somewhere safe",
+      "Don't keep driving like this",
+      "Have the car checked promptly"
+     ],
+     "note": "Another page in Nissan's manual allows a gentle drive under 45 mph to have it checked. We show the stricter advice.",
+     "with": [],
+     "pages": [
+      "2-17",
+      "5-5"
+     ]
+    },
+    {
+     "when": "startup",
+     "label": "On 20 seconds, then blinks 10 seconds, engine off",
+     "urgency": "info",
+     "title": "Not ready for an emissions test",
+     "meaning": "The car needs more driving before a state emissions test can be done.",
+     "steps": [
+      "Drive normally before booking the test"
+     ],
+     "with": [],
+     "pages": [
+      "2-16"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "security",
+   "name": "Security light",
+   "official": "Security indicator light",
+   "color": "red",
+   "colorSure": false,
+   "looks": "A car with a key inside it",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Blinks while the car is off",
+     "urgency": "info",
+     "title": "Theft protection is on",
+     "meaning": "The blinking shows that the security system is working.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "2-17"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "side",
+   "name": "Outside lights on",
+   "official": "Side light and headlight indicator light (green)",
+   "color": "green",
+   "colorSure": true,
+   "looks": "Two small lamps facing away from each other",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On",
+     "urgency": "info",
+     "title": "Outside lights are on",
+     "meaning": "Your parking lights or headlights are switched on.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "2-17"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "slip",
+   "name": "Skid control",
+   "official": "Slip indicator light",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A car with two wavy skid marks behind it",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "On for about 2 seconds, then goes off.",
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashes while driving",
+     "urgency": "care",
+     "title": "The road is slippery",
+     "meaning": "Skid control is helping you right now. Your tires are close to losing grip.",
+     "steps": [
+      "Ease off the gas",
+      "Slow down and steer gently"
+     ],
+     "note": "You may feel or hear it working. That is normal, and the light can blink a few seconds longer.",
+     "with": [],
+     "pages": [
+      "2-17"
+     ]
+    },
+    {
+     "when": "steady",
+     "label": "Stays on with the skid control off light",
+     "urgency": "soon",
+     "title": "Skid control needs checking",
+     "meaning": "Skid control may not help you on a slippery road or in a sudden turn.",
+     "steps": [
+      "Drive gently",
+      "Have it checked"
+     ],
+     "with": [
+      "slipOff"
+     ],
+     "pages": [
+      "2-18"
+     ]
+    }
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "turn",
+   "name": "Turn signals and hazards",
+   "official": "Turn signal/hazard indicator lights",
+   "color": "green",
+   "colorSure": true,
+   "looks": "Two arrows, one left and one right",
+   "ifFitted": false,
+   "startup": false,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "One arrow flashes",
+     "urgency": "info",
+     "title": "Turn signal is on",
+     "meaning": "The arrow shows which way you are signaling.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "2-18"
+     ]
+    },
+    {
+     "when": "flashing",
+     "label": "Both arrows flash",
+     "urgency": "info",
+     "title": "Hazard lights are on",
+     "meaning": "All your turn signals are flashing to warn others.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "2-18"
+     ]
+    }
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "slipOff",
+   "name": "Skid control off",
+   "official": "Vehicle Dynamic Control (VDC) OFF indicator light",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A car with wavy skid marks and the word OFF",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "Comes on when you switch the car on, then goes off after a short time.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "On after you turned it off",
+     "urgency": "care",
+     "title": "Skid control is switched off",
+     "meaning": "Skid control was turned off in the car's settings. Nissan says to leave it on unless you are freeing the car from mud or snow.",
+     "steps": [
+      "Turn it back on in the settings",
+      "Or restart the engine"
+     ],
+     "with": [],
+     "pages": [
+      "2-18"
+     ]
+    },
+    {
+     "when": "steady",
+     "label": "Stays on, or on with the skid light",
+     "urgency": "soon",
+     "title": "Skid control needs checking",
+     "meaning": "Skid control may not help you on a slippery road or in a sudden turn.",
+     "steps": [
+      "Drive gently",
+      "Have it checked"
+     ],
+     "with": [
+      "slip"
+     ],
+     "pages": [
+      "2-18"
+     ]
+    }
+   ],
+   "colorFrom": "US rule 49 CFR 571.101"
+  },
+  {
+   "sign": "emergencyBrake",
+   "name": "Emergency braking",
+   "official": "Automatic Emergency Braking (AEB) system warning light / AEB with Pedestrian Detection system warning light",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "Two cars nose to nose with a star between them",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "On until the engine starts, then goes off.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "On without you turning it off",
+     "urgency": "soon",
+     "title": "Emergency braking has a problem",
+     "meaning": "The car may not warn you or brake for you if you are about to hit something. Your normal brakes are separate from this.",
+     "steps": [
+      "Pull over when it's safe",
+      "Turn the car off, then on again",
+      "If it stays on, have it checked"
+     ],
+     "note": "You only stop so you can restart the car.",
+     "with": [],
+     "pages": [
+      "5-137",
+      "5-146"
+     ]
+    },
+    {
+     "when": "steady",
+     "label": "On after you turned it off",
+     "urgency": "care",
+     "title": "Emergency braking is switched off",
+     "meaning": "Someone turned it off in the car's settings. The car won't brake for you.",
+     "steps": [
+      "Turn it back on in the settings",
+      "Or restart the engine"
+     ],
+     "note": "In the settings it is under Driver Assistance, then Emergency Brake, then Front.",
+     "with": [],
+     "pages": [
+      "5-134",
+      "5-142"
+     ]
+    },
+    {
+     "when": "flashing",
+     "label": "Blinks",
+     "urgency": "care",
+     "title": "Emergency braking is paused",
+     "meaning": "Something is blocking its view, like fog or dirt on the windshield, strong sun or a very hot car.",
+     "steps": [
+      "Leave more room in front",
+      "Clear and clean the windshield"
+     ],
+     "note": "It comes back by itself once the view is clear.",
+     "with": [],
+     "pages": [
+      "5-145"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "rearBrake",
+   "name": "Rear emergency braking",
+   "official": "Rear Automatic Braking (RAB) system warning light",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "The back of a car with a star and a cone behind it",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "On until the engine starts, then goes off.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "On without you turning it off",
+     "urgency": "soon",
+     "title": "Rear emergency braking has a problem",
+     "meaning": "The car may not brake for you when you back up toward something.",
+     "steps": [
+      "Pull over when it's safe",
+      "Turn the car off, then on again",
+      "If it stays on, have it checked"
+     ],
+     "note": "You only stop so you can restart the car.",
+     "with": [],
+     "pages": [
+      "5-129"
+     ]
+    },
+    {
+     "when": "steady",
+     "label": "On after you turned it off",
+     "urgency": "care",
+     "title": "Rear emergency braking is switched off",
+     "meaning": "Someone turned it off in the car's settings.",
+     "steps": [
+      "Look behind you when backing up",
+      "Turn it back on in the settings"
+     ],
+     "note": "It also turns on again when you restart the engine.",
+     "with": [],
+     "pages": [
+      "5-127"
+     ]
+    },
+    {
+     "when": "flashing",
+     "label": "Blinks",
+     "urgency": "care",
+     "title": "Rear emergency braking is paused",
+     "meaning": "The car can't use it for the moment.",
+     "steps": [
+      "Look behind you when backing up"
+     ],
+     "with": [],
+     "pages": [
+      "5-129"
+     ]
+    },
+    {
+     "when": "flashing",
+     "label": "Flashes on the screen with three chimes while backing up",
+     "urgency": "care",
+     "title": "Something is behind you",
+     "meaning": "The car thinks you may hit something and is about to brake.",
+     "steps": [
+      "Press the brake and hold it"
+     ],
+     "with": [],
+     "pages": [
+      "5-126"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "steeringAssist",
+   "name": "Highway steering help",
+   "official": "Steering Assist status indicator/warning",
+   "color": "green",
+   "colorSure": true,
+   "looks": "A steering wheel, next to your set speed",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Gray",
+     "urgency": "info",
+     "title": "Highway steering help is waiting",
+     "meaning": "It is switched on but not steering right now.",
+     "steps": [
+      "Keep steering yourself"
+     ],
+     "with": [],
+     "pages": [
+      "5-95",
+      "5-96"
+     ],
+     "color": "white"
+    },
+    {
+     "when": "steady",
+     "label": "Green",
+     "urgency": "info",
+     "title": "Highway steering help is on",
+     "meaning": "The car is helping to keep you near the middle of your lane.",
+     "steps": [
+      "Keep both hands on the wheel"
+     ],
+     "with": [],
+     "pages": [
+      "5-96",
+      "5-115"
+     ]
+    },
+    {
+     "when": "steady",
+     "label": "Yellow or orange",
+     "urgency": "soon",
+     "title": "Highway steering help has a problem",
+     "meaning": "The highway steering help turned itself off. You can still steer the car.",
+     "steps": [
+      "Pull over when it's safe",
+      "Turn the car off, then on again",
+      "If it stays on, have it checked"
+     ],
+     "note": "You only stop so you can restart the car.",
+     "with": [],
+     "pages": [
+      "5-120"
+     ],
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "sign": "proPilot",
+   "name": "Highway driving help",
+   "official": "ProPILOT Assist status indicator",
+   "color": "blue",
+   "colorSure": true,
+   "looks": "A small car inside a circle, at the top left of the screen",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "White",
+     "urgency": "info",
+     "title": "Highway help is waiting",
+     "meaning": "It is switched on but no speed is set.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "5-96"
+     ],
+     "color": "white"
+    },
+    {
+     "when": "steady",
+     "label": "Blue",
+     "urgency": "info",
+     "title": "Highway help is on",
+     "meaning": "The car is holding your speed and gap. You are still the one driving.",
+     "steps": [
+      "Keep both hands on the wheel"
+     ],
+     "with": [],
+     "pages": [
+      "5-96",
+      "5-91"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "lane",
+   "name": "Lane help",
+   "official": "Lane Departure Warning (LDW) indicator",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "A car between two dashed lane lines",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Blinks and the wheel shakes",
+     "urgency": "care",
+     "title": "You are drifting out of your lane",
+     "meaning": "The car thinks you are crossing a lane line without signaling.",
+     "steps": [
+      "Steer gently back into your lane",
+      "Signal before you change lanes"
+     ],
+     "with": [],
+     "pages": [
+      "5-35",
+      "5-40"
+     ],
+     "section": "Owner's manual supplement, October 2018 (front of the same PDF)"
+    },
+    {
+     "when": "steady",
+     "label": "Stays on orange",
+     "urgency": "soon",
+     "title": "Lane help has a problem",
+     "meaning": "The car can't help you stay in your lane right now.",
+     "steps": [
+      "Pull over when it's safe",
+      "Turn the car off, then on again",
+      "If it stays on, have it checked"
+     ],
+     "note": "You only stop so you can restart the car.",
+     "with": [],
+     "pages": [
+      "5-44"
+     ],
+     "section": "Owner's manual supplement, October 2018 (front of the same PDF)"
+    }
+   ]
+  },
+  {
+   "sign": "laneAssist",
+   "name": "Lane help on",
+   "official": "Intelligent Lane Intervention (I-LI) indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "A car inside a circle with lane lines",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On",
+     "urgency": "info",
+     "title": "Lane keeping is on",
+     "meaning": "The car can brake lightly on one side to help bring you back into your lane.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "5-40"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "blindSpot",
+   "name": "Blind spot warning",
+   "official": "Side BSW/RCTA indicator light and BSW indicator",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "Two cars side by side with waves between them. A small light by each side mirror",
+   "ifFitted": true,
+   "startup": true,
+   "startupText": "The small lights by the mirrors come on for a few seconds.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "Light by the mirror is on",
+     "urgency": "care",
+     "title": "A car is beside you",
+     "meaning": "There is a car in the lane next to you or just behind it.",
+     "steps": [
+      "Don't move over yet",
+      "Check your mirrors and look"
+     ],
+     "with": [],
+     "pages": [
+      "5-46"
+     ]
+    },
+    {
+     "when": "flashing",
+     "label": "Light by the mirror flashes with chimes",
+     "urgency": "care",
+     "title": "Don't move over",
+     "meaning": "You are signaling toward a car that is beside you. When backing up, it means a car is coming from that side.",
+     "steps": [
+      "Wait until it is clear",
+      "Look before you move"
+     ],
+     "with": [],
+     "pages": [
+      "5-46",
+      "5-56"
+     ]
+    },
+    {
+     "when": "any",
+     "label": "Orange picture with a problem message",
+     "urgency": "soon",
+     "title": "Blind spot warning has a problem",
+     "meaning": "Blind spot warnings and the alert for cars crossing behind you are off.",
+     "steps": [
+      "Pull over when it's safe",
+      "Turn the car off, then on again",
+      "If it stays on, have it checked"
+     ],
+     "note": "You only stop so you can restart the car.",
+     "with": [],
+     "pages": [
+      "5-54"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "cruise",
+   "name": "Cruise control",
+   "official": "Cruise control indicator",
+   "color": "green",
+   "colorSure": true,
+   "looks": "A speed dial with an arrow",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "White",
+     "urgency": "info",
+     "title": "Cruise control is ready",
+     "meaning": "Cruise control is switched on but no speed is set.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "5-65"
+     ],
+     "color": "white"
+    },
+    {
+     "when": "steady",
+     "label": "Green",
+     "urgency": "info",
+     "title": "Cruise control is set",
+     "meaning": "The car is holding the speed you set.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "5-65"
+     ]
+    },
+    {
+     "when": "flashing",
+     "label": "Blinking green",
+     "urgency": "soon",
+     "title": "Cruise control has a problem",
+     "meaning": "Cruise control turned itself off because something is wrong with it.",
+     "steps": [
+      "Turn cruise control off",
+      "Have it checked"
+     ],
+     "note": "It can also blink if you press other cruise buttons while turning it on.",
+     "with": [],
+     "pages": [
+      "5-64",
+      "5-65"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "cruiseFollow",
+   "name": "Cruise that follows traffic",
+   "official": "Intelligent Cruise Control (ICC) system indicator",
+   "color": "green",
+   "colorSure": true,
+   "looks": "The back of a car above the road, next to a speed",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Gray",
+     "urgency": "info",
+     "title": "Cruise is ready",
+     "meaning": "It is switched on but no speed is set.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "5-73"
+     ],
+     "color": "white"
+    },
+    {
+     "when": "steady",
+     "label": "Green",
+     "urgency": "info",
+     "title": "Cruise is set",
+     "meaning": "The car holds your speed and slows down for the car in front.",
+     "steps": [
+      "Stay ready to brake yourself"
+     ],
+     "with": [],
+     "pages": [
+      "5-73"
+     ]
+    },
+    {
+     "when": "flashing",
+     "label": "Blinks with a chime",
+     "urgency": "care",
+     "title": "You are too close",
+     "meaning": "The car in front slowed down or someone cut in, and your car can't slow down enough by itself.",
+     "steps": [
+      "Press the brake now",
+      "Leave more room"
+     ],
+     "with": [],
+     "pages": [
+      "5-71",
+      "5-78"
+     ]
+    },
+    {
+     "when": "steady",
+     "label": "Yellow or orange",
+     "urgency": "soon",
+     "title": "Cruise has a problem",
+     "meaning": "Cruise control that follows traffic is not working.",
+     "steps": [
+      "Pull over when it's safe",
+      "Turn the car off, then on again",
+      "If it stays on, have it checked"
+     ],
+     "note": "You only stop so you can restart the car.",
+     "with": [],
+     "pages": [
+      "5-84",
+      "5-85"
+     ],
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "sign": "collision",
+   "name": "Crash warning",
+   "official": "Automatic Emergency Braking (AEB) emergency warning indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "A car on the road inside a warning triangle",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Shows on the screen with a chime",
+     "urgency": "care",
+     "title": "You may hit the car ahead",
+     "meaning": "The car thinks you are about to hit something in front of you.",
+     "steps": [
+      "Brake now"
+     ],
+     "with": [],
+     "pages": [
+      "2-29"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "carAhead",
+   "name": "Car ahead seen",
+   "official": "Vehicle ahead detection indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "The back of a car on a road",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Shows on the screen",
+     "urgency": "info",
+     "title": "The car sees traffic ahead",
+     "meaning": "Emergency braking is on and has spotted a car in front of you.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "2-30"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "handsOn",
+   "name": "Hands on the wheel",
+   "official": "Steering Assist Alert",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "Two hands on a steering wheel",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "any",
+     "label": "Shows while highway help is on",
+     "urgency": "care",
+     "title": "Put your hands on the wheel",
+     "meaning": "The car can't feel your hands on the steering wheel.",
+     "steps": [
+      "Hold the steering wheel right away"
+     ],
+     "note": "It goes away by itself once you steer.",
+     "with": [],
+     "pages": [
+      "2-29",
+      "2-30"
+     ]
+    }
+   ]
+  },
+  {
+   "sign": "sport",
+   "name": "Sport mode",
+   "official": "Drive sport mode indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "A capital D with a small s",
+   "ifFitted": true,
+   "startup": false,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Shows next to the gear letter",
+     "urgency": "info",
+     "title": "Sport is on",
+     "meaning": "You pressed the button on the shift lever. The car slows down more when you let off the gas.",
+     "steps": [],
+     "with": [],
+     "pages": [
+      "2-30",
+      "5-24"
+     ]
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "text": "Low Oil Pressure: See Owner's Manual",
+   "sign": "oil",
+   "urgency": "stop",
+   "title": "Low oil pressure",
+   "meaning": "The oil that protects your engine may not have enough pressure. Running it like this can badly damage the engine.",
+   "steps": [
+    "Pull over somewhere safe",
+    "Turn the engine off right away",
+    "Call a dealer or repair shop"
+   ],
+   "note": "This does not measure how much oil is left. The dipstick shows that.",
+   "pages": [
+    "2-34",
+    "2-12"
+   ]
+  },
+  {
+   "text": "AWD High Temp. Stop Vehicle",
+   "sign": "awd",
+   "urgency": "stop",
+   "title": "All-wheel drive is too hot",
+   "meaning": "This can happen while trying to free a stuck car. The car may switch to two-wheel drive until it cools.",
+   "steps": [
+    "Pull over somewhere safe",
+    "Leave the engine running",
+    "Wait for the message to go off"
+   ],
+   "note": "Nissan says you can go on driving only once the message is gone. If it stays, have the car checked.",
+   "pages": [
+    "2-39",
+    "5-166",
+    "5-167"
+   ]
+  },
+  {
+   "text": "Tire Pressure Low - Add Air",
+   "sign": "tire",
+   "urgency": "care",
+   "title": "A tire is low on air",
+   "meaning": "At least one tire is low. The message comes back each time you switch the car on until the tire is fixed.",
+   "steps": [
+    "Slow down and avoid sudden moves",
+    "Pull over somewhere safe",
+    "Look at all four tires",
+    "Add air to the door label number"
+   ],
+   "pages": [
+    "2-34",
+    "2-12"
+   ]
+  },
+  {
+   "text": "AWD Tire Size Incorrect: See Owner's Manual",
+   "sign": "awd",
+   "urgency": "stop",
+   "title": "Tires may not match",
+   "meaning": "Your front and rear tires may be different sizes, low on air or very worn. That can upset the all-wheel drive.",
+   "steps": [
+    "Pull over somewhere safe",
+    "Leave the engine running",
+    "Check all tire sizes match",
+    "Check air and wear"
+   ],
+   "note": "Driving on with this message can damage the car. If it stays, have it checked as soon as possible.",
+   "pages": [
+    "2-39",
+    "5-167",
+    "5-168"
+   ]
+  },
+  {
+   "text": "Malfunction",
+   "sign": "emergencyBrake",
+   "urgency": "soon",
+   "title": "Emergency braking has a problem",
+   "meaning": "The car may not brake for you if you are about to hit something.",
+   "steps": [
+    "Pull over when it's safe",
+    "Turn the car off, then on again",
+    "If it stays on, have it checked"
+   ],
+   "note": "You only stop so you can restart the car.",
+   "pages": [
+    "2-36",
+    "5-137",
+    "5-146"
+   ]
+  },
+  {
+   "text": "Malfunction: See Owner's Manual",
+   "sign": "rearBrake",
+   "urgency": "soon",
+   "title": "A driver aid has a problem",
+   "meaning": "One of these is not working: the alert for cars crossing behind you, speed limit sign reading, or rear emergency braking.",
+   "steps": [
+    "Pull over when it's safe",
+    "Turn the car off, then on again",
+    "If it stays on, have it checked"
+   ],
+   "note": "You only stop so you can restart the car.",
+   "pages": [
+    "2-35",
+    "5-33",
+    "5-62",
+    "5-129"
+   ]
+  },
+  {
+   "text": "Not Available System Malfunction",
+   "sign": "laneFault",
+   "urgency": "soon",
+   "title": "A driver aid has a problem",
+   "meaning": "One of these is not working: cruise control that follows traffic, blind spot warning, or lane help.",
+   "steps": [
+    "Pull over when it's safe",
+    "Turn the car off, then on again",
+    "If it stays on, have it checked"
+   ],
+   "note": "You only stop so you can restart the car.",
+   "pages": [
+    "2-37",
+    "2-38",
+    "5-38"
+   ]
+  },
+  {
+   "text": "System Fault",
+   "sign": "rearBrake",
+   "urgency": "soon",
+   "title": "Rear emergency braking has a problem",
+   "meaning": "The car may not brake for you when you back up.",
+   "steps": [
+    "Pull over when it's safe",
+    "Turn the car off, then on again",
+    "If it stays on, have it checked"
+   ],
+   "note": "You only stop so you can restart the car.",
+   "pages": [
+    "2-37",
+    "5-129"
+   ]
+  },
+  {
+   "text": "Driver Attention Alert Malfunction",
+   "sign": "attention",
+   "urgency": "soon",
+   "title": "Tired driver alert has a problem",
+   "meaning": "The alert that notices tired driving is not working.",
+   "steps": [
+    "Pull over when it's safe",
+    "Turn the car off, then on again",
+    "If it stays on, have it checked"
+   ],
+   "note": "You only stop so you can restart the car.",
+   "pages": [
+    "2-35",
+    "5-163"
+   ]
+  },
+  {
+   "text": "Not Available Front Radar Blocked",
+   "sign": "emergencyBrake",
+   "urgency": "care",
+   "title": "Front sensor is blocked",
+   "meaning": "Something is covering the front sensor. Emergency braking and cruise control that follows traffic may be off.",
+   "steps": [
+    "Pull over when it's safe",
+    "Clean the front bumper",
+    "Turn the car off, then on again",
+    "If it stays, have it checked"
+   ],
+   "note": "It can also show on long bridges, in deserts or in snowy fields. Then it is normal and you can turn the help back on later.",
+   "pages": [
+    "2-38",
+    "5-84",
+    "5-136",
+    "5-146"
+   ]
+  },
+  {
+   "text": "CVT Error: See Owner's Manual",
+   "sign": "gearbox",
+   "urgency": "soon",
+   "title": "Transmission problem",
+   "meaning": "The car has found a problem in the transmission, the part that sends engine power to the wheels.",
+   "steps": [
+    "Have it checked"
+   ],
+   "pages": [
+    "2-36"
+   ]
+  },
+  {
+   "text": "Chassis Control System Error: See Owner's Manual",
+   "sign": "holdFault",
+   "urgency": "soon",
+   "title": "Brake hold problem",
+   "meaning": "The part that holds the brakes while you are stopped has a problem.",
+   "steps": [
+    "Hold the brake pedal yourself when stopped",
+    "Have it checked"
+   ],
+   "pages": [
+    "2-37",
+    "5-28"
+   ]
+  },
+  {
+   "text": "AWD Error: See Owner's Manual",
+   "sign": "awd",
+   "urgency": "soon",
+   "title": "All-wheel drive problem",
+   "meaning": "The all-wheel drive is not working as it should.",
+   "steps": [
+    "Slow down now",
+    "Have it checked as soon as possible"
+   ],
+   "pages": [
+    "2-39",
+    "5-166",
+    "5-167"
+   ]
+  },
+  {
+   "text": "TPMS Error: See Owner's Manual",
+   "sign": "tire",
+   "urgency": "soon",
+   "title": "Tire sensor problem",
+   "meaning": "The system that watches your tires is not working. It can't warn you about low air right now.",
+   "steps": [
+    "Check all four tires with a gauge",
+    "Have the system checked"
+   ],
+   "pages": [
+    "2-34"
+   ]
+  },
+  {
+   "text": "Key System Error: See Owner's Manual",
+   "sign": "keyMissing",
+   "urgency": "soon",
+   "title": "Key system problem",
+   "meaning": "The car has trouble with the key system. If the engine is off, you may not be able to start it.",
+   "steps": [
+    "Have it checked"
+   ],
+   "note": "If the engine is already running, Nissan says you can drive, but have it checked.",
+   "pages": [
+    "2-33"
+   ]
+  },
+  {
+   "text": "Headlight System Error: See Owner's Manual",
+   "sign": "headlightFault",
+   "urgency": "unsure",
+   "title": "Headlight problem",
+   "meaning": "The car has found a problem with the headlights.",
+   "steps": [
+    "Check that your headlights work",
+    "Ask a dealer about it"
+   ],
+   "note": "Nissan's manual only says there is an error. It doesn't say how urgent it is, so ask a dealer.",
+   "pages": [
+    "2-35"
+   ]
+  },
+  {
+   "text": "Parking Sensor Error: See Owner's Manual",
+   "sign": "parkingSensor",
+   "urgency": "unsure",
+   "title": "Parking sensor problem",
+   "meaning": "The sensors that beep when you get close to things may not work.",
+   "steps": [
+    "Look around you when you park",
+    "Ask a dealer about it"
+   ],
+   "note": "Nissan's manual only says there is an error. It doesn't say how urgent it is, so ask a dealer.",
+   "pages": [
+    "2-35"
+   ]
+  },
+  {
+   "text": "Low Fuel",
+   "sign": "fuel",
+   "urgency": "care",
+   "title": "Fuel is low",
+   "meaning": "Your tank is getting low.",
+   "steps": [
+    "Fill up as soon as you can"
+   ],
+   "note": "A small reserve is left when the needle reaches 0.",
+   "pages": [
+    "2-34"
+   ]
+  },
+  {
+   "text": "Loose Fuel Cap",
+   "sign": "fuelCap",
+   "urgency": "care",
+   "title": "Fuel cap is loose",
+   "meaning": "The cap was not tightened properly after filling up.",
+   "steps": [
+    "Park somewhere safe",
+    "Tighten the fuel cap"
+   ],
+   "pages": [
+    "2-34"
+   ]
+  },
+  {
+   "text": "Low Washer Fluid",
+   "sign": "washer",
+   "urgency": "care",
+   "title": "Washer fluid is low",
+   "meaning": "The fluid that cleans your windshield is running out.",
+   "steps": [
+    "Top up the washer fluid"
+   ],
+   "note": "Not every car has this message.",
+   "pages": [
+    "2-34"
+   ]
+  },
+  {
+   "text": "Release Parking Brake",
+   "sign": "park",
+   "urgency": "care",
+   "title": "Parking brake is still on",
+   "meaning": "You are driving with the parking brake set.",
+   "steps": [
+    "Stop safely",
+    "Release the parking brake"
+   ],
+   "pages": [
+    "2-34"
+   ]
+  },
+  {
+   "text": "Door Open",
+   "sign": "door",
+   "urgency": "care",
+   "title": "A door is open",
+   "meaning": "A door is open or not fully shut.",
+   "steps": [
+    "Stop safely",
+    "Close all doors firmly"
+   ],
+   "note": "Shown as a picture of the car.",
+   "pages": [
+    "2-34"
+   ]
+  },
+  {
+   "text": "Trunk Open",
+   "sign": "trunk",
+   "urgency": "care",
+   "title": "The trunk is open",
+   "meaning": "The trunk is open or not fully shut.",
+   "steps": [
+    "Stop safely",
+    "Close the trunk firmly"
+   ],
+   "note": "Shown as a picture of the car.",
+   "pages": [
+    "2-34"
+   ]
+  },
+  {
+   "text": "No Key Detected",
+   "sign": "keyMissing",
+   "urgency": "care",
+   "title": "The key is not in the car",
+   "meaning": "The car is on but the key is outside.",
+   "steps": [
+    "Find the key before you drive off",
+    "Keep it inside the car"
+   ],
+   "pages": [
+    "2-33"
+   ]
+  },
+  {
+   "text": "Key ID Incorrect",
+   "sign": "keyMissing",
+   "urgency": "care",
+   "title": "The car doesn't know this key",
+   "meaning": "The car does not recognize the key, so the engine will not start.",
+   "steps": [
+    "Use the key that belongs to this car"
+   ],
+   "pages": [
+    "2-33"
+   ]
+  },
+  {
+   "text": "Key Battery Low",
+   "sign": "keyMissing",
+   "urgency": "care",
+   "title": "Key battery is low",
+   "meaning": "The battery inside your key is running out.",
+   "steps": [
+    "Replace the key battery"
+   ],
+   "pages": [
+    "2-33"
+   ]
+  },
+  {
+   "text": "Engine start picture (key and button)",
+   "sign": "keyMissing",
+   "urgency": "care",
+   "title": "Touch the button with your key",
+   "meaning": "The key battery is so low that the car can't sense it. You can still start the car.",
+   "steps": [
+    "Press the brake pedal",
+    "Touch the start button with the key"
+   ],
+   "note": "This one is a picture with no words.",
+   "pages": [
+    "2-34"
+   ]
+  },
+  {
+   "text": "Shift to Park",
+   "sign": "gearbox",
+   "urgency": "care",
+   "title": "Put the car in Park",
+   "meaning": "You switched the car off but it is not in Park. You will hear a chime too.",
+   "steps": [
+    "Hold the brake",
+    "Move the lever to P"
+   ],
+   "pages": [
+    "2-33"
+   ]
+  },
+  {
+   "text": "Push ignition to OFF",
+   "sign": "keyMissing",
+   "urgency": "care",
+   "title": "The car is not fully off",
+   "meaning": "The lever is in Park but the power is still partly on.",
+   "steps": [
+    "Press the start button",
+    "Press it again to switch off"
+   ],
+   "pages": [
+    "2-33"
+   ]
+  },
+  {
+   "text": "Reminder: Turn OFF headlights",
+   "sign": "side",
+   "urgency": "care",
+   "title": "Your headlights are still on",
+   "meaning": "You are leaving the car with the headlights on.",
+   "steps": [
+    "Turn the light switch to AUTO or OFF"
+   ],
+   "pages": [
+    "2-35"
+   ]
+  },
+  {
+   "text": "Low Outside Temperature",
+   "sign": "ice",
+   "urgency": "care",
+   "title": "It is close to freezing outside",
+   "meaning": "It is colder than 37 degrees Fahrenheit.",
+   "steps": [
+    "Watch for icy spots",
+    "Leave more room to stop"
+   ],
+   "pages": [
+    "2-35"
+   ]
+  },
+  {
+   "text": "Driver Attention Alert - Take a Break?",
+   "sign": "attention",
+   "urgency": "care",
+   "title": "You may be getting tired",
+   "meaning": "The car thinks your driving looks tired or distracted.",
+   "steps": [
+    "Stop somewhere safe",
+    "Take a break"
+   ],
+   "pages": [
+    "2-36"
+   ]
+  },
+  {
+   "text": "Unavailable: Side Radar Obstruction",
+   "sign": "blindSpot",
+   "urgency": "care",
+   "title": "Blind spot sensors are blocked",
+   "meaning": "Water, ice or dirt is covering the sensors near the back bumper. Blind spot warnings and the alert for cars crossing behind you are off.",
+   "steps": [
+    "Check your blind spots yourself",
+    "Clean the rear bumper corners"
+   ],
+   "note": "It turns back on by itself once the sensors are clear.",
+   "pages": [
+    "2-35",
+    "5-53",
+    "5-62"
+   ]
+  },
+  {
+   "text": "Not Available Parking Brake On",
+   "sign": "cruiseFollow",
+   "urgency": "care",
+   "title": "Cruise control can't turn on",
+   "meaning": "Cruise control that follows traffic can't work while the parking brake is set.",
+   "steps": [
+    "Release the parking brake"
+   ],
+   "pages": [
+    "2-36"
+   ]
+  },
+  {
+   "text": "Not Available Seat Belt Not Fastened",
+   "sign": "cruiseFollow",
+   "urgency": "care",
+   "title": "Cruise control needs your seat belt",
+   "meaning": "Cruise control that follows traffic turns off when your seat belt is not fastened.",
+   "steps": [
+    "Fasten your seat belt"
+   ],
+   "pages": [
+    "2-38"
+   ]
+  },
+  {
+   "text": "Not Available Poor Road Conditions",
+   "sign": "cruiseFollow",
+   "urgency": "care",
+   "title": "The road is too slippery",
+   "meaning": "A wheel slipped, so cruise control and lane help turned off.",
+   "steps": [
+    "Slow down",
+    "Drive without cruise control"
+   ],
+   "pages": [
+    "2-38"
+   ]
+  },
+  {
+   "text": "Currently Not Available",
+   "sign": "cruiseFollow",
+   "urgency": "care",
+   "title": "Cruise or lane help turned off",
+   "meaning": "Cruise control or lane help stopped because a wheel slipped or skid control is off.",
+   "steps": [
+    "Drive without them for now",
+    "Check skid control is on"
+   ],
+   "pages": [
+    "2-38"
+   ]
+  },
+  {
+   "text": "Shipping Mode On Push Storage Fuse",
+   "sign": "fuses",
+   "urgency": "care",
+   "title": "A storage switch is not pushed in",
+   "meaning": "A switch used when the car sits for a long time is not pushed in.",
+   "steps": [
+    "Push in the switch in the fuse panel"
+   ],
+   "note": "The fuse panel is on the dash, left of the steering wheel.",
+   "pages": [
+    "2-36",
+    "2-56"
+   ]
+  },
+  {
+   "text": "Check Back Seat For All Articles",
+   "sign": "seatRear",
+   "urgency": "care",
+   "title": "Check the back seat",
+   "meaning": "You opened a back door before this trip.",
+   "steps": [
+    "Look in the back seat before leaving"
+   ],
+   "pages": [
+    "2-37"
+   ]
+  },
+  {
+   "text": "Push brake and start switch to drive (picture)",
+   "sign": "ready",
+   "urgency": "info",
+   "title": "Ready to start",
+   "meaning": "Press the brake and the start button to start the engine. It also shows after a remote start.",
+   "steps": [
+    "Press and hold the brake",
+    "Press the start button"
+   ],
+   "note": "This one is a picture of a foot on the brake and the start button.",
+   "pages": [
+    "2-33"
+   ]
+  },
+  {
+   "text": "Key Registration Complete",
+   "sign": "keyMissing",
+   "urgency": "info",
+   "title": "New key added",
+   "meaning": "A new key now works with your car.",
+   "steps": [],
+   "pages": [
+    "2-33"
+   ]
+  },
+  {
+   "text": "Power will turn off to save the battery",
+   "sign": "charge",
+   "urgency": "info",
+   "title": "The car will switch itself off",
+   "meaning": "The car has been left on in Park for a while. It will turn off soon so the battery doesn't run down.",
+   "steps": [],
+   "pages": [
+    "2-35"
+   ]
+  },
+  {
+   "text": "Power turned off to save the battery",
+   "sign": "charge",
+   "urgency": "info",
+   "title": "The car switched itself off",
+   "meaning": "The car was left on, so it turned off to save the battery.",
+   "steps": [],
+   "pages": [
+    "2-35"
+   ]
+  },
+  {
+   "text": "Timer Alert - Have a break?",
+   "sign": "attention",
+   "urgency": "info",
+   "title": "Time for a break",
+   "meaning": "The reminder you set has been reached.",
+   "steps": [
+    "Take a break if you need one"
+   ],
+   "note": "You can change it in the car's settings.",
+   "pages": [
+    "2-35"
+   ]
+  },
+  {
+   "text": "Unavailable: High Camera Temperature",
+   "sign": "signs",
+   "urgency": "info",
+   "title": "Windshield camera is too hot",
+   "meaning": "The camera is too hot, so the car can't read speed limit signs for now.",
+   "steps": [
+    "Cool the inside of the car"
+   ],
+   "pages": [
+    "2-35",
+    "2-36"
+   ]
+  },
+  {
+   "text": "Unavailable: High Cabin Temperature",
+   "sign": "lane",
+   "urgency": "info",
+   "title": "Windshield camera is too hot",
+   "meaning": "The camera is too hot, so lane help is off for now.",
+   "steps": [
+    "Cool the inside of the car"
+   ],
+   "pages": [
+    "2-38"
+   ]
+  },
+  {
+   "text": "Rear Door Alert is activated",
+   "sign": "seatRear",
+   "urgency": "info",
+   "title": "Back seat reminder is on",
+   "meaning": "The car can remind you to check the back seat when you park.",
+   "steps": [],
+   "pages": [
+    "2-36"
+   ]
+  }
+ ],
+ "gauges": [
+  {
+   "id": "speed",
+   "name": "Speed",
+   "what": "Shows how fast you are going. It is on the right side of the dash.",
+   "rows": [],
+   "pages": [
+    "2-4",
+    "2-5"
+   ]
+  },
+  {
+   "id": "rpm",
+   "name": "Engine speed",
+   "what": "Shows how fast the engine is turning, in thousands of turns a minute.",
+   "rows": [
+    {
+     "label": "Below the red zone",
+     "text": "Normal."
+    },
+    {
+     "label": "Red zone",
+     "text": "Too fast for the engine. Ease off the gas. Staying here can seriously damage it."
+    }
+   ],
+   "pages": [
+    "2-6"
+   ]
+  },
+  {
+   "id": "temp",
+   "name": "Engine temperature",
+   "what": "The small dial on the left, marked C to H. It shows how hot the engine is.",
+   "rows": [
+    {
+     "label": "Inside the marked zone",
+     "text": "Normal. It moves a little with the weather and how you drive."
+    },
+    {
+     "label": "Near H, still in the zone",
+     "text": "Getting hot. Slow down to bring it back."
+    },
+    {
+     "label": "Past the zone, at H",
+     "text": "Too hot. Stop as soon as you safely can. Driving on can seriously damage the engine."
+    }
+   ],
+   "pages": [
+    "2-6"
+   ]
+  },
+  {
+   "id": "fuel",
+   "name": "Fuel level",
+   "what": "The small dial on the right, marked 0 to 1. The arrow by the pump shows which side the fuel door is on, the driver's side.",
+   "rows": [
+    {
+     "label": "1",
+     "text": "Full."
+    },
+    {
+     "label": "Between 0 and 1",
+     "text": "About how much is left. The needle can move a little on hills and in turns."
+    },
+    {
+     "label": "Near 0",
+     "text": "Fill up before it reaches 0. A low fuel message shows on the screen too."
+    },
+    {
+     "label": "Engine off",
+     "text": "The needle drops to 0. That is normal."
+    }
+   ],
+   "pages": [
+    "2-7"
+   ]
+  },
+  {
+   "id": "screen",
+   "name": "Screen",
+   "what": "Shows messages, tire pressures, miles, fuel use and settings. You move through it with the arrows and OK on the steering wheel.",
+   "rows": [
+    {
+     "label": "Warnings page",
+     "text": "Only appears when there is a warning to read."
+    },
+    {
+     "label": "Miles left",
+     "text": "A guess based on how you have been driving. It turns to dashes when fuel gets low."
+    },
+    {
+     "label": "Total and trip miles",
+     "text": "Press TRIP RESET on the left of the dash to switch between total miles, trip A and trip B."
+    }
+   ],
+   "pages": [
+    "2-7",
+    "2-19",
+    "2-20"
+   ]
+  },
+  {
+   "id": "power",
+   "name": "Turbo display",
+   "what": "Only on cars with the 2.0 turbo engine. It is a page on the screen that shows how hard the turbo is pushing.",
+   "rows": [
+    {
+     "label": "Boost",
+     "text": "How much extra air the turbo is pushing in."
+    },
+    {
+     "label": "Power to Eco",
+     "text": "Shows if the engine is set for strength or for saving fuel. It may not always move, and that is normal."
+    }
+   ],
+   "pages": [
+    "2-8"
+   ]
+  }
+ ],
+ "buttons": [
+  {
+   "id": "defrost-rear",
+   "name": "Rear window defroster",
+   "official": "Rear window and outside mirror defroster switch",
+   "where": "Climate buttons in the middle of the dash",
+   "label": "A window with wavy arrows and the word REAR",
+   "what": "Clears fog and frost from the back window, and from the side mirrors on some cars.",
+   "how": "Press it with the car on. Press again to turn it off.",
+   "limits": "It turns off by itself after about 15 minutes.",
+   "pages": [
+    "2-43"
+   ]
+  },
+  {
+   "id": "light-switch",
+   "name": "Headlight switch",
+   "official": "Headlight and turn signal switch",
+   "where": "End of the stalk on the left of the steering wheel",
+   "label": "Small lamp pictures, some also with AUTO",
+   "what": "Turns your outside lights on and off.",
+   "how": "Twist the end of the stalk. The first position is parking lights, the next is headlights. AUTO does it for you when it gets dark.",
+   "limits": "Daytime lights do not light up the back of your car. Turn the headlights on at dusk.",
+   "pages": [
+    "2-43",
+    "2-44",
+    "2-48"
+   ]
+  },
+  {
+   "id": "high-beam",
+   "name": "High beams",
+   "official": "Headlight beam select",
+   "where": "Stalk on the left of the steering wheel",
+   "label": "A headlight with straight beams",
+   "what": "Lights the road farther ahead.",
+   "how": "Push the stalk forward for high beams and pull it back for low. Pull and release to flash them.",
+   "pages": [
+    "2-45"
+   ]
+  },
+  {
+   "id": "auto-high-beam",
+   "name": "Auto high beams",
+   "official": "High Beam Assist",
+   "where": "Stalk on the left of the steering wheel",
+   "label": "AUTO on the light switch",
+   "what": "Switches to low beams for you when another car is ahead. Only some cars have it.",
+   "how": "Turn the light switch to AUTO and push the stalk forward.",
+   "limits": "Works from about 25 mph. It can miss cars in bad weather, on hills and in curves, so be ready to switch yourself.",
+   "pages": [
+    "2-45",
+    "2-46",
+    "2-47"
+   ]
+  },
+  {
+   "id": "fog-light",
+   "name": "Front fog lights",
+   "official": "Fog light switch",
+   "where": "Middle ring of the stalk on the left of the steering wheel",
+   "label": "A lamp with slanted beams and a wavy line",
+   "what": "Lights the road close to the front of the car. Only some cars have it.",
+   "how": "Turn the headlights on, then twist the fog light ring.",
+   "limits": "They only work with low beams and turn off when you use high beams.",
+   "pages": [
+    "2-50"
+   ]
+  },
+  {
+   "id": "turn-signal",
+   "name": "Turn signal",
+   "official": "Turn signal switch",
+   "where": "Stalk on the left of the steering wheel",
+   "label": "Two arrows",
+   "what": "Shows other drivers which way you are going.",
+   "how": "Move the stalk up or down for the way you are turning. A light tap can flash three times for a lane change.",
+   "pages": [
+    "2-49"
+   ]
+  },
+  {
+   "id": "wipers",
+   "name": "Wipers and washer",
+   "official": "Wiper and washer switch",
+   "where": "Stalk on the right of the steering wheel",
+   "label": "Wiper pictures with OFF and speed marks",
+   "what": "Clears and washes the windshield.",
+   "how": "Push down for timed, slow and fast. Push up for one wipe. Pull toward you to spray.",
+   "limits": "Don't spray for more than 30 seconds, or when the fluid is empty. Warm the glass first when it is freezing.",
+   "pages": [
+    "2-42"
+   ]
+  },
+  {
+   "id": "brightness",
+   "name": "Brightness",
+   "official": "Instrument brightness control",
+   "where": "Left side of the dash, next to TRIP RESET",
+   "label": "Plus and minus with a small dial and sun",
+   "what": "Makes the dash lights brighter or dimmer.",
+   "how": "Press plus for brighter and minus for dimmer.",
+   "pages": [
+    "2-49"
+   ]
+  },
+  {
+   "id": "trip-reset",
+   "name": "Trip reset",
+   "official": "TRIP RESET switch",
+   "where": "Left side of the dash",
+   "label": "TRIP RESET",
+   "what": "Switches between total miles, trip A and trip B.",
+   "how": "Press to switch. Hold for more than 1 second to set the trip you see back to zero.",
+   "pages": [
+    "2-5"
+   ]
+  },
+  {
+   "id": "screen-buttons",
+   "name": "Screen buttons",
+   "official": "Vehicle information display controls",
+   "where": "Left side of the steering wheel",
+   "label": "Arrows, OK and a back arrow",
+   "what": "Moves through the pages on the screen between the dials.",
+   "how": "Use the arrows to move, OK to choose and the back arrow to go back.",
+   "pages": [
+    "2-19"
+   ]
+  },
+  {
+   "id": "seat-heat",
+   "name": "Heated seats",
+   "official": "Heated seat switches",
+   "where": "With the climate controls in the middle of the dash",
+   "label": "A seat with wavy lines",
+   "what": "Warms the front seats. Only some cars have it.",
+   "how": "Press until two lights show for high or one light for low. Press again to turn it off.",
+   "limits": "Don't use it for a long time, with nothing on the seat, or if you can't feel heat well. It can drain the battery with the engine off.",
+   "pages": [
+    "2-51"
+   ]
+  },
+  {
+   "id": "wheel-heat",
+   "name": "Heated steering wheel",
+   "official": "Heated steering wheel switch",
+   "where": "With the climate controls in the middle of the dash",
+   "label": "A steering wheel with wavy lines",
+   "what": "Warms the steering wheel. Only some cars have it.",
+   "how": "Press to turn it on and press again to turn it off.",
+   "limits": "It only heats when the wheel is colder than 68 degrees Fahrenheit.",
+   "pages": [
+    "2-52"
+   ]
+  },
+  {
+   "id": "steering-assist",
+   "name": "Highway steering help",
+   "official": "Steering Assist switch",
+   "where": "Left side of the dash",
+   "label": "A steering wheel",
+   "what": "Turns on or off the help that keeps you near the middle of your lane on a highway. Only some cars have it.",
+   "how": "Press it to turn the help on or off.",
+   "pages": [
+    "2-52"
+   ]
+  },
+  {
+   "id": "sos",
+   "name": "Emergency call button",
+   "official": "E-call (SOS) button",
+   "where": "Under a small cover",
+   "label": "SOS with a phone",
+   "what": "Calls a person who can send help. Only some cars have it.",
+   "how": "Press the cover once so it drops, then press SOS.",
+   "limits": "It only works with a paid NissanConnect plan.",
+   "pages": [
+    "2-53"
+   ]
+  },
+  {
+   "id": "start",
+   "name": "Start button",
+   "official": "Push-button ignition switch",
+   "where": "Center console, next to the shift lever",
+   "label": "START ENGINE STOP",
+   "what": "Starts the engine and switches the car on or off.",
+   "how": "Hold the brake and press it once to start. In Park, press it to switch off.",
+   "limits": "Don't press it while driving except in an emergency. Three quick presses or a hold of more than 2 seconds stops the engine.",
+   "pages": [
+    "5-13",
+    "5-15",
+    "5-17"
+   ]
+  },
+  {
+   "id": "parking-brake",
+   "name": "Parking brake",
+   "official": "Electronic parking brake switch",
+   "where": "Center console. Some cars have a pedal at the far left instead",
+   "label": "A P in a circle",
+   "what": "Keeps the car from rolling when you park.",
+   "how": "Pull the switch up to set it. To release it, hold the brake and push it down. On the pedal type, press the pedal firmly to set it and again to release it.",
+   "limits": "It can freeze in place below 32 degrees Fahrenheit.",
+   "pages": [
+    "5-26",
+    "5-27"
+   ]
+  },
+  {
+   "id": "auto-hold",
+   "name": "Brake hold",
+   "official": "Automatic brake hold switch",
+   "where": "Center console, next to the parking brake switch",
+   "label": "A circled A with HOLD",
+   "what": "Holds the brakes for you at a stop so you can take your foot off the pedal. Only some cars have it.",
+   "how": "Buckle up, then press the switch. A white light means ready and green means it is holding.",
+   "limits": "Don't use it on steep hills, slippery roads or in a car wash. After 3 minutes the parking brake takes over.",
+   "pages": [
+    "5-28",
+    "5-29",
+    "5-30"
+   ]
+  },
+  {
+   "id": "sport",
+   "name": "Sport mode",
+   "official": "Drive sport mode switch",
+   "where": "Side of the shift lever",
+   "label": "A small button on the lever, and Ds on the dash",
+   "what": "Keeps the engine speed higher so letting off the gas slows the car more.",
+   "how": "In Drive, press the button. Press again to turn it off.",
+   "limits": "It turns off each time you start the car or leave Drive.",
+   "pages": [
+    "5-24"
+   ]
+  },
+  {
+   "id": "paddles",
+   "name": "Paddles behind the wheel",
+   "official": "Paddle shifters",
+   "where": "Behind the steering wheel, left and right",
+   "label": "Minus on the left, plus on the right",
+   "what": "Lets you pick a higher or lower gear yourself. Only some cars have them.",
+   "how": "Turn on sport in Drive, then pull right for higher or left for lower. Hold a paddle for about 1.5 seconds to go back.",
+   "limits": "The car may refuse a gear to protect itself.",
+   "pages": [
+    "5-22",
+    "5-23"
+   ]
+  },
+  {
+   "id": "cruise",
+   "name": "Cruise control",
+   "official": "Cruise control switches",
+   "where": "Right side of the steering wheel",
+   "label": "A speed dial, RES+, SET- and CANCEL",
+   "what": "Holds your speed without your foot on the gas.",
+   "how": "Press the dial button, drive at the speed you want, then press SET. Tap the brake or press CANCEL to stop.",
+   "limits": "Works from 25 to 89 mph. Don't use it in heavy traffic or on slippery or winding roads.",
+   "pages": [
+    "5-64",
+    "5-65",
+    "5-66"
+   ]
+  },
+  {
+   "id": "highway-help",
+   "name": "Highway driving help",
+   "official": "ProPILOT Assist switch",
+   "where": "Right side of the steering wheel",
+   "label": "A car inside a circle",
+   "what": "Turns on the help that keeps you in your lane, plus cruise control that follows traffic. Only some cars have it.",
+   "how": "Press it once to turn it on and again to turn it off.",
+   "limits": "You must still steer and watch the road at all times.",
+   "pages": [
+    "5-40",
+    "5-41"
+   ]
+  },
+  {
+   "id": "cruise-gap",
+   "name": "Following gap",
+   "official": "Distance switch",
+   "where": "Right side of the steering wheel",
+   "label": "A car with lines below it",
+   "what": "Sets how much room cruise control keeps to the car in front. Only some cars have it.",
+   "how": "Press it to go from long to middle to short. At 60 mph that is about 200, 150 or 90 feet.",
+   "limits": "The gap grows the faster you go.",
+   "pages": [
+    "5-73",
+    "5-77"
+   ]
+  },
+  {
+   "id": "hazard",
+   "name": "Hazard lights",
+   "official": "Hazard warning flasher switch",
+   "where": "Middle of the dash",
+   "label": "A red triangle",
+   "what": "Flashes all your turn signals to warn other drivers.",
+   "how": "Press it to turn them on. They work even with the car off.",
+   "limits": "Your turn signals don't work while they are on. Some places don't allow them while driving.",
+   "pages": [
+    "6-2"
+   ]
+  },
+  {
+   "id": "defrost-front",
+   "name": "Windshield defroster",
+   "official": "Front defroster button",
+   "where": "Climate buttons in the middle of the dash",
+   "label": "A curved window with arrows and the word FRONT",
+   "what": "Clears fog and ice from the windshield.",
+   "how": "Press it, turn the fan to high and the heat to its hottest.",
+   "pages": [
+    "4-29",
+    "4-31"
+   ]
+  },
+  {
+   "id": "recirculate",
+   "name": "Reuse inside air",
+   "official": "Air recirculation button",
+   "where": "Climate buttons in the middle of the dash",
+   "label": "A car with a curved arrow inside",
+   "what": "Keeps outside air out and reuses the air in the car.",
+   "how": "Press it on dusty roads, in traffic fumes or to cool down faster. Press again for fresh air.",
+   "limits": "Don't leave it on for long. The air gets stale and the windows can fog up.",
+   "pages": [
+    "4-29",
+    "4-30"
+   ]
+  },
+  {
+   "id": "ac",
+   "name": "Air conditioning",
+   "official": "A/C (air conditioner) button",
+   "where": "Climate buttons in the middle of the dash",
+   "label": "A/C",
+   "what": "Cools and dries the air.",
+   "how": "Turn on the fan, then press A/C. Turn the heat dial to MAX A/C for the most cooling.",
+   "limits": "It only cools while the engine runs.",
+   "pages": [
+    "4-29",
+    "4-30"
+   ]
+  },
+  {
+   "id": "child-lock",
+   "name": "Child lock",
+   "official": "Child safety rear door lock",
+   "where": "Edge of each back door. Open the door to see it",
+   "label": "A small lever marked LOCK",
+   "what": "Stops the back door from being opened from the inside.",
+   "how": "Move the lever to LOCK. The door then only opens from the outside.",
+   "pages": [
+    "3-7"
+   ]
+  },
+  {
+   "id": "mirror-fold",
+   "name": "Folding mirrors",
+   "official": "Manual folding outside mirrors",
+   "where": "Outside, on each front door",
+   "label": "No button",
+   "what": "Tucks the side mirrors in for tight spots.",
+   "how": "Pull the mirror in toward the door by hand.",
+   "pages": [
+    "3-33"
+   ]
+  },
+  {
+   "id": "door-lock",
+   "name": "Door locks",
+   "official": "Power door lock switch",
+   "where": "Front doors",
+   "label": "A closed and an open padlock",
+   "what": "Locks or unlocks all the doors at once.",
+   "how": "Press the closed padlock to lock and the open one to unlock.",
+   "limits": "Don't lock your key inside the car.",
+   "pages": [
+    "3-6"
+   ]
+  },
+  {
+   "id": "lane-help",
+   "name": "Lane help",
+   "official": "Dynamic driver assistance switch",
+   "where": "Left side of the dash, on some cars",
+   "label": "A car inside a circle",
+   "what": "Turns on the help that nudges you back into your lane.",
+   "how": "Start the engine, then press it. Press again to turn it off.",
+   "limits": "It turns off each time you stop the engine. It does not steer for you.",
+   "pages": [],
+   "section": "Owner's manual supplement, October 2018 (front of the same PDF)"
+  },
+  {
+   "id": "skid-off",
+   "name": "Skid control off",
+   "official": "VDC Setting",
+   "where": "In the settings on the screen between the dials. There is no button",
+   "label": "VDC Setting",
+   "what": "Turns skid control off, for example to get out of mud or snow.",
+   "how": "Use the arrows on the steering wheel to open Settings, then VDC Setting, then System.",
+   "limits": "Nissan says to leave it on unless you are freeing the car from mud or snow. It turns back on when you restart.",
+   "pages": [
+    "2-18",
+    "2-21",
+    "5-173"
+   ]
+  }
+ ],
+ "systems": [
+  {
+   "id": "parking-brake",
+   "name": "Parking brake",
+   "what": "It keeps the car from rolling after you park.",
+   "how": "Some cars have a foot pedal and some have a switch. The switch type can release by itself when you drive off with your seat belt on.",
+   "normal": "With the switch type, a sound from under the back seat is normal.",
+   "limits": "If you set and release it many times in a row, it may stop for about 1 minute to cool. It can freeze in place in very cold weather.",
+   "signs": [
+    "park",
+    "parkFault",
+    "brake"
+   ],
+   "pages": [
+    "5-26",
+    "5-27"
+   ]
+  },
+  {
+   "id": "gearbox",
+   "name": "Transmission",
+   "what": "It sends engine power to the wheels. It changes smoothly instead of in clear steps.",
+   "how": "Computers control it. If it gets too hot, or after hard driving, the car may cut power to protect it.",
+   "normal": "The car may refuse a gear you pick with the paddles, or shift up on its own. That is normal.",
+   "off": "The car can slow down by itself and may be slower than other traffic. Pull over somewhere safe and let it cool, or have it repaired.",
+   "limits": "Don't shift to Neutral while driving except in an emergency.",
+   "signs": [
+    "engine"
+   ],
+   "pages": [
+    "5-18",
+    "5-23",
+    "5-24",
+    "5-25"
+   ]
+  },
+  {
+   "id": "lane-warning",
+   "name": "Lane warning",
+   "what": "It warns you when you start to drift out of your lane. Only some cars have it.",
+   "how": "A camera at the top of the windshield watches the lane lines. The steering wheel shakes and a light blinks.",
+   "normal": "It stays quiet when you signal before changing lanes.",
+   "off": "You get no warning if you drift out of your lane.",
+   "limits": "The main manual says it works from about 37 mph and a newer update from Nissan says 45 mph. It needs clear lane lines. Rain, snow, bright sun and sharp curves can fool it.",
+   "signs": [
+    "lane"
+   ],
+   "pages": [
+    "5-34",
+    "5-35",
+    "5-36",
+    "5-37"
+   ],
+   "section": "Owner's manual supplement, October 2018 (front of the same PDF)"
+  },
+  {
+   "id": "sign-reading",
+   "name": "Speed limit sign reading",
+   "what": "It shows the last speed limit sign it saw. Only some cars have it.",
+   "how": "A camera at the top of the windshield reads road signs and shows them on the screen.",
+   "off": "You won't see speed limits on the screen.",
+   "limits": "It can miss signs in bad weather or strong sun, or when signs are damaged. Always read the signs yourself.",
+   "signs": [],
+   "pages": [
+    "5-31",
+    "5-32",
+    "5-33"
+   ]
+  },
+  {
+   "id": "lane",
+   "name": "Lane help",
+   "what": "It warns you when you drift and helps bring you back into your lane. Only some cars have it.",
+   "how": "A camera watches the lane lines. The car briefly brakes the wheels on one side to nudge you back.",
+   "normal": "You may hear the brakes working. That is normal.",
+   "off": "The car won't nudge you back into your lane.",
+   "limits": "The main manual says it works from about 37 mph and a newer update from Nissan says 45 mph. It does not steer for you, and bad weather or sharp curves can stop it working.",
+   "signs": [
+    "lane",
+    "laneAssist"
+   ],
+   "pages": [
+    "5-39",
+    "5-40",
+    "5-42",
+    "5-43"
+   ],
+   "section": "Owner's manual supplement, October 2018 (front of the same PDF)"
+  },
+  {
+   "id": "blind-spot",
+   "name": "Blind spot warning",
+   "what": "It lights a small lamp by your mirror when a car is beside you. Only some cars have it.",
+   "how": "Sensors near the back bumper watch about 10 feet to each side and behind. If you signal toward a car, the lamp flashes and it chimes twice.",
+   "normal": "Guardrails, walls and parked cars can sometimes set it off. That is normal.",
+   "off": "You get no warning about cars beside you. The alert for cars crossing behind you stops too.",
+   "limits": "It works above about 20 mph. It can miss motorcycles, bicycles, people and cars coming up fast.",
+   "signs": [
+    "blindSpot"
+   ],
+   "pages": [
+    "5-45",
+    "5-46",
+    "5-48"
+   ]
+  },
+  {
+   "id": "cross-traffic",
+   "name": "Cars crossing behind you",
+   "what": "It warns you about cars coming from the side while you back out. Only some cars have it.",
+   "how": "Sensors near the back bumper look up to about 66 feet to each side. It chimes once and flashes the light by the mirror on that side.",
+   "off": "You get no warning about cars crossing behind you.",
+   "limits": "It can miss people, bicycles, motorcycles and fast or slow cars. It can't see past cars parked next to you.",
+   "signs": [
+    "blindSpot"
+   ],
+   "pages": [
+    "5-55",
+    "5-56",
+    "5-57",
+    "5-59",
+    "5-60"
+   ]
+  },
+  {
+   "id": "cruise",
+   "name": "Cruise control",
+   "what": "It holds a steady speed so you can take your foot off the gas.",
+   "how": "You turn it on, reach your speed and press SET. Braking or CANCEL stops it.",
+   "normal": "Your speed may drift on steep hills.",
+   "off": "You control the speed with the gas pedal as usual.",
+   "limits": "It works from 25 to 89 mph. Don't use it in heavy traffic, on winding or slippery roads, or in strong wind.",
+   "signs": [
+    "cruise"
+   ],
+   "pages": [
+    "5-64",
+    "5-65",
+    "5-66"
+   ]
+  },
+  {
+   "id": "cruise-follow",
+   "name": "Cruise that follows traffic",
+   "what": "It holds your speed and slows down to keep a gap to the car in front. Only some cars have it.",
+   "how": "A sensor in the front of the car watches the road up to about 650 feet ahead. The car uses the gas and brakes for you.",
+   "normal": "You may hear the brakes working. That is normal, and your brake lights come on.",
+   "off": "You control speed and distance yourself.",
+   "limits": "It doesn't see stopped or slow cars, people or things on the road. It uses less than half of the braking power, so be ready to brake.",
+   "signs": [
+    "cruiseFollow"
+   ],
+   "pages": [
+    "5-67",
+    "5-68",
+    "5-70",
+    "5-71",
+    "5-79",
+    "5-80"
+   ]
+  },
+  {
+   "id": "propilot",
+   "name": "Highway driving help",
+   "what": "It holds your speed and gap, and helps steer to keep you in your lane. Only some cars have it.",
+   "how": "A camera watches the lane lines and a sensor watches the car in front.",
+   "normal": "If you take your hands off the wheel, the car warns you, taps the brakes, then slowly stops with the hazard lights on.",
+   "off": "You steer and control your speed yourself.",
+   "limits": "It is for highways only and does not drive for you. It does not react to stopped or slow cars.",
+   "signs": [
+    "proPilot",
+    "steeringAssist",
+    "cruiseFollow"
+   ],
+   "pages": [
+    "5-91",
+    "5-92",
+    "5-94",
+    "5-115",
+    "5-117"
+   ]
+  },
+  {
+   "id": "emergency-braking",
+   "name": "Emergency braking",
+   "what": "It warns you and can brake if you are about to hit the car in front. Some cars also watch for people walking.",
+   "how": "A sensor in the front of the car measures the gap to the car ahead. It warns you first, then brakes harder if you don't react.",
+   "normal": "You may hear the brakes working. If it stops the car, it holds for about 2 seconds and then lets go.",
+   "off": "The car won't warn you or brake for you.",
+   "limits": "It works above about 3 mph. It can miss oncoming and crossing cars, animals, cyclists and people in the dark.",
+   "signs": [
+    "emergencyBrake"
+   ],
+   "pages": [
+    "5-132",
+    "5-133",
+    "5-135",
+    "5-140",
+    "5-141",
+    "5-143"
+   ]
+  },
+  {
+   "id": "rear-braking",
+   "name": "Rear emergency braking",
+   "what": "It can brake if you are about to back into something. Only some cars have it.",
+   "how": "Sensors on the back bumper look for things behind you while you go slower than about 9 mph in Reverse.",
+   "normal": "You may hear the brakes working. That is normal.",
+   "off": "The car won't brake for you when you back up.",
+   "limits": "It can miss moving, low, narrow or thin things and anything closer than about 1 foot. It only brakes for a short time, so press the brake yourself.",
+   "signs": [
+    "rearBrake"
+   ],
+   "pages": [
+    "5-125",
+    "5-126",
+    "5-128",
+    "5-129"
+   ]
+  },
+  {
+   "id": "driver-alert",
+   "name": "Tired driver alert",
+   "what": "It suggests a break when your driving looks tired or distracted.",
+   "how": "It learns how you steer over time and notices when that changes.",
+   "off": "The car won't suggest a break.",
+   "limits": "It only works above 37 mph and it does not catch every case.",
+   "signs": [
+    "attention"
+   ],
+   "pages": [
+    "5-160",
+    "5-161",
+    "5-163"
+   ]
+  },
+  {
+   "id": "awd",
+   "name": "All-wheel drive",
+   "what": "It lets the engine turn all four wheels. Only some cars have it.",
+   "how": "The car manages it for you. If it gets too hot, it switches to two-wheel drive to protect itself.",
+   "off": "Only two wheels are driven, so you may have less grip.",
+   "limits": "It does not help you brake or turn. All four tires must be the same size, with the right air and similar wear.",
+   "signs": [
+    "awd"
+   ],
+   "pages": [
+    "5-166",
+    "5-167"
+   ]
+  },
+  {
+   "id": "steering",
+   "name": "Steering help",
+   "what": "It makes the steering wheel easy to turn.",
+   "how": "A motor helps you turn the wheel. If you turn the wheel a lot while parking, the help drops for a while so it doesn't overheat.",
+   "normal": "A noise from the front of the car while you turn the wheel is normal.",
+   "off": "You can still steer, but the wheel is much harder to turn, mostly in sharp turns and at low speed.",
+   "limits": "It stops when the engine is off.",
+   "signs": [
+    "steering"
+   ],
+   "pages": [
+    "5-169",
+    "5-170"
+   ]
+  },
+  {
+   "id": "brakes",
+   "name": "Brakes",
+   "what": "They slow and stop the car.",
+   "how": "There are two separate halves, so if one fails you still have brakes on two wheels. The engine helps you press the pedal.",
+   "normal": "After a car wash or deep water, stopping takes longer and the car may pull to one side until the brakes dry.",
+   "off": "If the engine stops, you can still brake, but you must press much harder and stopping takes longer.",
+   "limits": "They can overheat on long downhills. Slow down and use a lower gear first.",
+   "signs": [
+    "brake",
+    "abs"
+   ],
+   "pages": [
+    "5-170"
+   ]
+  },
+  {
+   "id": "antilock",
+   "name": "Anti-lock brakes",
+   "what": "They stop your wheels from locking when you brake hard, so you can still steer.",
+   "how": "The car lets go and presses the brakes again very quickly. Press the pedal hard and hold it. Don't pump it.",
+   "normal": "The pedal can shake and you may hear noise under the hood. A clunk soon after you start driving is a self check.",
+   "off": "Your normal brakes still work, but the wheels could lock in a hard stop.",
+   "limits": "Stopping still takes longer on slippery, rough, gravel or snowy roads.",
+   "signs": [
+    "abs"
+   ],
+   "pages": [
+    "5-171",
+    "5-172"
+   ]
+  },
+  {
+   "id": "skid",
+   "name": "Skid control",
+   "what": "It helps the car go where you steer when the road is slippery.",
+   "how": "It brakes single wheels and can lower engine power when a wheel slips or the car starts to slide.",
+   "normal": "The pedal may shake and you may hear noise under the hood. A clunk soon after you start driving is a self check.",
+   "off": "The car won't help you if it starts to slide.",
+   "limits": "It can't beat speeding, sudden steering or very slippery roads. It does not replace winter tires.",
+   "signs": [
+    "slip",
+    "slipOff"
+   ],
+   "pages": [
+    "5-172",
+    "5-173",
+    "5-174"
+   ]
+  },
+  {
+   "id": "hill-start",
+   "name": "Hill start help",
+   "what": "It holds the brakes for a moment when you start on a hill, so the car doesn't roll back.",
+   "how": "It works by itself when you move your foot from the brake to the gas.",
+   "off": "The car may roll back when you let go of the brake on a hill.",
+   "limits": "It holds for 2 seconds at most. It is not made to keep the car still on a hill.",
+   "signs": [],
+   "pages": [
+    "5-176"
+   ]
+  },
+  {
+   "id": "parking-sensors",
+   "name": "Parking sensors",
+   "what": "They beep when something is close behind you. Only some cars have them.",
+   "how": "Sensors on the back bumper work in Reverse at low speed. The beeps speed up as you get closer and turn into one long tone.",
+   "normal": "A car wash, truck brakes or bad weather can set them off by mistake.",
+   "off": "You get no beeps when something is behind you.",
+   "limits": "They can miss small, soft, thin or moving things. They stop above 6 mph.",
+   "signs": [
+    "parkingSensor"
+   ],
+   "pages": [
+    "5-176",
+    "5-177",
+    "5-178",
+    "5-180"
+   ]
+  },
+  {
+   "id": "tires",
+   "name": "Tire pressure warning",
+   "what": "It warns you when a tire is low on air.",
+   "how": "A sensor in each wheel sends the air pressure to the car. The screen can show the number for each tire.",
+   "normal": "Cold weather can lower the air enough to turn the light on.",
+   "off": "You get no warning about a low tire.",
+   "limits": "It works above 16 mph and doesn't watch the spare. It may miss a sudden loss of air, like a burst tire.",
+   "signs": [
+    "tire"
+   ],
+   "pages": [
+    "5-5",
+    "5-6",
+    "6-3"
+   ]
+  },
+  {
+   "id": "oil",
+   "name": "Engine oil",
+   "what": "Oil protects the moving parts inside the engine.",
+   "how": "The oil light watches the pressure, not how much oil is left. Use the dipstick for that.",
+   "normal": "Adding some oil between oil changes can be normal.",
+   "off": "Low pressure can seriously damage the engine almost at once.",
+   "signs": [
+    "oil"
+   ],
+   "pages": [
+    "2-12",
+    "8-8"
+   ]
+  },
+  {
+   "id": "cooling",
+   "name": "Engine cooling",
+   "what": "It keeps the engine from getting too hot.",
+   "how": "A liquid called coolant carries heat away and a fan helps. The fan can start at any time, even with the engine off.",
+   "normal": "The temperature dial moves a little with the weather and how you drive.",
+   "off": "The engine can overheat, be ruined or catch fire.",
+   "signs": [],
+   "pages": [
+    "2-6",
+    "6-11",
+    "8-2",
+    "8-7"
+   ]
+  },
+  {
+   "id": "battery",
+   "name": "Battery",
+   "what": "The battery starts the car. While you drive, the engine charges it.",
+   "how": "A belt on the engine turns the part that charges the battery.",
+   "off": "The battery stops charging, and a car with an empty battery won't start.",
+   "limits": "Short trips or leaving things on with the engine off can drain it.",
+   "signs": [
+    "charge"
+   ],
+   "pages": [
+    "2-11",
+    "9-4"
+   ]
+  },
+  {
+   "id": "airbags",
+   "name": "Airbags",
+   "what": "They cushion you in some crashes. They work together with your seat belt.",
+   "how": "Sensors decide which airbags to use. A weight sensor in the front passenger seat can turn that airbag off.",
+   "normal": "The light comes on for about 7 seconds when you switch the car on. After a crash there is a loud noise and some smoke.",
+   "off": "The airbags may not work in a crash.",
+   "limits": "They don't open in every crash and don't replace a seat belt.",
+   "signs": [
+    "airbag",
+    "passengerAirbag"
+   ],
+   "pages": [
+    "1-55",
+    "1-56",
+    "2-15"
+   ]
+  },
+  {
+   "id": "engine-clean",
+   "name": "Exhaust cleaning",
+   "what": "It keeps the exhaust cleaner.",
+   "how": "A very hot part in the exhaust burns off harmful gases. The check engine light comes on when something here is wrong.",
+   "off": "The car may run poorly, use more fuel and damage those parts.",
+   "limits": "It gets very hot. Don't park over dry grass, paper or rags.",
+   "signs": [
+    "engine"
+   ],
+   "pages": [
+    "5-4",
+    "5-5",
+    "2-17"
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Theft protection",
+   "what": "It sounds an alarm if someone opens the car, and stops the engine from starting without your key.",
+   "how": "Lock all the doors with the key outside the car. The security light blinks every 3 seconds when it is on guard.",
+   "normal": "The light blinks while the car is off.",
+   "limits": "It doesn't notice shaking or movement.",
+   "signs": [
+    "security"
+   ],
+   "pages": [
+    "2-39",
+    "2-40"
+   ]
+  }
+ ],
+ "hood": [
+  {
+   "id": "oil-stick",
+   "name": "Engine oil dipstick",
+   "what": "A thin metal stick that shows how much oil the engine has.",
+   "check": "Park on level ground and warm the engine up. Turn it off, wait more than 10 minutes, wipe the stick, push it all the way in, pull it out and look. The oil should be between L and H.",
+   "never": "Don't fill above the H mark.",
+   "spot": "In the middle, about halfway back, seen from the front of the car",
+   "x": 0.4,
+   "y": 0.39,
+   "engine": "2.5 engine",
+   "pages": [
+    "8-5",
+    "8-8"
+   ]
+  },
+  {
+   "id": "oil-stick",
+   "name": "Engine oil dipstick",
+   "what": "A thin metal stick that shows how much oil the engine has.",
+   "check": "Park on level ground and warm the engine up. Turn it off, wait more than 10 minutes, wipe the stick, push it all the way in, pull it out and look. The oil should be between L and H.",
+   "never": "Don't fill above the H mark.",
+   "spot": "On the left, about halfway back, seen from the front of the car",
+   "x": 0.32,
+   "y": 0.62,
+   "engine": "2.0 turbo engine",
+   "pages": [
+    "8-4",
+    "8-8"
+   ]
+  },
+  {
+   "id": "oil-cap",
+   "name": "Engine oil cap",
+   "what": "The cap you take off to add engine oil.",
+   "check": "Add oil here only if the dipstick reads below L, then check the dipstick again.",
+   "never": "Don't work under the hood while the engine is hot.",
+   "spot": "In the middle, about halfway back, seen from the front of the car",
+   "x": 0.34,
+   "y": 0.31,
+   "engine": "2.5 engine",
+   "pages": [
+    "8-5",
+    "8-8",
+    "8-2"
+   ]
+  },
+  {
+   "id": "oil-cap",
+   "name": "Engine oil cap",
+   "what": "The cap you take off to add engine oil.",
+   "check": "Add oil here only if the dipstick reads below L, then check the dipstick again.",
+   "never": "Don't work under the hood while the engine is hot.",
+   "spot": "In the middle, about halfway back, seen from the front of the car",
+   "x": 0.48,
+   "y": 0.32,
+   "engine": "2.0 turbo engine",
+   "pages": [
+    "8-4",
+    "8-8",
+    "8-2"
+   ]
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant tank",
+   "what": "Holds spare coolant, the liquid that keeps the engine from getting too hot.",
+   "check": "With the engine cold, look at the side of the tank. The level should be between MIN and MAX.",
+   "never": "Never open the coolant or radiator cap while the engine is hot. Hot liquid can burst out and burn you.",
+   "spot": "On the left, about halfway back, seen from the front of the car",
+   "x": 0.07,
+   "y": 0.32,
+   "engine": "2.5 engine",
+   "pages": [
+    "8-5",
+    "8-6",
+    "8-7"
+   ]
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant tank",
+   "what": "Holds spare coolant, the liquid that keeps the engine from getting too hot.",
+   "check": "With the engine cold, look at the side of the tank. The level should be between MIN and MAX.",
+   "never": "Never open the coolant or radiator cap while the engine is hot. Hot liquid can burst out and burn you.",
+   "spot": "On the left, about halfway back, seen from the front of the car",
+   "x": 0.09,
+   "y": 0.39,
+   "engine": "2.0 turbo engine",
+   "pages": [
+    "8-4",
+    "8-6",
+    "8-7"
+   ]
+  },
+  {
+   "id": "brake-fluid",
+   "name": "Brake fluid tank",
+   "what": "Holds the fluid that makes your brakes work.",
+   "check": "Look at the side of the tank. The level should be between MIN and MAX.",
+   "never": "Don't drive if it is below MIN. Brake fluid is poisonous and ruins paint.",
+   "spot": "On the right, near the windshield, seen from the front of the car",
+   "x": 0.63,
+   "y": 0.15,
+   "engine": "2.5 engine",
+   "pages": [
+    "8-5",
+    "8-13",
+    "2-11"
+   ]
+  },
+  {
+   "id": "brake-fluid",
+   "name": "Brake fluid tank",
+   "what": "Holds the fluid that makes your brakes work.",
+   "check": "Look at the side of the tank. The level should be between MIN and MAX.",
+   "never": "Don't drive if it is below MIN. Brake fluid is poisonous and ruins paint.",
+   "spot": "On the right, near the windshield, seen from the front of the car",
+   "x": 0.63,
+   "y": 0.17,
+   "engine": "2.0 turbo engine",
+   "pages": [
+    "8-4",
+    "8-13",
+    "2-11"
+   ]
+  },
+  {
+   "id": "washer",
+   "name": "Washer fluid tank",
+   "what": "Holds the fluid that cleans your windshield.",
+   "check": "Cover the hole in the cap with a finger and lift it out. If there is no fluid in the tube, add some.",
+   "never": "Never put engine coolant in here. It can damage the paint.",
+   "spot": "On the left, near the front, seen from the front of the car",
+   "x": 0.04,
+   "y": 0.73,
+   "engine": "2.5 engine",
+   "pages": [
+    "8-5",
+    "8-14"
+   ]
+  },
+  {
+   "id": "washer",
+   "name": "Washer fluid tank",
+   "what": "Holds the fluid that cleans your windshield.",
+   "check": "Cover the hole in the cap with a finger and lift it out. If there is no fluid in the tube, add some.",
+   "never": "Never put engine coolant in here. It can damage the paint.",
+   "spot": "On the left, near the front, seen from the front of the car",
+   "x": 0.07,
+   "y": 0.72,
+   "engine": "2.0 turbo engine",
+   "pages": [
+    "8-4",
+    "8-14"
+   ]
+  },
+  {
+   "id": "battery",
+   "name": "Car battery",
+   "what": "Powers the starter, lights and electronics.",
+   "check": "Look that the top is clean and dry and the cables are tight.",
+   "never": "Keep sparks, flames and cigarettes away, because it can explode. Never open the top.",
+   "spot": "On the right, near the windshield, seen from the front of the car",
+   "x": 0.74,
+   "y": 0.2,
+   "engine": "2.5 engine",
+   "pages": [
+    "8-5",
+    "8-15",
+    "8-16"
+   ]
+  },
+  {
+   "id": "battery",
+   "name": "Car battery",
+   "what": "Powers the starter, lights and electronics.",
+   "check": "Look that the top is clean and dry and the cables are tight.",
+   "never": "Keep sparks, flames and cigarettes away, because it can explode. Never open the top.",
+   "spot": "On the right, near the windshield, seen from the front of the car",
+   "x": 0.71,
+   "y": 0.26,
+   "engine": "2.0 turbo engine",
+   "pages": [
+    "8-4",
+    "8-15",
+    "8-16"
+   ]
+  },
+  {
+   "id": "fuses",
+   "name": "Fuse box",
+   "what": "Small parts that cut the power when something electrical goes wrong.",
+   "never": "Never swap a fuse for one with a different number. It can cause a fire.",
+   "spot": "On the right, about halfway back, seen from the front of the car",
+   "x": 0.91,
+   "y": 0.38,
+   "engine": "2.5 engine",
+   "pages": [
+    "8-5",
+    "8-22"
+   ]
+  },
+  {
+   "id": "fuses",
+   "name": "Fuse box",
+   "what": "Small parts that cut the power when something electrical goes wrong.",
+   "never": "Never swap a fuse for one with a different number. It can cause a fire.",
+   "spot": "On the right, about halfway back, seen from the front of the car",
+   "x": 0.88,
+   "y": 0.38,
+   "engine": "2.0 turbo engine",
+   "pages": [
+    "8-4",
+    "8-22"
+   ]
+  },
+  {
+   "id": "air-filter",
+   "name": "Engine air filter",
+   "what": "Cleans the air that goes into the engine.",
+   "never": "Don't drive with it removed. You could be burned.",
+   "spot": "On the right, near the front, seen from the front of the car",
+   "x": 0.8,
+   "y": 0.8,
+   "engine": "2.5 engine",
+   "pages": [
+    "8-5",
+    "8-19"
+   ]
+  },
+  {
+   "id": "air-filter",
+   "name": "Engine air filter",
+   "what": "Cleans the air that goes into the engine.",
+   "never": "Don't drive with it removed. You could be burned.",
+   "spot": "On the right, near the front, seen from the front of the car",
+   "x": 0.8,
+   "y": 0.72,
+   "engine": "2.0 turbo engine",
+   "pages": [
+    "8-4",
+    "8-19"
+   ]
+  }
+ ],
+ "specs": [
+  {
+   "id": "tire-pressure",
+   "name": "Tire pressure",
+   "value": "32 psi with 16 inch wheels, 33 psi with 17 or 19 inch wheels, front and back",
+   "note": "Check when the tires are cold, after 3 hours parked. The label on the driver's door frame has the numbers for your car.",
+   "pages": [
+    "8-33",
+    "8-30"
+   ]
+  },
+  {
+   "id": "spare-pressure",
+   "name": "Spare tire pressure",
+   "value": "60 psi",
+   "note": "The spare is for emergencies only. Don't go over 50 mph on it.",
+   "pages": [
+    "8-33",
+    "8-42"
+   ]
+  },
+  {
+   "id": "fuel-type",
+   "name": "Fuel",
+   "value": "Regular unleaded, 87 or higher",
+   "note": "Never use E85, leaded gas or gas with more than 15 percent ethanol.",
+   "pages": [
+    "10-4"
+   ]
+  },
+  {
+   "id": "tank",
+   "name": "Fuel tank",
+   "value": "About 16 1/4 gallons with front-wheel drive, 16 gallons with all-wheel drive",
+   "pages": [
+    "10-2"
+   ]
+  },
+  {
+   "id": "oil-type",
+   "name": "Engine oil",
+   "value": "2.5 engine: 0W-20. 2.0 turbo engine: 5W-30",
+   "note": "Nissan's own oil or an equal one is best. If you can't get it, use a synthetic oil with the same number and the GF-5 SN mark.",
+   "pages": [
+    "10-2"
+   ]
+  },
+  {
+   "id": "oil-capacity",
+   "name": "Oil needed for a change",
+   "value": "2.5 engine: about 5 3/8 quarts. 2.0 turbo engine: about 5 quarts",
+   "note": "With a new filter. Always check with the dipstick.",
+   "pages": [
+    "10-2"
+   ]
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant",
+   "value": "Nissan Long Life blue coolant, already mixed, or an equal one",
+   "note": "Only add it when the engine is cold.",
+   "pages": [
+    "10-2",
+    "8-6"
+   ]
+  },
+  {
+   "id": "brake-fluid",
+   "name": "Brake fluid",
+   "value": "Nissan Super Heavy Duty or equal DOT 3",
+   "note": "Use only new fluid from a sealed bottle.",
+   "pages": [
+    "10-3",
+    "8-13"
+   ]
+  },
+  {
+   "id": "washer",
+   "name": "Washer fluid tank",
+   "value": "About 1 gallon",
+   "pages": [
+    "10-3"
+   ]
+  },
+  {
+   "id": "transmission-fluid",
+   "name": "Transmission fluid",
+   "value": "Nissan CVT Fluid NS-3 only, or an equal one",
+   "note": "Leave checking and changing it to a dealer.",
+   "pages": [
+    "10-3",
+    "8-13"
+   ]
+  },
+  {
+   "id": "battery",
+   "name": "Car battery",
+   "value": "Sealed, nothing to top up",
+   "note": "If you won't use the car for 30 days or more, Nissan says to disconnect the minus cable.",
+   "pages": [
+    "9-4",
+    "8-15",
+    "8-16"
+   ]
+  },
+  {
+   "id": "key-battery",
+   "name": "Key battery",
+   "value": "CR2032",
+   "pages": [
+    "8-25"
+   ]
+  },
+  {
+   "id": "tire-size",
+   "name": "Tire size",
+   "value": "S: 215/60R16. SV and SL: 215/55R17. SR and Platinum: 235/40R19",
+   "pages": [
+    "10-9",
+    "8-33"
+   ]
+  },
+  {
+   "id": "wheel-nuts",
+   "name": "Wheel nut tightness",
+   "value": "83 ft-lb",
+   "note": "Tighten them again after 600 miles.",
+   "pages": [
+    "6-8",
+    "8-39"
+   ]
+  },
+  {
+   "id": "tow",
+   "name": "Pulling a trailer",
+   "value": "Nissan says not to",
+   "pages": [
+    "10-17"
+   ]
+  }
+ ],
+ "emergencies": [
+  {
+   "id": "key-dead",
+   "name": "Key battery is dead",
+   "steps": [
+    "Put the shift lever in Park.",
+    "Press the brake pedal firmly.",
+    "Touch the start button with the key until it chimes.",
+    "Keep holding the brake and press the start button within 10 seconds.",
+    "Replace the key battery as soon as you can."
+   ],
+   "pages": [
+    "5-15",
+    "5-16"
+   ]
+  },
+  {
+   "id": "blowout",
+   "name": "Tire bursts while driving",
+   "steps": [
+    "Stay calm.",
+    "Hold the wheel firmly with both hands and keep straight.",
+    "Slowly let off the gas.",
+    "Steer gently to a safe place off the road.",
+    "Press the brake lightly until you stop.",
+    "Turn on the hazard lights and call for roadside help."
+   ],
+   "warn": "Don't brake hard, turn sharply or let off the gas suddenly. You could lose control.",
+   "pages": [
+    "5-10"
+   ]
+  },
+  {
+   "id": "engine-stop",
+   "name": "Turn the engine off while moving",
+   "steps": [
+    "Press the start button three times quickly, or hold it for more than 2 seconds."
+   ],
+   "warn": "Only do this in an emergency. Stopping the engine while driving can lead to a crash.",
+   "pages": [
+    "5-13",
+    "5-15"
+   ]
+  },
+  {
+   "id": "wont-start",
+   "name": "Car won't start",
+   "steps": [
+    "Leave the car switched on for about 5 seconds.",
+    "Switch it off and wait about 10 seconds.",
+    "Do both steps again.",
+    "Hold the key away from other keys and toll tags.",
+    "Start the engine."
+   ],
+   "warn": "Don't run the starter for more than 15 seconds at a time.",
+   "pages": [
+    "5-16",
+    "5-17"
+   ]
+  },
+  {
+   "id": "gear-stuck",
+   "name": "Stuck in Park",
+   "steps": [
+    "Switch the car off.",
+    "Set the parking brake.",
+    "Lift off the small cover next to the lever with a cloth-wrapped 3 mm screwdriver.",
+    "Push the screwdriver down into the slot.",
+    "Hold it down and move the lever to Neutral.",
+    "Have the car checked as soon as possible."
+   ],
+   "warn": "If the engine runs and the lever won't leave Park, your brake lights may not work.",
+   "pages": [
+    "5-23",
+    "5-24"
+   ]
+  },
+  {
+   "id": "flat",
+   "name": "Flat tire",
+   "steps": [
+    "Move well off the road, away from traffic, onto level ground.",
+    "Turn on the hazard lights.",
+    "Set the parking brake, shift to Park and turn the engine off.",
+    "Raise the hood and get everyone out, well away from traffic.",
+    "Block the wheel diagonally across from the flat one.",
+    "Take the spare, jack and wrench from under the trunk floor.",
+    "Loosen each wheel nut one or two turns.",
+    "Jack up the car at the marked point until the tire is clear, then swap it.",
+    "Tighten the nuts evenly, lower the car, then tighten them again.",
+    "Check the spare's air and have the nuts tightened to 83 ft-lb soon."
+   ],
+   "warn": "Never get under the car on a jack. Don't change a tire on a slope, on ice or close to traffic. Wait for roadside help instead.",
+   "pages": [
+    "6-3",
+    "6-4",
+    "6-5",
+    "6-6",
+    "6-7",
+    "6-8"
+   ]
+  },
+  {
+   "id": "dead-battery",
+   "name": "Dead battery",
+   "steps": [
+    "Park the other car close, but don't let the cars touch.",
+    "Set the parking brake, shift to Park and turn off lights, heater and air conditioning.",
+    "Turn your car off.",
+    "Clip one end of the red cable to plus on your battery.",
+    "Clip the other red end to plus on the good battery.",
+    "Clip the black cable to minus on the good battery.",
+    "Clip the other black end to bare metal on your engine or body, not to your battery.",
+    "Start the other car and let it run a few minutes.",
+    "Start your car, trying for no more than 10 seconds at a time.",
+    "Take off the black cable first, then the red one."
+   ],
+   "warn": "Done wrong, the battery can explode. Never jump start a frozen battery. Keep sparks and flames away and wear eye protection.",
+   "pages": [
+    "6-9",
+    "6-10"
+   ]
+  },
+  {
+   "id": "overheat",
+   "name": "Engine too hot",
+   "steps": [
+    "Move safely off the road, set the parking brake and shift to Park.",
+    "Leave the engine running for now.",
+    "Turn off the air conditioning and open all the windows.",
+    "Turn the heater to its hottest and the fan to high.",
+    "Get out and look and listen for steam before you touch the hood.",
+    "If you see or hear steam or leaking coolant, turn the engine off and stand back.",
+    "If there is no steam, open the hood and see if the fan spins and nothing leaks.",
+    "If the fan is still, a belt is loose or it leaks, turn the engine off.",
+    "Call for help."
+   ],
+   "warn": "Don't keep driving. The engine could be ruined or catch fire. Never open the hood while steam comes out, and never remove the radiator cap while it is hot.",
+   "pages": [
+    "6-11",
+    "6-12"
+   ]
+  },
+  {
+   "id": "tow",
+   "name": "Getting towed",
+   "steps": [
+    "Call a tow truck and say if your car has all-wheel drive.",
+    "Ask for a flatbed if you can.",
+    "Two-wheel drive: the front wheels must be off the ground.",
+    "All-wheel drive: all four wheels must be off the ground.",
+    "Don't ride in the car while it is towed."
+   ],
+   "warn": "Towing with the wrong wheels on the road can cause serious, costly damage to the transmission.",
+   "pages": [
+    "6-12",
+    "6-13",
+    "6-14"
+   ]
+  },
+  {
+   "id": "stuck",
+   "name": "Stuck in snow, mud or sand",
+   "steps": [
+    "Turn skid control off in the car's settings.",
+    "Check that nothing and nobody is in front of or behind the car.",
+    "Turn the wheel right and left to clear space around the front tires.",
+    "Shift between Reverse and Drive and rock the car slowly.",
+    "Use as little gas as you can, and let off before you shift.",
+    "If it isn't free after a few tries, call a tow truck.",
+    "Turn skid control back on when you are free."
+   ],
+   "warn": "Don't spin the tires above 35 mph. They can explode.",
+   "pages": [
+    "6-14",
+    "6-15"
+   ]
+  },
+  {
+   "id": "locked-out",
+   "name": "Key won't unlock the car",
+   "steps": [
+    "Slide the catch on the back of your key.",
+    "Pull out the metal key hidden inside.",
+    "Put it in the lock on the driver's door.",
+    "Turn it toward the front of the car to unlock."
+   ],
+   "pages": [
+    "3-3",
+    "3-5"
+   ]
+  }
+ ],
+ "service": [
+  {
+   "id": "engine-oil",
+   "name": "Engine oil and filter (2.5 engine)",
+   "everyMiles": 10000,
+   "everyMonths": 12,
+   "kind": "replace",
+   "hard": "Sooner in hard use. The car counts for you, so change it within 2 weeks or 500 miles when the oil reminder shows. If the reminder doesn't work, every 5,000 miles or 6 months.",
+   "pages": [
+    "9-8",
+    "9-10",
+    "9-11"
+   ]
+  },
+  {
+   "id": "tire-rotation",
+   "name": "Swap the tires around (2.5 engine)",
+   "everyMiles": 5000,
+   "kind": "rotate",
+   "pages": [
+    "8-39",
+    "9-3",
+    "9-7"
+   ]
+  },
+  {
+   "id": "brake-pads",
+   "name": "Brake pads and discs (2.5 engine)",
+   "everyMiles": 10000,
+   "everyMonths": 12,
+   "kind": "check",
+   "hard": "Every 5,000 miles or 6 months",
+   "pages": [
+    "9-12",
+    "9-13",
+    "9-14"
+   ]
+  },
+  {
+   "id": "brake-lines",
+   "name": "Brake lines (2.5 engine)",
+   "everyMiles": 10000,
+   "everyMonths": 12,
+   "kind": "check",
+   "pages": [
+    "9-12",
+    "9-13"
+   ]
+  },
+  {
+   "id": "brake-fluid",
+   "name": "Brake fluid (2.5 engine)",
+   "everyMiles": 20000,
+   "everyMonths": 24,
+   "kind": "replace",
+   "hard": "Every 10,000 miles or 12 months",
+   "pages": [
+    "9-12",
+    "9-13",
+    "9-14"
+   ]
+  },
+  {
+   "id": "transmission-fluid",
+   "name": "Transmission fluid (2.5 engine)",
+   "everyMiles": 10000,
+   "everyMonths": 12,
+   "kind": "check",
+   "hard": "With a roof carrier or on rough or muddy roads, have it tested every 60,000 miles, or changed if it isn't tested",
+   "pages": [
+    "9-12",
+    "9-13"
+   ]
+  },
+  {
+   "id": "awd-fluid",
+   "name": "All-wheel drive oils (2.5 engine)",
+   "everyMiles": 10000,
+   "everyMonths": 12,
+   "kind": "check",
+   "hard": "With a roof carrier or on rough or muddy roads, change them every 20,000 miles or 24 months",
+   "pages": [
+    "9-12",
+    "9-13"
+   ]
+  },
+  {
+   "id": "steering-parts",
+   "name": "Steering and suspension parts (2.5 engine)",
+   "everyMiles": 20000,
+   "everyMonths": 24,
+   "kind": "check",
+   "hard": "Every 5,000 miles or 6 months",
+   "pages": [
+    "9-12",
+    "9-13",
+    "9-14"
+   ]
+  },
+  {
+   "id": "exhaust",
+   "name": "Exhaust (2.5 engine)",
+   "everyMiles": 20000,
+   "everyMonths": 24,
+   "kind": "check",
+   "hard": "Every 5,000 miles or 6 months",
+   "pages": [
+    "9-12",
+    "9-13",
+    "9-14"
+   ]
+  },
+  {
+   "id": "cabin-filter",
+   "name": "Cabin air filter (2.5 engine)",
+   "everyMiles": 15000,
+   "everyMonths": 18,
+   "kind": "replace",
+   "hard": "Sooner if you drive in dusty places",
+   "pages": [
+    "9-6",
+    "9-12",
+    "9-13"
+   ]
+  },
+  {
+   "id": "key-battery",
+   "name": "Key battery (2.5 engine)",
+   "everyMiles": 15000,
+   "everyMonths": 18,
+   "firstMiles": 30000,
+   "kind": "replace",
+   "pages": [
+    "9-12",
+    "9-13"
+   ]
+  },
+  {
+   "id": "air-filter",
+   "name": "Engine air filter (2.5 engine)",
+   "everyMiles": 30000,
+   "everyMonths": 36,
+   "kind": "replace",
+   "hard": "Sooner if you drive in dusty places",
+   "pages": [
+    "9-10",
+    "9-11"
+   ]
+  },
+  {
+   "id": "drive-belt",
+   "name": "Belt on the engine (2.5 engine)",
+   "everyMiles": 10000,
+   "everyMonths": 12,
+   "firstMiles": 40000,
+   "kind": "check",
+   "pages": [
+    "9-10",
+    "9-11"
+   ]
+  },
+  {
+   "id": "fuel-lines",
+   "name": "Fuel lines (2.5 engine)",
+   "everyMiles": 20000,
+   "everyMonths": 24,
+   "kind": "check",
+   "pages": [
+    "9-10",
+    "9-11"
+   ]
+  },
+  {
+   "id": "engine-oil-turbo",
+   "name": "Engine oil and filter (2.0 turbo engine)",
+   "everyMiles": 7500,
+   "everyMonths": 12,
+   "kind": "replace",
+   "hard": "Sooner in hard use. The car counts for you, so change it within 2 weeks or 500 miles when the oil reminder shows. If the reminder doesn't work, every 3,750 miles or 6 months.",
+   "pages": [
+    "9-9",
+    "9-15",
+    "9-16"
+   ]
+  },
+  {
+   "id": "tire-rotation-turbo",
+   "name": "Swap the tires around (2.0 turbo engine)",
+   "everyMiles": 7500,
+   "kind": "rotate",
+   "pages": [
+    "8-39",
+    "9-7"
+   ]
+  },
+  {
+   "id": "brake-pads-turbo",
+   "name": "Brake pads and discs (2.0 turbo engine)",
+   "everyMiles": 7500,
+   "everyMonths": 12,
+   "kind": "check",
+   "hard": "Every 3,750 miles or 6 months",
+   "pages": [
+    "9-17",
+    "9-18",
+    "9-19"
+   ]
+  },
+  {
+   "id": "brake-lines-turbo",
+   "name": "Brake lines (2.0 turbo engine)",
+   "everyMiles": 7500,
+   "everyMonths": 12,
+   "kind": "check",
+   "pages": [
+    "9-17",
+    "9-18"
+   ]
+  },
+  {
+   "id": "brake-fluid-turbo",
+   "name": "Brake fluid (2.0 turbo engine)",
+   "everyMiles": 15000,
+   "everyMonths": 24,
+   "kind": "replace",
+   "hard": "Every 7,500 miles or 12 months",
+   "pages": [
+    "9-17",
+    "9-18",
+    "9-19"
+   ]
+  },
+  {
+   "id": "transmission-fluid-turbo",
+   "name": "Transmission fluid (2.0 turbo engine)",
+   "everyMiles": 7500,
+   "everyMonths": 12,
+   "kind": "check",
+   "hard": "With a roof carrier or on rough or muddy roads, have it tested every 60,000 miles, or changed if it isn't tested",
+   "pages": [
+    "9-17",
+    "9-18"
+   ]
+  },
+  {
+   "id": "steering-parts-turbo",
+   "name": "Steering and suspension parts (2.0 turbo engine)",
+   "everyMiles": 15000,
+   "everyMonths": 24,
+   "kind": "check",
+   "hard": "Every 3,750 miles or 6 months",
+   "pages": [
+    "9-17",
+    "9-18",
+    "9-19"
+   ]
+  },
+  {
+   "id": "exhaust-turbo",
+   "name": "Exhaust (2.0 turbo engine)",
+   "everyMiles": 15000,
+   "everyMonths": 24,
+   "kind": "check",
+   "hard": "Every 3,750 miles or 6 months",
+   "pages": [
+    "9-17",
+    "9-18",
+    "9-19"
+   ]
+  },
+  {
+   "id": "cabin-filter-turbo",
+   "name": "Cabin air filter (2.0 turbo engine)",
+   "everyMiles": 11250,
+   "everyMonths": 18,
+   "kind": "replace",
+   "hard": "Sooner if you drive in dusty places",
+   "pages": [
+    "9-6",
+    "9-17",
+    "9-18"
+   ]
+  },
+  {
+   "id": "key-battery-turbo",
+   "name": "Key battery (2.0 turbo engine)",
+   "everyMiles": 11250,
+   "everyMonths": 18,
+   "firstMiles": 22500,
+   "kind": "replace",
+   "pages": [
+    "9-17",
+    "9-18"
+   ]
+  },
+  {
+   "id": "air-filter-turbo",
+   "name": "Engine air filter (2.0 turbo engine)",
+   "everyMiles": 30000,
+   "everyMonths": 48,
+   "kind": "replace",
+   "hard": "Sooner if you drive in dusty places",
+   "pages": [
+    "9-15",
+    "9-16"
+   ]
+  },
+  {
+   "id": "drive-belt-turbo",
+   "name": "Belt on the engine (2.0 turbo engine)",
+   "everyMiles": 7500,
+   "everyMonths": 12,
+   "firstMiles": 30000,
+   "kind": "check",
+   "pages": [
+    "9-15",
+    "9-16"
+   ]
+  },
+  {
+   "id": "fuel-lines-turbo",
+   "name": "Fuel lines (2.0 turbo engine)",
+   "everyMiles": 15000,
+   "everyMonths": 24,
+   "kind": "check",
+   "pages": [
+    "9-15",
+    "9-16"
+   ]
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant",
+   "everyMiles": 75000,
+   "everyMonths": 60,
+   "firstMiles": 105000,
+   "kind": "replace",
+   "pages": [
+    "8-6",
+    "9-11",
+    "9-16"
+   ]
+  },
+  {
+   "id": "spark-plugs",
+   "name": "Spark plugs",
+   "everyMiles": 105000,
+   "kind": "replace",
+   "pages": [
+    "9-10",
+    "9-11",
+    "9-15",
+    "9-16"
+   ]
+  }
+ ],
+ "symptoms": [
+  {
+   "id": "exhaust-smell",
+   "name": "Exhaust smell inside the car",
+   "sense": "smell",
+   "urgency": "soon",
+   "title": "Exhaust gas may be getting in",
+   "meaning": "Exhaust gas can make you pass out or kill you. You can't see or smell the most dangerous part of it.",
+   "steps": [
+    "Open all the windows fully",
+    "Have the car checked immediately"
+   ],
+   "pages": [
+    "5-4"
+   ]
+  },
+  {
+   "id": "exhaust-sound",
+   "name": "Exhaust sounds different",
+   "sense": "sound",
+   "urgency": "soon",
+   "title": "Exhaust needs checking",
+   "meaning": "A new exhaust sound can mean the exhaust needs a look.",
+   "steps": [
+    "Have the exhaust checked by a mechanic"
+   ],
+   "pages": [
+    "5-4"
+   ]
+  },
+  {
+   "id": "misfire",
+   "name": "Engine runs rough or loses power",
+   "sense": "feel",
+   "urgency": "stop",
+   "title": "Engine is not running right",
+   "meaning": "The engine may not be burning fuel properly. Driving on can overheat and ruin the part that cleans the exhaust.",
+   "steps": [
+    "Pull over somewhere safe",
+    "Don't keep driving",
+    "Have it checked promptly"
+   ],
+   "pages": [
+    "5-5"
+   ]
+  },
+  {
+   "id": "slows-itself",
+   "name": "Car slows down by itself",
+   "sense": "feel",
+   "urgency": "stop",
+   "title": "Transmission is protecting itself",
+   "meaning": "The transmission may be too hot, so the car cut its speed. You may be slower than the traffic around you.",
+   "steps": [
+    "Pull over somewhere safe",
+    "Let the transmission cool",
+    "Have it repaired if it stays slow"
+   ],
+   "pages": [
+    "5-24",
+    "5-25"
+   ]
+  },
+  {
+   "id": "parkbrake-sound",
+   "name": "Whirring under the back seat",
+   "sense": "sound",
+   "urgency": "info",
+   "title": "Parking brake is moving",
+   "meaning": "You hear this when the electric parking brake sets or releases. It is normal.",
+   "steps": [],
+   "pages": [
+    "5-27"
+   ]
+  },
+  {
+   "id": "lever-stuck",
+   "name": "Shift lever won't leave Park",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "Lever is stuck in Park",
+   "meaning": "The car's battery may be low. If the engine is running, your brake lights may not work.",
+   "steps": [
+    "Press the brake firmly and try again",
+    "Have the car checked as soon as possible"
+   ],
+   "pages": [
+    "5-23",
+    "5-24"
+   ]
+  },
+  {
+   "id": "abs-pulse",
+   "name": "Brake pedal shakes when braking hard",
+   "sense": "feel",
+   "urgency": "info",
+   "title": "Anti-lock brakes are working",
+   "meaning": "The car is keeping the wheels from locking. It also means the road may be slippery.",
+   "steps": [
+    "Keep pressing the pedal",
+    "Don't pump it",
+    "Slow down and leave more room"
+   ],
+   "pages": [
+    "5-171",
+    "5-172"
+   ]
+  },
+  {
+   "id": "start-clunk",
+   "name": "Clunk soon after driving off",
+   "sense": "sound",
+   "urgency": "info",
+   "title": "The car is checking its brakes",
+   "meaning": "The car tests its anti-lock brakes and skid control each time you start and drive off slowly.",
+   "steps": [],
+   "pages": [
+    "5-171",
+    "5-173"
+   ]
+  },
+  {
+   "id": "heavy-steering",
+   "name": "Steering wheel is very heavy",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "Steering help is weak or off",
+   "meaning": "It can get heavy after a lot of turning while parking. If the steering light is on too, the help has stopped.",
+   "steps": [
+    "Hold the wheel firmly, turn slowly",
+    "If the light is on, have it checked"
+   ],
+   "pages": [
+    "5-169",
+    "5-170"
+   ]
+  },
+  {
+   "id": "steering-noise",
+   "name": "Noise at the front while steering",
+   "sense": "sound",
+   "urgency": "info",
+   "title": "Steering help is working",
+   "meaning": "A noise from the front of the car while you turn the wheel fast is normal.",
+   "steps": [],
+   "pages": [
+    "5-170"
+   ]
+  },
+  {
+   "id": "wet-brakes",
+   "name": "Car pulls to one side after water",
+   "sense": "feel",
+   "urgency": "care",
+   "title": "Your brakes are wet",
+   "meaning": "After a car wash or deep water, stopping takes longer and the car may pull to one side.",
+   "steps": [
+    "Drive slowly and leave more room",
+    "Press the brake lightly to dry it"
+   ],
+   "note": "Nissan says to avoid high speeds until the brakes feel normal.",
+   "pages": [
+    "5-170"
+   ]
+  },
+  {
+   "id": "overheating",
+   "name": "Steam, or strange noise with no power",
+   "sense": "see",
+   "urgency": "stop",
+   "title": "Engine may be too hot",
+   "meaning": "The engine may be overheating. Driving on can ruin it or start a fire.",
+   "steps": [
+    "Pull over somewhere safe",
+    "Do not open the hood near steam",
+    "Stand back from the car",
+    "Call for help"
+   ],
+   "note": "The temperature dial will usually read very high too.",
+   "pages": [
+    "6-11"
+   ]
+  },
+  {
+   "id": "brake-screech",
+   "name": "High scraping or screeching while moving",
+   "sense": "sound",
+   "urgency": "soon",
+   "title": "Brake pads may be worn out",
+   "meaning": "The brakes make this sound on purpose when the pads need replacing. You hear it with or without your foot on the brake.",
+   "steps": [
+    "Have the brakes checked",
+    "Do it as soon as you can"
+   ],
+   "pages": [
+    "8-21"
+   ]
+  },
+  {
+   "id": "brake-squeak",
+   "name": "A squeak now and then when braking",
+   "sense": "sound",
+   "urgency": "info",
+   "title": "Often normal",
+   "meaning": "A squeak or squeal now and then during gentle stops can be normal in some weather.",
+   "steps": [
+    "If it doesn't stop, have it checked"
+   ],
+   "note": "A scraping sound that stays while you drive is different.",
+   "pages": [
+    "8-21"
+   ]
+  },
+  {
+   "id": "brake-pedal",
+   "name": "Brake pedal feels lower than usual",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "Brakes need checking",
+   "meaning": "The brake pedal should come back to its normal height.",
+   "steps": [
+    "Have the brakes checked"
+   ],
+   "pages": [
+    "8-21"
+   ]
+  },
+  {
+   "id": "coolant-drops",
+   "name": "Coolant keeps running low",
+   "sense": "see",
+   "urgency": "soon",
+   "title": "Cooling needs checking",
+   "meaning": "If you often have to add coolant, something is using it up or letting it out.",
+   "steps": [
+    "Check the level only when cold",
+    "Have it checked"
+   ],
+   "pages": [
+    "8-7"
+   ]
+  },
+  {
+   "id": "brakefluid-drops",
+   "name": "Brake fluid keeps running low",
+   "sense": "see",
+   "urgency": "soon",
+   "title": "Brakes need checking",
+   "meaning": "If you often have to add brake fluid, the brakes need a full check.",
+   "steps": [
+    "Have the brakes checked"
+   ],
+   "note": "If the level is below MIN, do not drive until the brakes are checked.",
+   "pages": [
+    "8-13"
+   ]
+  },
+  {
+   "id": "oil-drops",
+   "name": "Oil gets lower between services",
+   "sense": "see",
+   "urgency": "care",
+   "title": "Some of this is normal",
+   "meaning": "Nissan says adding some oil between oil changes can be normal. Too little oil can ruin the engine.",
+   "steps": [
+    "Check the dipstick regularly",
+    "Add oil if it is below L"
+   ],
+   "pages": [
+    "8-8",
+    "8-9"
+   ]
+  },
+  {
+   "id": "wiper-chatter",
+   "name": "Wipers chatter or smear",
+   "sense": "sound",
+   "urgency": "care",
+   "title": "Dirty glass or worn blades",
+   "meaning": "Wax or dirt may be on the glass or blades. Worn blades can also scratch the windshield.",
+   "steps": [
+    "Clean the windshield and the blades",
+    "Replace the blades if it doesn't help"
+   ],
+   "pages": [
+    "8-20"
+   ]
+  },
+  {
+   "id": "brake-spongy",
+   "name": "Brake pedal sinks or feels soft",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "Brakes need checking right away",
+   "meaning": "The pedal may go down too far, feel spongy, or the car may take longer to stop.",
+   "steps": [
+    "Have the car checked immediately",
+    "Check no floor mat is in the way"
+   ],
+   "pages": [
+    "9-4"
+   ]
+  },
+  {
+   "id": "pulls",
+   "name": "Car pulls to one side on a flat road",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "Wheels may need lining up",
+   "meaning": "The car drifts left or right on a straight, level road, or the tires wear unevenly.",
+   "steps": [
+    "Check the air in all tires",
+    "Have the wheels checked"
+   ],
+   "pages": [
+    "9-3"
+   ]
+  },
+  {
+   "id": "shake",
+   "name": "Steering wheel or seat shakes at highway speed",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "A wheel may be out of balance",
+   "meaning": "You feel a steady shake at normal highway speeds.",
+   "steps": [
+    "Have the wheels balanced"
+   ],
+   "pages": [
+    "9-3"
+   ]
+  },
+  {
+   "id": "fuel-smell",
+   "name": "Smell of gas",
+   "sense": "smell",
+   "urgency": "soon",
+   "title": "Fuel may be leaking",
+   "meaning": "Nissan says to find the cause and have it fixed right away.",
+   "steps": [
+    "Keep flames and cigarettes away",
+    "Look under the car for wet spots",
+    "Have it fixed immediately"
+   ],
+   "pages": [
+    "9-5",
+    "8-2"
+   ]
+  },
+  {
+   "id": "puddle",
+   "name": "Drips or a puddle under the car",
+   "sense": "see",
+   "urgency": "soon",
+   "title": "Something may be leaking",
+   "meaning": "Fuel, oil or coolant should not drip from your car.",
+   "steps": [
+    "Look at the color and the spot",
+    "Have it fixed immediately"
+   ],
+   "note": "Clear water dripping after you used the air conditioning is normal.",
+   "pages": [
+    "9-5"
+   ]
+  },
+  {
+   "id": "knock",
+   "name": "Metal knocking from the engine",
+   "sense": "sound",
+   "urgency": "soon",
+   "title": "Engine is knocking",
+   "meaning": "Heavy knocking, or knocking at a steady speed on a flat road, can lead to engine damage.",
+   "steps": [
+    "Check you used 87 fuel or higher",
+    "Have it checked"
+   ],
+   "note": "A light knock for a moment when speeding up or climbing a hill is normal.",
+   "pages": [
+    "10-6"
+   ]
+  },
+  {
+   "id": "foggy-lamps",
+   "name": "Fog inside a headlight",
+   "sense": "see",
+   "urgency": "info",
+   "title": "Usually normal",
+   "meaning": "Rain or a car wash can fog the inside of the lights for a while.",
+   "steps": [
+    "If big drops collect, have it checked"
+   ],
+   "pages": [
+    "8-26"
+   ]
+  },
+  {
+   "id": "tire-bulge",
+   "name": "Bulge, crack or deep cut in a tire",
+   "sense": "see",
+   "urgency": "soon",
+   "title": "The tire needs replacing",
+   "meaning": "A tire with a bulge, cracks, deep cuts or heavy wear should be replaced.",
+   "steps": [
+    "Have the tire replaced"
+   ],
+   "pages": [
+    "8-40"
+   ]
+  },
+  {
+   "id": "steering-loose",
+   "name": "Loose, stiff or noisy steering",
+   "sense": "feel",
+   "urgency": "soon",
+   "title": "Steering needs checking",
+   "meaning": "Too much free movement, hard steering or strange noises are changes to look out for.",
+   "steps": [
+    "Have the steering checked"
+   ],
+   "pages": [
+    "9-4",
+    "9-3"
+   ]
+  }
+ ],
+ "gaps": [
+  "The manual doesn't state the color of these lights, so colorSure is false: oil, charge, brake, abs, tire, master, steering, belt, airbag, fog, passengerAirbag, engine, security, slip, turn, slipOff, rearBrake, laneAssist, collision, carAhead, handsOn, sport. The colors given for them are placeholders, not from the manual.",
+  "There is no separate engine temperature light in this manual, only the temperature dial.",
+  "Several driver aid faults are marked stop only because section 5 asks the driver to stop, restart, and have it checked if it returns. Section 2 only says have it checked.",
+  "Flashing check engine light: page 2-17 allows gentle driving under 45 mph, page 5-5 says do not keep driving if the engine misfires. The stricter one was used.",
+  "Lane help speed: the main manual says about 37 mph, the October 2018 supplement says 45 mph.",
+  "The manual gives no urgency for the headlight error and parking sensor error messages.",
+  "Under-hood spots are estimated by eye from the drawings on 8-4 and 8-5.",
+  "The main manual's own publication number and print date were not found. The one given is from the supplement at the front of the PDF.",
+  "The manual doesn't say plainly which versions pair the turbo engine with all-wheel drive.",
+  "Audio, phone, camera view and navigation pages were not read."
+ ]
+}

@@ -1,0 +1,3470 @@
+{
+ "id": "honda-cr-v-2024",
+ "make": "Honda",
+ "model": "CR-V",
+ "years": [
+  2024
+ ],
+ "fuel": "gas",
+ "versions": [
+  "1.5 engine, front-wheel drive",
+  "1.5 engine, all-wheel drive"
+ ],
+ "manual": {
+  "title": "2024 Honda CR-V owner's manual (web version)",
+  "edition": "00X31-3A0-6100",
+  "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/index.html",
+  "read": "2026-12-29"
+ },
+ "lights": [
+  {
+   "sign": "brake",
+   "name": "Brakes",
+   "official": "Parking Brake and Brake System Indicator (Red)",
+   "color": "red",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on with the parking brake off",
+     "urgency": "stop",
+     "title": "Brake trouble or low brake fluid",
+     "meaning": "The brake fluid may be low, or something is wrong with the brakes. If the pedal feels wrong or has no resistance, the brakes may not work well.",
+     "steps": [
+      "Check the parking brake is off",
+      "Stop somewhere safe",
+      "Look at the brake fluid level",
+      "Call a dealer"
+     ],
+     "note": "Honda says a press on the pedal tells you more. If it has no resistance, stop right away and use a lower gear to slow down if you need to.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "On together with the yellow brake light",
+     "urgency": "stop",
+     "title": "Brake system problem",
+     "meaning": "There is a problem with the brakes. The pedal can get harder, so you may need to press further than usual.",
+     "steps": [
+      "Stop somewhere safe right away",
+      "Release the parking brake",
+      "Shift to park",
+      "Call a dealer"
+     ],
+     "note": "If you set the parking brake now, it may not come off again.",
+     "with": [
+      "parkFault"
+     ],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "On together with the anti-lock brake light",
+     "urgency": "stop",
+     "title": "Brakes may be unbalanced",
+     "meaning": "The system that shares braking between front and rear wheels is not working. The car can become unstable if you brake hard.",
+     "steps": [
+      "Avoid hard braking",
+      "Stop somewhere safe",
+      "Look at the brake fluid level",
+      "Have a dealer check it right away"
+     ],
+     "note": "For this pair Honda says to see a dealer. We say stop because Honda says to stop and check the fluid when the red light comes on while driving.",
+     "with": [
+      "abs"
+     ],
+     "pages": [],
+     "section": "Indicator, Coming On/Blinking",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15984.html"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashing with the yellow brake light",
+     "urgency": "stop",
+     "title": "Parking brake problem",
+     "meaning": "The parking brake may not hold the car. Honda says to release it, and to stop if both lights stay on.",
+     "steps": [
+      "Release the parking brake",
+      "Stop somewhere safe",
+      "Shift to park",
+      "Have a dealer check it right away"
+     ],
+     "note": "Do not count on the parking brake to hold the car.",
+     "with": [
+      "parkFault"
+     ],
+     "pages": [],
+     "section": "Indicator, Coming On/Blinking",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15984.html"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashing by itself",
+     "urgency": "soon",
+     "title": "Parking brake problem",
+     "meaning": "The electric parking brake has a problem. It may not hold the car.",
+     "steps": [
+      "Don't use the parking brake",
+      "Have a dealer check it right away"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicator, Coming On/Blinking",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15984.html"
+    },
+    {
+     "when": "steady",
+     "label": "On with the parking brake set",
+     "urgency": "info",
+     "title": "Parking brake is on",
+     "meaning": "The parking brake is holding the car. The light goes off when you release it.",
+     "steps": [
+      "Press the brake pedal",
+      "Push the parking brake switch down",
+      "Check the light goes off"
+     ],
+     "note": "It stays on for about 30 seconds after you turn the car off. If you drive with the brake set, the car beeps.",
+     "with": [],
+     "pages": [],
+     "section": "Brake System",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390787.html"
+    }
+   ]
+  },
+  {
+   "sign": "parkFault",
+   "name": "Brake help problem",
+   "official": "Parking Brake and Brake System Indicator (Amber)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Comes on while driving",
+     "urgency": "soon",
+     "title": "Part of the braking system failed",
+     "meaning": "A system that helps the brakes has a problem.",
+     "steps": [
+      "Avoid high speeds",
+      "Avoid sudden braking",
+      "Take it to a dealer right away"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "Stays on all the time",
+     "urgency": "soon",
+     "title": "Parking brake or auto hold problem",
+     "meaning": "The electric parking brake or the automatic brake hold has a problem. The parking brake might not hold, or might not release.",
+     "steps": [
+      "Don't use the parking brake",
+      "Shift to park when you stop",
+      "Have a dealer check it right away"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "On for a while with a heavy load",
+     "urgency": "care",
+     "title": "The car may be too heavy",
+     "meaning": "Some of the brake help can pause when the car is over its weight limit.",
+     "steps": [
+      "Lighten the load",
+      "If it stays on, see a dealer"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "On after the battery was disconnected",
+     "urgency": "care",
+     "title": "Waking up after battery work",
+     "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
+     "steps": [
+      "Drive a short distance above 12 mph",
+      "Check that the light goes off",
+      "If it stays on, see a dealer"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "holdReady",
+   "name": "Brake hold ready",
+   "official": "Automatic Brake Hold System Indicator",
+   "color": "white",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Brake hold is switched on",
+     "meaning": "The car is ready to hold the brakes for you when you stop. It is not holding them yet.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "hold",
+   "name": "Brake hold working",
+   "official": "Automatic Brake Hold Indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on while stopped",
+     "urgency": "info",
+     "title": "The car is holding the brakes",
+     "meaning": "You can take your foot off the brake pedal. The brakes release when you press the gas.",
+     "steps": [],
+     "note": "It holds for up to 10 minutes. Never leave the car while it is only held this way.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "engine",
+   "name": "Check engine",
+   "official": "Malfunction Indicator Lamp",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "The car checks itself when you switch it on. It may flash five times and then go off.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Engine's cleaning system problem",
+     "meaning": "Something is wrong with the parts that keep the exhaust clean. Honda warns that driving on with this light can damage those parts and the engine.",
+     "steps": [
+      "Avoid high speeds",
+      "Have a dealer check it right away"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicator, Coming On/Blinking",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15984.html"
+    },
+    {
+     "when": "flashing",
+     "label": "Keeps flashing while driving",
+     "urgency": "stop",
+     "title": "The engine is misfiring",
+     "meaning": "The engine is not burning its fuel properly. Honda says to park and let it cool.",
+     "steps": [
+      "Park away from anything that can burn",
+      "Turn the engine off",
+      "Wait at least 10 minutes",
+      "Have a dealer check it"
+     ],
+     "note": "If it flashes again after you restart, Honda says to drive to the nearest dealer at 31 mph or less.",
+     "with": [],
+     "pages": [],
+     "section": "Indicator, Coming On/Blinking",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15984.html"
+    },
+    {
+     "when": "startup",
+     "label": "Flashes five times, then goes off",
+     "urgency": "info",
+     "title": "Self checks are not finished",
+     "meaning": "The car has not finished the checks it needs for an emissions test. This is not a fault.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "charge",
+   "name": "Battery not charging",
+   "official": "Charging System Indicator",
+   "color": "red",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "stop",
+     "title": "The battery is not charging",
+     "meaning": "The part that charges the battery has a problem. The car can run out of power.",
+     "steps": [
+      "Stop somewhere safe",
+      "Call a dealer right away"
+     ],
+     "note": "Honda says to leave the engine running if you only stop for a moment. Restarting can drain the battery quickly.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "gear",
+   "name": "Gear you are in",
+   "official": "Shift Position Indicator",
+   "color": "white",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": true,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Always on",
+     "urgency": "info",
+     "title": "Shows the current gear",
+     "meaning": "It shows which gear you have picked. Check it before you pull away.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "gearbox",
+   "name": "Gearbox",
+   "official": "Transmission System Indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashing",
+     "urgency": "soon",
+     "title": "Gearbox problem",
+     "meaning": "The part that sends engine power to the wheels has a problem.",
+     "steps": [
+      "Avoid sudden acceleration",
+      "Have a dealer check it right away"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "belt",
+   "name": "Seat belt",
+   "official": "Seat Belt Reminder Indicator",
+   "color": "red",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "any",
+     "label": "On or flashing, with beeps",
+     "urgency": "care",
+     "title": "Someone is not buckled up",
+     "meaning": "You or a passenger is not wearing a seat belt. The beeps stop once everyone is buckled.",
+     "steps": [
+      "Buckle up",
+      "Ask every passenger to buckle up"
+     ],
+     "note": "The car cannot spot rear passengers who never buckled up. Check them before you drive.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "Stays on with everyone buckled",
+     "urgency": "soon",
+     "title": "Belt sensor may be wrong",
+     "meaning": "The car may be reading a seat belt sensor wrongly.",
+     "steps": [
+      "Have a dealer check the car"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "fuel",
+   "name": "Low fuel",
+   "official": "Low Fuel Indicator (Amber)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "care",
+     "title": "Fuel is running low",
+     "meaning": "About 2.1 gallons are left.",
+     "steps": [
+      "Fill up soon"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashing",
+     "urgency": "soon",
+     "title": "Fuel gauge problem",
+     "meaning": "The fuel gauge may be wrong, so it may not show how much fuel you have.",
+     "steps": [
+      "Have a dealer check the car"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "tempCold",
+   "name": "Engine still cold",
+   "official": "Low Temperature Indicator",
+   "color": "blue",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On after a cold start",
+     "urgency": "info",
+     "title": "The engine is warming up",
+     "meaning": "The engine is still cold. The light goes off once it warms up.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "Still on when the engine is warm",
+     "urgency": "soon",
+     "title": "Temperature sensor may be faulty",
+     "meaning": "The part that measures engine temperature may have a problem.",
+     "steps": [
+      "Have a dealer check the car"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "abs",
+   "name": "Anti-lock brakes",
+   "official": "Anti-lock Brake System (ABS) Indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Anti-lock brakes are off",
+     "meaning": "The normal brakes still work. The wheels can lock and slide if you brake hard.",
+     "steps": [
+      "Have a dealer check it right away"
+     ],
+     "note": "If the red brake light is on too, stop somewhere safe.",
+     "with": [],
+     "pages": [],
+     "section": "Anti-lock Brake System (ABS)",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391197.html"
+    }
+   ]
+  },
+  {
+   "sign": "airbag",
+   "name": "Airbags",
+   "official": "Supplemental Restraint System Indicator",
+   "color": "red",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": true,
+   "startupText": "On for a few seconds, then goes off.",
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on, or never comes on",
+     "urgency": "soon",
+     "title": "Airbag or seat belt problem",
+     "meaning": "The airbags or the parts that tighten the seat belts may not work in a crash.",
+     "steps": [
+      "Have a dealer check it soon"
+     ],
+     "note": "It also stays on after a seat belt has tightened itself in a crash.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "passengerAirbag",
+   "name": "Passenger airbag off",
+   "official": "Passenger Airbag Off Indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On with an empty seat or small child",
+     "urgency": "info",
+     "title": "Passenger airbag is switched off",
+     "meaning": "The car turns this airbag off when the front seat is empty or holds a small child. It will not open in a crash.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Airbag System Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-2979.html"
+    },
+    {
+     "when": "steady",
+     "label": "On with an adult in the seat",
+     "urgency": "care",
+     "title": "The airbag will not protect them",
+     "meaning": "The seat may not be reading the person correctly. An adult should not ride there while this light is on.",
+     "steps": [
+      "Ask them to sit upright, belt on",
+      "Clear things under and around the seat",
+      "Park, switch off, then on again",
+      "If it stays on, see a dealer"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Airbag System Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-2979.html"
+    }
+   ]
+  },
+  {
+   "sign": "steering",
+   "name": "Steering help",
+   "official": "Electric Power Steering (EPS) System Indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "stop",
+     "title": "Steering help problem",
+     "meaning": "The system that makes steering easy has a problem. The wheel may get much harder to turn.",
+     "steps": [
+      "Stop somewhere safe",
+      "Restart the engine",
+      "If it stays on, see a dealer"
+     ],
+     "note": "If it stays on after the restart, Honda says to have it checked right away.",
+     "with": [],
+     "pages": [],
+     "section": "Indicator, Coming On/Blinking",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15984.html"
+    },
+    {
+     "when": "steady",
+     "label": "On, and the screen says do not drive",
+     "urgency": "stop",
+     "title": "Do not drive the car",
+     "meaning": "The steering help has a serious problem.",
+     "steps": [
+      "Stop somewhere safe right away",
+      "Call a dealer"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicator, Coming On/Blinking",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15984.html"
+    }
+   ]
+  },
+  {
+   "sign": "slip",
+   "name": "Skid control",
+   "official": "Vehicle Stability Assist (VSA) System Indicator",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashing while driving",
+     "urgency": "info",
+     "title": "Skid control is working",
+     "meaning": "The tires are slipping and the car is helping you keep control.",
+     "steps": [],
+     "note": "The engine may not respond to the gas for a moment.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Skid control may be off",
+     "meaning": "The car may not help you in a skid. Hill start help can be affected too.",
+     "steps": [
+      "Have a dealer check it right away"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Vehicle Stability Assist (VSA), aka Electronic Stability Control (ESC), System",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387489.html"
+    },
+    {
+     "when": "steady",
+     "label": "On after the battery was disconnected",
+     "urgency": "care",
+     "title": "Waking up after battery work",
+     "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
+     "steps": [
+      "Drive a short distance above 12 mph",
+      "Check that the light goes off",
+      "If it stays on, see a dealer"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "slipOff",
+   "name": "Skid control turned down",
+   "official": "Vehicle Stability Assist (VSA) OFF Indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "care",
+     "title": "Skid control is turned down",
+     "meaning": "Someone pressed the skid control off button. The car helps less when the wheels spin.",
+     "steps": [
+      "Hold the button until it beeps",
+      "Check the light goes off"
+     ],
+     "note": "Skid control comes back every time you start the engine.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "tire",
+   "name": "Low tire pressure",
+   "official": "Low Tire Pressure/TPMS Indicator",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "care",
+     "title": "A tire is low on air",
+     "meaning": "One or more tires are much too low, or the system needs a reset. A tire that is very low can overheat and fail.",
+     "steps": [
+      "Avoid sharp turns and hard braking",
+      "Stop somewhere safe",
+      "Check and fill all four tires",
+      "Reset the tire warning in settings"
+     ],
+     "note": "The right pressure is on a label by the driver's door.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "flashThenSteady",
+     "label": "Flashes for a minute, then stays on",
+     "urgency": "soon",
+     "title": "Tire warning is not working",
+     "meaning": "The system that watches your tires has a problem, so it may not warn you about a low tire.",
+     "steps": [
+      "Check the tires yourself",
+      "Have a dealer check it soon"
+     ],
+     "note": "This is also normal with the small spare on. Get the full-size tire back on as soon as you can.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "startup",
+     "label": "On briefly while parked",
+     "urgency": "info",
+     "title": "The tire reset is not finished",
+     "meaning": "This can happen if the car is on but not moved within 45 seconds. The reset finishes while you drive.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Tire Pressure Monitoring System (TPMS)",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387572.html"
+    },
+    {
+     "when": "steady",
+     "label": "On after the battery was disconnected",
+     "urgency": "care",
+     "title": "Waking up after battery work",
+     "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
+     "steps": [
+      "Drive a short distance above 12 mph",
+      "Check that the light goes off",
+      "If it stays on, see a dealer"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "turn",
+   "name": "Turn signals and hazards",
+   "official": "Turn Signal and Hazard Warning Indicators",
+   "color": "green",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashing",
+     "urgency": "info",
+     "title": "Your signals are on",
+     "meaning": "The turn signal or the hazard lights are flashing.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashing very fast, or not at all",
+     "urgency": "care",
+     "title": "A signal light may be out",
+     "meaning": "One of the turn signal lights may not be working.",
+     "steps": [
+      "Walk around and check each light",
+      "Have the light fixed"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "side",
+   "name": "Lights are on",
+   "official": "Lights On Indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Your outside lights are on",
+     "meaning": "The parking lights, tail lights or other outside lights are on.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "high",
+   "name": "High beams",
+   "official": "High Beam Indicator",
+   "color": "blue",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "High beams are on",
+     "meaning": "Your headlights are on high beam.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "highAuto",
+   "name": "Auto high beams",
+   "official": "Auto High-Beam Indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Auto high beams are ready",
+     "meaning": "The car can switch between high and low beams for you.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "security",
+   "name": "Key and alarm",
+   "official": "Immobilizer System Indicator and Security System Alarm Indicator",
+   "color": "red",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashing when you try to start",
+     "urgency": "care",
+     "title": "Your key is not recognized",
+     "meaning": "The engine will not start until the car recognizes your key.",
+     "steps": [
+      "Switch the car off",
+      "Switch it on again",
+      "If it keeps flashing, see a dealer"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "flashing",
+     "label": "Keeps flashing after you try again",
+     "urgency": "soon",
+     "title": "Key check problem",
+     "meaning": "The system that checks your key may have a fault.",
+     "steps": [
+      "Have a dealer check the car"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashing while parked and locked",
+     "urgency": "info",
+     "title": "The alarm is on",
+     "meaning": "The alarm is set and watching the doors and hood.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "eco",
+   "name": "Eco mode",
+   "official": "ECON Mode Indicator",
+   "color": "green",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Fuel saving mode is on",
+     "meaning": "The car speeds up more gently and the air conditioning is weaker, to save fuel.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Drive Mode Switch",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387257.html"
+    }
+   ]
+  },
+  {
+   "sign": "normal",
+   "name": "Normal mode",
+   "official": "NORMAL Mode Indicator",
+   "color": "white",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Normal drive mode",
+     "meaning": "This is the everyday setting.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Drive Mode Switch",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387257.html"
+    }
+   ]
+  },
+  {
+   "sign": "snow",
+   "name": "Snow mode",
+   "official": "SNOW Mode Indicator",
+   "color": "white",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "Snow mode is on",
+     "meaning": "The car changes how it uses its power to stay easier to control on snow. You still need to slow down.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Drive Mode Switch",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387257.html"
+    }
+   ]
+  },
+  {
+   "sign": "hillDescent",
+   "name": "Downhill speed control",
+   "official": "Hill Descent Control System Indicator (White/Green)",
+   "color": "green",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "White",
+     "urgency": "info",
+     "title": "Ready to help downhill",
+     "meaning": "Downhill speed control is on but not working yet.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "Green",
+     "urgency": "info",
+     "title": "Holding your speed downhill",
+     "meaning": "The car is braking for you to keep a slow, steady speed.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "master",
+   "name": "Message on the screen",
+   "official": "System Message Indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On with a beep",
+     "urgency": "unsure",
+     "title": "Read the message on the screen",
+     "meaning": "The car found a problem and shows a message. What to do depends on that message.",
+     "steps": [
+      "Read the message on the screen",
+      "Do what the message says"
+     ],
+     "note": "If the message says do not drive, stop somewhere safe. To see it again, press the home button and pick Warnings.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "autoStop",
+   "name": "Engine paused",
+   "official": "Auto Idle Stop Indicator (Green)",
+   "color": "green",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On while you are stopped",
+     "urgency": "info",
+     "title": "The engine paused to save fuel",
+     "meaning": "The engine turned itself off and starts again when you are about to move.",
+     "steps": [],
+     "note": "Do not open the hood while the engine is paused. It will not restart by itself.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "autoStopWait",
+   "name": "Engine pause not available",
+   "official": "Auto Idle Stop Suspend Indicator",
+   "color": "white",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On while you are stopped",
+     "urgency": "info",
+     "title": "The engine will not pause now",
+     "meaning": "The car needs the engine running right now, for example for the battery or the air conditioning. You may also need to press the brake harder.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "autoStopOff",
+   "name": "Engine pause turned off",
+   "official": "Auto Idle Stop OFF Indicator",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "info",
+     "title": "You turned the engine pause off",
+     "meaning": "The engine keeps running when you stop. The pause comes back the next time you start the car.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "autoStopFault",
+   "name": "Engine pause problem",
+   "official": "Auto Idle Stop System Indicator (Amber)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "flashing",
+     "label": "Flashing",
+     "urgency": "soon",
+     "title": "Engine pause has a problem",
+     "meaning": "The system that pauses the engine at stops is not working properly.",
+     "steps": [
+      "Have a dealer check the car"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "cruiseFollow",
+   "name": "Distance cruise",
+   "official": "Adaptive Cruise Control (ACC) with Low Speed Follow Indicator (White/Green)",
+   "color": "green",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "White",
+     "urgency": "info",
+     "title": "Distance cruise is ready",
+     "meaning": "It is switched on but not controlling your speed yet.",
+     "steps": [
+      "Set a speed to start it"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "Green",
+     "urgency": "info",
+     "title": "Distance cruise is working",
+     "meaning": "The car holds your speed and keeps a gap to the car ahead. You still need to watch the road and be ready to brake.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "cruiseFault",
+   "name": "Distance cruise problem",
+   "official": "Adaptive Cruise Control (ACC) with Low Speed Follow Indicator (Amber)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Comes on while driving",
+     "urgency": "soon",
+     "title": "Distance cruise is not working",
+     "meaning": "The system that keeps a gap to the car ahead has a problem.",
+     "steps": [
+      "Control your speed yourself",
+      "Have a dealer check the car"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "On for a while with a heavy load",
+     "urgency": "care",
+     "title": "The car may be too heavy",
+     "meaning": "Distance cruise can pause when the car is over its weight limit.",
+     "steps": [
+      "Lighten the load",
+      "If it stays on, see a dealer"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "On after the battery was disconnected",
+     "urgency": "care",
+     "title": "Waking up after battery work",
+     "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
+     "steps": [
+      "Drive a short distance above 12 mph",
+      "Check that the light goes off",
+      "If it stays on, see a dealer"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "cruise",
+   "name": "Cruise control",
+   "official": "Cruise Mode Indicator (White/Green)",
+   "color": "green",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "White",
+     "urgency": "info",
+     "title": "Cruise control is ready",
+     "meaning": "No speed is set yet.",
+     "steps": [
+      "Set a speed to start it"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "Green",
+     "urgency": "info",
+     "title": "Cruise control is on",
+     "meaning": "The car holds your speed. In this mode it does not keep a gap to the car ahead.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "lane",
+   "name": "Lane help",
+   "official": "Lane Keeping Assist System (LKAS) Indicator (White/Green)",
+   "color": "green",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "White",
+     "urgency": "info",
+     "title": "Lane help is ready",
+     "meaning": "It is on but not steering yet. It is waiting to see the lane lines.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "Green",
+     "urgency": "info",
+     "title": "Lane help is working",
+     "meaning": "The car sees the lane lines and helps you stay in the middle. Keep your hands on the wheel.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "laneFault",
+   "name": "Lane help problem",
+   "official": "Lane Keeping Assist System (LKAS) Indicator (Amber)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Lane help is not working",
+     "meaning": "The car will not help you stay in your lane.",
+     "steps": [
+      "Steer and watch the lane yourself",
+      "Have a dealer check the car"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "On for a while with a heavy load",
+     "urgency": "care",
+     "title": "The car may be too heavy",
+     "meaning": "Lane help can pause when the car is over its weight limit.",
+     "steps": [
+      "Lighten the load",
+      "If it stays on, see a dealer"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "safetyFault",
+   "name": "Crash help problem",
+   "official": "Safety Support Indicator (Amber)",
+   "color": "yellow",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Stays on",
+     "urgency": "soon",
+     "title": "Some crash help is not working",
+     "meaning": "One of the systems that help you avoid a crash has a problem. This can be emergency braking, lane help, blind spot help or the parking sensors.",
+     "steps": [
+      "Drive as if they are off",
+      "Have a dealer check the car"
+     ],
+     "note": "The driving help page on the screen shows which one has the problem.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "On when the camera or sensors are dirty",
+     "urgency": "care",
+     "title": "A camera or sensor is blocked",
+     "meaning": "Dirt, mud, snow or ice covers a camera or sensor. The help comes back once it can see.",
+     "steps": [
+      "Stop somewhere safe",
+      "Wipe it with a soft cloth",
+      "If it stays on, see a dealer"
+     ],
+     "note": "It can also come on for a while in tunnels or in the dark.",
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "On when it is very hot",
+     "urgency": "care",
+     "title": "The camera is too hot",
+     "meaning": "The camera behind the mirror turned itself off to cool down.",
+     "steps": [
+      "Cool the car with the air conditioning",
+      "Aim the air at the windshield"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "On for a while with a heavy load",
+     "urgency": "care",
+     "title": "The car may be too heavy",
+     "meaning": "Some of the crash help can pause when the car is over its weight limit.",
+     "steps": [
+      "Lighten the load",
+      "If it stays on, see a dealer"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "On after the battery was disconnected",
+     "urgency": "care",
+     "title": "Waking up after battery work",
+     "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
+     "steps": [
+      "Drive a short distance above 12 mph",
+      "Check that the light goes off",
+      "If it stays on, see a dealer"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "safetyOn",
+   "name": "Crash help status",
+   "official": "Safety Support Indicator (Green/Gray)",
+   "color": "green",
+   "colorSure": true,
+   "looks": "",
+   "ifFitted": false,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "Green",
+     "urgency": "info",
+     "title": "All crash help is on",
+     "meaning": "All the systems that help you avoid a crash are switched on.",
+     "steps": [],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "Green and gray",
+     "urgency": "info",
+     "title": "Some crash help is off",
+     "meaning": "One or more of these systems is switched off, but not all.",
+     "steps": [
+      "Turn them on in the screen menu"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    },
+    {
+     "when": "steady",
+     "label": "Gray",
+     "urgency": "care",
+     "title": "All crash help is off",
+     "meaning": "All five systems that help you avoid a crash are switched off.",
+     "steps": [
+      "Turn them on in the screen menu"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Indicators",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+    }
+   ]
+  },
+  {
+   "sign": "blindSpot",
+   "name": "Blind spot warning",
+   "official": "Blind Spot Information System alert indicator (on the door mirrors)",
+   "color": "yellow",
+   "colorSure": false,
+   "looks": "",
+   "ifFitted": true,
+   "startup": false,
+   "startupText": null,
+   "states": [
+    {
+     "when": "steady",
+     "label": "On in a door mirror",
+     "urgency": "care",
+     "title": "Car in the next lane",
+     "meaning": "It is beside or behind you, where it is hard to see.",
+     "steps": [
+      "Check your mirrors",
+      "Look over your shoulder"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Blind Spot Information System",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387767.html"
+    },
+    {
+     "when": "flashing",
+     "label": "Flashing with three beeps",
+     "urgency": "care",
+     "title": "Do not change lanes yet",
+     "meaning": "You signaled toward a lane where the car has spotted another car.",
+     "steps": [
+      "Stay in your lane",
+      "Look before you move over"
+     ],
+     "note": null,
+     "with": [],
+     "pages": [],
+     "section": "Blind Spot Information System",
+     "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387767.html"
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "text": "Engine temperature too hot. Do not drive. Allow engine to cool.",
+   "sign": "temp",
+   "urgency": "stop",
+   "title": "The engine is too hot",
+   "meaning": "The engine is overheating. Driving on can damage it, and the steam can burn you.",
+   "steps": [
+    "Park somewhere safe right away",
+    "Switch the hazard lights on",
+    "If you see steam, turn the engine off",
+    "Keep the hood shut while it steams"
+   ],
+   "note": "With no steam, Honda says to keep the engine running and open the hood so the fan can cool it. If the fan is not running, turn the engine off right away.",
+   "pages": [],
+   "section": "Overheating",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15886.html"
+  },
+  {
+   "text": "Engine oil pressure low",
+   "sign": "oil",
+   "urgency": "stop",
+   "title": "Low oil pressure",
+   "meaning": "The engine is not getting enough oil. It can be badly damaged almost at once.",
+   "steps": [
+    "Park on level ground somewhere safe",
+    "Turn the engine off",
+    "Wait three minutes, then check the oil",
+    "If it comes back, call a dealer"
+   ],
+   "note": "After you restart, the message must go away within 10 seconds. If it does not, turn the engine off and call a dealer.",
+   "pages": [],
+   "section": "Indicator, Coming On/Blinking",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15984.html"
+  },
+  {
+   "text": "Do not drive",
+   "sign": "steering",
+   "urgency": "stop",
+   "title": "Serious steering help problem",
+   "meaning": "This shows with the steering light. The steering help has a serious problem.",
+   "steps": [
+    "Stop somewhere safe right away",
+    "Call a dealer"
+   ],
+   "note": "The manual only quotes these words, so your screen may show a longer message.",
+   "pages": [],
+   "section": "Indicator, Coming On/Blinking",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15984.html"
+  },
+  {
+   "text": "Tire pressure monitor system problem. Check tire pressure. See your dealer.",
+   "sign": "tire",
+   "urgency": "soon",
+   "title": "Tire warning is not working",
+   "meaning": "The system that watches your tires has a problem, so it may not warn you about a low tire.",
+   "steps": [
+    "Check the tires yourself",
+    "Have a dealer check the car"
+   ],
+   "note": "This message is normal while the small spare is on.",
+   "pages": [],
+   "section": "If a Tire Goes Flat",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15363.html"
+  },
+  {
+   "text": "Driver attention level low. Time for a break.",
+   "sign": null,
+   "urgency": "care",
+   "title": "You seem tired",
+   "meaning": "The car noticed you may be sleepy or distracted. It beeps and shakes the wheel.",
+   "steps": [
+    "Stop somewhere safe",
+    "Rest as long as you need"
+   ],
+   "note": "If you keep driving, it can come back after about 15 minutes.",
+   "pages": [],
+   "section": "Driver Information Interface",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-371941.html"
+  },
+  {
+   "text": "Driver attention level low",
+   "sign": null,
+   "urgency": "care",
+   "title": "You may be getting tired",
+   "meaning": "The car noticed signs that you are less alert.",
+   "steps": [
+    "Plan a break soon"
+   ],
+   "note": "If you feel tired, stop and rest even if the car says nothing.",
+   "pages": [],
+   "section": "Driver Information Interface",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-371941.html"
+  },
+  {
+   "text": "Some driver assist systems cannot operate: Camera temperature too high",
+   "sign": "safetyFault",
+   "urgency": "care",
+   "title": "The camera is too hot",
+   "meaning": "The camera behind the mirror is too hot, so some driving help is off for now.",
+   "steps": [
+    "Cool the car with the air conditioning",
+    "Aim the air at the windshield"
+   ],
+   "note": "Parking in the shade helps.",
+   "pages": [],
+   "section": "Front Sensor Camera",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390633.html"
+  },
+  {
+   "text": "Some driver assist systems cannot operate: Clean front windshield or poor viewing condition.",
+   "sign": "safetyFault",
+   "urgency": "care",
+   "title": "The camera cannot see well",
+   "meaning": "The windshield is dirty or the weather is bad, so some driving help is off.",
+   "steps": [
+    "Park somewhere safe",
+    "Clean the windshield",
+    "If it stays on, see a dealer"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Front Sensor Camera",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390633.html"
+  },
+  {
+   "text": "Blind spot information system not available",
+   "sign": "blindSpot",
+   "urgency": "care",
+   "title": "Blind spot help is off",
+   "meaning": "The car cannot watch your blind spots right now. Mud, snow, ice or heat at the back bumper can cause this.",
+   "steps": [
+    "Check your blind spots yourself",
+    "Clear off any mud, snow or ice"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Blind Spot Information System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387767.html"
+  },
+  {
+   "text": "To start, touch start button with emblem side of remote",
+   "sign": "keyMissing",
+   "urgency": "care",
+   "title": "The key battery is weak",
+   "meaning": "The car cannot sense your key, so the engine will not start yet.",
+   "steps": [
+    "Touch the start button with the key",
+    "Use the side with the H logo",
+    "Press the brake, then the start button",
+    "Replace the key battery soon"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "If the Keyless Remote Battery is Weak",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-46120.html"
+  },
+  {
+   "text": "Maintenance Due Soon",
+   "sign": "service",
+   "urgency": "care",
+   "title": "Service is coming up",
+   "meaning": "The engine oil has 15 percent or less of its life left.",
+   "steps": [
+    "Book a service soon"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "To Use Maintenance Minder",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391987.html"
+  },
+  {
+   "text": "Maintenance Due Now",
+   "sign": "service",
+   "urgency": "care",
+   "title": "Service is due now",
+   "meaning": "The engine oil is almost used up, with 5 percent or less left.",
+   "steps": [
+    "Book a service as soon as possible"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "To Use Maintenance Minder",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391987.html"
+  },
+  {
+   "text": "Maintenance Past Due",
+   "sign": "service",
+   "urgency": "soon",
+   "title": "Service is overdue",
+   "meaning": "The engine oil is past its life. A number with a minus shows how far you have driven past it.",
+   "steps": [
+    "Have the car serviced right away"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "To Use Maintenance Minder",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391987.html"
+  },
+  {
+   "text": "Calibration failed to start",
+   "sign": "tire",
+   "urgency": "care",
+   "title": "The tire reset did not start",
+   "meaning": "The car could not start learning your new tire pressures.",
+   "steps": [
+    "Park and shift to park",
+    "Start the reset again"
+   ],
+   "note": "The small spare or snow chains can stop the reset.",
+   "pages": [],
+   "section": "Tire Pressure Monitoring System (TPMS)",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387572.html"
+  },
+  {
+   "text": "Calibration started",
+   "sign": "tire",
+   "urgency": "info",
+   "title": "The tire reset has started",
+   "meaning": "The car is learning your tire pressures. It finishes by itself after about 30 minutes of driving at 31 to 62 mph.",
+   "steps": [],
+   "note": null,
+   "pages": [],
+   "section": "Tire Pressure Monitoring System (TPMS)",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387572.html"
+  },
+  {
+   "text": "Lane departure",
+   "sign": "lane",
+   "urgency": "care",
+   "title": "You are leaving your lane",
+   "meaning": "The car thinks you are crossing a lane line or leaving the road.",
+   "steps": [
+    "Steer back into your lane"
+   ],
+   "note": "The wheel may shake or turn a little to help you.",
+   "pages": [],
+   "section": "Road Departure Mitigation System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390186.html"
+  },
+  {
+   "text": "Cruise mode selected",
+   "sign": "cruise",
+   "urgency": "info",
+   "title": "Plain cruise control is on",
+   "meaning": "The car holds your speed but does not keep a gap to the car ahead.",
+   "steps": [],
+   "note": null,
+   "pages": [],
+   "section": "Adaptive Cruise Control (ACC) with Low Speed Follow",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-388743.html"
+  },
+  {
+   "text": "Stopped",
+   "sign": "cruiseFollow",
+   "urgency": "info",
+   "title": "Distance cruise stopped the car",
+   "meaning": "The car stopped behind the car ahead and is holding still.",
+   "steps": [
+    "Stay in the car"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Adaptive Cruise Control (ACC) with Low Speed Follow",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-388743.html"
+  }
+ ],
+ "gauges": [
+  {
+   "id": "speed",
+   "name": "Speed",
+   "what": "How fast you are going, in miles or kilometers per hour. You can change the units.",
+   "rows": [],
+   "pages": [],
+   "section": "Gauges",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-371793.html"
+  },
+  {
+   "id": "rpm",
+   "name": "Engine speed",
+   "what": "How fast the engine is turning.",
+   "rows": [
+    {
+     "label": "Red area",
+     "text": "The engine is turning too fast. The car may cut the fuel, and you may feel a small jolt."
+    }
+   ],
+   "pages": [],
+   "section": "Shifting",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-386916.html"
+  },
+  {
+   "id": "fuel",
+   "name": "Fuel",
+   "what": "How much fuel is left in the tank. The real amount can differ a little from what it shows.",
+   "rows": [
+    {
+     "label": "Near E",
+     "text": "Fill up now. Running out can make the engine misfire and damage its exhaust cleaning part."
+    },
+    {
+     "label": "Low fuel light",
+     "text": "About 2.1 gallons are left."
+    }
+   ],
+   "pages": [],
+   "section": "Gauges",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-371793.html"
+  },
+  {
+   "id": "screen",
+   "name": "Driver screen",
+   "what": "Shows trips, fuel, warnings and settings. Press the home button and roll the left wheel to change what you see.",
+   "rows": [
+    {
+     "label": "Warnings",
+     "text": "Lists every active warning message."
+    },
+    {
+     "label": "Driving help",
+     "text": "Green is on, gray is off, and yellow means a problem."
+    },
+    {
+     "label": "Outside temperature",
+     "text": "Can read wrong below 19 mph because of heat from the road."
+    }
+   ],
+   "pages": [],
+   "section": "Driver Information Interface",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-371941.html"
+  }
+ ],
+ "buttons": [
+  {
+   "id": "parking-brake",
+   "name": "Parking brake",
+   "official": "Electric Parking Brake Switch",
+   "where": null,
+   "label": null,
+   "what": "Holds the car still when you park.",
+   "how": "Pull the switch up to set it. To release it, press the brake pedal and push the switch down.",
+   "limits": "It does not work with a dead battery. In freezing weather it can freeze on.",
+   "pages": [],
+   "section": "Brake System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390787.html"
+  },
+  {
+   "id": "auto-hold",
+   "name": "Automatic brake hold",
+   "official": "Automatic Brake Hold Button",
+   "where": null,
+   "label": null,
+   "what": "Keeps the car stopped after you lift your foot, for example at a red light.",
+   "how": "Buckle up, start the engine and press the button. Stop fully, then wait for the light before you lift your foot.",
+   "limits": "Never use it to park, on a steep hill, or in a car wash.",
+   "pages": [],
+   "section": "Brake System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390787.html"
+  },
+  {
+   "id": "skid-off",
+   "name": "Skid control off",
+   "official": "VSA OFF Button",
+   "where": "Panel on the driver's side",
+   "label": "VSA OFF",
+   "what": "Lets the wheels spin more so you can get out of snow or mud.",
+   "how": "Hold it until you hear a beep. Press it again until it beeps to turn full help back on.",
+   "limits": "Only use it when stuck, then turn it back on right away.",
+   "pages": [],
+   "section": "Vehicle Stability Assist (VSA), aka Electronic Stability Control (ESC), System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387489.html"
+  },
+  {
+   "id": "auto-stop-off",
+   "name": "Engine pause off",
+   "official": "Auto Idle Stop OFF Button",
+   "where": null,
+   "label": null,
+   "what": "Stops the engine from pausing at red lights.",
+   "how": "Press it once. The engine pause comes back the next time you start the car.",
+   "limits": null,
+   "pages": [],
+   "section": "Auto Idle Stop",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387024.html"
+  },
+  {
+   "id": "gap",
+   "name": "Following gap",
+   "official": "Interval Button",
+   "where": null,
+   "label": null,
+   "what": "Sets how much room distance cruise keeps to the car ahead.",
+   "how": "Press to change the gap. Hold it for one second to switch to plain cruise control.",
+   "limits": null,
+   "pages": [],
+   "section": "Adaptive Cruise Control (ACC) with Low Speed Follow",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-388743.html"
+  },
+  {
+   "id": "cruise-speed",
+   "name": "Cruise speed",
+   "official": "RES/+/SET/- Switch",
+   "where": null,
+   "label": "RES, SET, + and -",
+   "what": "Sets, resumes and changes your cruise speed.",
+   "how": "Push it up or down and let go to set your speed. Each push changes it by about 1 mph.",
+   "limits": "For expressways and freeways in good weather. You set it at about 25 mph or more.",
+   "pages": [],
+   "section": "Adaptive Cruise Control (ACC) with Low Speed Follow",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-388743.html"
+  },
+  {
+   "id": "cruise-cancel",
+   "name": "Cruise cancel",
+   "official": "CANCEL Button",
+   "where": null,
+   "label": "CANCEL",
+   "what": "Stops cruise control but remembers your speed.",
+   "how": "Press it, or press the brake pedal.",
+   "limits": null,
+   "pages": [],
+   "section": "Adaptive Cruise Control (ACC) with Low Speed Follow",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-388743.html"
+  },
+  {
+   "id": "lane-help",
+   "name": "Lane help",
+   "official": "LKAS Button",
+   "where": null,
+   "label": null,
+   "what": "Helps you stay in the middle of your lane on a freeway.",
+   "how": "Press it to turn it on or off. The light is white when ready and green when working.",
+   "limits": "Works from about 45 to 90 mph. It needs clear lane lines and your hands on the wheel.",
+   "pages": [],
+   "section": "Lane Keeping Assist System (LKAS)",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-389510.html"
+  },
+  {
+   "id": "defrost-front",
+   "name": "Windshield defroster",
+   "official": "Windshield Defroster Button",
+   "where": null,
+   "label": null,
+   "what": "Clears fog and frost from the windshield.",
+   "how": "Press it. It turns on the air conditioning and brings in fresh air.",
+   "limits": null,
+   "pages": [],
+   "section": "Using Automatic Climate Control",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-376616.html"
+  },
+  {
+   "id": "defrost-rear",
+   "name": "Rear window defogger",
+   "official": "Rear Defogger/Heated Door Mirror Button",
+   "where": null,
+   "label": null,
+   "what": "Clears the rear window, and the door mirrors on some cars.",
+   "how": "Press it with the car on. It turns itself off after 10 to 30 minutes.",
+   "limits": "Below freezing it stays on until you turn it off.",
+   "pages": [],
+   "section": "Rear Defogger/Heated Door Mirror Button",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-375418.html"
+  },
+  {
+   "id": "recirculate",
+   "name": "Air recirculation",
+   "official": "Recirculation Button",
+   "where": null,
+   "label": null,
+   "what": "Uses the air inside the car instead of outside air.",
+   "how": "Press it to switch between inside and outside air.",
+   "limits": "Left on too long, it can fog the windows.",
+   "pages": [],
+   "section": "Using Automatic Climate Control",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-376616.html"
+  },
+  {
+   "id": "sync",
+   "name": "Same temperature both sides",
+   "official": "SYNC Button",
+   "where": null,
+   "label": "SYNC",
+   "what": "Sets the driver and passenger side to the same temperature.",
+   "how": "Press it on. Press it again for separate temperatures.",
+   "limits": "Not on every car.",
+   "pages": [],
+   "section": "Using Automatic Climate Control",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-376616.html"
+  },
+  {
+   "id": "child-lock",
+   "name": "Child lock",
+   "official": "Childproof Door Locks",
+   "where": "On each rear door",
+   "label": null,
+   "what": "Stops the rear doors from being opened from the inside.",
+   "how": "Move the small lever to lock, then shut the door.",
+   "limits": "To get out from inside, you must reach the outside handle through the window.",
+   "pages": [],
+   "section": "Childproof Door Locks",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-373920.html"
+  },
+  {
+   "id": "window-lock",
+   "name": "Window lock",
+   "official": "Power Window Lock Button",
+   "where": "On the driver's side",
+   "label": null,
+   "what": "Stops passengers from using their windows.",
+   "how": "Press it. When its light is on, only the driver's window works.",
+   "limits": null,
+   "pages": [],
+   "section": "Opening/Closing the Power Windows",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-374494.html"
+  },
+  {
+   "id": "drive-mode",
+   "name": "Drive mode",
+   "official": "DRIVE MODE Switch",
+   "where": null,
+   "label": "DRIVE MODE",
+   "what": "Changes how the car responds. You can pick Normal, Econ or Snow.",
+   "how": "Use the switch and check the mode on the screen.",
+   "limits": "You cannot change it in every situation.",
+   "pages": [],
+   "section": "Drive Mode Switch",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387257.html"
+  },
+  {
+   "id": "trip-reset",
+   "name": "Trip reset",
+   "official": "Left Selector Wheel",
+   "where": null,
+   "label": null,
+   "what": "Sets a trip meter back to zero.",
+   "how": "Show the trip meter, press the left wheel and pick Reset.",
+   "limits": "Your average fuel use goes back to zero too.",
+   "pages": [],
+   "section": "Driver Information Interface",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-371941.html"
+  },
+  {
+   "id": "hazard",
+   "name": "Hazard lights",
+   "official": "Hazard Warning Button",
+   "where": null,
+   "label": null,
+   "what": "Flashes all the turn signals to warn other drivers.",
+   "how": "Press it to turn them on.",
+   "limits": null,
+   "pages": [],
+   "section": "Indicators",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-370442.html"
+  },
+  {
+   "id": "engine-off",
+   "name": "Emergency engine stop",
+   "official": "ENGINE START/STOP Button",
+   "where": null,
+   "label": "ENGINE START STOP",
+   "what": "Turns the engine off in an emergency, even while driving.",
+   "how": "Hold it for about two seconds, or press it firmly three times.",
+   "limits": "Steering and braking then take much more effort. Only use it if you must.",
+   "pages": [],
+   "section": "Emergency Engine Stop",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-46149.html"
+  },
+  {
+   "id": "panic",
+   "name": "Panic button",
+   "official": "Panic Button",
+   "where": "On the key",
+   "label": null,
+   "what": "Sounds the horn and flashes lights for about 30 seconds.",
+   "how": "Hold it for about one second. Press any key button to stop it.",
+   "limits": null,
+   "pages": [],
+   "section": "Security System Alarm",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-374402.html"
+  },
+  {
+   "id": "hill-descent",
+   "name": "Downhill speed control",
+   "official": "Hill Descent Control Button",
+   "where": null,
+   "label": null,
+   "what": "Keeps a slow, steady speed down a steep hill.",
+   "how": "Press it below about 12 mph. Use the pedals to pick your speed, from about 2 to 12 mph.",
+   "limits": "It may not hold on very steep or slippery hills.",
+   "pages": [],
+   "section": "Hill Descent Control System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387357.html"
+  },
+  {
+   "id": "high-beam",
+   "name": "High beams",
+   "official": "Light Lever",
+   "where": null,
+   "label": null,
+   "what": "Switches between low and high beams.",
+   "how": "Push the lever forward for high beams. Pull it back for low beams.",
+   "limits": null,
+   "pages": [],
+   "section": "Light Switches",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-374918.html"
+  },
+  {
+   "id": "auto-high-beam",
+   "name": "Auto high beams",
+   "official": "Auto High-Beam",
+   "where": null,
+   "label": "AUTO",
+   "what": "Switches between high and low beams for you at night.",
+   "how": "Turn the light switch to AUTO with low beams on. It starts at about 25 mph.",
+   "limits": "It can miss small or unlit traffic. Switch the beams yourself when needed.",
+   "pages": [],
+   "section": "Auto High-Beam",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-375132.html"
+  },
+  {
+   "id": "power-tailgate",
+   "name": "Power tailgate",
+   "official": "Power Tailgate Button",
+   "where": "On the key, the driver's side panel and the tailgate",
+   "label": null,
+   "what": "Opens and closes the tailgate for you.",
+   "how": "Hold the button for about one second. Press it again to stop it.",
+   "limits": "The car must be in park. Not on every car.",
+   "pages": [],
+   "section": "Opening/Closing the Power Tailgate",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-374123.html"
+  },
+  {
+   "id": "mirrors",
+   "name": "Door mirrors",
+   "official": "Power Door Mirror Controls",
+   "where": null,
+   "label": "L and R",
+   "what": "Moves the door mirrors.",
+   "how": "Pick left or right, then press the pad. Turn the switch back to the middle.",
+   "limits": null,
+   "pages": [],
+   "section": "Power Door Mirrors",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-375608.html"
+  },
+  {
+   "id": "heated-wheel",
+   "name": "Heated steering wheel",
+   "official": "Heated Steering Wheel Button",
+   "where": "Lower side of the steering wheel",
+   "label": null,
+   "what": "Warms the steering wheel.",
+   "how": "Press it on and press it again for off.",
+   "limits": "Not on every car.",
+   "pages": [],
+   "section": "Other Interior Convenience Items",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-376273.html"
+  }
+ ],
+ "systems": [
+  {
+   "id": "antilock",
+   "name": "Anti-lock brakes",
+   "what": "Stops the wheels from locking when you brake hard, so you can still steer.",
+   "how": "Press the pedal hard and keep it down. Never pump it.",
+   "normal": "The pedal can shake and you may hear a motor. Honda says this is normal.",
+   "off": "The normal brakes still work, but the wheels can lock.",
+   "limits": "It does not make you stop sooner. It takes a rest below 6 mph.",
+   "signs": [
+    "abs"
+   ],
+   "pages": [],
+   "section": "Anti-lock Brake System (ABS)",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391197.html"
+  },
+  {
+   "id": "skid",
+   "name": "Skid control",
+   "what": "Helps keep the car on your path when it starts to slide.",
+   "how": "It lowers engine power and brakes single wheels.",
+   "normal": "The light flashes, the gas may not respond and you may hear the brakes working.",
+   "off": "Honda says normal driving may not change, but the car may not help in a skid.",
+   "limits": "It cannot help in every situation. Drive slowly on slippery roads.",
+   "signs": [
+    "slip",
+    "slipOff"
+   ],
+   "pages": [],
+   "section": "Vehicle Stability Assist (VSA), aka Electronic Stability Control (ESC), System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387489.html"
+  },
+  {
+   "id": "brakes",
+   "name": "Brakes",
+   "what": "All four wheels have disc brakes that slow the car when you press the pedal.",
+   "how": "If you press very hard in an emergency, the car adds more braking.",
+   "normal": "A short squeak when you first brake can be normal.",
+   "off": "The pedal may be hard to press or have no resistance.",
+   "limits": "After deep water, check the brakes and dry them with a few light presses.",
+   "signs": [
+    "brake",
+    "parkFault"
+   ],
+   "pages": [],
+   "section": "Brake System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390787.html"
+  },
+  {
+   "id": "parking-brake",
+   "name": "Parking brake",
+   "what": "An electric motor holds the rear wheels when you park.",
+   "how": "Pull the switch to set it. It can release by itself when you drive off with your belt on.",
+   "normal": "You may hear a motor near the rear wheels.",
+   "off": "It may not hold the car, or it may not release.",
+   "limits": "It does not work with a dead battery.",
+   "signs": [
+    "brake",
+    "parkFault"
+   ],
+   "pages": [],
+   "section": "Brake System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390787.html"
+  },
+  {
+   "id": "tires",
+   "name": "Tire pressure warning",
+   "what": "Warns you when a tire is much too low.",
+   "how": "It compares how the wheels turn while you drive. After you add air, rotate or change tires, reset it in the settings.",
+   "normal": null,
+   "off": "You will not be warned about a low tire.",
+   "limits": "It does not work at low speed and does not warn about too much air.",
+   "signs": [
+    "tire"
+   ],
+   "pages": [],
+   "section": "Tire Pressure Monitoring System (TPMS)",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387572.html"
+  },
+  {
+   "id": "oil",
+   "name": "Engine oil",
+   "what": "The engine needs clean oil at the right level to run without damage.",
+   "how": "Check the level every time you fill up. The car counts how much oil life is left.",
+   "normal": "In some driving the level can read above the top mark.",
+   "off": "Low oil can cause engine damage or failure.",
+   "limits": null,
+   "signs": [
+    "oil",
+    "service"
+   ],
+   "pages": [],
+   "section": "Oil Check",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-13475.html"
+  },
+  {
+   "id": "cooling",
+   "name": "Engine cooling",
+   "what": "Keeps the engine from getting too hot.",
+   "how": "A liquid called coolant and a fan carry the heat away. Check the tank level when the engine is cold.",
+   "normal": null,
+   "off": "The engine can overheat and be damaged.",
+   "limits": null,
+   "signs": [
+    "temp",
+    "tempCold"
+   ],
+   "pages": [],
+   "section": "Engine Coolant",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-392598.html"
+  },
+  {
+   "id": "airbags",
+   "name": "Airbags",
+   "what": "Cushion you in a strong crash.",
+   "how": "Sensors decide which airbags to open. The front passenger airbag turns off when the seat is empty or holds a small child.",
+   "normal": "The light comes on for a few seconds when you start the car.",
+   "off": "The airbags and seat belts may not protect you properly in a crash.",
+   "limits": "Airbags work once. After they open, a dealer must replace them and other parts.",
+   "signs": [
+    "airbag",
+    "passengerAirbag"
+   ],
+   "pages": [],
+   "section": "Airbag System Indicators",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-2979.html"
+  },
+  {
+   "id": "belts",
+   "name": "Seat belts",
+   "what": "Hold you in your seat. In a strong crash the front belts and outer rear belts tighten themselves.",
+   "how": "The car beeps and shows a light when someone is not buckled.",
+   "normal": null,
+   "off": null,
+   "limits": "The tightening works only once. A dealer must replace it after that.",
+   "signs": [
+    "belt",
+    "airbag"
+   ],
+   "pages": [],
+   "section": "About Your Seat Belts",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-2362.html"
+  },
+  {
+   "id": "steering",
+   "name": "Steering help",
+   "what": "Makes the steering wheel easy to turn.",
+   "how": "It is electric. It can get hot if you turn the wheel a lot while parking, then helps less until it cools.",
+   "normal": "The wheel can get heavier after a lot of turning at very low speed.",
+   "off": "The wheel is much harder to turn.",
+   "limits": null,
+   "signs": [
+    "steering"
+   ],
+   "pages": [],
+   "section": "Precautions While Driving",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-386809.html"
+  },
+  {
+   "id": "fuel",
+   "name": "Fuel",
+   "what": "The car runs on regular gas, 87 or higher.",
+   "how": "Up to 15 percent ethanol is fine. Do not use gas with methanol.",
+   "normal": null,
+   "off": null,
+   "limits": "Gas with a lower number can make the engine knock and damage it.",
+   "signs": [
+    "fuel"
+   ],
+   "pages": [],
+   "section": "Fuel Information",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391772.html"
+  },
+  {
+   "id": "gearbox",
+   "name": "Gearbox",
+   "what": "Sends the engine's power to the wheels.",
+   "how": "The car creeps forward when you lift off the brake. Hold the brake firmly when stopped.",
+   "normal": "The car pulls forward a little more when the engine idles faster.",
+   "off": null,
+   "limits": "Stop fully before you shift between drive and reverse.",
+   "signs": [
+    "gearbox",
+    "gear"
+   ],
+   "pages": [],
+   "section": "Continuously Variable Transmission",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-386895.html"
+  },
+  {
+   "id": "cruise",
+   "name": "Distance cruise",
+   "what": "Holds your speed and keeps a gap to the car ahead, down to a stop.",
+   "how": "Set a speed at about 25 mph or more. The brake pedal or the cancel button stops it.",
+   "normal": "A beep tells you when it turns itself off.",
+   "off": "You control the speed and the gap yourself.",
+   "limits": "It brakes only gently, so be ready to brake. Do not use it in city traffic, on slippery roads or on steep hills.",
+   "signs": [
+    "cruiseFollow",
+    "cruise",
+    "cruiseFault"
+   ],
+   "pages": [],
+   "section": "Adaptive Cruise Control (ACC) with Low Speed Follow",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-388743.html"
+  },
+  {
+   "id": "emergency-braking",
+   "name": "Emergency braking",
+   "what": "Warns you about a possible crash and can brake to make it less severe.",
+   "how": "It looks for cars, people and bikes ahead. First it warns you, then brakes lightly, then hard.",
+   "normal": "The pedal can move by itself when the car brakes.",
+   "off": "You get no warning or braking help.",
+   "limits": "It cannot prevent every crash. Bad weather, darkness and dirt can blind it.",
+   "signs": [
+    "safetyFault",
+    "safetyOn"
+   ],
+   "pages": [],
+   "section": "Collision Mitigation Braking System (CMBS)",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-388092.html"
+  },
+  {
+   "id": "lane",
+   "name": "Lane help",
+   "what": "Helps you stay in your lane on freeways.",
+   "how": "A camera watches the lane lines. The car steers a little and shakes the wheel if you drift.",
+   "normal": "The wheel shakes lightly when you drift.",
+   "off": "You must keep the car in its lane yourself.",
+   "limits": "Works from about 45 to 90 mph. It needs clear lines and your hands on the wheel.",
+   "signs": [
+    "lane",
+    "laneFault"
+   ],
+   "pages": [],
+   "section": "Lane Keeping Assist System (LKAS)",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-389510.html"
+  },
+  {
+   "id": "blind-spot",
+   "name": "Blind spot help",
+   "what": "Lights up a door mirror when a car is beside or behind you.",
+   "how": "It works above about 20 mph. If you signal toward that car, the light flashes and beeps three times.",
+   "normal": null,
+   "off": "Check your blind spots yourself.",
+   "limits": "It can miss motorcycles and very fast cars. Not on every car.",
+   "signs": [
+    "blindSpot",
+    "safetyFault"
+   ],
+   "pages": [],
+   "section": "Blind Spot Information System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387767.html"
+  },
+  {
+   "id": "security",
+   "name": "Alarm",
+   "what": "Sounds the horn if someone forces a door, the hood or the tailgate.",
+   "how": "It turns on by itself when you lock the car. Unlock with the key to stop it.",
+   "normal": "The light flashes while the car is locked.",
+   "off": null,
+   "limits": "It sounds for up to two minutes.",
+   "signs": [
+    "security"
+   ],
+   "pages": [],
+   "section": "Security System Alarm",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-374402.html"
+  },
+  {
+   "id": "auto-stop",
+   "name": "Engine pause at stops",
+   "what": "Turns the engine off when you stop, to save fuel.",
+   "how": "It starts again when you lift off the brake.",
+   "normal": "The engine goes quiet at a stop and a green light comes on.",
+   "off": null,
+   "limits": "It takes a break when the engine is cold, the belt is off or the battery is low.",
+   "signs": [
+    "autoStop",
+    "autoStopWait",
+    "autoStopOff",
+    "autoStopFault"
+   ],
+   "pages": [],
+   "section": "Auto Idle Stop",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387024.html"
+  },
+  {
+   "id": "low-speed-braking",
+   "name": "Parking crash help",
+   "what": "Helps you avoid hitting a wall or object at very low speed.",
+   "how": "Sensors in the bumpers spot objects. The car can brake or cut engine power.",
+   "normal": null,
+   "off": "You get no braking help when parking.",
+   "limits": "It can miss people, snow and thin objects. Not on every car.",
+   "signs": [
+    "safetyFault",
+    "safetyOn"
+   ],
+   "pages": [],
+   "section": "Low Speed Braking Control",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-388512.html"
+  },
+  {
+   "id": "battery",
+   "name": "Battery",
+   "what": "Starts the car and runs its electrics.",
+   "how": "A sensor on the battery watches its condition and shows a message if there is a problem.",
+   "normal": null,
+   "off": "The engine may not start.",
+   "limits": "Batteries give off gas that can explode. Keep sparks and flames away.",
+   "signs": [
+    "charge"
+   ],
+   "pages": [],
+   "section": "Checking the Battery",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-14991.html"
+  },
+  {
+   "id": "awd",
+   "name": "All-wheel drive",
+   "what": "Sends power to the rear wheels when the front wheels slip.",
+   "how": "It works by itself.",
+   "normal": null,
+   "off": "Only the front wheels get power.",
+   "limits": "It can overheat if the wheels keep spinning. Stop and let it cool. Not on every car.",
+   "signs": [],
+   "pages": [],
+   "section": "Real Time AWD with Intelligent Control System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-27146.html"
+  },
+  {
+   "id": "lights",
+   "name": "Lights",
+   "what": "Headlights and outside lights can turn on by themselves in the dark.",
+   "how": "Leave the switch on AUTO.",
+   "normal": "They can come on when the wipers run.",
+   "off": null,
+   "limits": "In dense fog or long tunnels, turn them on yourself.",
+   "signs": [
+    "side",
+    "high",
+    "highAuto"
+   ],
+   "pages": [],
+   "section": "Light Switches",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-374918.html"
+  },
+  {
+   "id": "wipers",
+   "name": "Wipers",
+   "what": "Clear the windshield and the rear window.",
+   "how": "Pull the lever toward you to spray washer fluid.",
+   "normal": "The rear wiper runs by itself in reverse when the front wipers are on.",
+   "off": null,
+   "limits": "If they stop, the motor may be resting. It works again after a few minutes.",
+   "signs": [],
+   "pages": [],
+   "section": "Wipers and Washers",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-375326.html"
+  },
+  {
+   "id": "engine-clean",
+   "name": "The engine's cleaning system",
+   "what": "Keeps the exhaust clean.",
+   "how": "The car checks these parts by itself and turns on the check engine light if something is wrong.",
+   "normal": null,
+   "off": "Driving on can damage these parts and the engine.",
+   "limits": null,
+   "signs": [
+    "engine"
+   ],
+   "pages": [],
+   "section": "Indicator, Coming On/Blinking",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15984.html"
+  }
+ ],
+ "hood": [
+  {
+   "id": "oil-stick",
+   "name": "Engine oil dipstick",
+   "what": "An orange stick that shows the oil level.",
+   "check": "Park on level ground and wait three minutes after switching off. Wipe the stick, push it in, then read it.",
+   "never": "Do not fill above the upper mark.",
+   "spot": "",
+   "x": null,
+   "y": null,
+   "engine": "1.5 engine",
+   "pages": [],
+   "section": "Oil Check",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-13475.html"
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant tank",
+   "what": "Holds the liquid that keeps the engine cool.",
+   "check": "With the engine cold, the level should be between MIN and MAX.",
+   "never": "Never open the radiator cap when the engine is hot. Hot liquid can spray out and burn you.",
+   "spot": "",
+   "x": null,
+   "y": null,
+   "engine": "1.5 engine",
+   "pages": [],
+   "section": "Engine Coolant",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-392598.html"
+  },
+  {
+   "id": "brake-fluid",
+   "name": "Brake fluid tank",
+   "what": "Holds the fluid that makes the brakes work.",
+   "check": "Look at the side of the tank. The level should be between MIN and MAX.",
+   "never": "Never use fluid marked DOT 5. If the level is at MIN, have a dealer check the car.",
+   "spot": "",
+   "x": null,
+   "y": null,
+   "engine": "1.5 engine",
+   "pages": [],
+   "section": "Brake Fluid",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-13947.html"
+  },
+  {
+   "id": "jump-point",
+   "name": "Jump start ground point",
+   "what": "The bare metal point for the last jumper cable.",
+   "check": null,
+   "never": "Do not clip the last cable to any other part.",
+   "spot": "The engine mounting bolt.",
+   "x": null,
+   "y": null,
+   "engine": "1.5 engine",
+   "pages": [],
+   "section": "If the Battery Is Dead",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15743.html"
+  },
+  {
+   "id": "oil-cap",
+   "name": "Engine oil cap",
+   "what": "Where new oil goes in.",
+   "check": "Turn it left to open. Add oil slowly, then check the stick again after three minutes.",
+   "never": "Too much oil can cause leaks and damage.",
+   "spot": "",
+   "x": null,
+   "y": null,
+   "engine": "1.5 engine",
+   "pages": [],
+   "section": "Adding Engine Oil",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-13530.html"
+  },
+  {
+   "id": "washer",
+   "name": "Washer fluid tank",
+   "what": "Holds the fluid that cleans the windshield.",
+   "check": "Look at the level and top it up slowly.",
+   "never": "Never put engine coolant or vinegar in it.",
+   "spot": "",
+   "x": null,
+   "y": null,
+   "engine": "1.5 engine",
+   "pages": [],
+   "section": "Refilling Window Washer Fluid",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-14020.html"
+  },
+  {
+   "id": "battery",
+   "name": "Battery",
+   "what": "Starts the car and runs its electrics.",
+   "check": "Look for crusty buildup on the terminals every month.",
+   "never": "Keep sparks, flames and cigarettes away. The battery can explode.",
+   "spot": "",
+   "x": null,
+   "y": null,
+   "engine": "1.5 engine",
+   "pages": [],
+   "section": "Checking the Battery",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-14991.html"
+  },
+  {
+   "id": "fuses",
+   "name": "Fuse box",
+   "what": "Small parts that protect the car's electrics.",
+   "check": null,
+   "never": "Never fit a fuse with a higher number.",
+   "spot": "Near the battery.",
+   "x": null,
+   "y": null,
+   "engine": "1.5 engine",
+   "pages": [],
+   "section": "Fuses",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-393075.html"
+  }
+ ],
+ "specs": [
+  {
+   "id": "fuel-type",
+   "name": "Fuel",
+   "value": "Regular unleaded, 87 or higher",
+   "note": null,
+   "pages": [],
+   "section": "Fuel Information",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391772.html"
+  },
+  {
+   "id": "tank",
+   "name": "Fuel tank",
+   "value": "14 gallons",
+   "note": null,
+   "pages": [],
+   "section": "Specifications",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-16992.html"
+  },
+  {
+   "id": "tire-pressure",
+   "name": "Tire pressure",
+   "value": "17-inch wheels: front 33 psi, rear 32 psi. 18-inch wheels: front 35 psi, rear 32 psi",
+   "note": "Check when the tires are cold. The label by the driver's door has the number for your car.",
+   "pages": [],
+   "section": "Specifications",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-16992.html"
+  },
+  {
+   "id": "tire-size",
+   "name": "Tire size",
+   "value": "17-inch: 235/65R17 104H. 18-inch: 235/60R18 103H",
+   "note": null,
+   "pages": [],
+   "section": "Specifications",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-16992.html"
+  },
+  {
+   "id": "spare-pressure",
+   "name": "Small spare tire",
+   "value": "60 psi, up to 50 mph",
+   "note": null,
+   "pages": [],
+   "section": "If a Tire Goes Flat",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15363.html"
+  },
+  {
+   "id": "oil-type",
+   "name": "Engine oil",
+   "value": "0W-20",
+   "note": "Honda Genuine Motor Oil, or API service SN or higher.",
+   "pages": [],
+   "section": "Specifications",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-16992.html"
+  },
+  {
+   "id": "oil-capacity",
+   "name": "Oil needed for a change",
+   "value": "3.7 quarts with a new filter, 3.4 without",
+   "note": null,
+   "pages": [],
+   "section": "Specifications",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-16992.html"
+  },
+  {
+   "id": "coolant",
+   "name": "Coolant",
+   "value": "Honda Long Life Antifreeze/Coolant Type 2",
+   "note": "It comes ready mixed. Do not add water.",
+   "pages": [],
+   "section": "Engine Coolant",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-392598.html"
+  },
+  {
+   "id": "brake-fluid",
+   "name": "Brake fluid",
+   "value": "Honda Heavy Duty Brake Fluid DOT 3",
+   "note": "Never use DOT 5.",
+   "pages": [],
+   "section": "Brake Fluid",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-13947.html"
+  },
+  {
+   "id": "washer",
+   "name": "Washer fluid tank",
+   "value": "1.6 quarts",
+   "note": null,
+   "pages": [],
+   "section": "Specifications",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-16992.html"
+  },
+  {
+   "id": "key-battery",
+   "name": "Key battery",
+   "value": "CR2032",
+   "note": "Keep these small batteries away from children. Swallowing one can be deadly.",
+   "pages": [],
+   "section": "Replacing the Remote Battery",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-392820.html"
+  },
+  {
+   "id": "tow",
+   "name": "Most you can tow",
+   "value": "1,500 lb, trailer and cargo together",
+   "note": "Do not tow during the first 600 miles.",
+   "pages": [],
+   "section": "Towing Preparation",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-11096.html"
+  }
+ ],
+ "emergencies": [
+  {
+   "id": "flat",
+   "name": "Flat tire",
+   "steps": [
+    "Park on firm, level ground.",
+    "Set the parking brake and shift to park.",
+    "Turn on the hazard lights and switch the car off.",
+    "Get everyone out and block the opposite wheel.",
+    "Loosen each wheel nut about one turn.",
+    "Put the jack under the point nearest the flat tire.",
+    "Lift the car until the tire is off the ground.",
+    "Swap the tire and put the nuts back on.",
+    "Lower the car and tighten the nuts firmly.",
+    "Stay under 50 mph and get the full-size tire back on soon."
+   ],
+   "warn": "Never get under a car held up only by the jack. It can roll off and crush you.",
+   "pages": [],
+   "section": "If a Tire Goes Flat",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15363.html"
+  },
+  {
+   "id": "dead-battery",
+   "name": "Dead battery",
+   "steps": [
+    "Switch off lights and audio, and turn the engine off.",
+    "Clip the first cable to your battery's plus.",
+    "Clip its other end to the helper battery's plus.",
+    "Clip the second cable to the helper battery's minus.",
+    "Clip its other end to the engine mounting bolt on your car.",
+    "Start the helper car and let it run a little faster.",
+    "Try to start your car.",
+    "Take the cables off in the reverse order.",
+    "Have the battery checked at a shop or dealer."
+   ],
+   "warn": "A battery can explode. Keep sparks, flames and cigarettes away.",
+   "pages": [],
+   "section": "If the Battery Is Dead",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15743.html"
+  },
+  {
+   "id": "overheat",
+   "name": "Engine too hot",
+   "steps": [
+    "Park somewhere safe right away.",
+    "Turn off everything electric and switch the hazard lights on.",
+    "If you see steam, turn the engine off and wait for it to stop.",
+    "If there is no steam, keep the engine running and open the hood.",
+    "If the fan is not turning, turn the engine off right away.",
+    "When the warning message goes away, turn the engine off.",
+    "Let the engine cool, then check the coolant tank.",
+    "If you see a leak, or the message comes back, call a dealer."
+   ],
+   "warn": "Steam can burn you badly. Keep the hood shut while it steams and never open the radiator cap when hot.",
+   "pages": [],
+   "section": "Overheating",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15886.html"
+  },
+  {
+   "id": "oil-pressure",
+   "name": "Low oil pressure message",
+   "steps": [
+    "Park on level ground somewhere safe right away.",
+    "Turn the engine off.",
+    "Wait about three minutes.",
+    "Check the oil level and add oil if it is low.",
+    "Start the engine and watch the message.",
+    "If it is still there after 10 seconds, turn the engine off.",
+    "Call a dealer."
+   ],
+   "warn": "Running the engine with low oil pressure can badly damage it almost at once.",
+   "pages": [],
+   "section": "Indicator, Coming On/Blinking",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15984.html"
+  },
+  {
+   "id": "brake-trouble",
+   "name": "Brake trouble",
+   "steps": [
+    "Press the brake pedal lightly to feel it.",
+    "If it feels wrong, shift to a lower gear to slow down.",
+    "Stop somewhere safe.",
+    "Shift to park.",
+    "Call a dealer."
+   ],
+   "warn": "If the pedal has no resistance, stop right away. The brakes may not work.",
+   "pages": [],
+   "section": "Indicator, Coming On/Blinking",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15984.html"
+  },
+  {
+   "id": "engine-stop",
+   "name": "Turn the engine off while moving",
+   "steps": [
+    "Hold the start button for two seconds, or press it three times.",
+    "Press the brake pedal with both feet.",
+    "Stop somewhere safe as soon as you can.",
+    "Shift to park once you have stopped."
+   ],
+   "warn": "Steering and braking will take much more strength.",
+   "pages": [],
+   "section": "Emergency Engine Stop",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-46149.html"
+  },
+  {
+   "id": "key-dead",
+   "name": "Key battery is dead",
+   "steps": [
+    "Press the start button. It beeps and flashes.",
+    "Touch the button with the H logo side of the key.",
+    "Wait for the beep.",
+    "Within 10 seconds, press the brake and the start button.",
+    "Replace the key battery soon. It is a CR2032."
+   ],
+   "warn": null,
+   "pages": [],
+   "section": "If the Keyless Remote Battery is Weak",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-46120.html"
+  },
+  {
+   "id": "locked-out",
+   "name": "The key button will not unlock the car",
+   "steps": [
+    "Pull the metal key out of the remote.",
+    "Find the keyhole on the back of the driver's door handle.",
+    "Push the key in from below and turn it.",
+    "Turn it again within a few seconds to unlock the other doors."
+   ],
+   "warn": null,
+   "pages": [],
+   "section": "Locking/Unlocking the Doors from the Outside",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-373379.html"
+  },
+  {
+   "id": "wont-start",
+   "name": "Car will not start",
+   "steps": [
+    "Check that the car is in park.",
+    "Set the parking brake.",
+    "Press the start button once without the brake.",
+    "Press the brake firmly.",
+    "Hold the start button for at least 15 seconds.",
+    "If it starts, have a dealer check it right away."
+   ],
+   "warn": "The 15 second start is only for emergencies.",
+   "pages": [],
+   "section": "Emergency Engine Start",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-393024.html"
+  },
+  {
+   "id": "gear-stuck",
+   "name": "Stuck in park",
+   "steps": [
+    "Set the parking brake.",
+    "Switch the car off.",
+    "Pull the metal key out of the remote.",
+    "Wrap a cloth around its tip and lift the small cover by the shifter.",
+    "Push the key into the slot.",
+    "Hold the shifter button and move it to neutral.",
+    "Have a dealer check it soon."
+   ],
+   "warn": null,
+   "pages": [],
+   "section": "Shift Lever Does Not Move",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15837.html"
+  },
+  {
+   "id": "tow",
+   "name": "Getting towed",
+   "steps": [
+    "Call a professional towing service.",
+    "Release the parking brake.",
+    "Ask for a flatbed truck.",
+    "If the parking brake will not release, only a flatbed will do."
+   ],
+   "warn": "Never tow with just a rope or chain, or by the bumpers. If your car has all-wheel drive, ask for a flatbed.",
+   "pages": [],
+   "section": "Emergency Towing",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-16962.html"
+  },
+  {
+   "id": "fuel-door",
+   "name": "Fuel door will not open",
+   "steps": [
+    "Open the tailgate and take off the small cover inside.",
+    "Pull the release cord toward you.",
+    "Open the fuel door.",
+    "Have a dealer check the car."
+   ],
+   "warn": null,
+   "pages": [],
+   "section": "If You Cannot Unlock the Fuel Fill Door",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-394134.html"
+  },
+  {
+   "id": "crash",
+   "name": "After a crash",
+   "steps": [
+    "Do not try to fix the airbags or belts yourself.",
+    "Have a dealer check the seats, belts and sensors, even if no airbag opened.",
+    "If an airbag opened, a dealer must replace it and its control parts."
+   ],
+   "warn": "Airbags and belts that worked once will not protect you again.",
+   "pages": [],
+   "section": "Airbag Care",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-3097.html"
+  },
+  {
+   "id": "stuck",
+   "name": "Stuck in snow or mud",
+   "steps": [
+    "Steer the way most likely to get you out.",
+    "Press the gas gently and do not spin the wheels.",
+    "If that fails, hold the skid control off button until it beeps.",
+    "Turn skid control back on once you are free.",
+    "If you are still stuck, call for a tow."
+   ],
+   "warn": "Spinning the wheels can damage the car.",
+   "pages": [],
+   "section": "Avoiding Trouble",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-27051.html"
+  },
+  {
+   "id": "tailgate",
+   "name": "Tailgate will not open",
+   "steps": [
+    "Wrap a flat screwdriver in cloth.",
+    "Take off the cover on the inside of the tailgate.",
+    "Move the lever right with the screwdriver and push the tailgate.",
+    "Have a dealer check the car."
+   ],
+   "warn": "Make sure no one is standing behind it.",
+   "pages": [],
+   "section": "If You Cannot Open the Tailgate",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-27696.html"
+  }
+ ],
+ "service": [
+  {
+   "id": "engine-oil",
+   "name": "Engine oil",
+   "everyMiles": null,
+   "everyMonths": 12,
+   "firstMiles": null,
+   "kind": "replace",
+   "hard": "The car tells you when. If no message comes within 12 months of the last reset, change it anyway.",
+   "pages": [],
+   "section": "To Use Maintenance Minder",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391987.html"
+  },
+  {
+   "id": "brake-fluid",
+   "name": "Brake fluid",
+   "everyMiles": null,
+   "everyMonths": 36,
+   "firstMiles": null,
+   "kind": "replace",
+   "hard": "The car tells you when. If no message comes within 36 months, change it anyway.",
+   "pages": [],
+   "section": "To Use Maintenance Minder",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391987.html"
+  },
+  {
+   "id": "air-filter",
+   "name": "Engine air filter",
+   "everyMiles": null,
+   "everyMonths": null,
+   "firstMiles": null,
+   "kind": "replace",
+   "hard": "Every 15,000 miles if you drive on dusty roads. Otherwise the car tells you.",
+   "pages": [],
+   "section": "To Use Maintenance Minder",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391987.html"
+  },
+  {
+   "id": "cabin-filter",
+   "name": "Cabin air filter",
+   "everyMiles": null,
+   "everyMonths": null,
+   "firstMiles": null,
+   "kind": "replace",
+   "hard": "Every 15,000 miles if you mostly drive in sooty city air. Otherwise the car tells you.",
+   "pages": [],
+   "section": "To Use Maintenance Minder",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391987.html"
+  },
+  {
+   "id": "gearbox-fluid",
+   "name": "Gearbox fluid",
+   "everyMiles": null,
+   "everyMonths": null,
+   "firstMiles": null,
+   "kind": "replace",
+   "hard": "Every 25,000 miles if you often drive slowly in the mountains. Otherwise the car tells you.",
+   "pages": [],
+   "section": "To Use Maintenance Minder",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391987.html"
+  }
+ ],
+ "symptoms": [
+  {
+   "id": "brake-grind",
+   "sense": "sound",
+   "name": "Constant metal grinding when braking",
+   "urgency": "soon",
+   "title": "The brake pads are worn out",
+   "meaning": "A small metal part rubs on the brake to tell you the pads need replacing.",
+   "steps": [
+    "Have a dealer check the brakes"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Brake System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390787.html"
+  },
+  {
+   "id": "brake-squeak",
+   "sense": "sound",
+   "name": "Short squeak when you first brake",
+   "urgency": "info",
+   "title": "This can be normal",
+   "meaning": "Honda says an occasional squeak when you first press the pedal may be normal.",
+   "steps": [],
+   "note": null,
+   "pages": [],
+   "section": "Brake System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390787.html"
+  },
+  {
+   "id": "brake-pulse",
+   "sense": "feel",
+   "name": "Brake pedal shakes when braking hard",
+   "urgency": "info",
+   "title": "Anti-lock brakes are working",
+   "meaning": "The shaking and motor sounds are normal when you brake hard or on slippery roads.",
+   "steps": [
+    "Keep pressing the pedal firmly"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Anti-lock Brake System (ABS)",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391197.html"
+  },
+  {
+   "id": "parking-brake-whirr",
+   "sense": "sound",
+   "name": "Whirring near the rear wheels",
+   "urgency": "info",
+   "title": "The parking brake is moving",
+   "meaning": "You may hear its motor when you set or release it. This is normal.",
+   "steps": [],
+   "note": null,
+   "pages": [],
+   "section": "Brake System",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390787.html"
+  },
+  {
+   "id": "heavy-steering",
+   "sense": "feel",
+   "name": "Steering gets heavy while parking",
+   "urgency": "care",
+   "title": "Steering help is hot",
+   "meaning": "A lot of turning at very low speed can heat it up. It comes back once it cools down.",
+   "steps": [
+    "Stop turning the wheel for a while",
+    "Do not hold it fully to one side"
+   ],
+   "note": "If the steering light is on too, follow that light instead.",
+   "pages": [],
+   "section": "Precautions While Driving",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-386809.html"
+  },
+  {
+   "id": "vibration",
+   "sense": "feel",
+   "name": "Steady vibration while driving",
+   "urgency": "soon",
+   "title": "The tires may need a check",
+   "meaning": "A constant shake can come from the tires.",
+   "steps": [
+    "Have a dealer check the tires"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Checking Tires",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-14555.html"
+  },
+  {
+   "id": "tire-bulge",
+   "sense": "see",
+   "name": "Bump or bulge in a tire",
+   "urgency": "soon",
+   "title": "The tire may be damaged",
+   "meaning": "Honda lists bumps and bulges as damage to look for when you check the tires.",
+   "steps": [
+    "Have the tire checked right away"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Checking Tires",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-14555.html"
+  },
+  {
+   "id": "exhaust-noise",
+   "sense": "sound",
+   "name": "Unusual noise from the exhaust",
+   "urgency": "soon",
+   "title": "The exhaust may be leaking",
+   "meaning": "Exhaust gas is poisonous and has no smell or color. A leak can let it into the car.",
+   "steps": [
+    "Have the exhaust checked for leaks"
+   ],
+   "note": "Never run the engine in a closed garage.",
+   "pages": [],
+   "section": "Carbon Monoxide Gas",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-3554.html"
+  },
+  {
+   "id": "steam",
+   "sense": "see",
+   "name": "Steam from under the hood",
+   "urgency": "stop",
+   "title": "The engine is too hot",
+   "meaning": "The engine is overheating. The steam can burn you.",
+   "steps": [
+    "Park somewhere safe right away",
+    "Turn the engine off",
+    "Wait until the steam stops",
+    "Keep the hood shut until then"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Overheating",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-15886.html"
+  },
+  {
+   "id": "hit-underneath",
+   "sense": "feel",
+   "name": "Something hit the car underneath",
+   "urgency": "stop",
+   "title": "Check for damage and leaks",
+   "meaning": "A hard hit can damage parts under the car.",
+   "steps": [
+    "Stop somewhere safe",
+    "Look underneath for damage or leaks"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Precautions While Driving",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-386809.html"
+  },
+  {
+   "id": "knocking",
+   "sense": "sound",
+   "name": "Heavy metal knocking from the engine",
+   "urgency": "care",
+   "title": "It may be the wrong gas",
+   "meaning": "Gas with a number that is too low can cause this and can damage the engine.",
+   "steps": [
+    "Fill up with 87 or higher"
+   ],
+   "note": null,
+   "pages": [],
+   "section": "Fuel Information",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391772.html"
+  },
+  {
+   "id": "night-hum",
+   "sense": "sound",
+   "name": "Humming hours after you park",
+   "urgency": "info",
+   "title": "The car is checking itself",
+   "meaning": "A small pump may run for about 15 minutes, 5 to 10 hours after you switch off. This is normal.",
+   "steps": [],
+   "note": null,
+   "pages": [],
+   "section": "When Stopped",
+   "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391263.html"
+  }
+ ],
+ "gaps": [
+  "The web manual shows symbols, button places and the under-hood layout only as pictures, and the reader could not open them. So \"looks\" is empty, hood x and y are null, hood \"spot\" is mostly empty, and button \"where\" is null unless the text says it.",
+  "Light colors: colorSure is true only where the manual names a color. All other colors are placeholders and need checking against the pictures.",
+  "The web manual has no list of screen messages. Only messages quoted in its text are here. Messages for doors, hood, battery sensor, charging, key left in or out of the car and others exist but their exact words are only in pictures.",
+  "The pages were read through a tool that summarizes them. \"proof\" holds short quotes it gave as exact. An empty proof means the fact was read but no exact quote was captured.",
+  "Red brake light with the anti-lock light: Honda says dealer check for this pair. Marked stop because the same manual says to stop and check the fluid when the red light comes on while driving.",
+  "Low tire, tired driver and blocked or hot camera are marked care, although the manual says to stop in a safe place first to check air, rest or clean.",
+  "The steering light: one page says see a dealer, another says stop and restart the engine first. Marked stop.",
+  "Startup behavior is only stated for the airbag light and check engine light. All others are set to false with null text.",
+  "New sign ids used: autoStopWait, cruiseFault, gear, holdReady, normal, safetyFault, safetyOn.",
+  "Service: the car works out most intervals itself. Only the fixed limits printed in the manual are listed.",
+  "There is no page in the manual on what to do right after a crash. The crash entry covers only airbags and belts.",
+  "The page \"Checking the Engine\" (engine does not start) would not open, so the \"Car will not start\" entry covers only the emergency start.",
+  "Towing page: the reader found \"2WD models\" labels and no all-wheel drive section. Flatbed is advised for all-wheel drive as the cautious choice, not as a quote.",
+  "There is no separate oil light or engine temperature gauge in the list. Both show as messages.",
+  "It is not clear if every CR-V has the downhill speed control."
+ ]
+}

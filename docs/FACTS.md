@@ -1,0 +1,55 @@
+# Where the car facts come from
+
+## Sources
+| Car | Manual | Read |
+|---|---|---|
+| 2019 Nissan Altima | Official PDF with the October 2018 supplement | 2026-12-29 |
+| 2024 Honda CR-V | Official web manual, 00X31-3A0-6100 | 2026-12-29 |
+| 2024 Honda Civic Sedan | Official web manual, 00X31-T20-6200 | 2026-12-29 |
+| 2020 to 2024 Tesla Model Y | Official web manual, software 2026.44.25 | 2026-12-29 |
+| 2024 Toyota RAV4 (gas) | Official digital manual, OM42F42U | 2026-12-29 |
+
+Help for all other cars also uses the NHTSA page on tires and the US rules 49 CFR 571.126 (skid control), 571.135 (brakes) and 571.138 (tire pressure).
+
+## How they are made
+1. One reader per car wrote the facts from that car's own manual, with the page or section for every entry. Nothing comes from forums or other cars.
+2. The raw facts are in `research/`. The short quotes that backed each entry are not in this public repo, because the manuals are copyrighted.
+3. `scripts/content/build.py` turns them into `Dashwise/Resources/Content/`. Our wording lives in `fixes.py`, the lights in `signs.txt`, and the general help, the links between lights and the questions in their own files. A fix that no longer matches a fact is reported, never skipped silently.
+4. The same script checks fields, urgency, sign names, forbidden words, step length and that every entry has a page, section or address.
+
+Run it again after any change: `python3 scripts/content/build.py`
+
+## Urgency
+It comes from what the manual tells the driver to do, never from the light's color. These are our own decisions:
+
+| Case | We say | Why |
+|---|---|---|
+| Low tire pressure, steady | Take care of it | Nissan, Toyota and Tesla say to stop and check. The first steps still say slow down and pull over somewhere safe. |
+| Emergency braking, rear braking, lane help, blind spot, highway steering or cruise problem | Get it checked | Nissan asks the driver to stop only to restart the car. The steps say so. |
+| Front sensor blocked (Altima) | Take care of it | The driver cleans the bumper. |
+| Passenger airbag off with an adult in the seat | Take care of it | The step to stop when it is safe stays. |
+| Red brake light with the anti-lock light (Honda) | Stop | More careful than Honda's own line, which says to see a dealer right away. |
+| Flashing check engine light (Altima) | Stop | One page allows a gentle drive under 45 mph, another says not to keep driving. |
+| Tesla message "Power limited - OK to drive" (BMS_a027) | Stop | The manual says not to drive, although the message says OK. |
+| Tesla "Vehicle may not restart: Service is required" | Get it checked | Three alerts show the same words, so we show one entry with the most careful advice. |
+
+## Help for other cars
+- An entry needs two manuals, or one manual and a US government page. `basis` lists them. The rest say "Look this one up".
+- When carmakers differ we use the most careful one. That makes the airbag light and the yellow brake light "Stop", because Tesla says so. The note says what the others say.
+- Engine paused at a stop, engine still cold and eco mode rest mostly on the two Honda manuals.
+- The step to call 911 for a fire after a crash is only in Tesla's manual.
+
+## Links between lights
+`certainty: "manual"` means a manual says it. `"likely"` means it is our own best guess, and the text says so. No link may calm the driver down: the screen always uses the most urgent advice it has.
+
+## Colors and pictures
+- `colorSure: false` means the manual didn't name the color.
+- `colorFrom` marks colors that US rules fix: brake red, anti-lock, skid control and tire pressure yellow, turn signals green, high beams blue or green. We could read this in 49 CFR 571.108, 571.135 and 571.138 and in NHTSA papers. The table in 571.101 is only published as a picture, so the high beam color was not read there.
+- `looksFrom: "standard symbol"` means Honda's web manual shows the light only as a picture, so we describe the standard symbol.
+
+## Known gaps
+- **Altima:** many colors are not stated. It has no engine temperature light, only the dial. Places under the hood were measured by eye from the drawings. Audio, camera and navigation pages were not read.
+- **CR-V and Civic:** pictures could not be opened, so button places and under-hood places are mostly missing. The web manual has no full list of screen messages. The pages on manual Civics were only partly read, and the tire repair kit is not covered.
+- **Model Y:** the alerts page is cut off, so the list of messages is not complete. Tire pressures are only on the car's own label. Screens change with software updates.
+- **RAV4:** only the book for cars built in Japan through June 2024 was read. Hybrid, Prime and cars built in Canada have their own. The pages on driver aids were read only in part, and there are no service intervals or lockout steps. Button places come from small drawings.
+- Nobody has checked the facts against a real car yet.
