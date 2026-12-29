@@ -206,3 +206,6 @@ add('beltRear', sitter + sitter.move(74, 0) + sitter.move(148, 0) + T('REAR', 42
 add('key', KEY + waves(150, 14, (30, 54), 270, 38, 12))
 leaf = P('M4 118C-4 48 58 4 196 0C204 90 160 142 84 142C62 142 44 138 30 130L8 160L-6 150L14 122Z')
 add('ecoGood', leaf - T('ECO', 44, wdth=90).move(38, 64))
+add('sentry', ring(0, 0, 74, 15) + C(0, 0, 42))
+# press the brake pedal: a shoe on a pedal, inside the brake ring
+add('brakePedal', ring(100, 100, 88, 14) + (shoe.rot(-14, 100, 60).fit(106, 82, h=74) + R(46, 122, 84, 15, 7).rot(-14, 88, 130)))
