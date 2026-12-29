@@ -288,6 +288,11 @@ struct CheckScreen: View {
 }
 
 struct LightAnswer: View {
+    /// "High beams on" and "High beams are on" say the same, so only one of them is shown.
+    private static func same(_ name: String, _ title: String) -> Bool {
+        let words = title.lowercased().split(separator: " ")
+        return name.lowercased().split(separator: " ").contains { n in n.count > 3 && words.contains { $0.hasPrefix(n.prefix(5)) } }
+    }
     @Environment(AppModel.self) private var app
     let sign: String
     /// Nil means the driver isn't sure what the light is doing.
@@ -296,7 +301,7 @@ struct LightAnswer: View {
         if let found = app.library.light(sign, guide: app.guide) {
             let light = found.light, i = index(light), s = light.states[i], steps = s.steps ?? []
             let flash = s.urgency != .stop && s.when != .flashing && app.library.whenFlashing(sign, guide: app.guide) == .stop
-            AdviceScreen(advice: Advice(urgency: s.urgency, title: s.title, meaning: s.meaning, steps: steps, note: s.note, sources: [s.source], isGeneral: found.isGeneral, drive: Drive.advice(s.urgency, steps: steps), stopsIfFlashing: flash), subject: light.name,
+            AdviceScreen(advice: Advice(urgency: s.urgency, title: s.title, meaning: s.meaning, steps: steps, note: s.note, sources: [s.source], isGeneral: found.isGeneral, drive: Drive.advice(s.urgency, steps: steps), stopsIfFlashing: flash), subject: light.states.count == 1 && Self.same(light.name, s.title) ? s.title : light.name,
                          save: { app.save(lights: [LitLight(sign, state: state == nil ? nil : i)], urgency: s.urgency) }) {
                 AnswerHead(title: light.name, detail: state == nil && light.states.count > 1 ? "Not sure, so this is the safer advice" : light.states.count > 1 ? s.label : nil) { LampTile(art: app.art(sign), color: s.color ?? light.color, beat: s.when.beat) }
             } more: { more(light, s, i) }

@@ -183,7 +183,7 @@ struct SymptomsScreen: View {
                 Card { ForEach(all.filter { $0.sense == sense }.sorted { $0.urgency < $1.urgency }) { s in Row(id: "symptom") { app.open(.symptom(s.id)) } label: { RowLabel(s.name) } } }
                 Hint("Can\u{2019}t find it? If the car feels unsafe, stop somewhere safe and call for help.").padding(.top, 14)
             }
-        }, foot: { HelpButtons(kind: .filled) })
+        }, foot: { CallButton() })
     }
 }
 extension Symptom.Sense { var word: String { switch self { case .sound: "Sound"; case .smell: "Smell"; case .feel: "Feel"; case .see: "Sight" } } }
