@@ -3,7 +3,7 @@ name: Facts and logic
 on:
   push:
     branches: ["claude/**", "main"]
-    paths: ["Packages/**", "Dashwise/Resources/Content/**", ".github/workflows/kit.yml"]
+    paths: ["Packages/**", "Dashwise/**", "DashwiseUITests/**", ".github/workflows/kit.yml"]
   workflow_dispatch:
 concurrency: { group: "kit-${{ github.ref }}", cancel-in-progress: true }
 permissions: { contents: read }
@@ -17,3 +17,6 @@ jobs:
       - run: |
           set -o pipefail
           swift test --package-path Packages/DashwiseKit 2>&1 | grep -vE '^\[[0-9]+/|✔ Test |◇' | tail -200
+      - name: Check that the app's own files are at least well formed (building them needs a Mac)
+        if: ${{ !cancelled() }}
+        run: find Dashwise DashwiseUITests -name '*.swift' -print0 | xargs -0 swiftc -frontend -parse

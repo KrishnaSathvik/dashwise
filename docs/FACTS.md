@@ -33,6 +33,14 @@ It comes from what the manual tells the driver to do, never from the light's col
 | Tesla message "Power limited - OK to drive" (BMS_a027) | Stop | The manual says not to drive, although the message says OK. |
 | Tesla "Vehicle may not restart: Service is required" | Get it checked | Three alerts show the same words, so we show one entry with the most careful advice. |
 
+## "Can I keep driving?"
+`Drive.swift` answers it from the urgency and the steps above, nothing else:
+- Stop: "No. Pull over and stop".
+- The steps tell the driver to stop, pull over or do something before driving: the answer says to do that first.
+- Get it checked, with no such step: "Yes, for now", because the manual asks for a check, not a stop.
+- When a light means "stop" as soon as it flashes, the answer for the steady light says so in red.
+- For things to do this second, such as taking the wheel, and for anything the manual says to check "right away", the question is left out. It is never answered for messages, sounds or smells.
+
 ## Help for other cars
 - An entry needs two manuals, or one manual and a US government page. `basis` lists them. The rest say "Look this one up".
 - When carmakers differ we use the most careful one. That makes the airbag light and the yellow brake light "Stop", because Tesla says so. The note says what the others say.
