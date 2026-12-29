@@ -17,7 +17,7 @@ Open `Dashwise.xcodeproj` in Xcode 26, pick an iPhone and press Run. There are n
 - `scripts/screenshots.sh`: takes a picture of every screen
 - `scripts/content/build.py`: makes the content files from `research/`
 
-GitHub runs the package tests on every push. Its Macs are used only when a commit message asks: `[build]`, `[tests]`, `[pictures]` or `[release]`.
+GitHub runs the package tests on every push. Its Macs are used only when a commit message asks: `[build]`, `[tests]`, `[pictures]`, `[release]` or `[all]`.
 
 ## Cars it knows
 

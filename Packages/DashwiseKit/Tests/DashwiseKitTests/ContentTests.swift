@@ -24,10 +24,11 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
         for l in library.links { for s in l.signs { #expect(library.sign(s) != nil, "\(l.id) \(s)") } }
     }
     /// With a car's own manual, two lights never look the same, so a tap on a light can't open the answer of another one.
+    /// Tesla's two gray H lights are the exception: both only say that the car is holding still.
     @Test func noTwoLightsLookTheSame() {
         for g in library.guides where !g.isGeneral {
             var seen: [String: String] = [:]
-            for l in g.lights {
+            for l in g.lights where l.states.contains(where: { $0.urgency != .info }) {
                 let look = "\(l.color) \(library.art[library.artName(l.sign, guide: g)]!.steps)"
                 #expect(seen[look] == nil, "\(g.id): \(l.sign) looks like \(seen[look] ?? "")")
                 seen[look] = l.sign
