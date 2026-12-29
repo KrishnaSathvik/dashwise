@@ -223,6 +223,7 @@ struct NextScreen: View {
     }
     private func sources(_ o: Interview.Outcome, _ t: Together) -> [Source] {
         var seen: Set<Source> = []
-        return Array((o.reasons + o.hints).flatMap(\.sources).filter { $0.car == app.guide.id || $0.car == nil || app.guide.isGeneral }.filter { seen.insert($0).inserted }.prefix(3))
+        let all: [Source] = o.reasons.flatMap(\.sources) + o.hints.flatMap(\.sources), mine = app.guide.id, any = app.guide.isGeneral
+        return Array(all.filter { s in (any || s.car == nil || s.car == mine) && seen.insert(s).inserted }.prefix(3))
     }
 }
