@@ -1,0 +1,72 @@
+name: One Mac
+# Builds, tests and takes pictures on one kind of Mac. Called by ios.yml.
+on:
+  workflow_call:
+    inputs:
+      mac: { type: string, required: true }
+      # pictures, tests, release or build
+      what: { type: string, required: true }
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ${{ inputs.mac }}
+    timeout-minutes: 100
+    env:
+      MESSAGE: ${{ github.event.head_commit.message }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Xcode 26 and start an iPhone 16 simulator
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          xcodebuild -version
+          if [ "${{ inputs.what }}" != release ]; then
+            runtime=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[]|select(.platform=="iOS" and .isAvailable)]|last.identifier')
+            sim=$(xcrun simctl create Dashwise com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$runtime")
+            echo "SIM=$sim" >> "$GITHUB_ENV"
+            xcrun simctl boot "$sim"
+          fi
+      - name: Build
+        id: build
+        if: inputs.what != 'release'
+        run: |
+          xcodebuild build-for-testing -project Dashwise.xcodeproj -scheme Dashwise -destination "id=$SIM" \
+            -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES -showBuildTimingSummary \
+            OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -warn-long-expression-type-checking=900' SWIFT_OPTIMIZATION_LEVEL=-O SWIFT_COMPILATION_MODE=wholemodule ENABLE_DEBUG_DYLIB=NO CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:|^ld: |^Undefined|referenced from" -A3 build.log | grep -vE '^--$' | cut -c1-500 | awk '!seen[$0]++' | head -400; echo FAILED; sed -n '/following build commands failed/,$p' build.log | cut -c1-500 | head -20; exit 1; }
+          grep -E "/dashwise/(Dashwise|Packages).*warning:" build.log | sort -u | cut -c1-300 | head -40 || true
+          xcrun simctl bootstatus "$SIM" -b > /dev/null
+      - name: Build it the way it goes to TestFlight, without signing
+        if: inputs.what == 'release'
+        run: |
+          xcodebuild archive -project Dashwise.xcodeproj -scheme Dashwise -configuration Release -destination "generic/platform=iOS" \
+            -archivePath release/Dashwise -derivedDataPath build-release CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:" -A3 build.log | awk '!seen[$0]++' | head -100; exit 1; }
+          app=release/Dashwise.xcarchive/Products/Applications/Dashwise.app
+          du -sh $app; du -sh $app/* | sort -h | tail -12
+          plutil -p $app/Info.plist
+          ls $app/PrivacyInfo.xcprivacy
+          # Test switches must not be in the app people get.
+          ! strings $app/Dashwise | grep -E '^dw(Reset|Open|Example|Offline|Denied)$'
+      - name: Pictures of every screen
+        if: inputs.what == 'pictures'
+        run: |
+          only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)
+          scripts/screenshots.sh build/Build/Products/Debug-iphonesimulator/Dashwise.app shots "$SIM" "$only"
+          xcrun simctl spawn "$SIM" log show --last 15m --predicate 'process == "Dashwise" AND messageType >= 16' --style compact | tail -40 > shots/log.txt || true
+      - name: Pictures as text, for reading them from the log
+        if: inputs.what == 'pictures'
+        run: |
+          cd shots
+          for f in *.png; do sips -s format jpeg -s formatOptions 88 "$f" --out "${f%.png}.jpg" > /dev/null; done
+          tar -cf - *.jpg log.txt | base64 -b 3000 | sed 's/^/SHOT:/'
+      - uses: actions/upload-artifact@v4
+        if: inputs.what == 'pictures'
+        with: { name: "shots-${{ inputs.mac }}", path: shots }
+      - name: Walk through the app as a new driver
+        if: inputs.what == 'tests' && steps.build.conclusion == 'success' && !cancelled()
+        run: |
+          set -o pipefail
+          only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)
+          xcodebuild test-without-building -project Dashwise.xcodeproj -scheme Dashwise -destination "id=$SIM" \
+            ${only:+-only-testing:DashwiseUITests/WalkTests/$only} -derivedDataPath build 2>&1 | grep -E "Test Case|error|XCTAssert|Executed" | tail -80

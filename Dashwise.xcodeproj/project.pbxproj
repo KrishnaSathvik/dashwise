@@ -1,0 +1,84 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		87414E69053A8F50B5A319A3 /* DashwiseKit build */ = {isa = PBXBuildFile; productRef = AF26B67D2EDE4A636AA57030 /* DashwiseKit product */;};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CE02F498EC7F8879C7985177 /* proxy */ = {isa = PBXContainerItemProxy; containerPortal = 7D4C2640DCCB9A2F017495DA /* Project */; proxyType = 1; remoteGlobalIDString = 1CC26B8A38B950022388C0A7; remoteInfo = Dashwise;};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		9B242B5802A477A70CE14564 /* Dashwise.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dashwise.app; sourceTree = BUILT_PRODUCTS_DIR;};
+		B770C607E84402EFFDD62A95 /* DashwiseUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DashwiseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR;};
+		6878E5852E5490CFE14B4677 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Config/Info.plist; sourceTree = "<group>";};
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		AA7F1FCED47CFC991B2CBA1B /* Dashwise folder */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Dashwise; sourceTree = "<group>";};
+		218E38106A7A2E7A8E5FA964 /* DashwiseUITests folder */ = {isa = PBXFileSystemSynchronizedRootGroup; path = DashwiseUITests; sourceTree = "<group>";};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		48D35E29664EAD9C296A9C1F /* app frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (87414E69053A8F50B5A319A3 /* DashwiseKit build */,); runOnlyForDeploymentPostprocessing = 0;};
+		42F9985941AAE2B0CEF11131 /* ui frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F3D9533B6FD81A0BA1141F6F /* Products */ = {isa = PBXGroup; children = (9B242B5802A477A70CE14564 /* Dashwise.app */, B770C607E84402EFFDD62A95 /* DashwiseUITests.xctest */,); name = Products; sourceTree = "<group>";};
+		907592D42FD0BFF74A79B7AB /* Main */ = {isa = PBXGroup; children = (AA7F1FCED47CFC991B2CBA1B /* Dashwise folder */, 218E38106A7A2E7A8E5FA964 /* DashwiseUITests folder */, 6878E5852E5490CFE14B4677 /* Info.plist */, F3D9533B6FD81A0BA1141F6F /* Products */,); sourceTree = "<group>";};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1CC26B8A38B950022388C0A7 /* Dashwise */ = {isa = PBXNativeTarget; buildConfigurationList = 8E25CEB6016D89689AAD8029 /* app configurations */; buildPhases = (74663711B5AC716D87BC4513 /* app sources */, 48D35E29664EAD9C296A9C1F /* app frameworks */, 0EB74FBE39F9AD8B2850C990 /* app resources */,); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (AA7F1FCED47CFC991B2CBA1B /* Dashwise folder */,); name = Dashwise; packageProductDependencies = (AF26B67D2EDE4A636AA57030 /* DashwiseKit product */,); productName = Dashwise; productReference = 9B242B5802A477A70CE14564 /* Dashwise.app */; productType = "com.apple.product-type.application";};
+		F5D46C825E432B2CA2CC9F41 /* DashwiseUITests */ = {isa = PBXNativeTarget; buildConfigurationList = 17A7DC51300DB079421F9CF3 /* ui configurations */; buildPhases = (546BD4F29A05A0930CA064A2 /* ui sources */, 42F9985941AAE2B0CEF11131 /* ui frameworks */, 3582A4B50760292D281B187B /* ui resources */,); buildRules = (); dependencies = (565C1327225F568F5C01E907 /* app dependency */,); fileSystemSynchronizedGroups = (218E38106A7A2E7A8E5FA964 /* DashwiseUITests folder */,); name = DashwiseUITests; productName = DashwiseUITests; productReference = B770C607E84402EFFDD62A95 /* DashwiseUITests.xctest */; productType = "com.apple.product-type.bundle.ui-testing";};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7D4C2640DCCB9A2F017495DA /* Project */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2600; LastUpgradeCheck = 2600; TargetAttributes = {F5D46C825E432B2CA2CC9F41 = {TestTargetID = 1CC26B8A38B950022388C0A7;};};}; buildConfigurationList = 7CF1AE7884BF51304BACD5E4 /* project configurations */; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = 907592D42FD0BFF74A79B7AB /* Main */; minimizedProjectReferenceProxies = 1; packageReferences = (48F028C4077B245B61E17041 /* DashwiseKit package */,); preferredProjectObjectVersion = 77; productRefGroup = F3D9533B6FD81A0BA1141F6F /* Products */; projectDirPath = ""; projectRoot = ""; targets = (1CC26B8A38B950022388C0A7 /* Dashwise */, F5D46C825E432B2CA2CC9F41 /* DashwiseUITests */,);};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0EB74FBE39F9AD8B2850C990 /* app resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		3582A4B50760292D281B187B /* ui resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		74663711B5AC716D87BC4513 /* app sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		546BD4F29A05A0930CA064A2 /* ui sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		565C1327225F568F5C01E907 /* app dependency */ = {isa = PBXTargetDependency; target = 1CC26B8A38B950022388C0A7 /* Dashwise */; targetProxy = CE02F498EC7F8879C7985177 /* proxy */;};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4996B5091F89587C30C13C38 /* project Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LOCALIZATION_PREFERS_STRING_CATALOGS = YES; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_OPTIMIZATION_LEVEL = 0; ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone";}; name = Debug;};
+		10C4802F521C7E6F9241B2A4 /* project Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LOCALIZATION_PREFERS_STRING_CATALOGS = YES; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES;}; name = Release;};
+		1948B67906B6927F19206F9A /* app Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Config/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = Dashwise; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0.0; PRODUCT_BUNDLE_IDENTIFIER = com.krishnasathvik.dashwise; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = 1; SWIFT_EMIT_LOC_STRINGS = YES;}; name = Debug;};
+		8B34895EC6B94F3ECBA9B7D9 /* app Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Config/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = Dashwise; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0.0; PRODUCT_BUNDLE_IDENTIFIER = com.krishnasathvik.dashwise; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = 1; SWIFT_EMIT_LOC_STRINGS = YES;}; name = Release;};
+		57498B38AC2D03738F1BD36F /* ui Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.krishnasathvik.dashwise.uitests; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = 1; TEST_TARGET_NAME = Dashwise; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0;}; name = Debug;};
+		B60C95581146634372939438 /* ui Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.krishnasathvik.dashwise.uitests; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = 1; TEST_TARGET_NAME = Dashwise; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0;}; name = Release;};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7CF1AE7884BF51304BACD5E4 /* project configurations */ = {isa = XCConfigurationList; buildConfigurations = (4996B5091F89587C30C13C38 /* project Debug */, 10C4802F521C7E6F9241B2A4 /* project Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		8E25CEB6016D89689AAD8029 /* app configurations */ = {isa = XCConfigurationList; buildConfigurations = (1948B67906B6927F19206F9A /* app Debug */, 8B34895EC6B94F3ECBA9B7D9 /* app Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		17A7DC51300DB079421F9CF3 /* ui configurations */ = {isa = XCConfigurationList; buildConfigurations = (57498B38AC2D03738F1BD36F /* ui Debug */, B60C95581146634372939438 /* ui Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		48F028C4077B245B61E17041 /* DashwiseKit package */ = {isa = XCLocalSwiftPackageReference; relativePath = Packages/DashwiseKit;};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AF26B67D2EDE4A636AA57030 /* DashwiseKit product */ = {isa = XCSwiftPackageProductDependency; productName = DashwiseKit;};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7D4C2640DCCB9A2F017495DA /* Project */;
+}

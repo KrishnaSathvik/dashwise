@@ -1,0 +1,19 @@
+name: Facts and logic
+# Runs on GitHub's Linux machines, which are free and never have a queue worth mentioning.
+on:
+  push:
+    branches: ["claude/**", "main"]
+    paths: ["Packages/**", "Dashwise/Resources/Content/**", ".github/workflows/kit.yml"]
+  workflow_dispatch:
+concurrency: { group: "kit-${{ github.ref }}", cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: |
+          set -o pipefail
+          swift test --package-path Packages/DashwiseKit 2>&1 | grep -vE '^\[[0-9]+/|✔ Test |◇' | tail -200
