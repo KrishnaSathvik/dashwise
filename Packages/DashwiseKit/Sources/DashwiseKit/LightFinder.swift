@@ -211,30 +211,40 @@ public struct LightFinder: Sendable {
             }
         }
         var out = [Float](repeating: 0, count: l.shape.out * m * m)
-        out.withUnsafeMutableBufferPointer { out in
-            wide.withUnsafeBufferPointer { wide in
-                l.weights.withUnsafeBufferPointer { w in
-                    for o in 0..<l.shape.out {
-                        let base = o * m * m, start = l.bias[o]
-                        var i = 0
-                        while i < m * m { out[base + i] = start; i += 1 }
-                        for c in 0..<l.shape.in {
+        let ins = l.shape.in, outs = l.shape.out, size = m * m
+        out.withUnsafeMutableBufferPointer { outBuffer in
+            wide.withUnsafeBufferPointer { wideBuffer in
+                l.weights.withUnsafeBufferPointer { weights in
+                    guard let to = outBuffer.baseAddress, let from = wideBuffer.baseAddress, let w = weights.baseAddress else { return }
+                    for o in 0..<outs {
+                        let plane = to + o * size
+                        for i in 0..<size { plane[i] = l.bias[o] }
+                        for c in 0..<ins {
                             for k in 0..<3 {
-                                let at = ((o * l.shape.in + c) * 3 + k) * 3
-                                let w0 = w[at], w1 = w[at + 1], w2 = w[at + 2]
+                                let f = w + ((o * ins + c) * 3 + k) * 3
+                                let w0 = f[0], w1 = f[1], w2 = f[2]
                                 for y in 0..<m {
-                                    let row = (c * pad + y * step + k) * pad, to = base + y * m
+                                    let row = from + (c * pad + y * step + k) * pad, line = plane + y * m
                                     var x = 0
                                     if step == 1 {
-                                        while x < m { out[to + x] += w0 * wide[row + x] + w1 * wide[row + x + 1] + w2 * wide[row + x + 2]; x += 1 }
-                                    } else {
-                                        var f = row
-                                        while x < m { out[to + x] += w0 * wide[f] + w1 * wide[f + 1] + w2 * wide[f + 2]; x += 1; f += step }
+                                        while x &+ 4 <= m {
+                                            let a = UnsafeRawPointer(row + x).loadUnaligned(as: SIMD4<Float>.self)
+                                            let b = UnsafeRawPointer(row + x + 1).loadUnaligned(as: SIMD4<Float>.self)
+                                            let d = UnsafeRawPointer(row + x + 2).loadUnaligned(as: SIMD4<Float>.self)
+                                            let sum = UnsafeRawPointer(line + x).loadUnaligned(as: SIMD4<Float>.self) + a * w0 + b * w1 + d * w2
+                                            UnsafeMutableRawPointer(line + x).storeBytes(of: sum, as: SIMD4<Float>.self)
+                                            x &+= 4
+                                        }
+                                    }
+                                    while x < m {
+                                        let r = row + x &* step
+                                        line[x] += w0 * r[0] + w1 * r[1] + w2 * r[2]
+                                        x &+= 1
                                     }
                                 }
                             }
                         }
-                        if l.shape.relu { i = 0; while i < m * m { if out[base + i] < 0 { out[base + i] = 0 }; i += 1 } }
+                        if l.shape.relu { for i in 0..<size where plane[i] < 0 { plane[i] = 0 } }
                     }
                 }
             }
@@ -252,7 +262,7 @@ public struct LightFinder: Sendable {
         var light: [Float], top: [Float], chroma: [Float]
 
         init(_ p: Pixels) {
-            let scale = Double(max(p.width, p.height)) / 1600
+            let scale = Double(max(p.width, p.height)) / 1920
             let w = scale <= 1 ? p.width : Int(Double(p.width) / scale), h = scale <= 1 ? p.height : Int(Double(p.height) / scale)
             width = w; height = h
             red = .init(repeating: 0, count: w * h); green = red; blue = red; light = red; top = red; chroma = red
@@ -326,7 +336,7 @@ public struct LightFinder: Sendable {
         return h < 17 || h >= 290 ? .red : h < 72 ? .yellow : h < 172 ? .green : .blue
     }
 
-    static func candidates(_ v: View, limit: Int = 140) -> [Cut] {
+    static func candidates(_ v: View, limit: Int = 120) -> [Cut] {
         let w = v.width, h = v.height, big = Double(max(w, h))
         // Running totals, so the average around any pixel is quick to get.
         var total = [Double](repeating: 0, count: (w + 1) * (h + 1))
@@ -336,7 +346,7 @@ public struct LightFinder: Sendable {
         }
         var out: [Cut] = []
         var on = [Bool](repeating: false, count: w * h)
-        for level in 0..<4 {
+        for level in 0..<5 {
             if level < 2 {
                 let r = level == 0 ? 12 : 30, times = level == 0 ? 1.30 : 1.45, plus = level == 0 ? 14.0 : 18.0
                 for y in 0..<h {
@@ -348,14 +358,14 @@ public struct LightFinder: Sendable {
                     }
                 }
             } else {
-                let least: Float = level == 2 ? 95 : 150
+                let least: Float = level == 2 ? 95 : level == 3 ? 150 : 200
                 for i in 0..<(w * h) { on[i] = v.light[i] > least }
             }
             var pieces = parts(v, on)
             if pieces.count > 900 {
                 pieces = pieces.enumerated().sorted { $0.element.area != $1.element.area ? $0.element.area > $1.element.area : $0.offset < $1.offset }.prefix(900).map(\.element)
             }
-            for gap in [0.07, 0.17, 0.34] {
+            for gap in [0.03, 0.09, 0.18, 0.34] {
                 for cut in group(pieces, gap) where usable(cut, big) && !out.contains(where: { cut.sameAs($0) }) { out.append(cut) }
             }
         }
@@ -368,7 +378,7 @@ public struct LightFinder: Sendable {
 
     private static func usable(_ c: Cut, _ big: Double) -> Bool {
         let long = c.longest, short = c.shortest
-        if long < 11 || Double(long) > 0.26 * big || short < 5 { return false }
+        if long < 11 || Double(long) > 0.50 * big || short < 5 { return false }
         if Double(long) / Double(short) > 5.2 { return false }
         let fill = Double(c.area) / c.size
         return fill > 0.10 && fill < 0.93
@@ -419,7 +429,7 @@ public struct LightFinder: Sendable {
             }
         }
         return sums.compactMap { s in
-            if s.area < 3 || Double(max(s.x1 - s.x0, s.y1 - s.y0)) > 0.30 * big { return nil }
+            if s.area < 3 || Double(max(s.x1 - s.x0, s.y1 - s.y0)) > 0.50 * big { return nil }
             let top = s.top / Double(s.area), chroma = s.chroma / Double(s.area)
             if top < 70 || chroma < 0.20 * top || chroma < 22 { return nil }
             return Cut(x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, area: s.area, r: s.r / s.weight, g: s.g / s.weight, b: s.b / s.weight)

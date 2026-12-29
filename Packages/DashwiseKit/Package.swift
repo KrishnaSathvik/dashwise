@@ -7,6 +7,6 @@ let package = Package(
     products: [.library(name: "DashwiseKit", targets: ["DashwiseKit"])],
     targets: [
         .target(name: "DashwiseKit"),
-        .testTarget(name: "DashwiseKitTests", dependencies: ["DashwiseKit"]),
+        .testTarget(name: "DashwiseKitTests", dependencies: ["DashwiseKit"], resources: [.copy("Fixtures")]),
     ]
 )

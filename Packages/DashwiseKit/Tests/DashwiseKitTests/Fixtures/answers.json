@@ -1,0 +1,155 @@
+{
+ "strip": {
+  "file": "strip",
+  "times": 1,
+  "problem": null,
+  "lights": [
+   {
+    "box": [
+     0.09444444444444444,
+     0.5333333333333333,
+     0.2,
+     0.25
+    ],
+    "color": "red",
+    "art": "oil",
+    "score": 0.9933736480259608,
+    "certainty": "clear"
+   },
+   {
+    "box": [
+     0.6805555555555556,
+     0.3333333333333333,
+     0.11944444444444445,
+     0.4
+    ],
+    "color": "yellow",
+    "art": "slip",
+    "score": 0.9274066218467732,
+    "certainty": "clear"
+   },
+   {
+    "box": [
+     0.49722222222222223,
+     0.4,
+     0.11944444444444445,
+     0.3416666666666667
+    ],
+    "color": "yellow",
+    "art": "tire",
+    "score": 0.9261776377390054,
+    "certainty": "clear"
+   }
+  ]
+ },
+ "strip-large": {
+  "file": "strip",
+  "times": 6,
+  "problem": null,
+  "lights": [
+   {
+    "box": [
+     0.09427083333333333,
+     0.5328125,
+     0.20052083333333334,
+     0.2515625
+    ],
+    "color": "red",
+    "art": "oil",
+    "score": 0.9933595750722526,
+    "certainty": "clear"
+   },
+   {
+    "box": [
+     0.6807291666666667,
+     0.325,
+     0.11927083333333334,
+     0.415625
+    ],
+    "color": "yellow",
+    "art": "slip",
+    "score": 0.9391070319201967,
+    "certainty": "clear"
+   },
+   {
+    "box": [
+     0.496875,
+     0.4,
+     0.11979166666666667,
+     0.35
+    ],
+    "color": "yellow",
+    "art": "tire",
+    "score": 0.9352570524768982,
+    "certainty": "clear"
+   }
+  ]
+ },
+ "made": {
+  "file": "made",
+  "times": 1,
+  "problem": null,
+  "lights": [
+   {
+    "box": [
+     0.6714285714285714,
+     0.6592592592592592,
+     0.047619047619047616,
+     0.05925925925925926
+    ],
+    "color": "yellow",
+    "art": "cruise",
+    "score": 0.9845180192536288,
+    "certainty": "clear"
+   },
+   {
+    "box": [
+     0.11428571428571428,
+     0.4,
+     0.05,
+     0.07777777777777778
+    ],
+    "color": "red",
+    "art": "trailer",
+    "score": 0.9710013543562509,
+    "certainty": "clear"
+   },
+   {
+    "box": [
+     0.23809523809523808,
+     0.6444444444444445,
+     0.04285714285714286,
+     0.06666666666666667
+    ],
+    "color": "yellow",
+    "art": "emergencyBrakeOff",
+    "score": 0.9352000267300062,
+    "certainty": "clear"
+   },
+   {
+    "box": [
+     0.8595238095238096,
+     0.4962962962962963,
+     0.02857142857142857,
+     0.05185185185185185
+    ],
+    "color": "yellow",
+    "art": "washer",
+    "score": 0.8886111227064761,
+    "certainty": "unsure"
+   }
+  ]
+ },
+ "blurry": {
+  "file": "blurry",
+  "times": 1,
+  "problem": "tooBlurry",
+  "lights": []
+ },
+ "dark": {
+  "file": "dark",
+  "times": 1,
+  "problem": "tooDark",
+  "lights": []
+ }
+}
