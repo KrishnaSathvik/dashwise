@@ -50,7 +50,8 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
     }
     @Test func drawingsRead() {
         let steps = SignArt.steps("M1 2L3 -4C1 1 2 2 3 3Q4 4 5 5.5ZM0 0L1 1Z")
-        #expect(steps == [.move(1, 2), .line(3, -4), .cubic(1, 1, 2, 2, 3, 3), .quad(4, 4, 5, 5.5), .close, .move(0, 0), .line(1, 1), .close])
+        let right: [SignArt.Step] = [.move(1, 2), .line(3, -4), .cubic(1, 1, 2, 2, 3, 3), .quad(4, 4, 5, 5.5), .close, .move(0, 0), .line(1, 1), .close]
+        #expect(steps == right)
         #expect(library.art["oil"]!.steps.count > 10)
     }
 }
