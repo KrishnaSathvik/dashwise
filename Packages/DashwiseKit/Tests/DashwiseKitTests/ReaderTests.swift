@@ -178,7 +178,7 @@ func refusesAnswers(text: String, problem: ReaderProblem) {
 
 @Test func longerThanSixteenLines() throws {
     let size = 2 + 60 * 2   // 60 codes
-    let body = [0x43, 60] + (0..<60).flatMap { _ in [UInt8(0x01), 0x71] }
+    let body: [UInt8] = [0x43, 60] + Array([[UInt8]](repeating: [0x01, 0x71], count: 60).joined())
     var text = String(format: "%03X\r0:", size), rest = body[...]
     text += rest.prefix(6).map { String(format: "%02X", $0) }.joined() + "\r"
     rest = rest.dropFirst(6)
