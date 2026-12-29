@@ -183,7 +183,7 @@ struct ResultsScreen: View {
         let list = sorted(s), open = list.filter { !s.isDone($0) }, count = list.count
         return Screen {
             HStack { Spacer(); Button("Retake") { app.cover = .camera }.buttonStyle(Quiet()).frame(minHeight: 44).accessibilityIdentifier("retake") }
-        } dash: { MarkedPhoto(session: s, order: list.map(\.id)) } page: {
+        } dash: { MarkedPhoto(session: s, order: list.map(\.id), height: list.allSatisfy(\.isClear) ? 246 : 172) } page: {
             Text(count == 0 ? "We read a message" : count == 1 ? "1 light found" : "\(count) lights found. Start here.").headline(27).padding(.top, 22).padding(.bottom, 4).accessibilityIdentifier("found")
             ForEach(Array(list.enumerated()), id: \.element.id) { n, m in row(s, m, n) }
             ForEach(s.added, id: \.self) { sign in Row { app.open(app.page(for: sign)) } label: { line(sign, title: app.library.urgency(of: LitLight(sign), guide: app.guide).words, detail: app.name(sign), note: "Added by you", isBig: false) } }
