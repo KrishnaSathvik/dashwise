@@ -25,9 +25,15 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
     }
     @Test func noJargonOrDashes() {
         for g in library.guides + [library.general] {
-            let all = g.lights.flatMap { l in [l.name, l.looks ?? "", l.startupText ?? ""] + l.states.flatMap { [$0.label, $0.title, $0.meaning, $0.note ?? ""] + ($0.steps ?? []) } }
-                + g.allMessages.flatMap { [$0.title, $0.meaning, $0.note ?? ""] + ($0.steps ?? []) } + g.allSystems.flatMap { [$0.name, $0.what, $0.how ?? "", $0.normal ?? "", $0.off ?? "", $0.limits ?? ""] }
-                + g.allSymptoms.flatMap { [$0.name, $0.title, $0.meaning] + ($0.steps ?? []) } + g.allEmergencies.flatMap { [$0.name, $0.warn ?? ""] + $0.steps }
+            var all: [String] = []
+            for l in g.lights {
+                all += [l.name, l.looks ?? "", l.startupText ?? ""]
+                for s in l.states { all += [s.label, s.title, s.meaning, s.note ?? ""]; all += s.steps ?? [] }
+            }
+            for m in g.allMessages { all += [m.title, m.meaning, m.note ?? ""]; all += m.steps ?? [] }
+            for s in g.allSystems { all += [s.name, s.what, s.how ?? "", s.normal ?? "", s.off ?? "", s.limits ?? ""] }
+            for s in g.allSymptoms { all += [s.name, s.title, s.meaning]; all += s.steps ?? [] }
+            for e in g.allEmergencies { all += [e.name, e.warn ?? ""]; all += e.steps }
             for t in all {
                 for bad in ["\u{2014}", "\u{2013}", ";", "malfunction", "illuminat", "VDC", "VSA", "TPMS", "catalytic", "alternator", "safe to drive", "MIL "] { #expect(!t.contains(bad), "\(g.id): \(t)") }
             }
@@ -100,7 +106,7 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
         let signs = altima.lights.map(\.sign)
         for a in signs { for b in signs where a < b {
             let t = library.together([LitLight(a), LitLight(b)], guide: altima)
-            #expect(t.urgency <= library.urgency(of: LitLight(a), guide: altima, together: [a, b]) && t.urgency <= library.urgency(of: LitLight(b), guide: altima, together: [a, b]))
+            for one in [a, b] { let u = library.urgency(of: LitLight(one), guide: altima, together: [a, b]); #expect(t.urgency <= u) }
         } }
     }
     @Test func interview() {
@@ -141,6 +147,9 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
             FoundLight(id: 1, box: box, color: .red, guesses: [Guess(art: "brake", score: 0.9), Guess(art: "park", score: 0.1)], certainty: .clear),
             FoundLight(id: 2, box: box, color: .yellow, guesses: [Guess(art: "slip", score: 0.5), Guess(art: "slipOff", score: 0.4)], certainty: .unsure)], problem: nil)
         let m = library.matches(r, guide: altima)
-        #expect(m[0].signs.first == "parkFault" && m[1].signs.first == "brake" && m[2].signs == ["slip", "slipOff"] && !m[2].isClear)
+        #expect(m[0].signs.first == "parkFault")
+        #expect(m[1].signs.first == "brake")
+        #expect(m[2].signs == ["slip", "slipOff"])
+        #expect(!m[2].isClear)
     }
 }
