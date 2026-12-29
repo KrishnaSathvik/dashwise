@@ -106,9 +106,9 @@ private struct TempScale: View {
             let tip = at(r - 22, 190)
             c.fill(Path { $0.move(to: at(6, 280)); $0.addLine(to: tip); $0.addLine(to: at(6, 100)); $0.closeSubpath() }, with: .color(Look.ink))
             c.fill(Path(ellipseIn: CGRect(x: m.x - 14, y: m.y - 8, width: 28, height: 28)), with: .color(Look.ink))
-            func label(_ t: String, _ p: CGPoint, _ w: CGFloat = 640) { c.draw(Text(t).font(Archivo.fixed(15, w)).foregroundStyle(Look.ink), at: p) }
-            c.draw(Text("C").font(Archivo.fixed(20, 700, 112)).foregroundStyle(Look.ink), at: CGPoint(x: m.x - 146, y: 50)); label("Cold", CGPoint(x: m.x - 146, y: 71))
-            c.draw(Text("H").font(Archivo.fixed(20, 700, 112)).foregroundStyle(Look.ink), at: CGPoint(x: m.x + 138, y: 50)); label("Too hot", CGPoint(x: m.x + 138, y: 71))
+            let label = { (t: String, p: CGPoint, w: CGFloat) in c.draw(Text(t).font(Archivo.fixed(15, w)).foregroundStyle(Look.ink), at: p) }
+            c.draw(Text("C").font(Archivo.fixed(20, 700, 112)).foregroundStyle(Look.ink), at: CGPoint(x: m.x - 146, y: 50)); label("Cold", CGPoint(x: m.x - 146, y: 71), 640)
+            c.draw(Text("H").font(Archivo.fixed(20, 700, 112)).foregroundStyle(Look.ink), at: CGPoint(x: m.x + 138, y: 50)); label("Too hot", CGPoint(x: m.x + 138, y: 71), 640)
             label("Normal", CGPoint(x: m.x, y: 144), 700)
         }
         .frame(height: 156).accessibilityElement().accessibilityLabel("The dial from cold on the left to too hot on the right. Most of it is normal.")

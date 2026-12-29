@@ -232,7 +232,7 @@ struct Field: View {
         TextField("", text: $text, prompt: Text(hint).foregroundStyle(Look.soft), axis: isMultiline ? .vertical : .horizontal)
             .lineLimit(isMultiline ? 1...5 : 1...1)
             .type(17, 520).foregroundStyle(Look.ink).tint(Look.ink)
-            .keyboardType(keyboard).textInputAutocapitalization(caps).autocorrectionDisabled(caps == .characters)
+            .keyboardType(keyboard).textInputAutocapitalization(caps).autocorrectionDisabled(id == "vin" || id == "edit-vin")
             .padding(.horizontal, 16).padding(.vertical, 14).frame(minHeight: 54)
             .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Look.edge, lineWidth: 1.5) }
             .accessibilityLabel(hint).accessibilityIdentifier(id)

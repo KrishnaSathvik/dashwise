@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       mac: { type: string, required: true }
-      # pictures, tests, release or build
+      # pictures, tests, release, build, or all: everything one after the other, for when Macs are scarce
       what: { type: string, required: true }
 permissions:
   contents: read
@@ -37,7 +37,7 @@ jobs:
           grep -E "/dashwise/(Dashwise|Packages).*warning:" build.log | sort -u | cut -c1-300 | head -40 || true
           xcrun simctl bootstatus "$SIM" -b > /dev/null
       - name: Build it the way it goes to TestFlight, without signing
-        if: inputs.what == 'release'
+        if: (inputs.what == 'release' || inputs.what == 'all') && !cancelled()
         run: |
           xcodebuild archive -project Dashwise.xcodeproj -scheme Dashwise -configuration Release -destination "generic/platform=iOS" \
             -archivePath release/Dashwise -derivedDataPath build-release CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
@@ -49,22 +49,22 @@ jobs:
           # Test switches must not be in the app people get.
           ! strings $app/Dashwise | grep -E '^dw(Reset|Open|Example|Offline|Denied)$'
       - name: Pictures of every screen
-        if: inputs.what == 'pictures'
+        if: inputs.what == 'pictures' || inputs.what == 'all'
         run: |
           only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)
           scripts/screenshots.sh build/Build/Products/Debug-iphonesimulator/Dashwise.app shots "$SIM" "$only"
           xcrun simctl spawn "$SIM" log show --last 15m --predicate 'process == "Dashwise" AND messageType >= 16' --style compact | tail -40 > shots/log.txt || true
       - name: Pictures as text, for reading them from the log
-        if: inputs.what == 'pictures'
+        if: inputs.what == 'pictures' || inputs.what == 'all'
         run: |
           cd shots
           for f in *.png; do sips -s format jpeg -s formatOptions 88 "$f" --out "${f%.png}.jpg" > /dev/null; done
           tar -cf - *.jpg log.txt | base64 -b 3000 | sed 's/^/SHOT:/'
       - uses: actions/upload-artifact@v4
-        if: inputs.what == 'pictures'
+        if: (inputs.what == 'pictures' || inputs.what == 'all') && steps.build.conclusion == 'success' && !cancelled()
         with: { name: "shots-${{ inputs.mac }}", path: shots }
       - name: Walk through the app as a new driver
-        if: inputs.what == 'tests' && steps.build.conclusion == 'success' && !cancelled()
+        if: (inputs.what == 'tests' || inputs.what == 'all') && steps.build.conclusion == 'success' && !cancelled()
         run: |
           set -o pipefail
           only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)

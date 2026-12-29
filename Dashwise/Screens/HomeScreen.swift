@@ -100,7 +100,7 @@ struct HomeScreen: View {
                 Button { app.open(.roadside) } label: { Text("Help").frame(minHeight: 44).contentShape(.rect) }.buttonStyle(Quiet()).accessibilityIdentifier("help")
             }
         } dash: {
-            LitDash(signs: app.homeSigns(app.guide), title: "Which light\nis on?", detail: "Tap it above.") { app.open(app.page(for: $0)) }
+            LitDash(signs: app.homeSigns(app.guide), title: "Which light\nis on?", detail: "Tap it above.", tap: { app.open(app.page(for: $0)) })
         } page: {
             Text("Not sure which one it is?").type(22, 700).tracking(-0.22).padding(.top, 24).accessibilityAddTraits(.isHeader)
             Button { app.cover = .camera } label: { HStack(spacing: 11) { Glyph(.camera, size: 25, color: .white); Text("Take a photo of your dash") } }
