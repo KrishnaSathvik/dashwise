@@ -20,7 +20,7 @@ neighbours (`synth.py`). Some variations come from Material Design Icons (Apache
 | Real photos kept aside, car unknown | 85 in 12 photos | 71% | 67% | 34 of 34 | 8, none clear |
 | The same, car known | 85 in 12 photos | 73% | 68% | 37 of 38 | 8, one clear |
 | Real photos used while building, car unknown | 85 in 12 photos | 91% | 86% | 48 of 49 | 4, none clear |
-| New made-up dashes | 868 in 200 | 85% | 84% | 688 of 690 | 3, one clear |
+| New made-up dashes | 869 in 200 | 84% | 84% | 688 of 690 | 3, one clear |
 
 The first two rows are the ones to believe. The rule about white pictures was added after looking at them. Before it, "clear" was right 34 of 35
 times (car unknown) and 38 of 40 (car known). 85 lights is a small set, so treat "about 95%" as the honest figure.
