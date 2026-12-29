@@ -30,6 +30,7 @@ struct Screen<Bar: View, Dash: View, Page: View, Foot: View>: View {
                         .environment(\.colorScheme, isDark ? .dark : .light)
                 }
             }
+            .defaultScrollAnchor(Launch.isDown ? .bottom : .top)
             .scrollDismissesKeyboard(.interactively)
             .scrollBounceBehavior(.basedOnSize)
             .background { VStack(spacing: 0) { Look.dash; isDark ? Look.dash : Look.page } }

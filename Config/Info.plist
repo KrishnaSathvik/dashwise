@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>UIAppFonts</key>
+	<array><string>Archivo.ttf</string></array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UILaunchScreen</key>
+	<dict><key>UIColorName</key><string>LaunchColor</string></dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Dashwise uses the camera to read the lights on your dash or the number on your car. Photos stay on this iPhone.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Dashwise listens while you describe a light or ask a question. Nothing is recorded or sent.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Dashwise turns what you say into words on this iPhone.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Dashwise finds where you are so you can send it to someone who helps you. It isn’t kept.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Dashwise talks to the reader you plugged into your car.</string>
+</dict>
+</plist>

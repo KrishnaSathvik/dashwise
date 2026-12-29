@@ -12,7 +12,7 @@ import SwiftUI
     func find() {
         if Launch.isDenied { status = .refused; return }
         #if DEBUG
-        if Launch.isStill { status = .found(latitude: 38.5767, longitude: -92.1735, within: 10); return }
+        if Launch.isStill { status = .found(latitude: 38.8794, longitude: -99.3267, within: 10); return }
         #endif
         status = .looking
         switch manager.authorizationStatus {
