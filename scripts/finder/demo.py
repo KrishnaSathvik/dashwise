@@ -26,3 +26,7 @@ b = np.clip(b*.9+rng.normal(0, 3, b.shape), 0, 255).astype(np.uint8); cv2.imwrit
 net = F.Net(os.path.join(OUT, '../finder.bin'))
 for f in ('dash-oil-tire-skid', 'dash-blurry'):
     r, p = F.read(cv2.imread(f'{OUT}/{f}.jpg')[..., ::-1], net); print(f, os.path.getsize(f'{OUT}/{f}.jpg')//1024, 'KB', p, [(o[1], o[3], [(q, round(v, 2)) for q, v in o[2]]) for o in r])
+# the good dash with only the skid light out of focus, so the app has to ask which one it is
+o = np.array(next(q[0] for q in F.read(good[..., ::-1], net)[0] if q[2][0][0] == 'slip'))*[1200, H, 1200, H]; x, y, w, h = o.astype(int)
+m = np.zeros(good.shape[:2], np.float32); cv2.rectangle(m, (int(x-3), int(y-14)), (int(x+w+22), int(y+h+14)), 1, -1); m = cv2.GaussianBlur(m, (0, 0), 3)[..., None]
+cv2.imwrite(f'{OUT}/dash-one-unsure.jpg', (cv2.GaussianBlur(good, (0, 0), 4)*m+good*(1-m)).astype(np.uint8), [1, 88])

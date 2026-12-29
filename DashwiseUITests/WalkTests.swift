@@ -73,7 +73,7 @@ import XCTest
         app.buttons["Ford"].firstMatch.tap()
         type("Escape", into: "model", app)
         button("add-car", app)
-        see("No manual yet", app)
+        see("manual yet", app)
         button("use-general", app)
         see("2017 Escape", app)
     }

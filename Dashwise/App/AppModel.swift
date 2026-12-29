@@ -135,7 +135,10 @@ struct PhotoSession: Identifiable {
     }
 
     func change(_ edit: (inout Garage) -> Void) {
-        edit(&garage)
+        // A copy, because the closure may look at the garage while it changes it.
+        var g = garage
+        edit(&g)
+        garage = g
         try? JSONEncoder().encode(garage).write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }
     func change(_ id: UUID, _ edit: (inout Car) -> Void) { change { g in if let i = g.cars.firstIndex(where: { $0.id == id }) { edit(&g.cars[i]) } } }

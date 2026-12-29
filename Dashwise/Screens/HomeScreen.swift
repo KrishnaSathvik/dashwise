@@ -85,10 +85,14 @@ extension AppModel {
         let have = library.signs.map(\.id).filter { g.light($0) != nil }
         func color(_ s: String) -> LightColor { g.light(s)?.color ?? .white }
         let first = ["oil", "charge", "brake", "airbag", "belt", "park", "temp", "door", "electric", "security",
-                     "engine", "tire", "abs", "slip", "slipOff", "steering", "gearbox", "parkFault", "emergencyBrake", "master", "fuel",
+                     "engine", "tire", "abs", "slip", "slipOff", "steering", "gearbox", "brakeYellow", "parkFault", "emergencyBrake", "master", "fuel",
                      "turn", "side", "highAuto", "hold", "high", "low", "fog", "cruise", "lane"]
         let order = first + have.filter { !first.contains($0) }
-        func pick(_ colors: Set<LightColor>, _ n: Int) -> [String] { Array(order.filter { have.contains($0) && colors.contains(color($0)) }.prefix(n)) }
+        // On a car without a manual, two yellow brake lights share one drawing. Only the more urgent one, listed first above, shows here.
+        var seen: Set<String> = []
+        func pick(_ colors: Set<LightColor>, _ n: Int) -> [String] {
+            Array(order.filter { have.contains($0) && colors.contains(color($0)) && seen.insert("\(library.artName($0, guide: g)) \(color($0))").inserted }.prefix(n))
+        }
         var out = pick([.red], 6)
         out += pick([.yellow], 12 - out.count)
         out += pick([.green, .blue, .white], 17 - out.count)

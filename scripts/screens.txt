@@ -18,6 +18,7 @@
 17-camera-refused 5 camera -dwExample YES -dwDenied YES
 18-photo-found 9 photo:dash-oil-tire-skid -dwExample YES
 19-photo-pick 9 photo:dash-oil-tire-skid:pick -dwExample YES
+19b-photo-not-sure 9 photo:dash-one-unsure -dwExample YES
 20-photo-blurry 9 photo:dash-blurry -dwExample YES
 21-messages 5 messages -dwExample YES
 22-message-answer 5 message:low_oil -dwExample YES
@@ -29,7 +30,7 @@
 28-checked-soon 5 answer:abs:0 -dwExample YES
 29-take-care 5 answer:tire:0 -dwExample YES
 30-just-so-you-know 5 answer:high:0 -dwExample YES
-31-not-sure-yet 5 answer:tire -dwExample YES
+31-not-sure-what-it-does 5 answer:engine -dwExample YES
 32-general-answer 5 answer:abs:0
 33-pick-lights 5 pickLights:abs -dwExample YES
 34-one-cause 5 together:abs,slip,slipOff -dwExample YES

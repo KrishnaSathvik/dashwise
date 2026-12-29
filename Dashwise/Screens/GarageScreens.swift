@@ -90,7 +90,7 @@ struct CarScreen: View {
                 Color.clear.frame(height: 8)
                 Row(id: "history") { app.open(.history(id)) } label: { RowLabel("Warning history", trailing: count(app.garage.incidents(of: id).filter { $0.fixed == nil }.count, "open")) }
                 Row(id: "report") { app.open(.report(id)) } label: { RowLabel("Page for the mechanic") }
-                Row(id: "service") { app.open(.service(id)) } label: { RowLabel("Service", trailing: count(due, "due")) }
+                Row(id: "service") { app.open(.service(id)) } label: { RowLabel("Service", trailing: count(due, "coming up")) }
                 Row(id: "recalls") { app.open(.recalls(id)) } label: { RowLabel("Safety recalls") }
                 if !guide.allSpecs.isEmpty { Row(id: "facts") { app.open(.facts(id)) } label: { RowLabel("Tires, fuel and fluids") } }
                 if isCurrent, !guide.hoodSpots(version: car.version).isEmpty { Row(id: "hood") { app.open(.hood) } label: { RowLabel(guide.isElectric ? "Under the front hood" : "Under the hood") } }

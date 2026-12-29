@@ -235,8 +235,8 @@ struct CarScreenText: View {
             ZStack {
                 if app.guide.isElectric { TouchFrame().padding(.horizontal, 44).padding(.vertical, 18) }
                 else { Cluster(chosen: "screen", hasStrip: false, hasInsets: false).frame(width: g.size.width * 1.62).position(x: g.size.width / 2, y: g.size.height / 2) }
-                Text(text).font(Archivo.fixed(20, 640)).multilineTextAlignment(.center).lineLimit(6).minimumScaleFactor(0.55).foregroundStyle(.white)
-                    .frame(width: g.size.width * (app.guide.isElectric ? 0.64 : 0.35), height: g.size.height * 0.62).position(x: g.size.width / 2, y: g.size.height / 2 - 4)
+                Text(text).font(Archivo.fixed(18.5, 640)).multilineTextAlignment(.center).lineLimit(6).minimumScaleFactor(0.55).foregroundStyle(.white)
+                    .frame(width: g.size.width * (app.guide.isElectric ? 0.64 : 0.325), height: g.size.height * 0.62).position(x: g.size.width / 2, y: g.size.height / 2 - 4)
             }
         }
         .frame(height: 232).clipped().accessibilityElement().accessibilityLabel("Your car\u{2019}s screen says: \(text)")

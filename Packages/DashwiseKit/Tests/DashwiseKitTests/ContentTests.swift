@@ -23,6 +23,17 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
         }
         for l in library.links { for s in l.signs { #expect(library.sign(s) != nil, "\(l.id) \(s)") } }
     }
+    /// With a car's own manual, two lights never look the same, so a tap on a light can't open the answer of another one.
+    @Test func noTwoLightsLookTheSame() {
+        for g in library.guides where !g.isGeneral {
+            var seen: [String: String] = [:]
+            for l in g.lights {
+                let look = "\(l.color) \(library.art[library.artName(l.sign, guide: g)]!.steps)"
+                #expect(seen[look] == nil, "\(g.id): \(l.sign) looks like \(seen[look] ?? "")")
+                seen[look] = l.sign
+            }
+        }
+    }
     @Test func noJargonOrDashes() {
         for g in library.guides + [library.general] {
             var all: [String] = []

@@ -50,7 +50,7 @@ public struct Library: Sendable {
 
     /// Some cars show a word where others show a picture.
     public func artName(_ sign: String, guide: Guide) -> String {
-        if guide.id.hasPrefix("tesla"), let word = ["brake": "brakeWord", "park": "parkWord", "hold": "holdLetter"][sign] { return word }
+        if guide.id.hasPrefix("tesla"), let word = ["brake": "brakeWord", "park": "parkWord", "hold": "holdLetter", "brakeYellow": "brakeWord", "parkFault": "parkWord"][sign] { return word }
         return sign
     }
     public func name(_ sign: String, guide: Guide) -> String { guide.light(sign)?.name ?? self.sign(sign)?.name ?? "Unknown light" }

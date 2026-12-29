@@ -76,8 +76,10 @@ private struct LogService: View {
                     if !items.isEmpty { Menu { ForEach(items) { i in Button(i.shortName) { picked = i; name = i.shortName } } } label: { Text("Or pick from the plan").type(16, 620).underline().foregroundStyle(Look.ink).frame(minHeight: 46) } }
                 }
                 DatePicker(selection: $date, in: ...Date.now, displayedComponents: .date) { Text("Date").type(17, 560) }.tint(Look.ink).padding(.vertical, 12)
-                Field(hint: app.garage.usesKilometers ? "Kilometers at the time" : "Miles at the time", text: $miles, id: "service-miles", keyboard: .numberPad)
-                Field(hint: "Cost, if you like", text: $cost, id: "service-cost", keyboard: .decimalPad).padding(.top, 10)
+                HStack(alignment: .top, spacing: 12) {
+                    labelled(app.garage.usesKilometers ? "Kilometers then" : "Miles then") { Field(hint: "Like 46000", text: $miles, id: "service-miles", keyboard: .numberPad) }
+                    labelled("Cost, if you like") { Field(hint: "Like 60", text: $cost, id: "service-cost", keyboard: .decimalPad) }
+                }
                 Button("Save it") {
                     let m = app.toMiles(miles)
                     app.keeper.change { g in
@@ -92,6 +94,9 @@ private struct LogService: View {
         }
         .foregroundStyle(Look.ink).presentationDetents([.medium, .large]).presentationBackground(Look.page).environment(\.colorScheme, .light)
         .onAppear { miles = app.fromMiles(car.miles) }
+    }
+    private func labelled(_ s: String, @ViewBuilder _ field: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 7) { Text(s).type(15, 620); field() }.frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

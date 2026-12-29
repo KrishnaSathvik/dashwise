@@ -48,7 +48,7 @@ struct DashScreen: View {
                 else { Cluster(temp: has(g, "temp") ? 0.42 : nil, fuel: has(g, "fuel") ? 0.62 : nil, chosen: part, fuelMarks: g.make == "Nissan" ? ("0", "1") : ("E", "F")).frame(width: geo.size.width).offset(y: 110 * k) }
                 lamps(g, k, part)
                 // The part's name shows on the car's own screen.
-                Text(part == "strip" ? "The lights" : g.allGauges.first { $0.id == part }?.name ?? "").font(Archivo.fixed(17, 680, 96)).tracking(-0.2).multilineTextAlignment(.center).foregroundStyle(.white).minimumScaleFactor(0.7)
+                Text(part == "strip" ? "The lights" : g.allGauges.first { $0.id == part }?.name ?? "").font(Archivo.fixed(16, 680, 96)).tracking(-0.2).multilineTextAlignment(.center).foregroundStyle(.white).minimumScaleFactor(0.7)
                     .frame(width: (g.isElectric ? 300 : 236) * k, height: 130 * k).position(x: (g.isElectric ? 690 : 500) * k, y: (g.isElectric ? 370 : 340) * k)
                 ForEach(spots, id: \.id) { s in
                     let on = s.id == part
