@@ -11,7 +11,7 @@ permissions:
   contents: read
   actions: read
 # GitHub's Macs are often busy, so they are used only when a commit message asks: [pictures], [tests], [release], [build] or [all].
-# A job that waits 15 minutes for a Mac is dropped. So the work is asked for on two kinds of Mac, and once more a while
+# A job that waits 15 minutes for a Mac is dropped. So the work is asked for on three kinds of Mac, and once more a while
 # later when neither has begun. One of each is enough. [only name|name] takes just the pictures whose names fit.
 jobs:
   plan:
@@ -24,7 +24,7 @@ jobs:
         run: |
           what=$(grep -oE '\[(pictures|tests|release|build|all)\]' <<< "$MESSAGE" | tr -d '[]' | sort -u || true)
           [ -n "$what" ] || what="pictures tests release"
-          list=$(for w in $what; do for m in macos-15 macos-26; do [[ "$w $m" = "release macos-15" ]] || echo "{\"what\":\"$w\",\"mac\":\"$m\"}"; done; done | paste -sd,)
+          list=$(for w in $what; do for m in macos-15 macos-26 macos-15-intel; do [[ "$w $m" = "release macos-15"* ]] || echo "{\"what\":\"$w\",\"mac\":\"$m\"}"; done; done | paste -sd,)
           echo "list=[$list]" | tee -a "$GITHUB_OUTPUT"
   first:
     needs: plan
