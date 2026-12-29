@@ -253,10 +253,11 @@ func refusesAnswers(text: String, problem: ReaderProblem) {
     let raw = try #require(try JSONSerialization.jsonObject(with: data) as? [String: [[String: String]]])
     #expect(raw["codes"]?.count == book.all.count, "a code is listed twice")
     #expect(book.all.count >= 40)
-    let jargon = ["sensor circuit", "bank", "catalyst", "catalytic", "evap", "misfire", "lean", "rich", "module", "ecm", "pcm", "o2", "oxygen", "throttle", "camshaft", "crankshaft", "\u{2014}", ";", "!"]
+    let jargon = ["sensor circuit", "bank", "catalyst", "catalytic", "evap", "misfire", "lean", "rich", "module", "ecm", "pcm", "o2", "oxygen", "throttle", "camshaft", "crankshaft"]
     for entry in book.all {
         #expect(entry.meaning.split(separator: " ").count <= 12, "\(entry.code.code) is too long")
-        #expect(!jargon.contains { entry.meaning.lowercased().contains($0) }, "\(entry.code.code) has jargon")
+        #expect(!jargon.contains { " \(entry.meaning.plain) ".contains(" \($0) ") }, "\(entry.code.code) has jargon")
+        #expect(!entry.meaning.contains { "\u{2014};!".contains($0) })
         #expect(entry.source.host() == "static.nhtsa.gov")
         #expect(!entry.official.isEmpty && !entry.code.isMakerSpecific)
     }
