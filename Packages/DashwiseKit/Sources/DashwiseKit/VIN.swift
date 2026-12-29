@@ -7,7 +7,8 @@ public struct VIN: Hashable, Sendable {
     /// Takes typed or photographed text. The letters I, O and Q are never used, so they must be 1 and 0.
     public init?(_ text: String) {
         let kept = text.uppercased().filter { !$0.isWhitespace && !"-.*\u{2022}".contains($0) }
-        let fixed = kept.map { ["O": "0", "Q": "0", "I": "1"][$0] ?? $0 }
+        let digits: [Character: Character] = ["O": "0", "Q": "0", "I": "1"]
+        let fixed: [Character] = kept.map { digits[$0] ?? $0 }
         guard fixed.count == 17, fixed.allSatisfy({ Self.values[$0] != nil }) else { return nil }
         self.text = String(fixed)
     }

@@ -178,18 +178,21 @@ public struct LightFinder: Sendable {
         return x.map { $0 / sum }
     }
 
+    @inline(__always) private static func eight(_ p: UnsafeBufferPointer<Float>, _ i: Int) -> SIMD8<Float> {
+        SIMD8<Float>(p[i], p[i + 1], p[i + 2], p[i + 3], p[i + 4], p[i + 5], p[i + 6], p[i + 7])
+    }
+
     private static func dense(_ input: [Float], _ l: Layer) -> [Float] {
         let n = l.shape.in
         var out = l.bias
-        input.withUnsafeBufferPointer { x in
-            l.weights.withUnsafeBufferPointer { w in
+        input.withUnsafeBufferPointer { (x: UnsafeBufferPointer<Float>) -> Void in
+            l.weights.withUnsafeBufferPointer { (w: UnsafeBufferPointer<Float>) -> Void in
                 for o in 0..<l.shape.out {
                     var a = SIMD8<Float>(repeating: 0)
                     var i = 0
                     let row = o * n
                     while i + 8 <= n {
-                        a += SIMD8(x[i], x[i + 1], x[i + 2], x[i + 3], x[i + 4], x[i + 5], x[i + 6], x[i + 7])
-                            * SIMD8(w[row + i], w[row + i + 1], w[row + i + 2], w[row + i + 3], w[row + i + 4], w[row + i + 5], w[row + i + 6], w[row + i + 7])
+                        a += eight(x, i) * eight(w, row + i)
                         i += 8
                     }
                     var sum = a.sum()

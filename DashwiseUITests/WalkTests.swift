@@ -90,12 +90,26 @@ import XCTest
         see("No light matches that", app)
     }
 
-    /// Photo, confirm, one cause, questions, save, and the page for the mechanic.
-    func testPhotoToMechanic() {
+    /// Photo, confirm, and the most urgent light comes first.
+    func testPhoto() {
         let app = start(["-dwExample", "YES", "-dwPicture", "dash-oil-tire-skid"])
         button("photo", app)
         button("shutter", app)
         button("confirm", app)
+        XCTAssert(app.staticTexts["ranked-title"].waitForExistence(timeout: 20))
+        see("Stop now", app)
+        XCTAssert(app.buttons["call"].exists)
+    }
+
+    /// Three lights, one cause, a few questions, keep it, and the page for the mechanic.
+    func testThreeLightsToMechanic() {
+        let app = start(["-dwExample", "YES"])
+        button("lamp-abs", app)
+        button("more-lights", app)
+        button("light-slip", app)
+        button("light-slipOff", app)
+        button("chosen-done", app)
+        XCTAssert(app.staticTexts["shared-title"].waitForExistence(timeout: 20))
         button("questions", app)
         for _ in 0..<8 where app.buttons["skip-question"].waitForExistence(timeout: 3) {
             app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'answer-'")).firstMatch.tap()
@@ -140,7 +154,7 @@ import XCTest
         button("tab-home", app)
         button("ask", app)
         type("How do I reset the tire light?", into: "ask-field", app)
-        app.keyboards.buttons["search"].firstMatch.tap()
+        app.typeText("\n")
         XCTAssert(app.staticTexts["answer-title"].waitForExistence(timeout: 10))
     }
 
@@ -179,8 +193,7 @@ import XCTest
         button("tab-garage", app)
         button("settings", app)
         button("erase", app)
-        _ = app.sheets.firstMatch.waitForExistence(timeout: 5)
-        app.sheets.buttons["Erase everything"].firstMatch.tap()
+        tap(app.buttons.matching(NSPredicate(format: "label == 'Erase everything' AND identifier != 'erase'")).firstMatch, "the button that confirms", in: app)
         see("No car here yet", app)
     }
 }
