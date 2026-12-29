@@ -10,8 +10,11 @@ import XCTest
         return app
     }
     private func tap(_ e: XCUIElement, _ name: String, in app: XCUIApplication, line: UInt = #line) {
-        XCTAssert(e.waitForExistence(timeout: 20), "\(name) is missing", line: line)
+        // What is further down a long list only exists once it is scrolled to.
         var tries = 0
+        while !e.waitForExistence(timeout: tries == 0 ? 12 : 2), tries < 6 { app.swipeUp(velocity: .slow); tries += 1 }
+        XCTAssert(e.exists, "\(name) is missing", line: line)
+        tries = 0
         while !e.isHittable, tries < 8 { app.swipeUp(velocity: .slow); tries += 1 }
         e.tap()
     }
@@ -117,6 +120,7 @@ import XCTest
         see("What light", app); check("Home")
         button("tab-saved", app); see("ready for when", app); check("Saved")
         button("saved-item", app); check("A saved light")
+        button("back", app)
         button("tab-home", app)
         button("car-switch", app); see("Look after it", app); check("Your car")
         button("service", app); see("The plan in the manual", app); check("Service")
