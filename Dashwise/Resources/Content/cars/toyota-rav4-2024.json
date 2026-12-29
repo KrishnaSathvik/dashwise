@@ -11,7 +11,7 @@
   "2.5 engine, all-wheel drive"
  ],
  "manual": {
-  "title": "2024 Toyota RAV4 owner's manual",
+  "title": "2024 Toyota RAV4 owner’s manual",
   "edition": "OM42F42U, cars built in Japan through June 2024, digital version on toyota.com",
   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/rav4/2024",
   "read": "2026-12-29"
@@ -35,7 +35,7 @@
      "meaning": "The oil that protects your engine is not under enough pressure.",
      "steps": [
       "Pull over somewhere safe right away",
-      "Don't drive on",
+      "Don’t drive on",
       "Call your Toyota dealer"
      ],
      "note": "This light shows on the screen in front of you, together with a message.",
@@ -124,7 +124,7 @@
      "meaning": "The brake fluid is low or the brakes have a problem. Toyota says driving on may be dangerous.",
      "steps": [
       "Pull over somewhere safe right away",
-      "Don't drive on",
+      "Don’t drive on",
       "Call your Toyota dealer"
      ],
      "with": [],
@@ -152,7 +152,7 @@
      "title": "Problem with the parking brake",
      "meaning": "Something in the parking brake is not working right.",
      "steps": [
-      "Have it checked right away"
+      "Have it checked as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -181,7 +181,7 @@
      "steps": [
       "Fill up if the tank is empty",
       "Tighten the fuel cap",
-      "Have the car checked right away"
+      "Have the car checked as soon as you can"
      ],
      "note": "If gas or a loose cap was the cause, the light goes off after several trips. If it stays on, contact a dealer as soon as possible.",
      "with": [],
@@ -209,7 +209,7 @@
      "title": "Airbag or belt problem",
      "meaning": "The airbags, the front passenger seat sensor or the seat belt tighteners have a problem. They may not protect you in a crash.",
      "steps": [
-      "Have it checked right away"
+      "Have it checked as soon as you can"
      ],
      "note": "If this light never comes on when you start the car, have that checked right away too.",
      "with": [],
@@ -237,7 +237,7 @@
      "title": "Problem with the anti-lock brakes",
      "meaning": "The anti-lock brakes, or the system that adds force when you brake hard, have a problem.",
      "steps": [
-      "Have the brakes checked right away"
+      "Have the brakes checked as soon as you can"
      ],
      "note": "If this light never comes on when you start the car, have that checked right away too.",
      "with": [],
@@ -268,7 +268,7 @@
      "steps": [
       "Hold the wheel firmly",
       "Turn it with more force",
-      "Have it checked right away"
+      "Have it checked as soon as you can"
      ],
      "note": "A weak battery can also turn this light on.",
      "with": [],
@@ -298,7 +298,7 @@
      "steps": [
       "Hold the wheel firmly",
       "Turn it with more force",
-      "Have it checked right away"
+      "Have it checked as soon as you can"
      ],
      "note": "A weak battery can also turn this light on.",
      "with": [],
@@ -389,7 +389,7 @@
      "meaning": "The system that helps stop skids, or the one that helps on hills, has a problem.",
      "steps": [
       "Drive gently",
-      "Have it checked right away"
+      "Have it checked as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -418,7 +418,7 @@
      "meaning": "The system that can brake for you before a crash is not working right.",
      "steps": [
       "Leave more room ahead",
-      "Have it checked right away"
+      "Have it checked as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -430,7 +430,7 @@
      "label": "On or flashing, no buzzer",
      "urgency": "care",
      "title": "Emergency braking is paused",
-     "meaning": "It can't work for the moment. It also shows when you turned it, or skid control, off.",
+     "meaning": "It can’t work for the moment. It also shows when you turned it, or skid control, off.",
      "steps": [
       "Read the message on the screen",
       "Do what the message says"
@@ -489,7 +489,7 @@
      "title": "Engine pause has a problem",
      "meaning": "The system that turns the engine off at stops has a problem.",
      "steps": [
-      "Have it checked right away"
+      "Have it checked as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -517,7 +517,7 @@
      "meaning": "The sensors that beep when something is close are not working right.",
      "steps": [
       "Look around yourself when parking",
-      "Have it checked right away"
+      "Have it checked as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -574,7 +574,7 @@
      "meaning": "The system that can brake for you while parking is not working right.",
      "steps": [
       "Brake yourself when parking",
-      "Have it checked right away"
+      "Have it checked as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -631,7 +631,7 @@
      "meaning": "The system that warns you about cars crossing behind is not working right.",
      "steps": [
       "Look both ways when backing up",
-      "Have it checked right away"
+      "Have it checked as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -744,7 +744,7 @@
      "meaning": "The system that holds the car at a stop is not working right.",
      "steps": [
       "Keep your foot on the brake",
-      "Have it checked right away"
+      "Have it checked as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -781,7 +781,7 @@
      "when": "flashing",
      "label": "Flashes",
      "urgency": "care",
-     "title": "Parking brake isn't fully on or off",
+     "title": "Parking brake isn’t fully on or off",
      "meaning": "The parking brake may not be fully set or fully released.",
      "steps": [
       "Use the parking brake switch again"
@@ -822,7 +822,7 @@
   {
    "sign": "belt",
    "name": "Seat belt",
-   "official": "Driver's and front passenger's seat belt reminder light",
+   "official": "Driver’s and front passenger’s seat belt reminder light",
    "color": "red",
    "colorSure": false,
    "looks": "A seated person with a belt across the chest",
@@ -850,7 +850,7 @@
   {
    "sign": "beltRear",
    "name": "Rear seat belts",
-   "official": "Rear passengers' seat belt reminder lights",
+   "official": "Rear passengers’ seat belt reminder lights",
    "color": "red",
    "colorSure": false,
    "looks": "Small figures for the back seats, with the word REAR",
@@ -861,7 +861,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
-     "title": "Someone in back isn't buckled",
+     "title": "Someone in back isn’t buckled",
      "meaning": "A person in the back seat is not buckled up.",
      "steps": [
       "Ask them to buckle up"
@@ -1164,7 +1164,7 @@
      "when": "any",
      "label": "Stays on",
      "urgency": "info",
-     "title": "You're driving gently",
+     "title": "You’re driving gently",
      "meaning": "It lights up while you drive in a gas-saving way.",
      "steps": [],
      "with": [],
@@ -1503,7 +1503,7 @@
       "Have them buckle up, feet down",
       "If OFF stays, move them to the back"
      ],
-     "note": "If they can't sit in the back, slide the front seat all the way back. OFF is expected with a baby seat there.",
+     "note": "If they can’t sit in the back, slide the front seat all the way back. OFF is expected with a baby seat there.",
      "with": [],
      "pages": [],
      "section": "Front passenger occupant classification system",
@@ -1539,7 +1539,7 @@
      "when": "flashing",
      "label": "Flashes in orange",
      "urgency": "care",
-     "title": "You're drifting out of your lane",
+     "title": "You’re drifting out of your lane",
      "meaning": "The car thinks you are leaving your lane.",
      "steps": [
       "Look around you",
@@ -1589,7 +1589,7 @@
    "meaning": "The oil that protects your engine may not have enough pressure. Toyota says driving on may be dangerous.",
    "steps": [
     "Pull over somewhere safe right away",
-    "Don't drive on",
+    "Don’t drive on",
     "Call your Toyota dealer"
    ],
    "pages": [],
@@ -1604,7 +1604,7 @@
    "meaning": "Your brakes may not be working right. Toyota says driving on may be dangerous.",
    "steps": [
     "Pull over somewhere safe right away",
-    "Don't drive on",
+    "Don’t drive on",
     "Call your Toyota dealer"
    ],
    "pages": [],
@@ -1612,7 +1612,7 @@
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
   },
   {
-   "text": "Engine Coolant Temp High Stop in a Safe Place See Owner's Manual",
+   "text": "Engine Coolant Temp High Stop in a Safe Place See Owner’s Manual",
    "sign": "temp",
    "urgency": "stop",
    "title": "Engine is overheating",
@@ -1649,7 +1649,7 @@
    "title": "Key system problem",
    "meaning": "The system that senses your key may not be working right.",
    "steps": [
-    "Have it checked right away"
+    "Have it checked as soon as you can"
    ],
    "pages": [],
    "section": "If a warning message is displayed",
@@ -1662,7 +1662,7 @@
    "title": "Engine has a problem",
    "meaning": "The engine, or a part of it, is not working right.",
    "steps": [
-    "Have it checked right away"
+    "Have it checked as soon as you can"
    ],
    "pages": [],
    "section": "If a warning message is displayed",
@@ -1675,7 +1675,7 @@
    "meaning": "The part named in the message is not working right.",
    "steps": [
     "Read which part it names",
-    "Have it checked right away"
+    "Have it checked as soon as you can"
    ],
    "note": "The exact words on your screen name the part.",
    "pages": [],
@@ -1770,7 +1770,7 @@
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
   },
   {
-   "text": "Radar Cruise Control Unavailable See Owner's Manual",
+   "text": "Radar Cruise Control Unavailable See Owner’s Manual",
    "sign": "cruiseFollow",
    "urgency": "care",
    "title": "Cruise is paused",
@@ -1788,7 +1788,7 @@
    "sign": "cruiseFollow",
    "urgency": "care",
    "title": "Cruise is paused",
-   "meaning": "The cruise control that follows traffic can't be used for the moment.",
+   "meaning": "The cruise control that follows traffic can’t be used for the moment.",
    "steps": [
     "Keep your own distance",
     "Try it again later"
@@ -1801,7 +1801,7 @@
    "text": "A message about the front camera",
    "sign": "emergencyBrakeOff",
    "urgency": "care",
-   "title": "Front camera can't see",
+   "title": "Front camera can’t see",
    "meaning": "Emergency braking, lane help, auto high beams, sign reading and cruise that follows traffic may stop working for now.",
    "steps": [
     "Drive as if they are off",
@@ -1816,7 +1816,7 @@
    "text": "A message about the radar sensor",
    "sign": "emergencyBrakeOff",
    "urgency": "care",
-   "title": "Front sensor can't see",
+   "title": "Front sensor can’t see",
    "meaning": "Emergency braking, lane help and cruise that follows traffic may stop working for now.",
    "steps": [
     "Drive as if they are off",
@@ -1865,7 +1865,7 @@
    "title": "All-wheel drive has a problem",
    "meaning": "The all-wheel drive is not working right.",
    "steps": [
-    "Have it checked right away"
+    "Have it checked as soon as you can"
    ],
    "pages": [],
    "section": "Driving assist systems",
@@ -1883,7 +1883,7 @@
     "Wait there until the message goes away",
     "Otherwise press the skid control off button"
    ],
-   "note": "If you didn't press the button and the message stays, contact your dealer.",
+   "note": "If you didn’t press the button and the message stays, contact your dealer.",
    "pages": [],
    "section": "Multi-terrain Select (AWD vehicles)",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050414"
@@ -1895,7 +1895,7 @@
    "title": "Parking brake needs a short rest",
    "meaning": "You used it many times in a row, so it is cooling down.",
    "steps": [
-    "Don't use the switch for 1 minute"
+    "Don’t use the switch for 1 minute"
    ],
    "pages": [],
    "section": "Parking brake",
@@ -2052,7 +2052,7 @@
    "rows": [
     {
      "label": "Red zone",
-     "text": "The fastest the engine can go. Don't let the needle get there."
+     "text": "The fastest the engine can go. Don’t let the needle get there."
     }
    ],
    "pages": [],
@@ -2169,7 +2169,7 @@
    "label": "A circled P or the word PARK",
    "what": "Keeps the car from rolling after you park.",
    "how": "Pull it to set the brake. Hold the brake pedal and press it to let go. To have it set by itself in Park, stop the car, then pull and hold until you hear a buzzer.",
-   "limits": "It only lets go with the car switched on. It won't work with a dead battery.",
+   "limits": "It only lets go with the car switched on. It won’t work with a dead battery.",
    "pages": [],
    "section": "Parking brake",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020405"
@@ -2182,7 +2182,7 @@
    "label": "HOLD",
    "what": "Keeps the car still at a stop so you can take your foot off the brake.",
    "how": "Press it with the door closed and your seat belt on. A green light means ready and a yellow light means it is holding. Press the gas to go.",
-   "limits": "Don't use it on slippery roads. It may not hold on a steep hill. After about 3 minutes the parking brake sets itself.",
+   "limits": "Don’t use it on slippery roads. It may not hold on a steep hill. After about 3 minutes the parking brake sets itself.",
    "pages": [],
    "section": "Brake Hold",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020406"
@@ -2273,7 +2273,7 @@
    "label": "A curved window with wavy arrows",
    "what": "Clears fog from the windshield and the front side windows.",
    "how": "Press it, then turn up the fan and the heat to clear it faster. Press it again when the glass is clear.",
-   "limits": "Don't use it with cold air in very humid weather. The outside of the glass can fog up and block your view.",
+   "limits": "Don’t use it with cold air in very humid weather. The outside of the glass can fog up and block your view.",
    "pages": [],
    "section": "Automatic air conditioning system",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch05se010402"
@@ -2286,7 +2286,7 @@
    "label": "A square window with wavy arrows",
    "what": "Clears fog from the back window, and from the side mirrors on some cars.",
    "how": "Press it to turn it on. A small light on the button shows it is on.",
-   "limits": "It turns off by itself after 15 to 60 minutes. Don't touch the side mirrors while it is on.",
+   "limits": "It turns off by itself after 15 to 60 minutes. Don’t touch the side mirrors while it is on.",
    "pages": [],
    "section": "Automatic air conditioning system",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch05se010402"
@@ -2312,7 +2312,7 @@
    "label": "A/C",
    "what": "Cools and dries the air. Dry air also helps clear foggy windows.",
    "how": "Press it. The light on the button shows it is on.",
-   "limits": "It may not dry the air when it is near freezing outside. Don't leave it running long with the engine off.",
+   "limits": "It may not dry the air when it is near freezing outside. Don’t leave it running long with the engine off.",
    "pages": [],
    "section": "Automatic air conditioning system",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch05se010402"
@@ -2377,7 +2377,7 @@
    "label": "DAC",
    "what": "Helps stop the car from going too fast down a steep hill. Only some cars have it.",
    "how": "Shift to 1 of S mode or to Reverse, then press it. It works under 15 mph with your feet off both pedals. Press it again to turn it off.",
-   "limits": "It may not work on wet, muddy, icy or unpaved roads. Don't depend on it.",
+   "limits": "It may not work on wet, muddy, icy or unpaved roads. Don’t depend on it.",
    "pages": [],
    "section": "Downhill assist control system",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050416"
@@ -2390,7 +2390,7 @@
    "label": "MUD & SAND and ROCK & DIRT",
    "what": "Sets the car up for mud, sand or bumpy dirt roads. Only cars with all-wheel drive have it.",
    "how": "Press or turn the switch to pick a setting. Check that its light is on before you drive.",
-   "limits": "Use the normal setting on everyday roads. Don't use the others for a long time without a break.",
+   "limits": "Use the normal setting on everyday roads. Don’t use the others for a long time without a break.",
    "pages": [],
    "section": "Multi-terrain Select (AWD vehicles)",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050414"
@@ -2418,7 +2418,7 @@
    "how": "It works by itself. A light blinks while it is helping.",
    "normal": "Shaking in the body or steering wheel and a motor sound are normal while it works.",
    "off": "You lose this help until you turn it back on or restart the car. The car also no longer brakes for you before a crash and only warns you.",
-   "limits": "It can't beat a very slippery road. Drive gently whenever the light blinks.",
+   "limits": "It can’t beat a very slippery road. Drive gently whenever the light blinks.",
    "signs": [
     "slip",
     "slipOff"
@@ -2432,7 +2432,7 @@
    "name": "Hill start help",
    "what": "It helps stop the car from rolling back when you start off uphill.",
    "how": "When you let go of the brake on a hill, it holds the car for up to 2 seconds.",
-   "limits": "It may not hold on steep or icy hills. Don't use it to stay parked on a slope.",
+   "limits": "It may not hold on steep or icy hills. Don’t use it to stay parked on a slope.",
    "signs": [],
    "pages": [],
    "section": "Driving assist systems",
@@ -2482,7 +2482,7 @@
    "what": "If a trailer starts to swing from side to side, the car brakes single wheels and cuts power to calm it.",
    "how": "It works by itself and a light blinks.",
    "off": "It is off whenever skid control is off.",
-   "limits": "It can't stop every swing. Hold the wheel straight, ease off the gas slowly and don't brake.",
+   "limits": "It can’t stop every swing. Hold the wheel straight, ease off the gas slowly and don’t brake.",
    "signs": [
     "slip",
     "slipOff"
@@ -2497,8 +2497,8 @@
    "what": "It keeps the car from rolling after you park.",
    "how": "A switch sets it. It lets go by itself when you wear your seat belt, close your door and press the gas slowly.",
    "normal": "A whirring motor sound is normal. The light can stay on for about 15 seconds after you turn the car off.",
-   "off": "If it won't let go, don't drive on it. The brakes can overheat, so have the dealer look right away.",
-   "limits": "If you use it many times in a row, it stops for about 1 minute to cool. It can't be set with a dead battery.",
+   "off": "If it won’t let go, don’t drive on it. The brakes can overheat, so have the dealer look right away.",
+   "limits": "If you use it many times in a row, it stops for about 1 minute to cool. It can’t be set with a dead battery.",
    "signs": [
     "park",
     "parkFault",
@@ -2513,7 +2513,7 @@
    "name": "Brake hold",
    "what": "It keeps the brakes on after you stop, until you press the gas.",
    "how": "Your door must be closed and your seat belt on. If you open the door or take the belt off, a buzzer sounds and the parking brake sets itself.",
-   "off": "If the green light doesn't come on when you press the switch with your belt on and door closed, have it checked.",
+   "off": "If the green light doesn’t come on when you press the switch with your belt on and door closed, have it checked.",
    "limits": "Not for steep hills, slippery roads or parking. Before you turn the car off, hold the brake and shift to Park.",
    "signs": [
     "hold",
@@ -2526,11 +2526,11 @@
   {
    "id": "emergency-braking",
    "name": "Emergency braking",
-   "what": "It warns you when you are about to hit something ahead, and brakes hard if you don't react.",
+   "what": "It warns you when you are about to hit something ahead, and brakes hard if you don’t react.",
    "how": "A sensor and a front camera look for cars, bikes and people from about 7 mph. You hear a buzzer first. It can also help you steer around a person.",
    "normal": "It may go off when nothing is there, for example near guardrails, tunnels, parking gates or in a car wash.",
    "off": "You get no warning and no automatic braking, so you must do all of it.",
-   "limits": "It can't stop every crash. After it stops the car, it lets go in about 2 seconds, so press the brake. Turn it off for towing and car lifts.",
+   "limits": "It can’t stop every crash. After it stops the car, it lets go in about 2 seconds, so press the brake. Turn it off for towing and car lifts.",
    "signs": [
     "emergencyBrakeOff"
    ],
@@ -2587,7 +2587,7 @@
   {
    "id": "blind-spot",
    "name": "Blind spot warning",
-   "what": "It warns you about cars beside you that your mirrors can't show. Only some cars have it.",
+   "what": "It warns you about cars beside you that your mirrors can’t show. Only some cars have it.",
    "how": "Sensors in the back bumper watch from about 7 mph. A light comes on in the mirror on that side, and it blinks if you signal that way.",
    "normal": "The mirror light can be hard to see in strong sun.",
    "off": "You get no light when a car is beside you. Dirt, snow or ice on the back bumper can stop it.",
@@ -2605,7 +2605,7 @@
    "name": "Lights",
    "what": "They switch between high and low beams for you at night.",
    "how": "A front camera looks for other cars and streetlights. High beams come on above about 21 mph and go off below about 17 mph.",
-   "normal": "They may change when you don't expect it, for example near bright signs.",
+   "normal": "They may change when you don’t expect it, for example near bright signs.",
    "limits": "They may stay on when a car comes around a curve, and may not see bicycles. Switch by hand in bad weather.",
    "signs": [
     "highAuto"
@@ -2621,7 +2621,7 @@
    "name": "Engine oil dipstick",
    "what": "A thin metal stick that shows how much oil the engine has.",
    "check": "Park on level ground and warm the engine up. Turn it off and wait about 5 minutes. Pull the stick out, wipe it, push it all the way in and pull it out again. The oil should be above the low mark.",
-   "never": "Don't fill above the upper mark. Too much oil can damage the engine.",
+   "never": "Don’t fill above the upper mark. Too much oil can damage the engine.",
    "spot": "Left of the middle, toward the windshield, seen from the front of the car",
    "x": 0.42,
    "y": 0.4,
@@ -2635,7 +2635,7 @@
    "name": "Engine oil cap",
    "what": "Where you add engine oil.",
    "check": "Turn it left to open. Add oil slowly and check the dipstick as you go. Turn it right until it is tight.",
-   "never": "Don't let oil go over the upper mark. Too much can damage the engine.",
+   "never": "Don’t let oil go over the upper mark. Too much can damage the engine.",
    "spot": "Left of the middle, toward the windshield, seen from the front of the car",
    "x": 0.33,
    "y": 0.4,
@@ -2677,7 +2677,7 @@
    "name": "Washer fluid tank",
    "what": "Holds the liquid that cleans your windshield.",
    "check": "Add washer fluid if the washers stop spraying or a message shows.",
-   "never": "Don't add it while the engine is hot or running, because it can catch fire. Don't use soapy water or coolant.",
+   "never": "Don’t add it while the engine is hot or running, because it can catch fire. Don’t use soapy water or coolant.",
    "spot": "Left side, near the front, seen from the front of the car",
    "x": 0.19,
    "y": 0.7,
@@ -2703,7 +2703,7 @@
   {
    "id": "fuses",
    "name": "Fuse box",
-   "what": "Two boxes of fuses that protect the car's electrical parts.",
+   "what": "Two boxes of fuses that protect the car’s electrical parts.",
    "spot": "One on the far left and one on the far right, seen from the front of the car",
    "x": 0.85,
    "y": 0.4,
@@ -2717,7 +2717,7 @@
    "name": "Radiator and fan",
    "what": "Cools the engine. The fan blows air through it.",
    "check": "Look for leaves and dirt blocking the front.",
-   "never": "Don't touch it when the engine is hot. The fan can start by itself while the car is on.",
+   "never": "Don’t touch it when the engine is hot. The fan can start by itself while the car is on.",
    "spot": "Across the very front of the car",
    "x": 0.5,
    "y": 0.9,
@@ -2766,7 +2766,7 @@
    "id": "oil-type",
    "name": "Engine oil",
    "value": "0W-16",
-   "note": "If you can't get it, you can use 0W-20 once. Go back to 0W-16 at the next oil change.",
+   "note": "If you can’t get it, you can use 0W-20 once. Go back to 0W-16 at the next oil change.",
    "pages": [],
    "section": "Maintenance data (fuel, oil level, etc.)",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
@@ -2793,7 +2793,7 @@
    "id": "coolant",
    "name": "Coolant",
    "value": "Toyota Super Long Life Coolant, or an equal one",
-   "note": "Don't use plain water alone. Water is only for emergencies, and the car then needs a check.",
+   "note": "Don’t use plain water alone. Water is only for emergencies, and the car then needs a check.",
    "pages": [],
    "section": "Maintenance data (fuel, oil level, etc.)",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch08se010401"
@@ -2863,7 +2863,7 @@
     "If a lot of coolant leaked, call your Toyota dealer.",
     "If the coolant in its tank is below LOW, add some slowly.",
     "Start the engine, turn on the air conditioning and check that the fan runs.",
-    "If the fan doesn't run or the message stays, turn the engine off and call your dealer.",
+    "If the fan doesn’t run or the message stays, turn the engine off and call your dealer.",
     "If the fan runs and the message is gone, have the car checked at the nearest dealer."
    ],
    "warn": "Never loosen the coolant cap while the engine is hot. Boiling coolant can spray out and burn you.",
@@ -2881,7 +2881,7 @@
     "Clip the other end to plus (+) on the good battery.",
     "Clip the black cable to minus (-) on the good battery.",
     "Clip its other end to the bare metal point the manual shows on your car, not to your battery.",
-    "Run the other car's engine slightly fast for about 5 minutes.",
+    "Run the other car’s engine slightly fast for about 5 minutes.",
     "Keep it running and start your car.",
     "Take the cables off in the reverse order.",
     "Have the car checked as soon as possible."
@@ -2895,7 +2895,7 @@
    "id": "flat",
    "name": "Flat tire",
    "steps": [
-    "Don't keep driving on the flat tire.",
+    "Don’t keep driving on the flat tire.",
     "Stop somewhere safe on hard, flat ground.",
     "Set the parking brake and shift to Park.",
     "Turn the engine off.",
@@ -2914,7 +2914,7 @@
    "id": "key-dead",
    "name": "Key battery is dead",
    "steps": [
-    "Use the metal key inside your smart key to open the driver's door.",
+    "Use the metal key inside your smart key to open the driver’s door.",
     "Check that the shift lever is in Park.",
     "Hold the brake pedal down.",
     "Touch the start button with the Toyota logo side of the key.",
@@ -2923,7 +2923,7 @@
     "Press the start button with one short, firm push.",
     "Replace the key battery right away."
    ],
-   "warn": "If the car still won't start, call your Toyota dealer. This is for cars with a start button.",
+   "warn": "If the car still won’t start, call your Toyota dealer. This is for cars with a start button.",
    "pages": [],
    "section": "If the electronic key does not operate properly (vehicles with smart key system)",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020409"
@@ -2938,7 +2938,7 @@
     "Start the engine again.",
     "Check that nobody is near the car.",
     "Shift to Drive or Reverse and release the parking brake.",
-    "Press the gas gently and don't spin the wheels.",
+    "Press the gas gently and don’t spin the wheels.",
     "If it is still stuck, press the skid control off button once and try again.",
     "If nothing works, call for a tow."
    ],
@@ -2957,7 +2957,7 @@
     "With front-wheel drive, the front wheels must be off the ground.",
     "On a flatbed, set the parking brake and turn the car off."
    ],
-   "warn": "Never let them use a sling truck, because it damages the body. If the engine runs but the car won't move, or it makes strange sounds, say so before the tow.",
+   "warn": "Never let them use a sling truck, because it damages the body. If the engine runs but the car won’t move, or it makes strange sounds, say so before the tow.",
    "pages": [],
    "section": "If your vehicle needs to be towed",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020401"
@@ -2967,11 +2967,11 @@
    "name": "Brake trouble",
    "steps": [
     "Press the brake hard with both feet and keep it down.",
-    "Don't pump the pedal.",
+    "Don’t pump the pedal.",
     "Shift to Neutral.",
     "Slow down and pull over somewhere safe.",
     "Turn the engine off.",
-    "If it won't go into Neutral, keep braking and slow down as much as you can.",
+    "If it won’t go into Neutral, keep braking and slow down as much as you can.",
     "Then turn the engine off while you brake. Hold the start button for 2 seconds or press it 3 times quickly."
    ],
    "warn": "With the engine off, the brake pedal gets harder to press and the wheel gets heavier to turn. If your car uses a metal key, turn it to ACC and never pull it out while moving.",
@@ -2995,7 +2995,7 @@
   },
   {
    "id": "wont-start",
-   "name": "Car won't start",
+   "name": "Car won’t start",
    "steps": [
     "Check that there is gas in the tank.",
     "Try starting it again.",
@@ -3004,7 +3004,7 @@
     "Press the start button once without the brake.",
     "Now hold the brake hard and hold the start button for about 15 seconds.",
     "If it starts this way, still have the car checked.",
-    "If it doesn't start, call your Toyota dealer."
+    "If it doesn’t start, call your Toyota dealer."
    ],
    "warn": "The 15 second start is only for getting going once. It is for cars with a start button.",
    "pages": [],
@@ -3046,7 +3046,7 @@
    "sense": "feel",
    "urgency": "care",
    "title": "Steering help is cooling down",
-   "meaning": "The motor that helps you steer cuts back so it doesn't get too hot. It should be normal again within 10 minutes.",
+   "meaning": "The motor that helps you steer cuts back so it doesn’t get too hot. It should be normal again within 10 minutes.",
    "steps": [
     "Turn the wheel less",
     "Or stop and turn the engine off"
@@ -3100,10 +3100,10 @@
   },
   {
    "id": "parkbrake-stuck",
-   "name": "Parking brake won't let go",
+   "name": "Parking brake won’t let go",
    "sense": "feel",
    "urgency": "soon",
-   "title": "Don't drive with it on",
+   "title": "Don’t drive with it on",
    "meaning": "Driving with the parking brake on can overheat the brakes, and then they may not stop the car as well.",
    "steps": [
     "Hold the brake pedal and press the switch",
@@ -3137,7 +3137,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
-   "note": "Don't keep driving on a flat tire.",
+   "note": "Don’t keep driving on a flat tire.",
    "pages": [],
    "section": "If you think something is wrong",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
@@ -3261,7 +3261,7 @@
    "name": "Car pulls to one side on a flat road",
    "sense": "feel",
    "urgency": "soon",
-   "title": "The car doesn't go straight",
+   "title": "The car doesn’t go straight",
    "meaning": "A strong pull to one side is a sign that something needs adjusting or fixing.",
    "steps": [
     "Contact your dealer as soon as you can"
@@ -3280,7 +3280,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
-   "note": "If the brake warning light is on too, stop somewhere safe and don't drive on.",
+   "note": "If the brake warning light is on too, stop somewhere safe and don’t drive on.",
    "pages": [],
    "section": "If you think something is wrong",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
@@ -3300,7 +3300,7 @@
   },
   {
    "id": "slow-crank",
-   "name": "Engine turns slowly and won't start",
+   "name": "Engine turns slowly and won’t start",
    "sense": "sound",
    "urgency": "soon",
    "title": "Battery may be low",
@@ -3345,7 +3345,7 @@
   }
  ],
  "gaps": [
-  "Toyota's own file server refused the PDF manuals, so everything here comes from the public digital manual on toyota.com. That version has no page numbers, so sections and links are given instead.",
+  "Toyota’s own file server refused the PDF manuals, so everything here comes from the public digital manual on toyota.com. That version has no page numbers, so sections and links are given instead.",
   "This is the 2024 book for cars built in Japan through June 2024 (OM42F42U). Toyota has separate 2024 books for cars built in Canada (OM0R147U and OM0R069U) and for Japan from July 2024 (OM42L49U). They were not read.",
   "The RAV4 Hybrid and RAV4 Prime have their own manuals and are not covered.",
   "The manual names the color of only a few lights. Where colorSure is false, the color is not from the text.",

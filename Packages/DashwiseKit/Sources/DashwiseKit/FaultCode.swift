@@ -37,7 +37,7 @@ public struct FaultCode: Hashable, Sendable, Codable, Identifiable {
     /// Which part of the car the code is about. The first letter says this and nothing more.
     public var area: String {
         switch code.first {
-        case "P": "Engine, gearbox or electric drive"
+        case "P": "Engine, transmission or electric drive"
         case "B": "Body and cabin"
         case "C": "Brakes, steering or suspension"
         default: "The car's computers talking to each other"

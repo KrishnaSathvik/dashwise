@@ -98,13 +98,13 @@
   "title": "The engine may have stopped",
   "why": "These lights are normally on whenever the car is on but the engine is not running. Our best guess is that the engine has stopped.",
   "works": "You can still steer and brake, but both take much more effort.",
-  "lost": "The engine's help with steering and braking.",
+  "lost": "The engine’s help with steering and braking.",
   "urgency": "stop",
   "steps": [
    "Hold the wheel firmly",
    "Press the brake hard and steadily",
    "Stop somewhere safe",
-   "Call for help if it won't restart"
+   "Call for help if it won’t restart"
   ],
   "part": "engine",
   "partName": "Engine",
@@ -178,7 +178,7 @@
   "steps": [
    "Leave more room and brake gently",
    "Slow down on wet or icy roads",
-   "Have it checked right away"
+   "Have it checked as soon as you can"
   ],
   "part": "wheel-sensor",
   "partName": "Wheel sensors",
@@ -490,7 +490,7 @@
      "5-42",
      "5-43"
     ],
-    "section": "Owner's manual supplement, October 2018 (front of the same PDF)",
+    "section": "Owner’s manual supplement, October 2018 (front of the same PDF)",
     "url": "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/altima/2019/2019-nissan-altima-owner-manual.pdf"
    },
    {
@@ -726,7 +726,7 @@
   "steps": [
    "Keep your foot on the brake when stopped",
    "Shift to Park when you stop",
-   "Have it checked right away"
+   "Have it checked as soon as you can"
   ],
   "part": "brakes",
   "partName": "Parking brake",

@@ -12,7 +12,7 @@
   "1.5 engine, manual"
  ],
  "manual": {
-  "title": "2024 Honda Civic Sedan owner's manual (web version)",
+  "title": "2024 Honda Civic Sedan owner’s manual (web version)",
   "edition": "00X31-T20-6200",
   "url": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202424IOM/enu/index.HTM",
   "read": "2026-12-29"
@@ -112,8 +112,8 @@
      "title": "Parking brake problem",
      "meaning": "The electric parking brake has a problem. It may not hold the car.",
      "steps": [
-      "Don't use the parking brake",
-      "Have a dealer check it right away"
+      "Don’t use the parking brake",
+      "Have a dealer check it as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -171,9 +171,9 @@
      "title": "Parking brake or brake hold problem",
      "meaning": "The electric parking brake or the brake hold has a problem. The parking brake might not hold, or might not release.",
      "steps": [
-      "Don't use the parking brake",
+      "Don’t use the parking brake",
       "Shift to park, or first if manual",
-      "Have a dealer check it right away"
+      "Have a dealer check it as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -247,7 +247,7 @@
      "meaning": "Something is wrong with the parts that keep the exhaust clean. Honda warns that driving on with this light can damage those parts and the engine.",
      "steps": [
       "Avoid high speeds",
-      "Have a dealer check it right away"
+      "Have a dealer check it as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -258,7 +258,7 @@
      "when": "flashing",
      "label": "Keeps flashing while driving",
      "urgency": "stop",
-     "title": "The engine isn't burning fuel properly",
+     "title": "The engine isn’t burning fuel properly",
      "meaning": "Honda says to park and let the engine cool.",
      "steps": [
       "Park away from anything that can burn",
@@ -403,7 +403,7 @@
      "meaning": "The part that sends engine power to the wheels has a problem. If the car feels weak, Honda also says to avoid high speed.",
      "steps": [
       "Speed up gently",
-      "Have a dealer check it right away"
+      "Have a dealer check it as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -550,7 +550,7 @@
      "title": "Anti-lock brakes are off",
      "meaning": "The normal brakes still work. The wheels can lock and slide if you brake hard.",
      "steps": [
-      "Have a dealer check it right away"
+      "Have a dealer check it as soon as you can"
      ],
      "note": "If the red brake light is on too, stop somewhere safe.",
      "with": [],
@@ -708,7 +708,7 @@
      "title": "Skid control may be off",
      "meaning": "The car may not help you in a skid. Hill start help can be affected too.",
      "steps": [
-      "Have a dealer check it right away"
+      "Have a dealer check it as soon as you can"
      ],
      "with": [],
      "pages": [],
@@ -801,7 +801,7 @@
       "Check and fill all four tires",
       "Reset the tire warning in settings"
      ],
-     "note": "The right pressure is on a label by the driver's door.",
+     "note": "The right pressure is on a label by the driver’s door.",
      "with": [],
      "pages": [],
      "section": "Indicator, Coming On/Blinking",
@@ -1667,7 +1667,7 @@
      "when": "flashing",
      "label": "Flashing with three beeps",
      "urgency": "care",
-     "title": "Don't move over yet",
+     "title": "Don’t move over yet",
      "meaning": "You signaled toward a lane where the car has spotted another car.",
      "steps": [
       "Stay in your lane",
@@ -2032,7 +2032,7 @@
    "id": "skid-off",
    "name": "Skid control off",
    "official": "VSA OFF Button",
-   "where": "Panel on the driver's side",
+   "where": "Panel on the driver’s side",
    "label": "VSA OFF",
    "what": "Lets the wheels spin more so you can get out of snow or mud.",
    "how": "Hold it until you hear a beep. Press it again until it beeps to turn full help back on.",
@@ -2155,9 +2155,9 @@
    "id": "window-lock",
    "name": "Window lock",
    "official": "Power Window Lock Button",
-   "where": "On the driver's side",
+   "where": "On the driver’s side",
    "what": "Stops passengers from using their windows.",
-   "how": "Press it. When its light is on, only the driver's window works.",
+   "how": "Press it. When its light is on, only the driver’s window works.",
    "pages": [],
    "section": "Opening/Closing the Power Windows",
    "url": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202424IOM/enu/details/131229047-6699.html"
@@ -2408,7 +2408,7 @@
   {
    "id": "gearbox",
    "name": "Transmission",
-   "what": "Sends the engine's power to the wheels.",
+   "what": "Sends the engine’s power to the wheels.",
    "how": "The car creeps forward when you lift off the brake. Hold the brake firmly when stopped.",
    "normal": "The car can pull forward a little more when the engine runs faster at a stop.",
    "signs": [
@@ -2608,7 +2608,7 @@
    "id": "tire-pressure",
    "name": "Tire pressure",
    "value": "16-inch wheels: 32 psi all around. 17-inch wheels: 33 psi all around. 18-inch wheels: front 33 psi, rear 32 psi",
-   "note": "Check when the tires are cold. The label by the driver's door has the number for your car.",
+   "note": "Check when the tires are cold. The label by the driver’s door has the number for your car.",
    "pages": [],
    "section": "Specifications",
    "url": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202424IOM/enu/details/131229047-16992.html"
@@ -2716,9 +2716,9 @@
    "name": "Dead battery",
    "steps": [
     "Switch off lights and audio, and turn the engine off.",
-    "Clip the first cable to your battery's plus.",
-    "Clip its other end to the helper battery's plus.",
-    "Clip the second cable to the helper battery's minus.",
+    "Clip the first cable to your battery’s plus.",
+    "Clip its other end to the helper battery’s plus.",
+    "Clip the second cable to the helper battery’s minus.",
     "Clip its other end to the bolt on your car that the manual shows.",
     "Start the helper car and let it run a little faster.",
     "Try to start your car.",
@@ -2810,10 +2810,10 @@
   },
   {
    "id": "locked-out",
-   "name": "Key won't unlock the car",
+   "name": "Key won’t unlock the car",
    "steps": [
     "Pull the metal key out of the remote.",
-    "Find the keyhole on the back of the driver's door handle.",
+    "Find the keyhole on the back of the driver’s door handle.",
     "Push the key in from below and turn it.",
     "Turn it again within a few seconds to unlock the other doors."
    ],
@@ -2823,7 +2823,7 @@
   },
   {
    "id": "wont-start",
-   "name": "Car won't start",
+   "name": "Car won’t start",
    "steps": [
     "If the start button flashes, touch it with the key.",
     "If it barely turns over, the battery may be dead.",
@@ -3059,7 +3059,7 @@
    "title": "The tire may be damaged",
    "meaning": "Honda lists bumps and bulges as damage to look for when you check the tires.",
    "steps": [
-    "Have the tire checked right away"
+    "Have the tire checked as soon as you can"
    ],
    "pages": [],
    "section": "Checking Tires",

@@ -23,7 +23,7 @@ struct TogetherScreen: View {
             Steps(steps: link.steps)
             if link.isGuess { Para("The shared cause is our best guess. A mechanic can confirm it.", size: 15.5).foregroundStyle(Look.soft).padding(.vertical, 12); Rule() }
             ForEach((link.also ?? []).filter { a in !lit.contains { $0.sign == a.sign } }, id: \.self) { a in Row { app.open(app.page(for: a.sign)) } label: { RowLabel(title: a.text) { LampTile(art: app.art(a.sign), color: app.color(a.sign), size: 46) } } }
-            ForEach(rest, id: \.self) { s in Row { app.open(app.page(for: s)) } label: { RowLabel(title: app.name(s), detail: "Also on, and likely something else.") { LampTile(art: app.art(s), color: app.color(s), size: 46) } } }
+            ForEach(rest, id: \.self) { s in Row { app.open(app.page(for: s)) } label: { RowLabel(title: app.name(s), detail: "Also on, and likely something else" + (app.flashNote(s).isEmpty ? "." : app.flashNote(s))) { LampTile(art: app.art(s), color: app.color(s), size: 46) } } }
             VStack(alignment: .leading, spacing: 0) { ForEach(Array(sources(link).enumerated()), id: \.offset) { SourceLine(source: $1) } }.padding(.top, 6)
         } foot: {
             if t.urgency == .stop { HelpButtons() } else { Button("Answer a few questions") { app.open(.questions(lit)) }.buttonStyle(.main).accessibilityIdentifier("questions") }
@@ -35,7 +35,7 @@ struct TogetherScreen: View {
             Para(t.urgency == .info ? "These lights show that something is switched on." : "It is the most urgent one. The lights may have nothing to do with each other.").padding(.top, 10).padding(.bottom, 12)
             Rule()
             ForEach(Array(t.lights.enumerated()), id: \.offset) { _, l in
-                Row(id: "ranked-" + l.sign) { app.open(app.page(for: l.sign)) } label: { RowLabel(title: l.urgency.words, detail: app.name(l.sign), isStrong: true) { LampTile(art: app.art(l.sign), color: app.color(l.sign), size: 58) } }
+                Row(id: "ranked-" + l.sign) { app.open(app.page(for: l.sign)) } label: { RowLabel(title: l.urgency.words, detail: app.name(l.sign) + app.flashNote(l.sign), isStrong: true) { LampTile(art: app.art(l.sign), color: app.color(l.sign), size: 58) } }
             }
             if app.guide.isGeneral { GeneralNote().padding(.top, 14) }
         } foot: {
@@ -195,6 +195,7 @@ struct NextScreen: View {
         } page: {
             Text(o.urgency.words).type(o.urgency == .stop ? 76 : 43, 720, width: 96).tracking(o.urgency == .stop ? -3.1 : -1.3).lineSpacing(-6).fixedSize(horizontal: false, vertical: true).padding(.top, 20).accessibilityIdentifier("urgency")
             ForEach(o.reasons, id: \.self) { r in Para(r.text, size: 18).padding(.top, 10) }
+            if o.urgency != .stop { ForEach(lit.filter { $0.state == nil && !app.flashNote($0.sign).isEmpty }, id: \.self) { l in Para("If the \(app.name(l.sign).lowercasedFirst) light flashes, stop now.", size: 18).padding(.top, 10) } }
             Steps(steps: isWorse ? ["Pull over somewhere safe", "Turn the car off", "Call for help"] : steps(t), isBig: o.urgency == .stop).padding(.top, 16)
             if !o.hints.isEmpty {
                 SectionTitle("Worth knowing")

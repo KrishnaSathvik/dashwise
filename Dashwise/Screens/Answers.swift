@@ -31,11 +31,10 @@ struct AdviceScreen<Dash: View, More: View>: View {
                     .buttonStyle(Quiet()).accessibilityLabel(app.voice.isSpeaking ? "Stop reading" : "Read it aloud").accessibilityIdentifier("speak")
             }
         } dash: {
-            dash.frame(maxWidth: .infinity).background { if let glow { RadialGradient(colors: [glow.opacity(0.2), .clear], center: .center, startRadius: 0, endRadius: 190) } }
+            dash.frame(maxWidth: .infinity).background { if let glow { RadialGradient(colors: [glow.opacity(0.22), .clear], center: .center, startRadius: 0, endRadius: 190).mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.4)], startPoint: .top, endPoint: .bottom)) } }
         } page: {
             top
             more
-            if advice.isGeneral { GeneralNote().padding(.top, 14) }
             VStack(alignment: .leading, spacing: 0) { ForEach(Array(unique.enumerated()), id: \.offset) { SourceLine(source: $1) } }.padding(.top, 8)
         } foot: { foot }
         .onDisappear { app.voice.stop() }
@@ -48,9 +47,11 @@ struct AdviceScreen<Dash: View, More: View>: View {
             .type(isStop ? 76 : 43, 720, width: 96).tracking(isStop ? -3.1 : -1.3).lineSpacing(-6)
             .fixedSize(horizontal: false, vertical: true).minimumScaleFactor(0.6)
             .padding(.top, isStop ? 16 : 22).padding(.leading, isStop ? -3 : 0).accessibilityAddTraits(.isHeader).accessibilityIdentifier("urgency")
-        Text(advice.title).type(19, 620).fixedSize(horizontal: false, vertical: true).padding(.top, isStop ? 2 : 8).padding(.bottom, 14)
+        Text(advice.title).type(19, 620).fixedSize(horizontal: false, vertical: true).padding(.top, isStop ? 2 : 8).padding(.bottom, advice.isGeneral && !isStop ? 6 : 14)
+        if advice.isGeneral, !isStop { GeneralNote().padding(.bottom, 14) }
         if isStop {
             Steps(steps: advice.steps, isBig: true)
+            if advice.isGeneral { GeneralNote().padding(.top, 12) }
             Para(advice.meaning, size: 16).padding(.top, 14)
         } else {
             if !advice.steps.isEmpty { Para(advice.meaning).padding(.bottom, 14); Steps(steps: advice.steps) } else { Rule(color: Look.ink, height: 2.5); Para(advice.meaning, size: 18).padding(.top, 14) }
@@ -188,6 +189,10 @@ struct LightAnswer: View {
     /// When the driver isn't sure, the most careful case that isn't just a normal start.
     private func index(_ l: Light) -> Int {
         if let state, l.states.indices.contains(state) { return state }
+        if app.library.whenFlashing(sign, guide: app.guide) == nil {
+            let on = app.library.urgency(of: LitLight(sign), guide: app.guide)
+            if let i = l.states.firstIndex(where: { $0.urgency == on && ($0.when == .any || $0.when == .steady) }) { return i }
+        }
         return l.states.indices.min { l.states[$0].urgency < l.states[$1].urgency } ?? 0
     }
     private var system: String? {
@@ -223,13 +228,15 @@ struct MessageAnswer: View {
 
 /// Words on the car's own screen, between the dials.
 struct CarScreenText: View {
+    @Environment(AppModel.self) private var app
     let text: String
     var body: some View {
         GeometryReader { g in
             ZStack {
-                Cluster(chosen: "screen", hasStrip: false).frame(width: g.size.width * 1.5).position(x: g.size.width / 2, y: g.size.height / 2)
-                Text(text).font(Archivo.fixed(21, 640)).multilineTextAlignment(.center).lineLimit(6).minimumScaleFactor(0.55).foregroundStyle(.white)
-                    .frame(width: g.size.width * 0.41, height: g.size.height * 0.62).position(x: g.size.width / 2, y: g.size.height / 2 - 4)
+                if app.guide.isElectric { TouchFrame().padding(.horizontal, 44).padding(.vertical, 18) }
+                else { Cluster(chosen: "screen", hasStrip: false, hasInsets: false).frame(width: g.size.width * 1.62).position(x: g.size.width / 2, y: g.size.height / 2) }
+                Text(text).font(Archivo.fixed(20, 640)).multilineTextAlignment(.center).lineLimit(6).minimumScaleFactor(0.55).foregroundStyle(.white)
+                    .frame(width: g.size.width * (app.guide.isElectric ? 0.64 : 0.35), height: g.size.height * 0.62).position(x: g.size.width / 2, y: g.size.height / 2 - 4)
             }
         }
         .frame(height: 232).clipped().accessibilityElement().accessibilityLabel("Your car\u{2019}s screen says: \(text)")

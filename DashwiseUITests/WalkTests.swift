@@ -18,7 +18,7 @@ import XCTest
     private func button(_ id: String, _ app: XCUIApplication, line: UInt = #line) { tap(app.buttons[id].firstMatch, id, in: app, line: line) }
     private func see(_ text: String, _ app: XCUIApplication, line: UInt = #line) {
         let e = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", text)).firstMatch
-        XCTAssert(e.waitForExistence(timeout: 20), "\u{201C}\(text)\u{201D} is not on the screen", line: line)
+        if !e.waitForExistence(timeout: 20) { XCTFail("\u{201C}\(text)\u{201D} is not on the screen: " + app.staticTexts.allElementsBoundByIndex.prefix(30).map(\.label).joined(separator: " | "), line: line) }
     }
     private func type(_ text: String, into id: String, _ app: XCUIApplication, line: UInt = #line) {
         let f = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@ AND (elementType == %d OR elementType == %d)", id, XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.textView.rawValue)).firstMatch
@@ -128,7 +128,8 @@ import XCTest
         button("incident", app)
         button("fixed", app)
         type("Broken sensor", into: "found", app)
-        button("fixed", app)
+        app.swipeDown()
+        button("mark-fixed", app)
         see("Fixed on", app)
         button("incident-report", app)
         XCTAssert(app.buttons["share-report"].waitForExistence(timeout: 20))

@@ -46,9 +46,9 @@ struct MiniDash: View {
             }
             HStack(spacing: 20) {
                 if signs.isEmpty {
-                    ForEach(Array(app.homeSigns(guide).prefix(5)), id: \.self) { Lamp(app.library.art[app.library.artName($0, guide: guide)], .white, height: 28, maxWidth: 38, beat: .off) }
+                    ForEach(Array(app.homeSigns(guide).prefix(3)), id: \.self) { Lamp(app.library.art[app.library.artName($0, guide: guide)], .white, height: 28, maxWidth: 38, beat: .off) }
                     Spacer(minLength: 0)
-                    Text("No open warnings").font(Archivo.fixed(14.5, 560)).foregroundStyle(Look.dim)
+                    Text("No open warnings").font(Archivo.fixed(14.5, 560)).fixedSize().foregroundStyle(Look.dim)
                 } else {
                     ForEach(signs.prefix(5), id: \.self) { Lamp(app.library.art[app.library.artName($0, guide: guide)], guide.light($0)?.color ?? app.color($0), height: 32, maxWidth: 42) }
                     Spacer(minLength: 0)
@@ -124,7 +124,7 @@ struct HistoryScreen: View {
                 if !fixed.isEmpty { SectionTitle("Fixed"); Rule(); ForEach(fixed) { row($0) } }
             }
         } foot: {
-            Button("Make a page for the mechanic") { app.open(.report(id)) }.buttonStyle(.main).disabled(all.isEmpty).accessibilityIdentifier("make-report")
+            if !all.isEmpty { Button("Make a page for the mechanic") { app.open(.report(id)) }.buttonStyle(.main).accessibilityIdentifier("make-report") }
         }
     }
     private func repeated(_ all: [Incident]) -> String? {
@@ -191,7 +191,7 @@ struct IncidentScreen: View {
                 .buttonStyle(Quiet()).type(16, 600).underline().frame(minHeight: 54).padding(.top, 8)
             } foot: {
                 HStack(spacing: 10) {
-                    if i.fixed == nil { Button(isFixing ? "Mark as fixed" : "It\u{2019}s fixed") { if isFixing { store(); app.keeper.change(incident: id) { $0.fixed = .now } } else { withAnimation { isFixing = true } } }.buttonStyle(.main).accessibilityIdentifier("fixed") }
+                    if i.fixed == nil { Button(isFixing ? "Mark as fixed" : "It\u{2019}s fixed") { if isFixing { store(); app.keeper.change(incident: id) { $0.fixed = .now } } else { withAnimation { isFixing = true } } }.buttonStyle(.main).accessibilityIdentifier(isFixing ? "mark-fixed" : "fixed") }
                     Button("Page for the mechanic") { store(); app.open(.report(id)) }.buttonStyle(.outlined).accessibilityIdentifier("incident-report")
                 }
             }
@@ -342,7 +342,7 @@ struct OfflineScreen: View {
             Fact(label: "Any car", text: "General help and roadside steps."); Fact(label: "Photos", text: "Read on the phone, never sent."); Fact(label: "Yours", text: "Your cars, warnings, photos and service notes.")
             SectionTitle("Needs a connection")
             Rule()
-            Fact(label: "Car number", text: "Looking up which car a VIN belongs to."); Fact(label: "Recalls", text: "Checking the government\u{2019}s list."); Fact(label: "Manuals", text: "Opening the full book online.")
+            Fact(label: "Car number", text: "Finding your car by its number."); Fact(label: "Recalls", text: "Checking the government\u{2019}s list."); Fact(label: "Manuals", text: "Opening the full book online.")
         }
     }
 }

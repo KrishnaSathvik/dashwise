@@ -53,11 +53,11 @@ private struct PickCarScreen: View {
     private let signs = ["oil", "charge", "brake", "airbag", "belt", "park", "engine", "tire", "abs", "slip", "slipOff", "steering"]
     var body: some View {
         Screen(hasBack: !isFirst) {
-            Text(isFirst ? "Dashwise" : "")
+            HStack { Text(isFirst ? "Dashwise" : ""); Spacer(); if isFirst { Button("Skip", action: skip).buttonStyle(Quiet()).frame(minHeight: 44).accessibilityIdentifier("skip") } }
         } dash: {
             LitDash(signs: signs, title: "What do\nyou drive?", detail: "", hasMore: false).allowsHitTesting(false)
         } page: {
-            Para(isFirst ? "See a light on your dash? Pick your car and get the answer from its own owner\u{2019}s manual, in plain words." : "Pick the car, and its answers come from its own owner\u{2019}s manual.").padding(.top, 20).padding(.bottom, 8)
+            Para(isFirst ? "Pick your car and see what its lights mean, in plain words, from its own owner\u{2019}s manual. In a hurry? Tap Skip." : "Pick the car, and its answers come from its own owner\u{2019}s manual.").padding(.top, 20).padding(.bottom, 8)
             ForEach(app.library.guides) { g in
                 Row(id: "pick-" + g.id) { go(.version(g.id, nil, nil)) } label: {
                     RowLabel("\(g.make ?? "") \(g.model ?? "")", trailing: g.yearsText, isStrong: true)
@@ -65,9 +65,6 @@ private struct PickCarScreen: View {
             }
             Row(id: "pick-other") { go(.other) } label: { RowLabel("Another car", isStrong: true) }
             Button { go(.vin) } label: { HStack(spacing: 11) { Glyph(.camera, size: 24); Text("Scan the number on my car") } }.buttonStyle(.outlined).padding(.top, 20).accessibilityIdentifier("scan-vin")
-            if isFirst {
-                Button(action: skip) { Text("I need help now, skip this").type(16.5, 620).underline().frame(maxWidth: .infinity, minHeight: 50) }.buttonStyle(Quiet()).padding(.top, 6).accessibilityIdentifier("skip")
-            }
         }
     }
 }
@@ -195,7 +192,7 @@ private struct VINScreen: View {
             await camera.start()
         }
         .onDisappear { camera.stop() }
-        .onAppear { if Launch.isStill { text = "1N4BL4BV4KC000000" } }
+        .onAppear { if Launch.isStill, !Launch.isDenied { text = "1N4BL4BVXKC000000" } }
     }
     private var refused: some View {
         VStack(spacing: 14) {
@@ -256,7 +253,7 @@ struct NotCoveredScreen: View {
         Screen(hasBack: done == nil) { Text(car?.shortName ?? "Your car") } dash: {
             VStack(spacing: 0) {
                 Cluster(hasStrip: true).opacity(0.45).padding(.horizontal, 12)
-                    .overlay { Text("No manual yet").font(Archivo.fixed(17, 700)).foregroundStyle(.white).offset(y: 6) }
+                    .overlay { Text("No manual\nyet").multilineTextAlignment(.center).font(Archivo.fixed(17, 700)).foregroundStyle(.white).offset(y: 6) }
             }
             .padding(.bottom, 18)
         } page: {

@@ -2828,7 +2828,7 @@
  },
  {
   "id": "camera",
-  "name": "Camera can't see",
+  "name": "Camera can’t see",
   "looks": "A camera, often crossed out",
   "color": "yellow",
   "otherColors": [

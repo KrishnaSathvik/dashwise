@@ -17,11 +17,11 @@ struct Screen<Bar: View, Dash: View, Page: View, Foot: View>: View {
                 bar.frame(maxWidth: .infinity, alignment: .leading)
             }
             .type(17, 600).foregroundStyle(.white)
-            .padding(.horizontal, Look.side).frame(minHeight: 44)
+            .padding(.horizontal, Look.side).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .background(Look.dash.ignoresSafeArea(edges: .top))
             ScrollView {
                 VStack(spacing: 0) {
-                    dash.frame(maxWidth: .infinity).background(Look.dash).environment(\.colorScheme, .dark)
+                    dash.frame(maxWidth: .infinity).background(alignment: .bottom) { Look.dash.frame(height: 1500) }.environment(\.colorScheme, .dark)
                     VStack(alignment: .leading, spacing: 0) { page }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, Look.side).padding(.bottom, 28)
@@ -33,7 +33,7 @@ struct Screen<Bar: View, Dash: View, Page: View, Foot: View>: View {
             .defaultScrollAnchor(Launch.isDown ? .bottom : .top)
             .scrollDismissesKeyboard(.interactively)
             .scrollBounceBehavior(.basedOnSize)
-            .background { VStack(spacing: 0) { Look.dash; isDark ? Look.dash : Look.page } }
+            .background(isDark ? Look.dash : Look.page)
             if Foot.self != EmptyView.self {
                 foot.padding(.horizontal, Look.side).padding(.top, 12).padding(.bottom, 10)
                     .frame(maxWidth: .infinity)
@@ -146,15 +146,20 @@ struct Quiet: ButtonStyle { func makeBody(configuration: Configuration) -> some 
 
 /// "Still working   Your normal brakes"
 struct Fact: View {
+    @Environment(\.dynamicTypeSize) private var type
     let label: String
     let text: String
+    var isStacked = false
     var body: some View {
         VStack(spacing: 0) {
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .firstTextBaseline, spacing: 12) { Text(label).type(16, 680).frame(width: 104, alignment: .leading); Text(text).type(16).frame(minWidth: 180, maxWidth: .infinity, alignment: .leading) }
-                VStack(alignment: .leading, spacing: 2) { Text(label).type(16, 680); Text(text).type(16) }.frame(maxWidth: .infinity, alignment: .leading)
+            Group {
+                if isStacked || type.isAccessibilitySize || label.count > 14 {
+                    VStack(alignment: .leading, spacing: 2) { Text(label).type(16, 680); Text(text).type(16) }.frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    HStack(alignment: .firstTextBaseline, spacing: 12) { Text(label).type(16, 680).frame(width: 106, alignment: .leading); Text(text).type(16).frame(maxWidth: .infinity, alignment: .leading) }
+                }
             }
-            .fixedSize(horizontal: false, vertical: true).padding(.vertical, 9)
+            .fixedSize(horizontal: false, vertical: true).padding(.vertical, 10)
             Rule()
         }
         .accessibilityElement(children: .combine)

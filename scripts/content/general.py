@@ -189,6 +189,15 @@ SYSTEMS = [
      "signs": ["emergencyBrake", "emergencyBrakeOff", "collision"], "basis": [N, R, C, T, V]},
 ]
 
+GAUGES = [
+    {"id": "speed", "name": "Speed", "what": "Shows how fast you are going.", "rows": [], "basis": [N, R, C, V, T]},
+    {"id": "rpm", "name": "Engine speed", "what": "Shows how fast the engine is turning.", "rows": [{"label": "Red zone", "text": "Too fast for the engine. Ease off the gas."}], "basis": [N, R, C, V]},
+    {"id": "temp", "name": "Engine temperature", "what": "Shows how hot the engine is. Some cars only have a warning light for this.",
+     "rows": [{"label": "Near H", "text": "Getting too hot. Slow down."}, {"label": "Red zone at H", "text": "Too hot. Stop somewhere safe and let the engine cool down."}], "basis": [N, R, V]},
+    {"id": "fuel", "name": "Fuel level", "what": "Shows about how much fuel is left.", "rows": [{"label": "Near E", "text": "Fill up now."}, {"label": "On a hill", "text": "It can be wrong for a while."}], "basis": [N, R, C, V]},
+    {"id": "screen", "name": "Screen", "what": "Shows messages, miles and settings. Buttons on the steering wheel usually move through it.", "rows": [], "basis": [N, R, C, V]},
+]
+
 EMERGENCIES = [
     {"id": "flat", "name": "Flat tire", "steps": ["Slow down gently and hold the wheel firmly.", "Stop on firm, level ground, away from traffic.", "Turn on the hazard lights.", "Set the parking brake and shift to Park.",
         "Get everyone out, away from traffic.", "Call for roadside help if you are not sure how to change a tire.", "If you use a spare, follow the steps in your car's manual.", "Stay under 50 mph on a small spare."],

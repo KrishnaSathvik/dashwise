@@ -16,9 +16,10 @@ struct LitDash: View {
         GeometryReader { g in
             let k = g.size.width / 402
             ZStack(alignment: .top) {
-                Cluster(hasStrip: false, hasInsets: false).frame(width: 540 * k).offset(y: rowsHeight * k - 22 * k)
-                screen(k).frame(width: 146 * k, height: 96 * k).offset(y: rowsHeight * k + 38 * k)
-                grid(k).padding(.horizontal, 13 * k).padding(.top, 2 * k)
+                if app.guide.isElectric { TouchFrame().frame(width: 316 * k, height: 230 * k).frame(width: g.size.width).offset(y: rowsHeight * k + 16 * k) }
+                else { Cluster(hasStrip: false, hasInsets: false).frame(width: 540 * k).frame(width: g.size.width).offset(y: rowsHeight * k - 22 * k) }
+                screen(k).frame(width: (app.guide.isElectric ? 250 : 146) * k, height: 96 * k).offset(y: rowsHeight * k + 38 * k)
+                grid(k).padding(.horizontal, 13 * k).padding(.top, 2 * k).frame(width: g.size.width)
             }
             .frame(width: g.size.width)
         }
@@ -57,6 +58,15 @@ struct LitDash: View {
             Button { app.open(.allLights) } label: { Text("See\nall").font(Archivo.fixed(15 * k, 600)).multilineTextAlignment(.center).foregroundStyle(.white).frame(maxWidth: .infinity, maxHeight: .infinity).contentShape(.rect) }
                 .buttonStyle(Quiet()).accessibilityLabel("See all lights with their names").accessibilityIdentifier("all-lights")
         } else { Color.clear }
+    }
+}
+
+/// The edge of a car's touchscreen, for cars without dials.
+struct TouchFrame: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: 20).fill(Color(hex: 0x111114))
+            .strokeBorder(LinearGradient(colors: [Color(hex: 0xE9EAEE), Color(hex: 0x6B6D75), Color(hex: 0xB9BBC3)], startPoint: .top, endPoint: .bottom), lineWidth: 2.5)
+            .accessibilityHidden(true)
     }
 }
 

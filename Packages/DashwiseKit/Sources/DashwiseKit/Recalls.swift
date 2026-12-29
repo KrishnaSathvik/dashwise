@@ -76,6 +76,21 @@ public struct Recall: Identifiable, Hashable, Sendable {
                       parkIt: parkIt || other.parkIt, parkOutside: parkOutside || other.parkOutside, overTheAir: overTheAir || other.overTheAir)
     }
 
+    /// The part in everyday words. The agency's own word for it, tidied up, when it isn't one we know.
+    public var part: String {
+        let c = component.lowercased()
+        for (word, plain) in Self.parts where c.contains(word) { return plain }
+        return String(component.prefix { $0 != ":" })
+    }
+    private static let parts: [(String, String)] = [
+        ("back over prevention", "Backup camera"), ("forward collision", "Crash warning and emergency braking"), ("lane departure", "Lane help"), ("stability control", "Skid control"),
+        ("air bag", "Airbags"), ("seat belt", "Seat belts"), ("child seat", "Child seats"), ("seats", "Seats"), ("fuel pump", "Fuel pump"), ("fuel system", "Fuel system"),
+        ("brake light", "Brake lights"), ("headlight", "Headlights"), ("turn signal", "Turn signals"), ("exterior lighting", "Outside lights"), ("interior lighting", "Inside lights"),
+        ("parking brake", "Parking brake"), ("brakes", "Brakes"), ("steering", "Steering"), ("suspension", "Suspension"), ("tires", "Tires"), ("wheels", "Wheels"),
+        ("automatic transmission", "Transmission"), ("power train", "Transmission and drive"), ("engine", "Engine"), ("hybrid propulsion", "Electric drive"), ("propulsion", "Electric drive"),
+        ("speed control", "Speed control"), ("latches", "Doors, hood and locks"), ("visibility", "Windows and wipers"), ("structure", "Body of the car"), ("electrical system", "Electrical system"),
+    ]
+
     /// "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP" becomes "Fuel system, gasoline: delivery: fuel pump".
     static func tidy(component: String) -> String {
         guard component == component.uppercased() else { return component }

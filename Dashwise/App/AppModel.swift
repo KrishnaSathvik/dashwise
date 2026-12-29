@@ -88,6 +88,8 @@ struct PhotoSession: Identifiable {
     func art(_ sign: String) -> SignArt? { library.art[library.artName(sign, guide: guide)] }
     func color(_ sign: String) -> LightColor { library.light(sign, guide: guide)?.light.color ?? library.sign(sign)?.color ?? .white }
     func name(_ sign: String) -> String { library.name(sign, guide: guide) }
+    /// ". Stop now if it flashes." for lights that mean something worse then.
+    func flashNote(_ sign: String) -> String { library.whenFlashing(sign, guide: guide) == .stop ? ". Stop now if it flashes." : "" }
     /// Where a tap on a light leads: straight to the answer when it can only mean one thing.
     func page(for sign: String) -> Page {
         guard let light = library.light(sign, guide: guide)?.light else { return .answer(sign, nil) }

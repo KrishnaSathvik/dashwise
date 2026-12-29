@@ -82,6 +82,7 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
     @Test(arguments: [
         ("What tire pressure does it need?", "Tire pressure"), ("what gas should I use", "Fuel"), ("how do I jump start it", "Dead battery"), ("where is the fuse box", "Fuse box"), ("how often should I change the oil", "Engine oil and filter"),
         ("how do I turn on the hazard lights", "Hazard lights"), ("my key is dead", "Key battery is dead"), ("what oil does it take", "Engine oil"),
+        ("how do I reset the tire light?", "tire"), ("why is the check engine light on", "engine needs checking"),
     ]) func ask(_ q: String, _ title: String) {
         let found = Asker(altima, signs: library.signs).ask(q).map(\.title)
         #expect(found.prefix(3).contains { $0.localizedCaseInsensitiveContains(title) }, "\(q): \(found)")
@@ -101,6 +102,19 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
         #expect(worse.urgency == .stop)
         let none = library.together([LitLight("belt"), LitLight("high")], guide: altima)
         #expect(none.link == nil && none.lights.first?.sign == "belt")
+    }
+    @Test func stayingOnAndFlashing() {
+        // A solid check engine light isn't told to stop, but what flashing means is never left out.
+        #expect(library.urgency(of: LitLight("engine"), guide: altima) == .soon && library.whenFlashing("engine", guide: altima) == .stop)
+        #expect(library.urgency(of: LitLight("tire"), guide: altima) == .care && library.whenFlashing("tire", guide: altima) == nil)
+        #expect(library.urgency(of: LitLight("oil"), guide: altima) == .stop && library.urgency(of: LitLight("brake"), guide: altima) == .stop)
+        for g in library.guides + [library.general] { for l in g.lights {
+            let u = library.urgency(of: LitLight(l.sign), guide: g), f = library.whenFlashing(l.sign, guide: g)
+            #expect(l.worst != .stop || u == .stop || f == .stop || l.states.contains { $0.urgency == .stop && ($0.when == .startup || !($0.with ?? []).isEmpty) }, "\(g.id) \(l.sign)")
+        } }
+    }
+    @Test func recallParts() throws {
+        #expect(try Recall.list(from: Data(#"{"results":[{"NHTSACampaignNumber":"19V654000","Component":"BACK OVER PREVENTION: SENSING SYSTEM: CAMERA"},{"NHTSACampaignNumber":"25V437000","Component":"ENGINE AND ENGINE COOLING:ENGINE:HARD PARTS INTERNAL/MECHANICAL"},{"NHTSACampaignNumber":"20V1","Component":"SOMETHING NEW:PART"}]}"#.utf8)).map(\.part).sorted() == ["Backup camera", "Engine", "Something new"])
     }
     @Test func neverCalmer() {
         // Whatever is lit together, the answer is at least as urgent as the worst light.

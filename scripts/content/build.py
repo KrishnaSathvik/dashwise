@@ -38,6 +38,22 @@ def bad(where, what): problems.append(f"{where}: {what}")
 def look(where, what): hints.append(f"{where}: {what}")
 
 def load(path): return json.loads(path.read_text())
+def out(path, data): save(path, curl(soften(data)))
+
+def soften(x):
+    """Our phrase for this urgency is "Get it checked soon", so its steps shouldn't say "right away"."""
+    if isinstance(x, list): return [soften(v) for v in x]
+    if not isinstance(x, dict): return x
+    x = {k: soften(v) for k, v in x.items()}
+    if x.get("urgency") == "soon" and x.get("steps"): x["steps"] = [re.sub(r"^(Have .*checked|Have a dealer check it) right away$", r"\1 as soon as you can", s) for s in x["steps"]]
+    return x
+
+def curl(x, key=None):
+    """Printed apostrophes, only at the very end, so that every check above still sees the plain ones"""
+    if isinstance(x, dict): return {k: curl(v, k) for k, v in x.items()}
+    if isinstance(x, list): return [curl(v, key) for v in x]
+    return x.replace("'", "\u2019") if isinstance(x, str) and key not in ("words", "url") else x
+
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
@@ -279,12 +295,12 @@ def build_general(cars):
         for st in e["states"]: advice_ok(st, where)
         words_ok(e, where)
         lights.append(e if basis else {k: v for k, v in e.items() if k != "basis"})
-    for group in (general.EMERGENCIES, general.SYSTEMS):
+    for group in (general.EMERGENCIES, general.SYSTEMS, general.GAUGES):
         for e in group: based(e, f"general {e['id']}"); words_ok(e, f"general {e['id']}")
     for e in general.STARTUP: based(e, f"general startup {e['sign']}")
     lights.sort(key=lambda e: SIGN[e["sign"]]["order"])
     manuals = {i: {"title": c["manual"]["title"], "url": c["manual"]["url"], "read": c["manual"]["read"]} for i, c in cars.items()}
-    return {"id": "general", "name": "Any car", "note": general.NOTE, "sources": manuals | general.SOURCES, "lights": lights, "startup": general.STARTUP, "systems": general.SYSTEMS, "emergencies": general.EMERGENCIES}
+    return {"id": "general", "name": "Any car", "note": general.NOTE, "sources": manuals | general.SOURCES, "lights": lights, "startup": general.STARTUP, "gauges": general.GAUGES, "systems": general.SYSTEMS, "emergencies": general.EMERGENCIES}
 
 def signs_in(raw):
     return {l["sign"] for l in raw["lights"]} | {m.get("sign") for m in raw["messages"]} | {x for y in raw["systems"] for x in y.get("signs", [])}
@@ -351,7 +367,7 @@ def main():
         for i, d in raws.items(): save(ROOT / "research" / f"{i}.json", strip(d))
     print(f"{'car':22}" + "".join(f"{s[:9]:>10}" for s in SECTIONS))
     for i, raw in raws.items():
-        d = build_car(raw); check_car(d); save(OUT / "cars" / f"{i}.json", d)
+        d = build_car(raw); check_car(d); out(OUT / "cars" / f"{i}.json", d)
         print(f"{i:22}" + "".join(f"{len(d[s]):>10}" for s in SECTIONS))
         if i not in PATCHES: look(i, "no patches in fixes.py yet, read every entry")
     for where, what in sorted(missed - hit): bad(f"fixes.py {where}", f"nothing matches '{what}'")
@@ -360,9 +376,9 @@ def main():
         if s["group"] not in GROUPS: bad(f"sign {s['id']}", f"group {s['group']}")
         if not 15 <= len(s["words"]) <= 40: bad(f"sign {s['id']}", f"{len(s['words'])} words")
         words_ok({k: s[k] for k in ("name", "looks")}, f"sign {s['id']}")
-    save(OUT / "signs.json", [{k: v for k, v in s.items() if k[0] != "_"} for s in SIGNS])
+    out(OUT / "signs.json", [{k: v for k, v in s.items() if k[0] != "_"} for s in SIGNS])
     g, l, q = build_general(raws), build_links(raws), build_questions(raws)
-    save(OUT / "general.json", g); save(OUT / "links.json", l); save(OUT / "questions.json", q)
+    out(OUT / "general.json", g); out(OUT / "links.json", l); out(OUT / "questions.json", q)
     for text, want in EXAMPLES.items():
         got = search(text)
         if got[0] != want: bad(f"search '{text}'", f"wanted {want}, got {got}")

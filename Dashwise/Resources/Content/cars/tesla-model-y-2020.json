@@ -18,7 +18,7 @@
   "7 seats"
  ],
  "manual": {
-  "title": "2020-2024 Tesla Model Y owner's manual",
+  "title": "2020-2024 Tesla Model Y owner’s manual",
   "edition": "Software version 2026.44.25, North America",
   "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/",
   "read": "2026-12-29"
@@ -77,7 +77,7 @@
       "Do not pump the pedal",
       "Contact Tesla"
      ],
-     "note": "The light can also show when the motors can't help slow the car.",
+     "note": "The light can also show when the motors can’t help slow the car.",
      "with": [],
      "pages": [],
      "section": "Car Status",
@@ -201,7 +201,7 @@
      "label": "Flashes for about a minute, then stays on",
      "urgency": "soon",
      "title": "Tire sensor problem",
-     "meaning": "Your car can't check the tire pressure right now, so it may not warn you about a low tire.",
+     "meaning": "Your car can’t check the tire pressure right now, so it may not warn you about a low tire.",
      "steps": [
       "Check your tires with a gauge",
       "Book service in the Tesla app"
@@ -233,7 +233,7 @@
       "Fasten every seat belt",
       "Take heavy things off empty seats"
      ],
-     "note": "If everyone is buckled and it stays on, book service and don't use that seat.",
+     "note": "If everyone is buckled and it stays on, book service and don’t use that seat.",
      "with": [],
      "pages": [],
      "section": "Car Status",
@@ -273,7 +273,7 @@
      "label": "Never comes on when you start",
      "urgency": "soon",
      "title": "The airbag light did not show",
-     "meaning": "This light should show for a moment each time you get ready to drive. If it doesn't, something may be wrong.",
+     "meaning": "This light should show for a moment each time you get ready to drive. If it doesn’t, something may be wrong.",
      "steps": [
       "Contact Tesla right away"
      ],
@@ -299,12 +299,12 @@
      "label": "Shows OFF at the top of the screen",
      "urgency": "info",
      "title": "Passenger airbag is off",
-     "meaning": "The car turns this airbag off when the seat is empty or holds a small person or some child seats. It won't open in a crash.",
+     "meaning": "The car turns this airbag off when the seat is empty or holds a small person or some child seats. It won’t open in a crash.",
      "steps": [
       "Check that it matches who sits there",
       "If it looks wrong, leave that seat empty"
      ],
-     "note": "If it doesn't turn on or off as expected, Tesla says not to seat anyone there.",
+     "note": "If it doesn’t turn on or off as expected, Tesla says not to seat anyone there.",
      "with": [],
      "pages": [],
      "section": "Airbags",
@@ -399,7 +399,7 @@
      "label": "Blue on the screen",
      "urgency": "info",
      "title": "High beams are on",
-     "meaning": "The brightest headlights are on. The car won't dim them for you.",
+     "meaning": "The brightest headlights are on. The car won’t dim them for you.",
      "steps": [
       "Push the left stalk away to switch off"
      ],
@@ -567,7 +567,7 @@
      "title": "Trailer lights found, trailer mode off",
      "meaning": "Something is plugged into the trailer socket, but trailer mode is off. This usually means a bike rack or carrier.",
      "steps": [
-      "Turn on trailer mode if you're towing"
+      "Turn on trailer mode if you’re towing"
      ],
      "with": [],
      "pages": [],
@@ -620,7 +620,7 @@
      "label": "Gray on the screen",
      "urgency": "info",
      "title": "Your car is holding the brakes",
-     "meaning": "The brakes stay on while you're stopped, even with your foot off the pedal.",
+     "meaning": "The brakes stay on while you’re stopped, even with your foot off the pedal.",
      "steps": [
       "Press the accelerator to move off"
      ],
@@ -647,7 +647,7 @@
      "label": "Red on the screen",
      "urgency": "care",
      "title": "A door or trunk is open",
-     "meaning": "At least one door, the trunk or the front trunk isn't fully closed.",
+     "meaning": "At least one door, the trunk or the front trunk isn’t fully closed.",
      "steps": [
       "Stop somewhere safe",
       "Close every door and trunk"
@@ -674,7 +674,7 @@
      "label": "Blue on the screen",
      "urgency": "info",
      "title": "The big battery is cold",
-     "meaning": "Some of the battery's energy can't be used until it warms up. Charging, speeding up and slowing by the motor may be weaker.",
+     "meaning": "Some of the battery’s energy can’t be used until it warms up. Charging, speeding up and slowing by the motor may be weaker.",
      "steps": [
       "Turn on climate in the Tesla app"
      ],
@@ -847,7 +847,7 @@
      "label": "Gray wheel on the screen",
      "urgency": "info",
      "title": "Highway steering help is ready but off",
-     "meaning": "You can switch it on, but right now you're steering.",
+     "meaning": "You can switch it on, but right now you’re steering.",
      "steps": [],
      "with": [],
      "pages": [],
@@ -871,7 +871,7 @@
      "when": "any",
      "label": "Shown with a warning chime",
      "urgency": "care",
-     "title": "Your car can't steer right now",
+     "title": "Your car can’t steer right now",
      "meaning": "The highway steering help has stopped working. You need to steer.",
      "steps": [
       "Take the steering wheel now",
@@ -972,7 +972,7 @@
      "when": "any",
      "label": "Green dot on the screen",
      "urgency": "info",
-     "title": "The camera checks you're paying attention",
+     "title": "The camera checks you’re paying attention",
      "meaning": "The camera inside watches the driver while driving help is on.",
      "steps": [
       "Keep your eyes on the road"
@@ -998,7 +998,7 @@
      "when": "any",
      "label": "At the top of the screen",
      "urgency": "info",
-     "title": "Someone is viewing the car's location",
+     "title": "Someone is viewing the car’s location",
      "meaning": "The Tesla app or another app is looking at where the car is.",
      "steps": [
       "Tap it to see more"
@@ -1025,7 +1025,7 @@
      "label": "At the top of the screen",
      "urgency": "info",
      "title": "The car has no internet signal",
-     "meaning": "The car can't reach the phone network right now.",
+     "meaning": "The car can’t reach the phone network right now.",
      "steps": [],
      "with": [],
      "pages": [],
@@ -1063,7 +1063,7 @@
      "title": "Charging is finished",
      "meaning": "The battery has reached the level you set.",
      "steps": [
-      "Unplug when you're ready"
+      "Unplug when you’re ready"
      ],
      "with": [],
      "pages": [],
@@ -1101,7 +1101,7 @@
      "label": "Blue, blinking",
      "urgency": "info",
      "title": "Talking to the charger",
-     "meaning": "Charging hasn't started yet.",
+     "meaning": "Charging hasn’t started yet.",
      "steps": [
       "Wait a moment"
      ],
@@ -1126,8 +1126,8 @@
      "when": "steady",
      "label": "Yellow, steady",
      "urgency": "care",
-     "title": "The plug isn't fully in",
-     "meaning": "The charger isn't fully connected.",
+     "title": "The plug isn’t fully in",
+     "meaning": "The charger isn’t fully connected.",
      "steps": [
       "Line the plug up with the socket",
       "Push it all the way in"
@@ -1225,11 +1225,11 @@
    "sign": "batteryLow",
    "urgency": "stop",
    "title": "The battery is almost empty",
-   "meaning": "There isn't enough charge left to drive. If you're moving, the car needs to shut down and may do so suddenly.",
+   "meaning": "There isn’t enough charge left to drive. If you’re moving, the car needs to shut down and may do so suddenly.",
    "steps": [
     "Pull over somewhere safe",
     "Charge the car right away",
-    "If you can't, call Roadside Assistance"
+    "If you can’t, call Roadside Assistance"
    ],
    "note": "If it comes back with 5% or more showing, book service.",
    "pages": [],
@@ -1240,8 +1240,8 @@
    "text": "Front trunk open: Proceed with caution",
    "sign": "hood",
    "urgency": "stop",
-   "title": "The front trunk isn't latched",
-   "meaning": "One or both latches on the front trunk aren't closed. The lid could open while you drive.",
+   "title": "The front trunk isn’t latched",
+   "meaning": "One or both latches on the front trunk aren’t closed. The lid could open while you drive.",
    "steps": [
     "Drive carefully until you can stop",
     "Stop somewhere safe and shift to Park",
@@ -1338,8 +1338,8 @@
    "text": "Maximum battery charge level reduced: OK to drive - Schedule service",
    "sign": "electric",
    "urgency": "soon",
-   "title": "The battery can't fill up fully",
-   "meaning": "A problem inside the battery limits how much it can charge, so you have less range. Charging won't start above 50%.",
+   "title": "The battery can’t fill up fully",
+   "meaning": "A problem inside the battery limits how much it can charge, so you have less range. Charging won’t start above 50%.",
    "steps": [
     "Book service if the message stays"
    ],
@@ -1352,7 +1352,7 @@
    "text": "Unable to charge - Maximum charge level reached: Reduced maximum charge level - Schedule service",
    "sign": "electric",
    "urgency": "soon",
-   "title": "The battery won't charge past 50%",
+   "title": "The battery won’t charge past 50%",
    "meaning": "A problem inside the battery stops it from charging above half.",
    "steps": [
     "Book service if the message stays"
@@ -1369,10 +1369,10 @@
    "title": "The front motor is off",
    "meaning": "The rear motor keeps the car moving, but you may have less power and speed.",
    "steps": [
-    "Drive on to where you're going",
+    "Drive on to where you’re going",
     "Book service if it comes back"
    ],
-   "note": "Tesla says you can keep driving while this shows. If it's gone on the next drive, you don't need to do anything.",
+   "note": "Tesla says you can keep driving while this shows. If it’s gone on the next drive, you don’t need to do anything.",
    "pages": [],
    "section": "Troubleshooting Alerts, DI_a138",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -1396,7 +1396,7 @@
    "sign": "brake",
    "urgency": "care",
    "title": "The car is adding brake force",
-   "meaning": "The brakes weren't slowing the car as well as they should, so the car is helping. The pedal may pull away from your foot and you may hear a pumping sound.",
+   "meaning": "The brakes weren’t slowing the car as well as they should, so the car is helping. The pedal may pull away from your foot and you may hear a pumping sound.",
    "steps": [
     "Keep the brake pedal pressed firmly",
     "Do not pump the pedal"
@@ -1411,12 +1411,12 @@
    "sign": "tire",
    "urgency": "soon",
    "title": "The back tires are worn",
-   "meaning": "The back tires are more worn than the front ones. This isn't a flat tire.",
+   "meaning": "The back tires are more worn than the front ones. This isn’t a flat tire.",
    "steps": [
     "Look at how worn all tires are",
     "Book service to swap the tires around"
    ],
-   "note": "The tires may need replacing if they're too worn. Worn tires grip less on wet roads.",
+   "note": "The tires may need replacing if they’re too worn. Worn tires grip less on wet roads.",
    "pages": [],
    "section": "Troubleshooting Alerts, DI_a190",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -1426,7 +1426,7 @@
    "sign": "emergencyBrakeOff",
    "urgency": "care",
    "title": "Emergency braking is off",
-   "meaning": "Your car won't brake by itself in an emergency during this drive. The normal brakes aren't affected.",
+   "meaning": "Your car won’t brake by itself in an emergency during this drive. The normal brakes aren’t affected.",
    "steps": [
     "Check again on your next drive",
     "Book service if it keeps coming back"
@@ -1468,7 +1468,7 @@
    "text": "Take over immediately",
    "sign": "takeOver",
    "urgency": "care",
-   "title": "Your car can't steer right now",
+   "title": "Your car can’t steer right now",
    "meaning": "The highway steering help has stopped working. You need to steer.",
    "steps": [
     "Take the steering wheel now",
@@ -1482,7 +1482,7 @@
    "text": "Cruise control unavailable: Reduced front camera visibility",
    "sign": "cruise",
    "urgency": "care",
-   "title": "The front camera can't see well",
+   "title": "The front camera can’t see well",
    "meaning": "Cruise control and highway steering help are off because the front camera is blocked or blinded.",
    "steps": [
     "Drive the car yourself",
@@ -1503,7 +1503,7 @@
    "steps": [
     "Keep driving as normal"
    ],
-   "note": "If it isn't done after 100 miles, book service.",
+   "note": "If it isn’t done after 100 miles, book service.",
    "pages": [],
    "section": "Troubleshooting Alerts, APP_w224",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -1527,10 +1527,10 @@
    "text": "Camera blocked or blinded: Clean camera or wait for it to regain visibility",
    "sign": "camera",
    "urgency": "care",
-   "title": "A camera can't see",
+   "title": "A camera can’t see",
    "meaning": "Dirt, rain, fog, snow, glare or darkness may be blocking a camera.",
    "steps": [
-    "Drive on to where you're going",
+    "Drive on to where you’re going",
     "Clean the cameras before your next drive",
     "Book service if it stays"
    ],
@@ -1546,7 +1546,7 @@
    "title": "Film on the windshield",
    "meaning": "A hazy film on the glass is blocking the front camera, so driving help may be limited.",
    "steps": [
-    "Drive on to where you're going",
+    "Drive on to where you’re going",
     "Book a cleaning if it comes back"
    ],
    "note": "The spot is inside the camera cover, so Tesla cleans it.",
@@ -1558,8 +1558,8 @@
    "text": "Vehicle Hold feature unavailable: Keep brake pedal pressed while stopped",
    "sign": "holdFault",
    "urgency": "care",
-   "title": "Brake hold isn't working",
-   "meaning": "Your car won't hold itself still when you stop.",
+   "title": "Brake hold isn’t working",
+   "meaning": "Your car won’t hold itself still when you stop.",
    "steps": [
     "Keep the brake pedal pressed when stopped",
     "Book service if it stays"
@@ -1580,7 +1580,7 @@
     "Close the door",
     "Press the brake and shift again"
    ],
-   "note": "This is normal. Don't count on it, and always shift to Park yourself.",
+   "note": "This is normal. Don’t count on it, and always shift to Park yourself.",
    "pages": [],
    "section": "Troubleshooting Alerts, DI_a166, EPBL_a195 or EPBR_a195",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -1603,8 +1603,8 @@
    "text": "Drive Disabled - Requires Authentication",
    "sign": "keyMissing",
    "urgency": "care",
-   "title": "The car can't find your key",
-   "meaning": "Your phone or key fob wasn't found, or it's been two minutes since you used the key card.",
+   "title": "The car can’t find your key",
+   "meaning": "Your phone or key fob wasn’t found, or it’s been two minutes since you used the key card.",
    "steps": [
     "Place the key card behind the cup holders",
     "Press the brake pedal again"
@@ -1619,10 +1619,10 @@
    "sign": "plug",
    "urgency": "care",
    "title": "Dangerous charging adapter",
-   "meaning": "The adapter you're using could cause a dangerous spark if you unplug it while charging. It can hurt you badly.",
+   "meaning": "The adapter you’re using could cause a dangerous spark if you unplug it while charging. It can hurt you badly.",
    "steps": [
     "Check the screens show charging has stopped",
-    "Check the socket light isn't blinking",
+    "Check the socket light isn’t blinking",
     "Unplug the adapter from the car first",
     "Use a different charger"
    ],
@@ -1667,7 +1667,7 @@
     "Check for dirt in the plug",
     "Push the plug all the way in"
    ],
-   "note": "If it still overheats when it's under 100°F outside, it needs service.",
+   "note": "If it still overheats when it’s under 100°F outside, it needs service.",
    "pages": [],
    "section": "Troubleshooting Alerts, CC_a013",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -1682,7 +1682,7 @@
     "Take away anything covering it",
     "Let it cool, then try again"
    ],
-   "note": "If it still overheats when it's under 100°F outside, it needs service.",
+   "note": "If it still overheats when it’s under 100°F outside, it needs service.",
    "pages": [],
    "section": "Troubleshooting Alerts, CC_a011",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -1691,8 +1691,8 @@
    "text": "Charging equipment not recognized: Try again or try different equipment",
    "sign": "plug",
    "urgency": "care",
-   "title": "The car can't read the charger",
-   "meaning": "The car can't tell if a cable is plugged in, or which kind it is.",
+   "title": "The car can’t read the charger",
+   "meaning": "The car can’t tell if a cable is plugged in, or which kind it is.",
    "steps": [
     "Try a different charger"
    ],
@@ -1719,7 +1719,7 @@
    "sign": "plug",
    "urgency": "care",
    "title": "The charger is waiting",
-   "meaning": "The charger hasn't agreed to start. It may be on a timer or need you to sign in.",
+   "meaning": "The charger hasn’t agreed to start. It may be on a timer or need you to sign in.",
    "steps": [
     "Follow the instructions on the charger"
    ],
@@ -1731,8 +1731,8 @@
    "text": "Charge port latch not engaged: Fully insert charge cable or check for obstruction",
    "sign": "plugLoose",
    "urgency": "care",
-   "title": "The plug isn't locked in",
-   "meaning": "The car can't lock the plug, so charging is slow and fast chargers won't work.",
+   "title": "The plug isn’t locked in",
+   "meaning": "The car can’t lock the plug, so charging is slow and fast chargers won’t work.",
    "steps": [
     "Look for dirt in the socket",
     "Push the plug all the way in"
@@ -1836,7 +1836,7 @@
    "text": "Charging stopped due to large voltage drop: Remove extension cords / Have wiring inspected",
    "sign": "plug",
    "urgency": "care",
-   "title": "The outlet can't keep up",
+   "title": "The outlet can’t keep up",
    "meaning": "The power from the outlet dropped too much, so charging stopped.",
    "steps": [
     "Take away any extension cords",
@@ -1865,15 +1865,15 @@
   {
    "id": "power",
    "name": "Power meter",
-   "what": "A thin line that shows how much power you're using or getting back.",
+   "what": "A thin line that shows how much power you’re using or getting back.",
    "rows": [
     {
      "label": "Green side",
-     "text": "You're slowing down and putting power back in the battery."
+     "text": "You’re slowing down and putting power back in the battery."
     },
     {
      "label": "Black or white side",
-     "text": "You're using power from the battery."
+     "text": "You’re using power from the battery."
     },
     {
      "label": "Gray",
@@ -1895,7 +1895,7 @@
     },
     {
      "label": "Near 0",
-     "text": "Don't count on any miles left at 0. Charge right away."
+     "text": "Don’t count on any miles left at 0. Charge right away."
     },
     {
      "label": "Parked and unplugged",
@@ -1970,8 +1970,8 @@
    "where": "Touchscreen, under Controls, then Dynamics",
    "label": "Slip Start",
    "what": "Lets the wheels spin so you can get out of mud, snow or ice.",
-   "how": "Touch it to turn on. Turn it off as soon as you're free.",
-   "limits": "The car won't stop wheel spin while it's on. It switches off by itself on your next drive.",
+   "how": "Touch it to turn on. Turn it off as soon as you’re free.",
+   "limits": "The car won’t stop wheel spin while it’s on. It switches off by itself on your next drive.",
    "pages": [],
    "section": "Traction Control",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-CC0F27E7-FD78-448D-B739-209EBBEDF2C3.html"
@@ -1997,7 +1997,7 @@
    "label": "Set speed on the screen",
    "what": "Keeps your speed and a gap to the car ahead.",
    "how": "Pull the right stalk down once, then let go of the accelerator. Roll the right wheel button to change speed.",
-   "limits": "It isn't there to prevent crashes. Press the brake or push the stalk up to cancel.",
+   "limits": "It isn’t there to prevent crashes. Press the brake or push the stalk up to cancel.",
    "pages": [],
    "section": "Traffic-Aware Cruise Control",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-DA920829-F1FA-44F9-8754-6D914C524A79.html"
@@ -2079,8 +2079,8 @@
    "where": "Touchscreen, under Controls, then Lights",
    "label": "Headlight with an A",
    "what": "Dims the bright lights when it sees other cars.",
-   "how": "It's on at the start of each drive. Touch to turn off.",
-   "limits": "It has limits, so you're still in charge of your lights.",
+   "how": "It’s on at the start of each drive. Touch to turn off.",
+   "limits": "It has limits, so you’re still in charge of your lights.",
    "pages": [],
    "section": "Lights",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-371B94E9-E74F-4BBB-9A55-5F4182894B99.html"
@@ -2105,7 +2105,7 @@
    "label": "Fold Mirrors",
    "what": "Folds the side mirrors in for tight spots.",
    "how": "Touch Fold Mirrors. Touch again to open them.",
-   "limits": "Can't fold above 31 mph. Turn off auto fold if ice is likely.",
+   "limits": "Can’t fold above 31 mph. Turn off auto fold if ice is likely.",
    "pages": [],
    "section": "Mirrors",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3EFBA9D5-76B6-468D-BBD0-9090C0E05F22.html"
@@ -2178,7 +2178,7 @@
    "where": "Top of the inside door handle",
    "what": "Opens the door from inside.",
    "how": "Press it while you push the door.",
-   "limits": "Doesn't work if the car has no power. Then use the lever in front of the window switches.",
+   "limits": "Doesn’t work if the car has no power. Then use the lever in front of the window switches.",
    "pages": [],
    "section": "Opening Doors with No Power",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-AAD769C7-88A3-4695-987E-0E00025F64E0.html"
@@ -2190,7 +2190,7 @@
    "where": "Both scroll buttons on the steering wheel",
    "what": "Restarts a frozen screen.",
    "how": "Stop and shift to Park. Hold both until the screen goes black, then wait about 30 seconds.",
-   "limits": "You won't see speed, warnings or the camera while it restarts.",
+   "limits": "You won’t see speed, warnings or the camera while it restarts.",
    "pages": [],
    "section": "Touchscreen",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html"
@@ -2227,7 +2227,7 @@
    "official": "Power Off",
    "where": "Touchscreen, under Controls, then Safety",
    "label": "Power Off",
-   "what": "Turns the car off while you're sitting in it.",
+   "what": "Turns the car off while you’re sitting in it.",
    "how": "Shift to Park, then touch Power Off. Pressing the brake turns it on again.",
    "limits": "The car usually turns off by itself when you leave.",
    "pages": [],
@@ -2243,7 +2243,7 @@
    "how": "It changes the brake pressure at each wheel very quickly.",
    "normal": "The brake pedal pulses under your foot. Keep pressing firmly.",
    "off": "The normal brakes still work, but stopping can take longer.",
-   "limits": "It can't make up for driving too close or too fast.",
+   "limits": "It can’t make up for driving too close or too fast.",
    "signs": [
     "abs"
    ],
@@ -2256,9 +2256,9 @@
    "name": "Skid control",
    "what": "Helps keep the car from sliding or spinning its wheels.",
    "how": "It watches the front and back wheels. When one slips, it brakes that wheel and eases the power.",
-   "normal": "The light flashes while it's helping.",
+   "normal": "The light flashes while it’s helping.",
    "off": "The wheels can spin or slide more easily.",
-   "limits": "It can't stop a crash caused by turning too sharply or going too fast.",
+   "limits": "It can’t stop a crash caused by turning too sharply or going too fast.",
    "signs": [
     "slip",
     "slipOff"
@@ -2271,10 +2271,10 @@
    "id": "brakes",
    "name": "Brakes",
    "what": "Slow and stop the car when you press the pedal.",
-   "how": "The car boosts your foot's push. If the brakes start to weaken, it adds more force by itself.",
+   "how": "The car boosts your foot’s push. If the brakes start to weaken, it adds more force by itself.",
    "normal": "A tick when leaving Park, or a faint sound at your feet when the car holds itself at a stop.",
    "off": "If the boost fails, the pedal gets stiff and stopping can take longer.",
-   "limits": "Don't pump the pedal. That makes the stop longer.",
+   "limits": "Don’t pump the pedal. That makes the stop longer.",
    "signs": [
     "brake",
     "brakeYellow"
@@ -2304,8 +2304,8 @@
    "what": "Warns you when a tire has too little or too much air.",
    "how": "A sensor checks each tire and the screen shows the pressures.",
    "normal": "Pressure drops about 1 psi for every 10°F colder it gets.",
-   "off": "You won't be warned about a low tire.",
-   "limits": "It doesn't replace checking the tires yourself.",
+   "off": "You won’t be warned about a low tire.",
+   "limits": "It doesn’t replace checking the tires yourself.",
    "signs": [
     "tire"
    ],
@@ -2320,7 +2320,7 @@
    "how": "Sensors feel the hit. The car also checks who sits in the front passenger seat and turns that airbag on or off.",
    "normal": "The light shows for a few seconds at the start of each drive.",
    "off": "Tesla says not to drive until it has checked the airbags.",
-   "limits": "They don't open in every crash. After they open, the car won't start until it's repaired.",
+   "limits": "They don’t open in every crash. After they open, the car won’t start until it’s repaired.",
    "signs": [
     "airbag",
     "passengerAirbag"
@@ -2334,7 +2334,7 @@
    "name": "Seat belts",
    "what": "Hold you in your seat in a crash.",
    "how": "In a crash, the front belts pull tight at once.",
-   "normal": "A chime sounds when someone isn't buckled.",
+   "normal": "A chime sounds when someone isn’t buckled.",
    "limits": "Belts worn in a crash must be checked or replaced.",
    "signs": [
     "belt"
@@ -2382,7 +2382,7 @@
    "what": "Fills the battery from a home charger or a public one.",
    "how": "Open the charging door, push the plug in and charging starts by itself.",
    "normal": "Fans and humming are normal, mostly at fast chargers.",
-   "limits": "The car won't leave Park if it can't tell whether a cable is plugged in.",
+   "limits": "The car won’t leave Park if it can’t tell whether a cable is plugged in.",
    "signs": [
     "plug",
     "plugWaiting",
@@ -2398,7 +2398,7 @@
    "id": "lights",
    "name": "Automatic lights",
    "what": "Turns the outside lights on when it gets dark.",
-   "how": "It's set to Auto at the start of each drive.",
+   "how": "It’s set to Auto at the start of each drive.",
    "limits": "In rain or fog, check yourself that the headlights are on.",
    "signs": [
     "side",
@@ -2418,7 +2418,7 @@
    "what": "Keeps your speed and a gap to the car ahead.",
    "how": "Cameras watch the road, and the car speeds up and slows down for you.",
    "off": "You control the speed yourself.",
-   "limits": "It doesn't prevent crashes. It can't work if the front camera is blocked.",
+   "limits": "It doesn’t prevent crashes. It can’t work if the front camera is blocked.",
    "signs": [
     "cruise",
     "cruiseHold"
@@ -2430,11 +2430,11 @@
   {
    "id": "emergency-braking",
    "name": "Emergency braking",
-   "what": "Brakes by itself when a crash can't be avoided, to make the hit softer.",
+   "what": "Brakes by itself when a crash can’t be avoided, to make the hit softer.",
    "how": "Cameras watch for cars, bikes and people ahead. It works from about 3 to 124 mph.",
    "normal": "A chime warns you first and the car ahead turns red on the screen.",
-   "off": "The car won't brake for you in an emergency. Your normal brakes still work.",
-   "limits": "It isn't made to avoid a crash. You still have to brake.",
+   "off": "The car won’t brake for you in an emergency. Your normal brakes still work.",
+   "limits": "It isn’t made to avoid a crash. You still have to brake.",
    "signs": [
     "emergencyBrakeOff"
    ],
@@ -2457,7 +2457,7 @@
   {
    "id": "blind-spot",
    "name": "Blind spot warning",
-   "what": "Tells you when a car is beside you where you can't see it.",
+   "what": "Tells you when a car is beside you where you can’t see it.",
    "how": "Colored lines show on the screen, and a chime can sound if a crash is possible.",
    "limits": "It can miss cars, so always look over your shoulder.",
    "signs": [],
@@ -2470,7 +2470,7 @@
    "name": "Theft protection",
    "what": "Keeps the car locked and sounds an alarm if someone opens it without a key.",
    "how": "Your phone, key card or key fob unlocks it.",
-   "limits": "To stop the alarm, press any button in the Tesla app or tap your key card on the driver's door pillar.",
+   "limits": "To stop the alarm, press any button in the Tesla app or tap your key card on the driver’s door pillar.",
    "signs": [
     "sentry",
     "keyMissing"
@@ -2499,7 +2499,7 @@
    "how": "It plays below about 19 mph and in Reverse.",
    "normal": "A whirring sound at low speed.",
    "off": "People may not hear you coming. Book service.",
-   "limits": "Don't count on people hearing it.",
+   "limits": "Don’t count on people hearing it.",
    "signs": [],
    "pages": [],
    "section": "Pedestrian Warning System",
@@ -2512,7 +2512,7 @@
    "name": "Washer fluid tank",
    "what": "The only fluid you can add yourself. It cleans the windshield.",
    "check": "Open the front trunk, wipe around the cap, open it and look. Fill until you see fluid just below the filler neck.",
-   "never": "Don't use plain water or fluid with water repellent or bug wash. Below 40°F, use fluid that won't freeze.",
+   "never": "Don’t use plain water or fluid with water repellent or bug wash. Below 40°F, use fluid that won’t freeze.",
    "spot": "Behind the front trunk",
    "engine": "All versions",
    "pages": [],
@@ -2523,8 +2523,8 @@
    "id": "brake-fluid",
    "name": "Brake fluid tank",
    "what": "The liquid that makes the brakes work.",
-   "never": "Don't add any yourself. Only Tesla or a professional repair shop should check it.",
-   "spot": "The manual's text doesn't say where it is",
+   "never": "Don’t add any yourself. Only Tesla or a professional repair shop should check it.",
+   "spot": "The manual’s text doesn’t say where it is",
    "engine": "All versions",
    "pages": [],
    "section": "Maintenance Service Intervals",
@@ -2534,8 +2534,8 @@
    "id": "coolant",
    "name": "Battery coolant",
    "what": "The liquid that keeps the big battery at the right temperature.",
-   "never": "Don't open the cap or add any. If the screen says it's low, book service.",
-   "spot": "The manual's text doesn't say where it is",
+   "never": "Don’t open the cap or add any. If the screen says it’s low, book service.",
+   "spot": "The manual’s text doesn’t say where it is",
    "engine": "All versions",
    "pages": [],
    "section": "High Voltage Battery Information",
@@ -2556,7 +2556,7 @@
    "id": "jump-point",
    "name": "Jump start posts",
    "what": "Where helpers connect a portable jump starter.",
-   "never": "Don't let the red cable touch any other metal. The wrong post can damage the car.",
+   "never": "Don’t let the red cable touch any other metal. The wrong post can damage the car.",
    "spot": "Under the same cover panel. The red post has a red cover under a black seal",
    "engine": "Cars with the lithium-ion small battery",
    "pages": [],
@@ -2567,8 +2567,8 @@
    "id": "front-trunk",
    "name": "Front trunk lid",
    "what": "The lid at the front. There is storage under it, and no engine.",
-   "check": "Lower it, then press down with both hands near the front. Lift the edge gently to check that it's shut.",
-   "never": "Don't press on the front edge. Don't leave your phone key inside.",
+   "check": "Lower it, then press down with both hands near the front. Lift the edge gently to check that it’s shut.",
+   "never": "Don’t press on the front edge. Don’t leave your phone key inside.",
    "spot": "The lid itself",
    "engine": "All versions",
    "pages": [],
@@ -2580,7 +2580,7 @@
   {
    "id": "tire-pressure",
    "name": "Tire pressure",
-   "value": "See the label on the driver's side center door pillar",
+   "value": "See the label on the driver’s side center door pillar",
    "note": "Check them cold. When towing, use 42 psi in all four tires.",
    "pages": [],
    "section": "Wheels and Tires",
@@ -2608,7 +2608,7 @@
    "id": "big-battery",
    "name": "Big battery",
    "value": "Lithium-ion, about 345 volts",
-   "note": "Don't leave the car above 140°F or below -22°F for more than 24 hours at a time.",
+   "note": "Don’t leave the car above 140°F or below -22°F for more than 24 hours at a time.",
    "pages": [],
    "section": "Subsystems",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html"
@@ -2635,7 +2635,7 @@
    "id": "washer",
    "name": "Washer fluid tank",
    "value": "4.5 liters",
-   "note": "Use Tesla's recommended washer fluid.",
+   "note": "Use Tesla’s recommended washer fluid.",
    "pages": [],
    "section": "Windshield Wiper Blades, Jets and Fluid",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-197C481B-B4D4-4973-9772-2AF488442CE1.html"
@@ -2643,7 +2643,7 @@
   {
    "id": "brake-fluid",
    "name": "Brake fluid",
-   "value": "Don't add any yourself",
+   "value": "Don’t add any yourself",
    "note": "Tesla or a shop checks it every 4 years.",
    "pages": [],
    "section": "Maintenance Service Intervals",
@@ -2652,7 +2652,7 @@
   {
    "id": "coolant",
    "name": "Battery coolant",
-   "value": "Doesn't normally need replacing",
+   "value": "Doesn’t normally need replacing",
    "note": "Opening the coolant tank can cost you your warranty for that damage.",
    "pages": [],
    "section": "Maintenance Service Intervals",
@@ -2662,7 +2662,7 @@
    "id": "tow",
    "name": "Most it can tow",
    "value": "3,500 lb with up to 3 people",
-   "note": "Less with more people or some wheels. With 4 or 5 people it's 3,300 lb on 19 or 21 inch wheels and 2,300 lb on 20 inch wheels.",
+   "note": "Less with more people or some wheels. With 4 or 5 people it’s 3,300 lb on 19 or 21 inch wheels and 2,300 lb on 20 inch wheels.",
    "pages": [],
    "section": "Towing and Accessories",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-F5C80FF5-8DE3-4750-8BAF-0DCC0CFA0C5C.html"
@@ -2684,13 +2684,13 @@
    "steps": [
     "Slow down right away.",
     "Avoid hard braking and sharp turns.",
-    "Stop when it's safe.",
+    "Stop when it’s safe.",
     "Have the car taken to a tire shop. Roadside Assistance is 1-877-798-3752.",
-    "For a small hole up to 1/4 inch, you can use Tesla's repair kit if you have one.",
+    "For a small hole up to 1/4 inch, you can use Tesla’s repair kit if you have one.",
     "Leave any nail or screw in the tire.",
     "After using the kit, drive gently and go straight to a tire shop."
    ],
-   "warn": "Don't drive on a tire with a hole that hasn't been repaired. It can lose its air suddenly.",
+   "warn": "Don’t drive on a tire with a hole that hasn’t been repaired. It can lose its air suddenly.",
    "pages": [],
    "section": "Tire Care and Maintenance",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html"
@@ -2700,7 +2700,7 @@
    "name": "Dead battery",
    "steps": [
     "Get a portable jump starter.",
-    "If the front trunk won't open, first do the steps under Open the front trunk with no power.",
+    "If the front trunk won’t open, first do the steps under Open the front trunk with no power.",
     "Pull up the cover panel under the lid.",
     "Connect the red cable to the red terminal or red-capped post.",
     "Connect the black cable to the black terminal, or to the bolt the manual shows on newer cars.",
@@ -2709,7 +2709,7 @@
     "Take the black cable off first, then the red one.",
     "Put the panel back and close the lid."
    ],
-   "warn": "Don't let the red cable touch other metal or the cables touch each other. Never use this car to jump start another one.",
+   "warn": "Don’t let the red cable touch other metal or the cables touch each other. Never use this car to jump start another one.",
    "pages": [],
    "section": "Jump Starting",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3567D5F4-A5F4-4323-8BE0-023D5438FFC6.html"
@@ -2726,7 +2726,7 @@
     "Turn on the jump starter. The lid unlatches right away.",
     "Take the black cable off first, then the red one."
    ],
-   "warn": "Don't leave the cables on for more than 30 seconds. These wires only open the lid and can't charge the car.",
+   "warn": "Don’t leave the cables on for more than 30 seconds. These wires only open the lid and can’t charge the car.",
    "pages": [],
    "section": "Opening the Hood with No Power",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-34181E3A-B4A7-4658-906A-38C6647B5664.html"
@@ -2735,7 +2735,7 @@
    "id": "out-of-charge",
    "name": "Out of charge",
    "steps": [
-    "Pull over when it's safe.",
+    "Pull over when it’s safe.",
     "Call Roadside Assistance at 1-877-798-3752 or a tow company.",
     "Have the car taken to the nearest charger.",
     "Ask the driver to park it where the cable reaches.",
@@ -2743,7 +2743,7 @@
     "Wait for the screen to come on, then plug in.",
     "Keep the tow driver there until charging starts."
    ],
-   "warn": "At 0 miles, don't count on any range left. Tesla's warranty doesn't cover towing for an empty battery.",
+   "warn": "At 0 miles, don’t count on any range left. Tesla’s warranty doesn’t cover towing for an empty battery.",
    "pages": [],
    "section": "Running Out of Range",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-CB07D968-612A-4FAB-977D-CD01C69464D0.html"
@@ -2786,10 +2786,10 @@
    "name": "After a crash",
    "steps": [
     "If there is a fire, move away and call 911.",
-    "Don't touch orange cables or any wiring you can see.",
-    "Don't touch airbag parts, because they can be hot.",
+    "Don’t touch orange cables or any wiring you can see.",
+    "Don’t touch airbag parts, because they can be hot.",
     "Wash airbag powder off your eyes and any cuts.",
-    "If an airbag opened, the car won't start until it's repaired.",
+    "If an airbag opened, the car won’t start until it’s repaired.",
     "Have the seat belts and airbags checked."
    ],
    "warn": "This car carries dangerous high voltage. Never touch its wires or parts after a crash.",
@@ -2804,9 +2804,9 @@
     "Touch Controls, then Dynamics.",
     "Turn on Slip Start.",
     "Let the wheels spin and rock the car free.",
-    "Turn Slip Start off as soon as you're out."
+    "Turn Slip Start off as soon as you’re out."
    ],
-   "warn": "The car won't stop wheel spin while Slip Start is on.",
+   "warn": "The car won’t stop wheel spin while Slip Start is on.",
    "pages": [],
    "section": "Traction Control",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-CC0F27E7-FD78-448D-B739-209EBBEDF2C3.html"
@@ -2815,10 +2815,10 @@
    "id": "key-dead",
    "name": "Key battery is dead",
    "steps": [
-    "Tap your key card on the driver's door pillar, just below the camera.",
+    "Tap your key card on the driver’s door pillar, just below the camera.",
     "Hold it there for a second or two.",
     "Get in and press the brake within two minutes.",
-    "If it won't drive, put the card behind the cup holders.",
+    "If it won’t drive, put the card behind the cup holders.",
     "Press the brake again."
    ],
    "warn": "Always carry the key card in case your phone dies.",
@@ -2828,7 +2828,7 @@
   },
   {
    "id": "doors-no-power",
-   "name": "Doors won't open from inside",
+   "name": "Doors won’t open from inside",
    "steps": [
     "In front, pull up the lever in front of the window switches.",
     "In the back, take out the mat at the bottom of the door pocket.",
@@ -2845,12 +2845,12 @@
    "name": "The car was in deep water",
    "steps": [
     "If you see smoke or fire, or hear popping or hissing, move away and call 911.",
-    "Don't drive or turn on the car.",
+    "Don’t drive or turn on the car.",
     "Call your insurance company.",
     "Have it towed at least 50 feet from buildings and other cars.",
     "Have a shop check it before anyone uses it."
    ],
-   "warn": "Don't use the car until an authorized shop has checked it.",
+   "warn": "Don’t use the car until an authorized shop has checked it.",
    "pages": [],
    "section": "Submerged Vehicle Guidance",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-5D2AF796-2052-4A24-9327-E3C0E2DB9B19.html"
@@ -2899,7 +2899,7 @@
    "name": "Brake fluid",
    "everyMonths": 48,
    "kind": "check",
-   "hard": "More often if you tow, drive down mountains or drive hard, most of all where it's hot and humid",
+   "hard": "More often if you tow, drive down mountains or drive hard, most of all where it’s hot and humid",
    "pages": [],
    "section": "Maintenance Service Intervals",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
@@ -2972,7 +2972,7 @@
    "name": "Brake pedal pulls away from your foot",
    "urgency": "care",
    "title": "The car is adding brake force",
-   "meaning": "The car adds force when the brakes aren't slowing it enough. You may hear a pumping sound from the front.",
+   "meaning": "The car adds force when the brakes aren’t slowing it enough. You may hear a pumping sound from the front.",
    "steps": [
     "Keep the pedal pressed firmly",
     "Contact Tesla if the brakes stay weak"
@@ -3026,7 +3026,7 @@
    "steps": [
     "Have the wheels balanced"
    ],
-   "note": "A short shake as you cross a lane line is the lane warning, and it's normal.",
+   "note": "A short shake as you cross a lane line is the lane warning, and it’s normal.",
    "pages": [],
    "section": "Tire Care and Maintenance",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html"
@@ -3081,7 +3081,7 @@
    "sense": "sound",
    "name": "No sound at low speed outside",
    "urgency": "soon",
-   "title": "The low speed sound isn't working",
+   "title": "The low speed sound isn’t working",
    "meaning": "People walking may not hear your car coming.",
    "steps": [
     "Watch out for people walking",
@@ -3133,7 +3133,7 @@
    "name": "Clang when braking slowly",
    "urgency": "info",
    "title": "The brake pads are tapping",
-   "meaning": "This is normal and doesn't change how the brakes work.",
+   "meaning": "This is normal and doesn’t change how the brakes work.",
    "steps": [],
    "pages": [],
    "section": "Normal Operating Sounds",
@@ -3174,9 +3174,9 @@
    "meaning": "Fluid under the car can mean a leak. A small pool of plain water is normal and comes from the air conditioning.",
    "steps": [
     "Look for messages on the screen",
-    "Contact Tesla if it isn't water"
+    "Contact Tesla if it isn’t water"
    ],
-   "note": "Don't touch or taste the fluid.",
+   "note": "Don’t touch or taste the fluid.",
    "pages": [],
    "section": "Maintenance Service Intervals",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
@@ -3184,7 +3184,7 @@
   {
    "id": "window-stuck",
    "sense": "see",
-   "name": "Window won't close or drops too far",
+   "name": "Window won’t close or drops too far",
    "urgency": "care",
    "title": "The window has lost its position",
    "meaning": "You can teach the window its position again.",
@@ -3194,7 +3194,7 @@
     "Lower it all the way",
     "Raise it again"
    ],
-   "note": "Use the switch on the driver's door. If it doesn't help after two tries, contact Tesla.",
+   "note": "Use the switch on the driver’s door. If it doesn’t help after two tries, contact Tesla.",
    "pages": [],
    "section": "Windows",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-B4E78C91-BCD3-4713-90AA-F3E2406158CC.html"
@@ -3210,13 +3210,13 @@
   "Low tire pressure: the manual says stop and check your tires as soon as possible, then add air. Marked care because it is a driver check, though the word stop is there.",
   "BMS_a123 and BMS_a151 say to stop using the car only if there is a strange smell, sound or damage. Marked soon, with that condition in the steps. BMS_a035 does not say whether driving is allowed.",
   "Amber parking brake light: the manual gives no action for the light itself. Marked soon from the general line about any brake problem.",
-  "Three messages share the text 'Vehicle may not restart: Service is required'. The code in brackets was added to tell them apart and is not part of the message text.",
+  "Three messages share the text ’Vehicle may not restart: Service is required’. The code in brackets was added to tell them apart and is not part of the message text.",
   "The amber BRAKE light has two causes in the manual: brake boost problem, and slowing by the motor not available.",
-  "There is a low washer fluid message, but the manual doesn't give its words, so it isn't listed.",
+  "There is a low washer fluid message, but the manual doesn’t give its words, so it isn’t listed.",
   "More charging messages exist in the manual (mostly wall charger wiring and grounding codes) and were left out to stay near 45.",
   "Tire pressures in psi are not in the manual. It points to the label on the door pillar.",
-  "Hood positions x and y are empty because the pictures couldn't be seen. Button labels are empty where the text doesn't describe the symbol.",
+  "Hood positions x and y are empty because the pictures couldn’t be seen. Button labels are empty where the text doesn’t describe the symbol.",
   "Versions come from mentions across pages (rear and all-wheel drive, Performance, 5 and 7 seats). The manual has no single list of versions.",
-  "The manual is updated with the car's software (2026.44.25 when read), so screens and names can change."
+  "The manual is updated with the car’s software (2026.44.25 when read), so screens and names can change."
  ]
 }

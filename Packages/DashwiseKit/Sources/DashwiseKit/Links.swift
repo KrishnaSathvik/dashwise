@@ -30,7 +30,7 @@ public struct Link: Codable, Hashable, Sendable, Identifiable {
 /// What to say when more than one light is on.
 public struct Together: Sendable {
     public let link: Link?
-    /// Every light with its most urgent possible meaning, most urgent first.
+    /// Every light with the most urgent thing it can mean when it stays on, most urgent first.
     public let lights: [(sign: String, urgency: Urgency)]
     /// Never less urgent than any single light.
     public let urgency: Urgency
@@ -59,8 +59,16 @@ extension Library {
             let with = s.with ?? []
             return s.when != .startup && (with.isEmpty || with.allSatisfy(together.contains))
         }
+        // Someone who only says that a light is on sees it on, not flashing. What flashing means is said beside it: `whenFlashing`.
+        let steady = fitting.filter { $0.when != .flashing && $0.when != .flashThenSteady }
         // Cases like "you switched it off yourself" don't apply when nothing is known, so the careful one counts.
-        return (fitting.isEmpty ? light.states : fitting).map(\.urgency).min() ?? .unsure
+        return (steady.isEmpty ? (fitting.isEmpty ? light.states : fitting) : steady).map(\.urgency).min() ?? .unsure
+    }
+
+    /// How urgent the light is when it flashes, if that is worse than when it stays on.
+    public func whenFlashing(_ sign: String, guide: Guide) -> Urgency? {
+        guard let light = light(sign, guide: guide)?.light, let u = light.states.filter({ $0.when == .flashing }).map(\.urgency).min() else { return nil }
+        return u < urgency(of: LitLight(sign), guide: guide) ? u : nil
     }
 }
 

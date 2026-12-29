@@ -45,8 +45,11 @@ struct DashScreen: View {
             let k = geo.size.width / 1000
             ZStack(alignment: .topLeading) {
                 if g.isElectric { TouchDash(chosen: part).frame(width: geo.size.width).offset(y: 110 * k) }
-                else { Cluster(temp: has(g, "temp") ? 0.42 : nil, fuel: has(g, "fuel") ? 0.62 : nil, chosen: part).frame(width: geo.size.width).offset(y: 110 * k) }
+                else { Cluster(temp: has(g, "temp") ? 0.42 : nil, fuel: has(g, "fuel") ? 0.62 : nil, chosen: part, fuelMarks: g.make == "Nissan" ? ("0", "1") : ("E", "F")).frame(width: geo.size.width).offset(y: 110 * k) }
                 lamps(g, k, part)
+                // The part's name shows on the car's own screen.
+                Text(part == "strip" ? "The lights" : g.allGauges.first { $0.id == part }?.name ?? "").font(Archivo.fixed(17, 680, 96)).tracking(-0.2).multilineTextAlignment(.center).foregroundStyle(.white).minimumScaleFactor(0.7)
+                    .frame(width: (g.isElectric ? 300 : 236) * k, height: 130 * k).position(x: (g.isElectric ? 690 : 500) * k, y: (g.isElectric ? 370 : 340) * k)
                 ForEach(spots, id: \.id) { s in
                     let on = s.id == part
                     Path { p in p.move(to: CGPoint(x: s.label.x * k, y: s.label.y * k)); p.addLine(to: CGPoint(x: s.at.x * k, y: s.at.y * k)) }.stroke(.white.opacity(on ? 1 : 0.7), lineWidth: on ? 2 : 1.3)
@@ -72,7 +75,7 @@ struct DashScreen: View {
         let row = Array(["turn", "abs", "brake", "oil", "charge", "tire", "slip", "belt", "airbag"].filter { g.light($0) != nil }.prefix(8))
         let isOn = part == "strip"
         return HStack(spacing: (g.isElectric ? 6 : 14) * k) {
-            ForEach(row, id: \.self) { s in Lamp(app.art(s), app.color(s), height: 34 * k, maxWidth: 44 * k, beat: isOn ? .steady : .dim, glow: 0.5).frame(width: (g.isElectric ? 30 : 44) * k) }
+            ForEach(row, id: \.self) { s in Lamp(app.art(s), app.color(s), height: 34 * k, maxWidth: 44 * k, glow: isOn ? 0.7 : 0.35).opacity(isOn ? 1 : 0.72).frame(width: (g.isElectric ? 30 : 44) * k) }
         }
         .frame(width: (g.isElectric ? 290 : 480) * k).position(x: (g.isElectric ? 232 : 500) * k, y: (g.isElectric ? 158 : 158) * k)
     }
@@ -82,8 +85,9 @@ struct DashScreen: View {
         if gauge.id == "temp" { TempScale().padding(.top, 14).padding(.bottom, 8) } else { Color.clear.frame(height: 8) }
         Para(gauge.what).padding(.bottom, 12)
         Rule()
-        ForEach(gauge.rows ?? [], id: \.self) { Fact(label: $0.label, text: $0.text) }
+        ForEach(gauge.rows ?? [], id: \.self) { Fact(label: $0.label, text: $0.text, isStacked: (gauge.rows ?? []).contains { $0.label.count > 14 }) }
         SourceLine(source: gauge.source).padding(.top, 4)
+        if app.guide.isGeneral { GeneralNote().padding(.top, 6) }
     }
     @ViewBuilder private func strip(_ g: Guide) -> some View {
         Text("The lights").headline().padding(.top, 24).accessibilityIdentifier("part-title")
@@ -297,10 +301,22 @@ struct HoodScreen: View {
     }
     private var engine: String? { app.guide.hoodEngines.count > 1 ? app.guide.hoodEngines.first { e in app.car?.version?.contains(e.prefix(3)) ?? false } ?? app.guide.hoodEngines.first : nil }
 
+    /// Moves numbers apart that would cover each other.
+    private func spread(_ spots: [HoodSpot], _ w: CGFloat, _ h: CGFloat) -> [CGPoint] {
+        var p = spots.map { CGPoint(x: min(max(($0.x ?? 0) * w, 22), w - 22), y: (0.1 + 0.8 * ($0.y ?? 0)) * h) }
+        for _ in 0..<12 {
+            for i in p.indices { for j in p.indices where j > i {
+                let dx = p[j].x - p[i].x, dy = p[j].y - p[i].y, d = max(hypot(dx, dy), 0.1), push = (36 - d) / 2
+                if push > 0 { p[i].x -= dx / d * push; p[i].y -= dy / d * push; p[j].x += dx / d * push; p[j].y += dy / d * push }
+            } }
+        }
+        return p
+    }
+
     /// Seen from the front of the car, windshield at the top. A plain outline, not a picture of the real engine.
     private func bay(_ spots: [HoodSpot]) -> some View {
         GeometryReader { g in
-            let w = g.size.width, h = g.size.height
+            let w = g.size.width, h = g.size.height, places = spread(spots, w, h)
             ZStack(alignment: .topLeading) {
                 Canvas { c, s in
                     let line = StrokeStyle(lineWidth: 2.2, lineJoin: .round), gray = GraphicsContext.Shading.color(Color(hex: 0x6B6D75))
@@ -317,7 +333,7 @@ struct HoodScreen: View {
                     Button { withAnimation(.easeOut(duration: 0.2)) { chosen = on ? nil : s.id } } label: {
                         Text("\(i + 1)").font(Archivo.fixed(15, 700)).foregroundStyle(on ? Look.ink : .white).frame(width: 30, height: 30).background(on ? .white : Look.dash, in: .circle).overlay { Circle().strokeBorder(.white, lineWidth: 1.8) }.frame(width: 44, height: 44).contentShape(.rect)
                     }
-                    .buttonStyle(.plain).accessibilityLabel(s.name).position(x: min(max((s.x ?? 0) * w, 22), w - 22), y: (0.1 + 0.8 * (s.y ?? 0)) * h)
+                    .buttonStyle(.plain).accessibilityLabel(s.name).position(places[i])
                 }
             }
         }

@@ -35,7 +35,7 @@ public struct Asker: Sendable {
             list.append(Passage(place: place, title: title, text: text, source: source, words: words))
         }
         let byID = Dictionary(signs.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        for l in guide.lights { for (i, s) in l.states.enumerated() { add(.light(l.sign, i), s.title, s.meaning, s.source, l.name + " " + s.label + " " + (byID[l.sign]?.words.prefix(12).joined(separator: " ") ?? "")) } }
+        for l in guide.lights { for (i, s) in l.states.enumerated() { add(.light(l.sign, i), s.title, [s.meaning, s.note].compactMap { $0 }.joined(separator: " "), s.source, l.name + " " + s.label + " " + (byID[l.sign]?.words.prefix(12).joined(separator: " ") ?? "")) } }
         for (i, m) in guide.allMessages.enumerated() { add(.message(i), m.title, m.meaning, m.source, m.text) }
         for b in guide.allButtons { add(.button(b.id), b.name, [b.what, b.how].compactMap { $0 }.joined(separator: " "), b.source, [b.label, b.where].compactMap { $0 }.joined(separator: " ")) }
         for s in guide.allSystems { add(.system(s.id), s.name, [s.what, s.how].compactMap { $0 }.joined(separator: " "), s.source, [s.off, s.limits].compactMap { $0 }.joined(separator: " ")) }
@@ -65,6 +65,7 @@ public struct Asker: Sendable {
         var wanted: [(word: String, weight: Double)] = words.map { (Describer.stem($0), 1) }
         for w in words { for s in Self.same[w] ?? [] { wanted.append((Describer.stem(s), 0.45)) } }
         let wantsNumber = raw.contains("much") || raw.contains("many") || raw.contains("pressure") || raw.contains("which") || raw.contains("kind") || raw.contains("type")
+        let isAboutLight = raw.contains { ["light", "lights", "lamp", "warning", "symbol"].contains($0) } && !raw.contains { ["bulb", "replace", "turn"].contains($0) }
         let wantsPlace = raw.contains("where"), wantsTime = raw.contains("often") || raw.contains("when")
         var found: [Found] = []
         for p in passages {
@@ -76,6 +77,7 @@ public struct Asker: Sendable {
             guard direct > 0 || score > 2.2 else { continue }
             score *= 0.45 + 0.55 * min(1, Double(direct) / Double(words.count))
             switch p.place {
+            case .light: if isAboutLight { score *= 2.2 }
             case .spec: if wantsNumber { score *= 1.6 }
             case .hood: if wantsPlace { score *= 1.6 }
             case .button: if wantsPlace || raw.contains("button") || raw.contains("turn") { score *= 1.25 }

@@ -24,7 +24,7 @@
      "text": "Soft, or it sinks",
      "effect": {
       "urgency": "stop",
-      "why": "A pedal with little or no resistance can mean the brakes won't work well.",
+      "why": "A pedal with little or no resistance can mean the brakes won’t work well.",
       "tell": "The brake pedal feels soft or sinks.",
       "sources": [
        {
@@ -67,7 +67,7 @@
      "id": "shakes",
      "text": "It shakes when I brake hard",
      "effect": {
-      "hint": "A shaking pedal in a hard stop is normal. Keep pressing and don't pump.",
+      "hint": "A shaking pedal in a hard stop is normal. Keep pressing and don’t pump.",
       "tell": "The brake pedal shakes in a hard stop.",
       "sources": [
        {
@@ -159,7 +159,7 @@
      "id": "spare",
      "text": "The spare is on",
      "effect": {
-      "hint": "The warning is often on while a spare is fitted. Don't go over 50 mph on a small spare.",
+      "hint": "The warning is often on while a spare is fitted. Don’t go over 50 mph on a small spare.",
       "tell": "The spare tire is on.",
       "sources": [
        {

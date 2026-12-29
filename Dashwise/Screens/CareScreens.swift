@@ -122,7 +122,7 @@ struct RecallsScreen: View {
                         Para("Your own car may not be affected, or may be fixed already. Check it with your car number.").padding(.top, 8).padding(.bottom, 12)
                         Rule()
                         ForEach(list) { row($0) }
-                        Para("The words are the agency\u{2019}s own.", size: 15).foregroundStyle(Look.soft).padding(.top, 12)
+                        Para("Open one to read it in the agency\u{2019}s own words.", size: 15).foregroundStyle(Look.soft).padding(.top, 12)
                     }
                 case .offline: problem("No connection", "Recalls come from a government list on the internet. Try again when you have a signal.")
                 case .unknown: problem("The agency doesn\u{2019}t know this name", "Check how your car\u{2019}s model is written, or look it up with your car number.")
@@ -151,7 +151,7 @@ struct RecallsScreen: View {
             Button { withAnimation(.easeOut(duration: 0.2)) { opened = open ? nil : r.id } } label: {
                 HStack(spacing: 14) {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(r.component).type(18, 640).multilineTextAlignment(.leading)
+                        Text(r.part).type(18, 640).multilineTextAlignment(.leading)
                         Text([r.date?.shortDay, r.parkIt ? "Don\u{2019}t drive it" : r.parkOutside ? "Park outside" : nil].compactMap { $0 }.joined(separator: ". ")).type(15).foregroundStyle(Look.soft)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)

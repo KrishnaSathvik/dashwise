@@ -11,6 +11,7 @@ struct Cluster: View {
     var chosen: String? = nil
     var hasStrip = true
     var hasInsets = true
+    var fuelMarks = ("E", "F")
     static let ratio: CGFloat = 460.0 / 1000
 
     var body: some View {
@@ -53,7 +54,7 @@ struct Cluster: View {
     /// The part being explained is bright, the rest steps back but stays readable.
     private func layer(_ c: GraphicsContext, _ part: String, _ body: (inout GraphicsContext) -> Void) {
         var copy = c
-        if let chosen, chosen != part { copy.opacity = 0.62 }
+        if let chosen, chosen != part { copy.opacity = 0.8 }
         body(&copy)
     }
 
@@ -99,7 +100,7 @@ struct Cluster: View {
         }
         if hasInsets {
             if let temp { inset(c, 190, 350, temp, "C", "H", "temp", hotSide: true) }
-            if let fuel { inset(c, 810, 350, fuel, "E", "F", "fuel", hotSide: false) }
+            if let fuel { inset(c, 810, 350, fuel, fuelMarks.0, fuelMarks.1, "fuel", hotSide: false) }
         }
     }
 
@@ -123,7 +124,7 @@ struct TouchDash: View {
             c.scaleBy(x: size.width / 1000, y: size.width / 1000)
             let frame = Path(roundedRect: CGRect(x: 70, y: 20, width: 860, height: 420), cornerRadius: 34)
             c.fill(frame, with: .color(Color(hex: 0x111114))); c.stroke(frame, with: .linearGradient(Gradient(colors: [Color(hex: 0xE9EAEE), Color(hex: 0x6B6D75), Color(hex: 0xB9BBC3)]), startPoint: CGPoint(x: 0, y: 20), endPoint: CGPoint(x: 0, y: 440)), lineWidth: 5)
-            func shade(_ part: String) -> Double { chosen == nil || chosen == part ? 1 : 0.62 }
+            func shade(_ part: String) -> Double { chosen == nil || chosen == part ? 1 : 0.8 }
             c.stroke(Path { $0.move(to: CGPoint(x: 400, y: 24)); $0.addLine(to: CGPoint(x: 400, y: 436)) }, with: .color(Color(hex: 0x33343A)), lineWidth: 2)
             c.draw(Text("65").font(Archivo.fixed(92, 640, 110)).foregroundStyle(.white.opacity(shade("speed"))), at: CGPoint(x: 172, y: 172))
             c.draw(Text("MPH").font(Archivo.fixed(18, 600, 115)).foregroundStyle(Color(hex: 0x9B9DA6)), at: CGPoint(x: 172, y: 232))

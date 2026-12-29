@@ -104,7 +104,7 @@ struct DescribeScreen: View {
                 Text(mine.count == 1 ? "This could be it" : mine.isEmpty ? "Not on your car\u{2019}s list" : "Which one looks right?").type(22, 700).tracking(-0.22).padding(.top, 26).padding(.bottom, 10).accessibilityAddTraits(.isHeader)
                 Rule()
                 ForEach(mine) { hit($0.sign) }
-                if !others.isEmpty {
+                if !others.isEmpty, mine.count < 2 {
                     if mine.isEmpty { Para("Your car\u{2019}s manual doesn\u{2019}t show these, so the answer is general.", size: 15.5).foregroundStyle(Look.soft).padding(.vertical, 10); Rule() } else { SectionTitle("On other cars"); Rule() }
                     ForEach(others.prefix(4)) { hit($0.sign) }
                 }

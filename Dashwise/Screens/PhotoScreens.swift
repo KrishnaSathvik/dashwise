@@ -52,7 +52,7 @@ struct CameraScreen: View {
     private var finder: some View {
         ZStack {
             Look.panel
-            if let working { Image(uiImage: working).resizable().scaledToFill() }
+            if let working { Color.clear.overlay { Image(uiImage: working).resizable().scaledToFill() } }
             else { preview }
             if working == nil, camera.status == .ready || Launch.picture != nil { Frame().stroke(.white, style: StrokeStyle(lineWidth: 3, lineCap: .round)).padding(18) }
             if working != nil { Sweep() }
@@ -61,7 +61,7 @@ struct CameraScreen: View {
     }
     @ViewBuilder private var preview: some View {
         #if DEBUG
-        if let p = Launch.picture, let i = Opener.demo(p) { Image(uiImage: i).resizable().scaledToFill() } else { live }
+        if let p = Launch.picture, let i = Opener.demo(p) { Color.clear.overlay { Image(uiImage: i).resizable().scaledToFill() } } else { live }
         #else
         live
         #endif
@@ -202,7 +202,7 @@ struct ResultsScreen: View {
         if let sign = s.sign(m) {
             let u = app.library.urgency(of: LitLight(sign), guide: app.guide)
             VStack(spacing: 0) {
-                Button { app.open(app.page(for: sign)) } label: { line(sign, title: u.words, detail: "\(n + 1). \(app.name(sign))", note: s.chosen[m.id] == nil ? "Clear match" : "You picked this", isBig: n == 0) }.buttonStyle(Quiet()).accessibilityIdentifier("result-\(n)")
+                Button { app.open(app.page(for: sign)) } label: { line(sign, title: u.words, detail: "\(n + 1). \(app.name(sign))", note: (s.chosen[m.id] == nil ? "Clear match" : "You picked this") + app.flashNote(sign), isBig: n == 0) }.buttonStyle(Quiet()).accessibilityIdentifier("result-\(n)")
                 Button { app.open(.pick(s.id, m.id)) } label: { Text("Not this one?").type(14.5, 560).underline().foregroundStyle(Look.soft).frame(maxWidth: .infinity, minHeight: 34, alignment: .leading).padding(.leading, n == 0 ? 108 : 73) }.buttonStyle(Quiet()).padding(.top, -10).accessibilityIdentifier("change-\(n)")
                 Rule()
             }
