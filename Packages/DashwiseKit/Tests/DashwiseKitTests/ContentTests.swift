@@ -145,16 +145,27 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
         let bad = library.interview.outcome(["pedal": "soft"], lit: lit, start: .soon, guide: altima)
         #expect(bad.urgency == .stop && bad.reasons.count == 1)
     }
+    /// "Can I keep driving?" never says yes where the advice says to stop, and never answers for a sound or a smell.
+    @Test func driving() {
+        for g in library.guides + [library.general] { for l in g.lights { for s in l.states {
+            let d = Drive.advice(s.urgency, steps: s.steps ?? []), words = (s.steps ?? []).joined(separator: " ").lowercased()
+            #expect((d == .no) == (s.urgency == .stop))
+            if d == .yes || d == .forNow || d == .buckled { for bad in ["pull over", "stop somewhere", "don\u{2019}t drive", "right away", "immediately"] { #expect(!words.contains(bad), "\(g.id) \(l.sign): \(words)") } }
+        } } }
+        let engine = altima.light("engine")!
+        #expect(engine.states.contains { $0.when == .steady && Drive.advice($0.urgency, steps: $0.steps ?? []) == .forNow })
+        #expect(library.whenFlashing("engine", guide: altima) == .stop)
+    }
     @Test func service() {
         let items = altima.service(version: "2.5 engine, all-wheel drive")
         #expect(items.contains { $0.id == "engine-oil" } && !items.contains { $0.id == "engine-oil-turbo" })
         #expect(altima.service(version: "2.0 turbo engine").contains { $0.id == "engine-oil-turbo" })
         let car = UUID(), now = Date(timeIntervalSince1970: 1_800_000_000)
         let done = [ServiceDone(car: car, item: "engine-oil", name: "Oil", date: now - 400 * 86_400, miles: 40_000)]
-        let due = ServiceDue.list(items, done: done, miles: 46_500, now: now)
-        #expect(due.first { $0.item.id == "engine-oil" }?.standing == .overdue)
-        #expect(due.first { $0.item.id == "tire-rotation" }?.dueMiles == 50_000)
-        #expect(ServiceDue.list(items, done: [], miles: nil, now: now).allSatisfy { $0.standing == .unknown })
+        let due = ServiceDue.list(items, done: done, miles: 46_500)
+        #expect(due.first { $0.item.id == "engine-oil" }?.nextMiles == 50_000)
+        #expect(due.first { $0.item.id == "tire-rotation" }?.nextMiles == 50_000)
+        #expect(ServiceDue.list(items, done: [], miles: nil).allSatisfy { $0.nextMiles == nil && $0.nextDate == nil })
         #expect(altima.hoodSpots(version: "2.0 turbo engine").count == 8 && altima.hoodSpots(version: nil).count == 8)
     }
     @Test func report() {
@@ -164,7 +175,8 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
         #expect(car.shortName == "2019 Altima AWD")
         g.incidents = [Incident(car: car.id, date: .init(timeIntervalSince1970: 0), lights: [LitLight("abs", state: 0)], answers: ["pedal": "normal"], urgency: .soon, note: "Noisy", photo: "a.jpg"), Incident(car: car.id, lights: [LitLight("abs")], urgency: .soon)]
         let t = Report(car: car, incidents: g.incidents, garage: g, library: library).text(date: { _ in "Jan 1" }, distance: { "\($0) miles" })
-        #expect(t.contains("Anti-lock brakes (Anti-lock Braking System") && t.contains("The brake pedal feels normal.") && t.contains("recorded 2 times"))
+        #expect(t.contains("Anti-lock brakes (Anti-lock Braking System") && t.contains("The brake pedal feels normal.") && t.contains("written down 2 times"))
+        #expect(Report(car: nil, incidents: [Incident(car: nil, lights: [LitLight("oil")], urgency: .stop)], garage: g, library: library).items.first?.lights.count == 1)
         #expect(g.remove(car.id) == ["a.jpg"] && g.incidents.isEmpty && g.car == nil)
     }
     @Test func photoMatches() {

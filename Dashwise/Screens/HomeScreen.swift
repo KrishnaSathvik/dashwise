@@ -1,140 +1,98 @@
 import DashwiseKit
 import SwiftUI
 
-/// The dark top of the home screen: the lights of this car, and the dials with the car's screen between them.
-struct LitDash: View {
-    @Environment(AppModel.self) private var app
-    let signs: [String]
-    let title: String
-    let detail: String
-    var hasMore = true
-    var beat: (String) -> Lamp.Beat = { _ in .steady }
-    var tap: ((String) -> Void)? = nil
-    @State private var pressed: String?
-
-    var body: some View {
-        GeometryReader { g in
-            let k = g.size.width / 402
-            ZStack(alignment: .top) {
-                if app.guide.isElectric { TouchFrame().frame(width: 316 * k, height: 230 * k).frame(width: g.size.width).offset(y: rowsHeight * k + 16 * k) }
-                else { Cluster(hasStrip: false, hasInsets: false).frame(width: 540 * k).frame(width: g.size.width).offset(y: rowsHeight * k - 22 * k) }
-                screen(k).frame(width: (app.guide.isElectric ? 250 : 146) * k, height: 96 * k).offset(y: rowsHeight * k + 38 * k)
-                grid(k).padding(.horizontal, 13 * k).padding(.top, 2 * k).frame(width: g.size.width)
-            }
-            .frame(width: g.size.width)
-        }
-        .aspectRatio(402 / (rowsHeight + 151), contentMode: .fit)
-        .clipped()
-    }
-    private var rows: Int { (signs.count + (hasMore ? 1 : 0) + 5) / 6 }
-    private var rowsHeight: CGFloat { CGFloat(rows) * 62 }
-
-    private func screen(_ k: CGFloat) -> some View {
-        VStack(spacing: 5 * k) {
-            Text(pressed.map(app.name) ?? title).font(Archivo.fixed(23 * k, 700, 96)).tracking(-0.4).multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.7)
-            if pressed == nil, !detail.isEmpty { Text(detail).font(Archivo.fixed(15.5 * k, 500)).foregroundStyle(Look.dim).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8) }
-        }
-        .foregroundStyle(.white)
-        .accessibilityElement(children: .combine)
-    }
-    private func grid(_ k: CGFloat) -> some View {
-        VStack(spacing: 0) {
-            ForEach(0..<rows, id: \.self) { r in
-                HStack(spacing: 0) {
-                    ForEach(0..<6, id: \.self) { c in cell(r * 6 + c, k).frame(maxWidth: .infinity).frame(height: 62 * k) }
-                }
-            }
-        }
-    }
-    @ViewBuilder private func cell(_ i: Int, _ k: CGFloat) -> some View {
-        if i < signs.count {
-            let s = signs[i]
-            Button { tap?(s) } label: {
-                Lamp(app.art(s), app.color(s), height: 34 * k, maxWidth: 46 * k, beat: beat(s)).frame(maxWidth: .infinity, maxHeight: .infinity).contentShape(.rect)
-            }
-            .buttonStyle(Watched { isDown in pressed = isDown ? s : (pressed == s ? nil : pressed) })
-            .disabled(tap == nil).accessibilityLabel(app.name(s)).accessibilityIdentifier("lamp-" + s)
-        } else if i == signs.count, hasMore {
-            Button { app.open(.allLights) } label: { Text("See\nall").font(Archivo.fixed(15 * k, 600)).multilineTextAlignment(.center).foregroundStyle(.white).frame(maxWidth: .infinity, maxHeight: .infinity).contentShape(.rect) }
-                .buttonStyle(Quiet()).accessibilityLabel("See all lights with their names").accessibilityIdentifier("all-lights")
-        } else { Color.clear }
-    }
-}
-
-/// The edge of a car's touchscreen, for cars without dials.
-struct TouchFrame: View {
-    var body: some View {
-        RoundedRectangle(cornerRadius: 20).fill(Color(hex: 0x111114))
-            .strokeBorder(LinearGradient(colors: [Color(hex: 0xE9EAEE), Color(hex: 0x6B6D75), Color(hex: 0xB9BBC3)], startPoint: .top, endPoint: .bottom), lineWidth: 2.5)
-            .accessibilityHidden(true)
-    }
-}
-
-/// Tells when a finger is down, so the light's name can show before it opens.
-private struct Watched: ButtonStyle {
-    let change: (Bool) -> Void
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.scaleEffect(configuration.isPressed ? 1.18 : 1).animation(.easeOut(duration: 0.12), value: configuration.isPressed)
-            .onChange(of: configuration.isPressed) { _, now in change(now) }
-    }
-}
-
 extension AppModel {
-    /// The lights on the home dash: the ones a driver worries about first, in rows by color.
+    /// The lights a driver worries about first: four red ones and four yellow ones that this car has.
     func homeSigns(_ g: Guide) -> [String] {
-        let have = library.signs.map(\.id).filter { g.light($0) != nil }
-        func color(_ s: String) -> LightColor { g.light(s)?.color ?? .white }
-        let first = ["oil", "charge", "brake", "airbag", "belt", "park", "temp", "door", "electric", "security",
-                     "engine", "tire", "abs", "slip", "slipOff", "steering", "gearbox", "brakeYellow", "parkFault", "emergencyBrake", "master", "fuel",
-                     "turn", "side", "highAuto", "hold", "high", "low", "fog", "cruise", "lane"]
-        let order = first + have.filter { !first.contains($0) }
-        // On a car without a manual, two yellow brake lights share one drawing. Only the more urgent one, listed first above, shows here.
+        let first = ["oil", "charge", "brake", "airbag", "belt", "electric", "temp", "park", "door", "security",
+                     "engine", "tire", "abs", "slip", "steering", "gearbox", "brakeYellow", "parkFault", "emergencyBrake", "master", "slipOff", "fuel"]
+        let order = (first + library.signs.map(\.id).filter { !first.contains($0) }).filter { g.light($0) != nil }
+        // On a car without a manual, two yellow brake lights share one drawing. Only the first shows here.
         var seen: Set<String> = []
-        func pick(_ colors: Set<LightColor>, _ n: Int) -> [String] {
-            Array(order.filter { have.contains($0) && colors.contains(color($0)) && seen.insert("\(library.artName($0, guide: g)) \(color($0))").inserted }.prefix(n))
+        func pick(_ color: LightColor) -> [String] {
+            Array(order.filter { g.light($0)?.color == color && seen.insert(library.artName($0, guide: g)).inserted }.prefix(4))
         }
-        var out = pick([.red], 6)
-        out += pick([.yellow], 12 - out.count)
-        out += pick([.green, .blue, .white], 17 - out.count)
-        return out
+        return pick(.red) + pick(.yellow)
+    }
+    /// A name short enough to sit under a small drawing.
+    func shortName(_ sign: String) -> String {
+        ["oil": "Oil pressure", "charge": "Battery", "brake": "Brakes", "airbag": "Airbag", "engine": "Check engine", "tire": "Tire pressure", "abs": "Anti-lock", "slip": "Skid control", "belt": "Seat belt", "electric": "Car system"][sign] ?? name(sign)
+    }
+}
+
+/// The car as a small picture. Only sedans look like our own drawing, so other cars get a plain outline.
+struct CarPicture: View {
+    let car: Car?
+    var width: CGFloat = 92
+    var body: some View {
+        if let m = car?.model, ["Altima", "Civic"].contains(where: m.contains) { Image("CarSedan").resizable().scaledToFit().frame(width: width) }
+        else { Image(systemName: ["RAV4", "CR-V", "Model Y"].contains { car?.model.contains($0) == true } ? "suv.side" : "car.side").font(.system(size: width * 0.28, weight: .regular)).foregroundStyle(Look.soft).frame(minWidth: width * 0.5) }
     }
 }
 
 struct HomeScreen: View {
     @Environment(AppModel.self) private var app
-    @State private var isChoosing = false
+    @Environment(\.dynamicTypeSize) private var textSize
     var body: some View {
-        Screen(hasBack: false) {
-            HStack {
-                Button { app.garage.cars.isEmpty ? (app.cover = .addCar) : (isChoosing = true) } label: {
-                    HStack(spacing: 8) { Text(app.car?.shortName ?? "Add your car"); Chevron(size: 12).rotationEffect(.degrees(90)) }.frame(minHeight: 44).contentShape(.rect)
-                }
-                .buttonStyle(Quiet()).accessibilityIdentifier("car-switch")
-                Spacer()
-                Button { app.open(.roadside) } label: { Text("Help").frame(minHeight: 44).contentShape(.rect) }.buttonStyle(Quiet()).accessibilityIdentifier("help")
+        Screen(hasBack: false, bar: { bar }, page: {
+            Text("What light\ndo you see?").type(40, 720).tracking(-0.9).fixedSize(horizontal: false, vertical: true).padding(.top, 16).padding(.bottom, 22).accessibilityAddTraits(.isHeader)
+            DashPanel { lights }
+            VStack(spacing: 12) {
+                Button { app.cover = .camera } label: { IconLabel(.camera, "Take a photo of your dash") }.buttonStyle(.main).accessibilityIdentifier("photo")
+                Button { app.open(.describe("")) } label: { IconLabel(.words, "Describe it in your own words") }.buttonStyle(MainButton(kind: .outline)).accessibilityIdentifier("describe")
             }
-        } dash: {
-            LitDash(signs: app.homeSigns(app.guide), title: "Which light\nis on?", detail: "Tap it above.", tap: { app.open(app.page(for: $0)) })
-        } page: {
-            Text("Not sure which one it is?").type(22, 700).tracking(-0.22).padding(.top, 24).accessibilityAddTraits(.isHeader)
-            Button { app.cover = .camera } label: { HStack(spacing: 11) { Glyph(.camera, size: 25, color: .white); Text("Take a photo of your dash") } }
-                .buttonStyle(MainButton(height: 62)).padding(.top, 14).accessibilityIdentifier("photo")
-            HStack(spacing: 0) {
-                Button { app.open(.describe("")) } label: {
-                    Text("Describe it: \u{201C}yellow car, squiggly lines\u{201D}").type(16, 480).foregroundStyle(Look.soft).lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: .infinity, minHeight: 56, alignment: .leading).contentShape(.rect)
-                }
-                .accessibilityIdentifier("describe")
-                Button { app.open(.describe("\u{1F3A4}")) } label: { Glyph(.mic, size: 23).frame(width: 44, height: 56, alignment: .trailing).contentShape(.rect) }.accessibilityLabel("Describe it by voice")
+            .padding(.horizontal, 16 - Look.side).padding(.top, 20)
+            SectionTitle("Not a light?")
+            Card {
+                Row(id: "messages") { app.open(.messages) } label: { RowLabel(title: "Words on the car\u{2019}s screen") { Glyph(.message, color: Look.link) } }
+                Row(id: "symptoms") { app.open(.symptoms) } label: { RowLabel(title: "A sound, a smell or a feeling") { Glyph(.sound, color: Look.link) } }
             }
-            .buttonStyle(Quiet()).padding(.horizontal, 16).overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Look.edge, lineWidth: 1.5) }.padding(.top, 12)
-            .padding(.bottom, 6)
-            Row(id: "messages") { app.open(.messages) } label: { RowLabel("There\u{2019}s a message on the car\u{2019}s screen") }
-            Row(id: "symptoms") { app.open(.symptoms) } label: { RowLabel("It sounds, smells or feels wrong") }
-            Button { app.open(.ask("")) } label: { RowLabel("I have a question") }.buttonStyle(Quiet()).accessibilityIdentifier("ask")
+        })
+    }
+    private var bar: some View {
+        HStack(spacing: 8) {
+            Button { app.open(.car) } label: {
+                HStack(spacing: 8) {
+                    CarPicture(car: app.car)
+                    Text(app.car?.shortName ?? "Choose your car").type(17, 600).lineLimit(1).minimumScaleFactor(0.7)
+                    Image(systemName: "chevron.down").font(.system(size: 13, weight: .semibold)).foregroundStyle(Look.soft)
+                }
+                .frame(minHeight: 44).contentShape(.rect)
+            }
+            .accessibilityLabel(app.car.map { "\($0.shortName). Your car, service and recalls" } ?? "Choose your car").accessibilityIdentifier("car-switch")
+            Spacer(minLength: 0)
+            Button { app.open(.settings) } label: { Glyph(.gear, size: 22).frame(width: 44, height: 44, alignment: .trailing).contentShape(.rect) }.accessibilityLabel("Settings").accessibilityIdentifier("settings")
         }
-        .confirmationDialog("Which car are you in?", isPresented: $isChoosing, titleVisibility: .visible) {
-            ForEach(app.garage.cars) { c in Button(c.shortName) { app.keeper.change { $0.current = c.id } } }
-            Button("Add another car") { app.cover = .addCar }
+        .buttonStyle(Quiet()).foregroundStyle(Look.ink).padding(.leading, Look.side - 10)
+    }
+    private var lights: some View {
+        let signs = app.homeSigns(app.guide), big = textSize.isAccessibilitySize
+        return VStack(spacing: 0) {
+            HStack {
+                Text("Tap the one you see").type(17, 600)
+                Spacer(minLength: 8)
+                Button { app.open(.allLights) } label: { HStack(spacing: 4) { Text("All \(app.guide.lights.count)").type(15, 600); Chevron(size: 12, color: Look.onDash) }.foregroundStyle(Look.onDash).frame(minWidth: 60, minHeight: 44, alignment: .trailing).contentShape(.rect) }
+                    .buttonStyle(Quiet()).accessibilityLabel("See all lights with their names").accessibilityIdentifier("all-lights")
+            }
+            .padding(.horizontal, 20).padding(.top, 8)
+            ForEach(rows(signs, big ? 2 : 4), id: \.self) { row in
+                if row != rows(signs, big ? 2 : 4).first { Color.white.opacity(0.11).frame(height: 1).padding(.horizontal, 8) }
+                HStack(alignment: .top, spacing: 0) {
+                    ForEach(row, id: \.self) { s in
+                        Button { app.open(.check(s)) } label: {
+                            VStack(spacing: 12) {
+                                Lamp(app.art(s), app.color(s), height: 42, maxWidth: 54).frame(height: 48)
+                                Text(app.shortName(s)).type(12.5, 540).foregroundStyle(Color(hex: 0xD5DEEC)).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 118).contentShape(.rect)
+                        }
+                        .buttonStyle(Quiet()).accessibilityLabel(app.name(s)).accessibilityIdentifier("lamp-" + s)
+                    }
+                }
+                .padding(.horizontal, 8)
+            }
+            Color.clear.frame(height: 6)
         }
     }
+    private func rows(_ s: [String], _ n: Int) -> [[String]] { stride(from: 0, to: s.count, by: n).map { Array(s[$0..<min($0 + n, s.count)]) } }
 }

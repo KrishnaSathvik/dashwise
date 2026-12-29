@@ -20,12 +20,14 @@ enum Example {
             c.id = UUID(uuidString: "00000000-0000-0000-0000-000000000004")!
             g.cars = [c]
         }
+        func id(_ n: Int) -> UUID { UUID(uuidString: "00000000-0000-0000-0000-0000000000A\(n)")! }
         g.incidents = [
-            Incident(id: UUID(uuidString: "00000000-0000-0000-0000-0000000000A1")!, car: altima.id, date: now - 2 * day, miles: 46_180, lights: [LitLight("abs", state: 0), LitLight("slip"), LitLight("slipOff")], answers: ["pedal": "normal", "when": "driving", "feel": "no", "again": "few"], urgency: .soon, note: "Came on after a pothole near the highway exit. Went off when I parked, back on the next morning."),
-            Incident(id: UUID(uuidString: "00000000-0000-0000-0000-0000000000A2")!, car: altima.id, date: now - 41 * day, miles: 44_950, lights: [LitLight("tire", state: 0)], answers: ["tires": "cold"], urgency: .care, fixed: now - 40 * day, found: "Back left tire was at 26 psi.", repair: "Added air to all four."),
-            Incident(id: UUID(uuidString: "00000000-0000-0000-0000-0000000000A3")!, car: altima.id, date: now - 96 * day, miles: 43_020, lights: [LitLight("abs", state: 0)], answers: ["pedal": "normal", "when": "start"], urgency: .soon, note: "Gone after a restart."),
-            Incident(id: UUID(uuidString: "00000000-0000-0000-0000-0000000000A4")!, car: altima.id, date: now - 210 * day, miles: 38_700, lights: [LitLight("engine", state: 0)], urgency: .soon, fixed: now - 205 * day, found: "Fuel cap seal was cracked.", repair: "New fuel cap.", cost: 24),
+            Incident(id: id(1), car: altima.id, date: now - 600, miles: 46_210, lights: [LitLight("engine", state: 0)], urgency: .soon),
+            Incident(id: id(2), car: altima.id, date: now - 2 * day, miles: 46_180, lights: [LitLight("abs", state: 0), LitLight("slip"), LitLight("slipOff")], answers: ["pedal": "normal", "when": "driving", "feel": "no", "again": "few"], urgency: .soon, note: "Came on after a pothole near the highway exit. Went off when I parked, back on the next morning."),
+            Incident(id: id(3), car: altima.id, date: now - 41 * day, miles: 44_950, lights: [LitLight("tire", state: 0)], answers: ["tires": "cold"], urgency: .care, found: "Back left tire was at 26 psi.", repair: "Added air to all four."),
+            Incident(id: id(4), car: altima.id, date: now - 96 * day, miles: 43_020, lights: [LitLight("abs", state: 0)], answers: ["pedal": "normal", "when": "start"], urgency: .soon, note: "Gone after a restart."),
         ]
+        if wanted == "other" { g.incidents = [] }
         g.services = [
             ServiceDone(car: altima.id, item: "engine-oil", name: "Engine oil and filter", date: now - 330 * day, miles: 36_900, cost: 68),
             ServiceDone(car: altima.id, item: "tire-rotation", name: "Swap the tires around", date: now - 120 * day, miles: 41_300),

@@ -13,15 +13,14 @@ public struct Report: Sendable, Hashable {
         public let note: String
         public let found: String
         public let repair: String
-        public let isFixed: Bool
         public let photo: String?
     }
-    public let car: Car
+    public let car: Car?
     public let items: [Item]
 
-    public init(car: Car, incidents: [Incident], garage: Garage, library: Library) {
+    public init(car: Car?, incidents: [Incident], garage: Garage, library: Library) {
         self.car = car
-        let guide = library.guide(car.guide)
+        let guide = library.guide(car?.guide)
         items = incidents.sorted { $0.date > $1.date }.map { i in
             let lights = i.lights.map { l -> String in
                 let light = library.light(l.sign, guide: guide)?.light
@@ -34,17 +33,17 @@ public struct Report: Sendable, Hashable {
             for q in library.interview.questions { if let a = i.answers[q.id], let t = q.answers.first(where: { $0.id == a })?.effect?.tell { saw.append(t) } }
             for s in i.symptoms { saw.append((guide.allSymptoms.first { $0.id == s }?.name ?? s) + ".") }
             for l in i.lights {
-                let n = garage.times(l.sign, car: car.id)
-                if n > 1 { saw.append("\(library.name(l.sign, guide: guide)): recorded \(n) times.") }
+                let n = garage.times(l.sign, car: car?.id)
+                if n > 1 { saw.append("\(library.name(l.sign, guide: guide)): written down \(n) times.") }
             }
-            return Item(id: i.id, date: i.date, miles: i.miles, lights: lights, messages: i.messages, saw: saw, note: i.note, found: i.found, repair: i.repair, isFixed: i.fixed != nil, photo: i.photo)
+            return Item(id: i.id, date: i.date, miles: i.miles, lights: lights, messages: i.messages, saw: saw, note: i.note, found: i.found, repair: i.repair, photo: i.photo)
         }
     }
 
     public func text(date: (Date) -> String, distance: (Int) -> String) -> String {
-        var t = ["Report for \(car.fullName)" + (car.version.map { ", \($0)" } ?? "")]
-        if let v = car.vin { t.append("VIN: \(v)") }
-        if let m = car.miles { t.append("Distance driven: \(distance(m))") }
+        var t = ["Report" + (car.map { " for \($0.fullName)" } ?? "") + (car?.version.map { ", \($0)" } ?? "")]
+        if let v = car?.vin { t.append("VIN: \(v)") }
+        if let m = car?.miles { t.append("Distance driven: \(distance(m))") }
         for i in items {
             t.append(""); t.append(date(i.date) + (i.miles.map { ", at \(distance($0))" } ?? ""))
             if !i.lights.isEmpty { t.append("Lights:"); t += i.lights.map { "- " + $0 } }

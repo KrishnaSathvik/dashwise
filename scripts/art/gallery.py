@@ -21,4 +21,4 @@ for i, k in enumerate(keys):
     t = 32/a['h']; t = min(t, 62/a['w'])
     o.append(f'<g filter="url(#g)" opacity=".45">{big}</g>{big}<path transform="translate({x+(184*Z if only else 180):.1f} {y+88*Z-a["h"]*t/2:.1f}) scale({t:.3f})" d="{a["d"]}" fill="{col(k)}"/>')
     o.append(f'<text x="{x+12}" y="{y+ch-34}" font-family="Archivo" font-size="17" font-weight="600" fill="#fff">{k}</text><text x="{x+12}" y="{y+ch-14}" font-family="Archivo" font-size="12" fill="#9a9ca3">{" ".join(share.get(k, []))}</text>')
-open(sys.argv[1], 'wb').write(bytes(resvg_py.svg_to_bytes(svg_string=''.join(o)+'</svg>', font_files=[os.path.join(HERE, '../../Dashwise/Resources/Fonts/Archivo.ttf')])))
+open(sys.argv[1], 'wb').write(bytes(resvg_py.svg_to_bytes(svg_string=''.join(o)+'</svg>', font_files=[os.path.join(HERE, 'Archivo.ttf')])))

@@ -3,18 +3,21 @@ import Network
 import SwiftUI
 import UIKit
 
-enum AppTab: String, CaseIterable { case home, dash, garage
-    var title: String { switch self { case .home: "Home"; case .dash: "Your dash"; case .garage: "Garage" } }
+enum AppTab: String, CaseIterable { case home, saved, help
+    var title: String { rawValue.capitalized }
+    var icon: String { switch self { case .home: "house"; case .saved: "bookmark"; case .help: "lifepreserver" } }
 }
 
 /// Every page that can be opened from another one.
 enum Page: Hashable {
-    case light(String), answer(String, Int?), allLights, describe(String), messages, message(Int), symptoms, symptom(String)
+    /// "Is it this one?" and then what it means. A nil state is "not sure".
+    case check(String), answer(String, Int?), allLights, describe(String), messages, message(Int), symptoms, symptom(String)
     case results(UUID), pick(UUID, Int)
     case together([LitLight]), questions([LitLight]), next([LitLight], [String: String])
     case roadside, emergency(String)
-    case startup, systems, system(String), buttons, button(String), hood, ask(String), gauge(String)
-    case car(UUID), history(UUID), incident(UUID), report(UUID), offline, service(UUID), recalls(UUID), reader, facts(UUID)
+    case dash, startup, systems, system(String), buttons, button(String), hood, ask(String), gauge(String)
+    case saved(UUID, isNew: Bool), report(UUID?)
+    case car, service(UUID), recalls(UUID), reader, facts(UUID), offline
     case source(Source), notCovered(UUID), settings, about
 }
 
@@ -90,10 +93,15 @@ struct PhotoSession: Identifiable {
     func name(_ sign: String) -> String { library.name(sign, guide: guide) }
     /// ". Stop now if it flashes." for lights that mean something worse then.
     func flashNote(_ sign: String) -> String { library.whenFlashing(sign, guide: guide) == .stop ? ". Stop now if it flashes." : "" }
-    /// Where a tap on a light leads: straight to the answer when it can only mean one thing.
+    /// Where a light named on another page leads: straight to the answer when it can only mean one thing.
     func page(for sign: String) -> Page {
         guard let light = library.light(sign, guide: guide)?.light else { return .answer(sign, nil) }
-        return light.states.count > 1 ? .light(sign) : .answer(sign, 0)
+        return light.states.count > 1 ? .check(sign) : .answer(sign, 0)
+    }
+    /// Another car has other answers, so pages about the last one close. Finding a light goes on where it was.
+    func carChanged() {
+        photo = nil
+        for (tab, pages) in paths { paths[tab] = Array(pages.prefix { switch $0 { case .check, .allLights, .describe: true; default: false } }) }
     }
 
     func miles(_ n: Int) -> String {
@@ -107,9 +115,8 @@ struct PhotoSession: Identifiable {
     }
     func fromMiles(_ n: Int?) -> String { n.map { String(garage.usesKilometers ? Int((Double($0) * 1.609344).rounded()) : $0) } ?? "" }
 
-    @discardableResult func save(lights: [LitLight] = [], messages: [String] = [], symptoms: [String] = [], answers: [String: String] = [:], urgency: Urgency) -> UUID? {
-        guard let car else { cover = .addCar; return nil }
-        var incident = Incident(car: car.id, miles: car.miles, lights: lights, messages: messages, symptoms: symptoms, answers: answers, urgency: urgency)
+    @discardableResult func save(lights: [LitLight] = [], messages: [String] = [], symptoms: [String] = [], answers: [String: String] = [:], urgency: Urgency) -> UUID {
+        var incident = Incident(car: car?.id, miles: car?.miles, lights: lights, messages: messages, symptoms: symptoms, answers: answers, urgency: urgency)
         if let photo, !lights.isEmpty, Set(photo.lit.map(\.sign)).isSuperset(of: lights.map(\.sign)) { incident.photo = keeper.store(photo.image) }
         keeper.change { $0.incidents.append(incident) }
         return incident.id

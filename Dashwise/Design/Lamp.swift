@@ -21,19 +21,19 @@ struct ArtShape: Shape {
     }
 }
 
-/// A dashboard light, glowing like the real one.
+/// A dashboard light, the way it looks when it is lit.
 struct Lamp: View {
     enum Beat { case steady, slow, fast, flashThenSteady, off, dim }
     @Environment(\.accessibilityDimFlashingLights) private var noFlashing
+    @Environment(\.accessibilityReduceMotion) private var isCalm
     let art: SignArt?
     let color: LightColor
     let height: CGFloat
     var maxWidth: CGFloat? = nil
     var beat: Beat = .steady
-    var glow: CGFloat = 1
 
-    init(_ art: SignArt?, _ color: LightColor, height: CGFloat, maxWidth: CGFloat? = nil, beat: Beat = .steady, glow: CGFloat = 1) {
-        self.art = art; self.color = color; self.height = height; self.maxWidth = maxWidth; self.beat = beat; self.glow = glow
+    init(_ art: SignArt?, _ color: LightColor, height: CGFloat, maxWidth: CGFloat? = nil, beat: Beat = .steady) {
+        self.art = art; self.color = color; self.height = height; self.maxWidth = maxWidth; self.beat = beat
     }
 
     var body: some View {
@@ -42,11 +42,11 @@ struct Lamp: View {
             Group {
                 switch beat {
                 case .slow, .fast, .flashThenSteady:
-                    if noFlashing || Launch.isStill { lit(art) } else {
+                    if noFlashing || isCalm || Launch.isStill { lit(art) } else {
                         TimelineView(.animation(minimumInterval: 1 / 30)) { t in lit(art).opacity(level(t.date.timeIntervalSinceReferenceDate)) }
                     }
                 case .off: ArtShape(art: art).fill(Look.off)
-                case .dim: ArtShape(art: art).fill(Color(hex: 0x4A4C53))
+                case .dim: ArtShape(art: art).fill(Color(hex: 0x42567C))
                 case .steady: lit(art)
                 }
             }
@@ -59,11 +59,7 @@ struct Lamp: View {
         if let m = maxWidth, w > m { w = m; h = m * a.height / a.width }
         return CGSize(width: w, height: h)
     }
-    private func lit(_ a: SignArt) -> some View {
-        ArtShape(art: a).fill(color.color)
-            .shadow(color: color.color.opacity(0.7), radius: 1.5 * glow)
-            .shadow(color: color.color.opacity(0.55), radius: 9 * glow)
-    }
+    private func lit(_ a: SignArt) -> some View { ArtShape(art: a).fill(color.color) }
     /// Slow is about once a second, fast about three times.
     private func level(_ t: Double) -> Double {
         switch beat {
@@ -89,18 +85,39 @@ extension Behavior {
     }
 }
 
-/// A light on a white page always sits in its own little piece of dark dash.
+/// A light on a page always sits in its own little piece of dark dash.
 struct LampTile: View {
     let art: SignArt?
     let color: LightColor
-    var size: CGFloat = 58
+    /// The height. A tile is a bit wider than high, like the lights themselves.
+    var size: CGFloat = 46
     var beat: Lamp.Beat = .steady
-    var isBlurred = false
     var body: some View {
-        Lamp(art, color, height: size * 0.5, maxWidth: size * 0.72, beat: beat, glow: size / 80)
-            .blur(radius: isBlurred ? size * 0.045 : 0)
-            .frame(width: size, height: size)
-            .background(Look.dash)
-            .clipShape(.rect(cornerRadius: size * 0.1))
+        Lamp(art, color, height: size * 0.54, maxWidth: size * 0.95, beat: beat)
+            .frame(width: size * 1.35, height: size).background(Look.dash).clipShape(.rect(cornerRadius: min(Look.Corner.tile, size * 0.3)))
+            .overlay { RoundedRectangle(cornerRadius: min(Look.Corner.tile, size * 0.3)).strokeBorder(Look.dashEdge, lineWidth: 1) }
+    }
+}
+
+/// What a light is doing, shown by doing it. When moving things are turned off, "on" and "off" stand side by side.
+struct BeatTile: View {
+    @Environment(\.accessibilityDimFlashingLights) private var noFlashing
+    @Environment(\.accessibilityReduceMotion) private var isCalm
+    let art: SignArt?
+    let color: LightColor
+    let beat: Lamp.Beat
+    var body: some View {
+        Group {
+            if beat != .steady, noFlashing || isCalm || Launch.isStill {
+                HStack(spacing: 0) {
+                    Lamp(art, color, height: 21, maxWidth: 34).frame(maxWidth: .infinity)
+                    Look.dashLine.frame(width: 1)
+                    Lamp(art, color, height: 21, maxWidth: 34, beat: .dim).frame(maxWidth: .infinity)
+                }
+            } else { Lamp(art, color, height: 26, maxWidth: 56, beat: beat) }
+        }
+        .frame(width: 92, height: 56).background(Look.dash).clipShape(.rect(cornerRadius: Look.Corner.tile))
+        .overlay { RoundedRectangle(cornerRadius: Look.Corner.tile).strokeBorder(Look.dashEdge, lineWidth: 1) }
+        .accessibilityHidden(true)
     }
 }

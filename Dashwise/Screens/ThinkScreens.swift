@@ -11,37 +11,51 @@ struct TogetherScreen: View {
     }
 
     private func shared(_ link: DashwiseKit.Link, _ t: Together) -> some View {
-        let mine = lit.map(\.sign).filter { link.signs.contains($0) }, rest = t.unexplained
-        return Screen { Text("\(lit.count) lights are on") } dash: { lamps(Array(mine.prefix(4))) } page: {
-            PartPicture(part: link.part, name: link.partName, wires: min(mine.count, 4)).padding(.horizontal, -Look.side)
-            Text(link.title).headline(32).padding(.top, 6).accessibilityIdentifier("shared-title")
-            Para(link.why).padding(.top, 10).padding(.bottom, 12)
-            Rule()
-            if let w = link.works { Fact(label: "Still working", text: w) }
-            if let l = link.lost { Fact(label: "Not working", text: l) }
-            Text(link.urgency.words).type(27, 720).tracking(-0.6).padding(.top, 20).padding(.bottom, 10).accessibilityIdentifier("urgency")
-            Steps(steps: link.steps)
-            if link.isGuess { Para("The shared cause is our best guess. A mechanic can confirm it.", size: 15.5).foregroundStyle(Look.soft).padding(.vertical, 12); Rule() }
-            ForEach((link.also ?? []).filter { a in !lit.contains { $0.sign == a.sign } }, id: \.self) { a in Row { app.open(app.page(for: a.sign)) } label: { RowLabel(title: a.text) { LampTile(art: app.art(a.sign), color: app.color(a.sign), size: 46) } } }
-            ForEach(rest, id: \.self) { s in Row { app.open(app.page(for: s)) } label: { RowLabel(title: app.name(s), detail: "Also on, and likely something else" + (app.flashNote(s).isEmpty ? "." : app.flashNote(s))) { LampTile(art: app.art(s), color: app.color(s), size: 46) } } }
-            VStack(alignment: .leading, spacing: 0) { ForEach(Array(sources(link).enumerated()), id: \.offset) { SourceLine(source: $1) } }.padding(.top, 6)
-        } foot: {
+        let mine = lit.map(\.sign).filter { link.signs.contains($0) }, rest = t.unexplained, isStop = link.urgency == .stop
+        return Screen(page: {
+            DashPanel { lamps(Array(mine.prefix(4))) }.padding(.top, 6)
+            PartPicture(part: link.part, name: link.partName, wires: min(mine.count, 4)).padding(.horizontal, 16 - Look.side)
+            Text(link.title).headline(28).padding(.top, 6).accessibilityIdentifier("shared-title").accessibilityAddTraits(.isHeader)
+            Para(link.why).padding(.top, 8).padding(.bottom, 16)
+            if isStop { StopPanel(title: "Pull over somewhere safe").padding(.bottom, 6) } else { verdict(link.urgency) }
+            SectionTitle("What to do")
+            Steps(steps: link.steps, isStop: isStop)
+            Color.clear.frame(height: 18)
+            Card {
+                if let w = link.works { Fact(label: "Should still work", text: w) }
+                if let l = link.lost { Fact(label: "May not work", text: l) }
+                ForEach((link.also ?? []).filter { a in !lit.contains { $0.sign == a.sign } }, id: \.self) { a in Row { app.open(app.page(for: a.sign)) } label: { RowLabel(title: a.text) { LampTile(art: app.art(a.sign), color: app.color(a.sign)) } } }
+                ForEach(rest, id: \.self) { s in Row { app.open(app.page(for: s)) } label: { RowLabel(title: app.name(s), detail: "Also on, and likely something else" + (app.flashNote(s).isEmpty ? "" : app.flashNote(s))) { LampTile(art: app.art(s), color: app.color(s)) } } }
+            }
+            if link.isGuess { Hint("The shared cause is our best guess. A mechanic can confirm it.").padding(.top, 12) }
+            SourceLines(sources: sources(link)).padding(.top, 6)
+        }, foot: {
             if t.urgency == .stop { HelpButtons() } else { Button("Answer a few questions") { app.open(.questions(lit)) }.buttonStyle(.main).accessibilityIdentifier("questions") }
-        }
+        })
+    }
+    private func verdict(_ u: Urgency) -> some View {
+        HStack(spacing: 13) { Glyph(.wheel, size: 24, color: Look.link); Text(u.words).type(20, 650).accessibilityIdentifier("urgency"); Spacer(minLength: 0) }
+            .padding(16).background(Look.card, in: .rect(cornerRadius: Look.Corner.card)).padding(.horizontal, 16 - Look.side)
     }
     private func ranked(_ t: Together) -> some View {
-        Screen { Text("\(lit.count) lights are on") } dash: { lamps(Array(t.lights.prefix(4).map(\.sign))) } page: {
-            Text(t.urgency == .info ? "Nothing here needs you" : "Start with \(t.lights.first.map { app.name($0.sign).lowercasedFirst } ?? "this one")").headline(32).padding(.top, 24).accessibilityIdentifier("ranked-title")
-            Para(t.urgency == .info ? "These lights show that something is switched on." : "It is the most urgent one. The lights may have nothing to do with each other.").padding(.top, 10).padding(.bottom, 12)
-            Rule()
-            ForEach(Array(t.lights.enumerated()), id: \.offset) { _, l in
-                Row(id: "ranked-" + l.sign) { app.open(app.page(for: l.sign)) } label: { RowLabel(title: l.urgency.words, detail: app.name(l.sign) + app.flashNote(l.sign), isStrong: true) { LampTile(art: app.art(l.sign), color: app.color(l.sign), size: 58) } }
+        let first = t.lights.first.map { app.name($0.sign).lowercasedFirst } ?? "this one"
+        return Screen(page: {
+            DashPanel { lamps(Array(t.lights.prefix(4).map(\.sign))) }.padding(.top, 6)
+            Group {
+                if t.urgency == .stop { StopPanel(title: "Because of the \(first) light").padding(.top, 18) }
+                Text(t.urgency == .info ? "These show that something is on" : "Start with \(first)").headline(t.urgency == .stop ? 24 : 34).padding(.top, 20).accessibilityIdentifier("ranked-title").accessibilityAddTraits(.isHeader)
+            }
+            Para(t.urgency == .info ? "They don\u{2019}t ask you to do anything." : "It is the most urgent one. The lights may have nothing to do with each other.").padding(.top, 8).padding(.bottom, 16)
+            Card {
+                ForEach(Array(t.lights.enumerated()), id: \.offset) { _, l in
+                    Row(id: "ranked-" + l.sign) { app.open(app.page(for: l.sign)) } label: { RowLabel(title: app.name(l.sign), detail: l.urgency.words + app.flashNote(l.sign)) { LampTile(art: app.art(l.sign), color: app.color(l.sign)) } }
+                }
             }
             if app.guide.isGeneral { GeneralNote().padding(.top, 14) }
-        } foot: {
+        }, foot: {
             if t.urgency == .stop { HelpButtons() } else if t.urgency == .info { Button("Done") { app.home() }.buttonStyle(.main) }
             else { Button("Answer a few questions") { app.open(.questions(lit)) }.buttonStyle(.main).accessibilityIdentifier("questions") }
-        }
+        })
     }
     /// Sources from this car first. Another carmaker's page is only shown when there is none.
     private func sources(_ l: DashwiseKit.Link) -> [Source] {
@@ -50,30 +64,19 @@ struct TogetherScreen: View {
         return Array((own.isEmpty ? l.sources : own).filter { seen.insert($0).inserted }.prefix(3))
     }
     private func lamps(_ signs: [String]) -> some View {
-        HStack(alignment: .bottom, spacing: 6) {
+        HStack(alignment: .top, spacing: 6) {
             ForEach(signs, id: \.self) { s in
                 Button { app.open(app.page(for: s)) } label: {
                     VStack(spacing: 11) {
-                        Lamp(app.art(s), app.color(s), height: 58, maxWidth: signs.count > 3 ? 66 : 84).frame(height: 70)
-                        Text(app.name(s)).font(Archivo.fixed(14, 560)).foregroundStyle(.white).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8).frame(height: 36, alignment: .top)
+                        Lamp(app.art(s), app.color(s), height: 54, maxWidth: signs.count > 3 ? 62 : 80).frame(height: 62)
+                        Text(app.name(s)).type(13, 540).foregroundStyle(Color(hex: 0xD5DEEC)).multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.8)
                     }
                     .frame(maxWidth: .infinity).contentShape(.rect)
                 }
                 .buttonStyle(Quiet())
             }
         }
-        .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, 14)
-        .overlay(alignment: .bottom) { Wires(count: signs.count).stroke(Look.yellow, lineWidth: 2.5).frame(height: 16).padding(.horizontal, 16).opacity(app.library.together(lit, guide: app.guide).link != nil ? 1 : 0) }
-    }
-}
-
-/// Short straight lines under each lamp that run off the dash.
-private struct Wires: Shape {
-    let count: Int
-    func path(in r: CGRect) -> Path {
-        var p = Path()
-        for i in 0..<count { let x = r.minX + r.width * (CGFloat(i) + 0.5) / CGFloat(count); p.move(to: CGPoint(x: x, y: r.minY)); p.addLine(to: CGPoint(x: x, y: r.maxY)) }
-        return p
+        .padding(.horizontal, 12).padding(.top, 22).padding(.bottom, 20)
     }
 }
 
@@ -93,13 +96,13 @@ struct PartPicture: View {
                     p.addLine(to: CGPoint(x: x, y: 9)); p.addQuadCurve(to: CGPoint(x: x + 15 * d, y: 24), control: CGPoint(x: x, y: 24))
                     p.addLine(to: CGPoint(x: mid - 15 * d, y: 24)); p.addQuadCurve(to: CGPoint(x: mid, y: 39), control: CGPoint(x: mid, y: 24)); p.addLine(to: CGPoint(x: mid, y: 46))
                 }
-                c.stroke(p, with: .color(Look.ink), lineWidth: 2.5)
+                c.stroke(p, with: .color(Look.edge), lineWidth: 2.5)
             }
             c.translateBy(x: mid, y: 102)
             draw(c)
         }
         .frame(height: 170)
-        .overlay(alignment: .topTrailing) { if let name { Text(name).font(Archivo.fixed(15.5, 620)).foregroundStyle(Look.ink).frame(width: 104, alignment: .leading).padding(.top, 62).padding(.trailing, 14) } }
+        .overlay(alignment: .topTrailing) { if let name { Text(name).font(Letters.fixed(15, 600)).foregroundStyle(Look.ink).frame(width: 104, alignment: .leading).padding(.top, 62).padding(.trailing, 14) } }
         .accessibilityElement().accessibilityLabel(name.map { "The shared part: \($0)" } ?? "")
     }
     private func draw(_ c: GraphicsContext) {
@@ -159,19 +162,16 @@ struct QuestionsScreen: View {
     var body: some View {
         let all = app.library.interview.questions(for: lit)
         let q = all[min(at, all.count - 1)]
-        Screen {
-            HStack { Text("Question \(min(at, all.count - 1) + 1) of \(all.count)"); Spacer(); Button("Skip") { step(all, nil) }.buttonStyle(Quiet()).frame(minHeight: 44).accessibilityIdentifier("skip-question") }
-        } dash: {
-            HStack(spacing: 24) { ForEach(lit.prefix(4), id: \.self) { Lamp(app.art($0.sign), app.color($0.sign), height: 40, maxWidth: 58) } }.padding(.top, 14).padding(.bottom, 26)
-        } page: {
-            Text(q.ask).headline(32).padding(.top, 26).padding(.bottom, 16)
-            Rule()
-            ForEach(q.answers) { a in
-                Row(id: "answer-" + a.id) { step(all, a.id) } label: {
-                    HStack { Text(a.text).type(20, 620).tracking(-0.2).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading); if answers[q.id] == a.id { Glyph(.check, size: 20) } }.foregroundStyle(Look.ink).padding(.vertical, 18).contentShape(.rect)
+        Screen(bar: { Button("Skip") { step(all, nil) }.buttonStyle(TextButton()).accessibilityIdentifier("skip-question") }, page: {
+            HStack(spacing: 5) { ForEach(0..<all.count, id: \.self) { i in Capsule().fill(i <= at ? Look.blue : Look.line).frame(height: 5) } }.padding(.top, 8).accessibilityElement().accessibilityLabel("Question \(min(at, all.count - 1) + 1) of \(all.count)")
+            Text(q.ask).headline().padding(.top, 24).padding(.bottom, 20).accessibilityAddTraits(.isHeader)
+            Card {
+                ForEach(q.answers) { a in
+                    Row(id: "answer-" + a.id) { withAnimation(.snappy(duration: 0.25)) { step(all, a.id) } } label: { RowLabel(a.text, trailing: answers[q.id] == a.id ? "Your answer" : nil) }
                 }
             }
-        }
+            HStack(spacing: 10) { ForEach(lit.prefix(4), id: \.self) { LampTile(art: app.art($0.sign), color: app.color($0.sign)) } }.padding(.top, 24)
+        })
         .environment(\.goBack, { if at > 0 { at -= 1 } else { app.back() } })
     }
     private func step(_ all: [Interview.Question], _ answer: String?) {
@@ -189,34 +189,31 @@ struct NextScreen: View {
     var body: some View {
         let t = app.library.together(lit, guide: app.guide)
         let o = app.library.interview.outcome(answers, lit: lit, start: t.urgency, guide: app.guide)
-        let isWorse = o.urgency < t.urgency
-        Screen { Text("What to do next") } dash: {
-            HStack(spacing: 24) { ForEach(lit.prefix(4), id: \.self) { Lamp(app.art($0.sign), app.color($0.sign), height: 56, maxWidth: 76, glow: 1.4) } }.padding(.top, 22).padding(.bottom, 36)
-        } page: {
-            Text(o.urgency.words).type(o.urgency == .stop ? 76 : 43, 720, width: 96).tracking(o.urgency == .stop ? -3.1 : -1.3).lineSpacing(-6).fixedSize(horizontal: false, vertical: true).padding(.top, 20).accessibilityIdentifier("urgency")
-            ForEach(o.reasons, id: \.self) { r in Para(r.text, size: 18).padding(.top, 10) }
-            if o.urgency != .stop { ForEach(lit.filter { $0.state == nil && !app.flashNote($0.sign).isEmpty }, id: \.self) { l in Para("If the \(app.name(l.sign).lowercasedFirst) light flashes, stop now.", size: 18).padding(.top, 10) } }
-            Steps(steps: isWorse ? ["Pull over somewhere safe", "Turn the car off", "Call for help"] : steps(t), isBig: o.urgency == .stop).padding(.top, 16)
-            if !o.hints.isEmpty {
-                SectionTitle("Worth knowing")
-                Rule()
-                ForEach(o.hints, id: \.self) { h in Text(h.text).type(16.5).fixedSize(horizontal: false, vertical: true).padding(.vertical, 11); Rule() }
+        let isWorse = o.urgency < t.urgency, isStop = o.urgency == .stop
+        Screen(page: {
+            HStack(spacing: 10) { ForEach(lit.prefix(4), id: \.self) { LampTile(art: app.art($0.sign), color: app.color($0.sign)) } }.padding(.top, 4)
+            if isStop { StopPanel(title: o.reasons.first?.text ?? "Pull over somewhere safe").padding(.top, 14) }
+            else { Text(o.urgency.words).headline().padding(.top, 14).accessibilityIdentifier("urgency").accessibilityAddTraits(.isHeader) }
+            ForEach(isStop ? Array(o.reasons.dropFirst()) : o.reasons, id: \.self) { r in Para(r.text).padding(.top, 10) }
+            if !isStop { ForEach(lit.filter { $0.state == nil && !app.flashNote($0.sign).isEmpty }, id: \.self) { l in Para("If the \(app.name(l.sign).lowercasedFirst) light flashes, stop now.").foregroundStyle(Look.stop).padding(.top, 10) } }
+            SectionTitle("What to do")
+            Steps(steps: isWorse ? ["Pull over somewhere safe", "Turn the car off", "Call for help"] : steps(t), isStop: isStop)
+            if !o.hints.isEmpty { SectionTitle("Worth knowing"); Card { ForEach(o.hints, id: \.self) { Line($0.text) } } }
+            if !o.tells.isEmpty { SectionTitle("Tell the mechanic"); Card { ForEach(o.tells, id: \.self) { Line($0) } } }
+            SourceLines(sources: sources(o, t)).padding(.top, 10)
+            if app.guide.isGeneral { GeneralNote() }
+            if isStop { SaveRow(saved: $saved) { save(o) }.padding(.top, 16) }
+        }, foot: {
+            if isStop { HelpButtons() } else {
+                HStack(spacing: 10) {
+                    CallButton()
+                    Button { let id = saved ?? save(o); saved = id; app.open(.saved(id, isNew: true)) } label: { IconLabel(saved == nil ? .save : .saved, saved == nil ? "Save this" : "Saved") }.buttonStyle(.main).accessibilityIdentifier("save")
+                }
             }
-            if !o.tells.isEmpty {
-                SectionTitle("Tell the mechanic")
-                Rule()
-                ForEach(o.tells, id: \.self) { s in Text(s).type(16.5).fixedSize(horizontal: false, vertical: true).padding(.vertical, 9); Rule() }
-            }
-            VStack(alignment: .leading, spacing: 0) { ForEach(Array(sources(o, t).enumerated()), id: \.offset) { SourceLine(source: $1) } }.padding(.top, 10)
-            if app.guide.isGeneral { GeneralNote().padding(.top, 10) }
-            if o.urgency == .stop, saved == nil { Button("Save it to my car\u{2019}s history") { save(o) }.buttonStyle(.outlined).padding(.top, 14).accessibilityIdentifier("save") }
-        } foot: {
-            if o.urgency == .stop { HelpButtons() }
-            else if let saved { Button("Saved. Make a page for the mechanic") { app.tab = .garage; app.paths[.garage] = [.incident(saved), .report(saved)] }.buttonStyle(.outlined).accessibilityIdentifier("open-saved") }
-            else { Button("Save it to my car\u{2019}s history") { save(o) }.buttonStyle(.main).accessibilityIdentifier("save") }
-        }
+        })
+        .sensoryFeedback(.success, trigger: saved)
     }
-    private func save(_ o: Interview.Outcome) { saved = app.save(lights: lit, answers: answers, urgency: o.urgency) }
+    private func save(_ o: Interview.Outcome) -> UUID { app.save(lights: lit, answers: answers, urgency: o.urgency) }
     private func steps(_ t: Together) -> [String] {
         if let l = t.link, t.first == nil { return l.steps }
         guard let s = t.lights.first?.sign, let light = app.library.light(s, guide: app.guide)?.light else { return [] }

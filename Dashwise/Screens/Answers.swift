@@ -10,80 +10,164 @@ struct Advice {
     var note: String?
     var sources: [Source]
     var isGeneral = false
-    var spoken: String { ([urgency.words, title + ".", meaning] + steps.map { $0 + "." } + [note ?? ""]).joined(separator: " ") }
+    /// "Can I keep driving?", for lights only.
+    var drive: Drive? = nil
+    /// Set when the same light means "stop" as soon as it flashes.
+    var stopsIfFlashing = false
+    var spoken: String { ([urgency.words + ".", title + ".", meaning] + steps.map { $0 + "." } + [note ?? "", stopsIfFlashing ? "If it starts flashing, pull over and stop." : ""]).joined(separator: " ") }
 }
 
-/// The answer page. Stop now is loud and short, a normal light is calm.
-struct AdviceScreen<Dash: View, More: View>: View {
+/// The light or the words this answer is about, small, above the answer.
+struct AnswerHead<Tile: View>: View {
+    let title: String
+    var detail: String? = nil
+    @ViewBuilder var tile: Tile
+    var body: some View {
+        HStack(spacing: 12) {
+            tile
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).type(17, 600).fixedSize(horizontal: false, vertical: true)
+                if let detail { Text(detail).type(15).foregroundStyle(Look.soft).fixedSize(horizontal: false, vertical: true) }
+            }
+        }
+        .padding(.top, 4).accessibilityElement(children: .combine)
+    }
+}
+struct IconTile: View {
+    let icon: Glyph.Kind
+    var size: CGFloat = 46
+    var body: some View { Glyph(icon, size: size * 0.46, color: .white).frame(width: size * 1.35, height: size).background(Look.dash, in: .rect(cornerRadius: Look.Corner.tile)).overlay { RoundedRectangle(cornerRadius: Look.Corner.tile).strokeBorder(Look.dashEdge, lineWidth: 1) } }
+}
+
+struct SpeakButton: View {
+    @Environment(AppModel.self) private var app
+    let text: String
+    var body: some View {
+        Button { app.voice.toggle(text) } label: { Glyph(app.voice.isSpeaking ? .stop : .speaker, size: 21, color: Look.link).frame(width: 44, height: 44, alignment: .trailing).contentShape(.rect) }
+            .buttonStyle(Quiet()).accessibilityLabel(app.voice.isSpeaking ? "Stop reading" : "Read it aloud").accessibilityIdentifier("speak")
+            .onDisappear { app.voice.stop() }
+    }
+}
+
+/// The big red words. Only for "stop now".
+struct StopPanel: View {
+    let title: String
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Image(systemName: "exclamationmark.octagon.fill").font(.system(size: 34, weight: .semibold)).padding(.bottom, 4)
+            Text("Stop now").type(48, 760).tracking(-1.2).lineLimit(1).minimumScaleFactor(0.6).accessibilityIdentifier("urgency").accessibilityAddTraits(.isHeader)
+            Text(title).type(20, 600).fixedSize(horizontal: false, vertical: true)
+        }
+        .foregroundStyle(.white).padding(22).frame(maxWidth: .infinity, alignment: .leading)
+        .background(Look.stopFill, in: .rect(cornerRadius: Look.Corner.panel)).padding(.horizontal, 16 - Look.side)
+    }
+}
+
+/// The answer page: the verdict first, then what it means, then what to do. "Stop now" is red and starts with the steps.
+struct AdviceScreen<Head: View, More: View>: View {
     @Environment(AppModel.self) private var app
     let advice: Advice
-    var save: (() -> UUID?)? = nil
-    var glow: Color? = nil
-    @ViewBuilder var dash: Dash
+    var save: (() -> UUID)? = nil
+    @ViewBuilder var head: Head
     @ViewBuilder var more: More
     @State private var saved: UUID?
 
     var body: some View {
-        Screen {
-            HStack {
-                Spacer()
-                Button { app.voice.toggle(advice.spoken) } label: { Glyph(app.voice.isSpeaking ? .stop : .speaker, size: 24, color: .white).frame(width: 44, height: 44, alignment: .trailing).contentShape(.rect) }
-                    .buttonStyle(Quiet()).accessibilityLabel(app.voice.isSpeaking ? "Stop reading" : "Read it aloud").accessibilityIdentifier("speak")
-            }
-        } dash: {
-            dash.frame(maxWidth: .infinity).background { if let glow { RadialGradient(colors: [glow.opacity(0.22), .clear], center: .center, startRadius: 0, endRadius: 190).mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.4)], startPoint: .top, endPoint: .bottom)) } }
-        } page: {
-            top
+        Screen(bar: { SpeakButton(text: advice.spoken) }, page: {
+            head
+            if advice.urgency == .stop { stop } else { calm }
             more
-            VStack(alignment: .leading, spacing: 0) { ForEach(Array(unique.enumerated()), id: \.offset) { SourceLine(source: $1) } }.padding(.top, 8)
-        } foot: { foot }
-        .onDisappear { app.voice.stop() }
+        }, foot: { foot })
+        .sensoryFeedback(.success, trigger: saved)
     }
-    private var unique: [Source] { var seen: Set<Source> = []; return advice.sources.filter { seen.insert($0).inserted } }
 
-    @ViewBuilder private var top: some View {
-        let isStop = advice.urgency == .stop
-        Text(advice.urgency.words)
-            .type(isStop ? 76 : 43, 720, width: 96).tracking(isStop ? -3.1 : -1.3).lineSpacing(-6)
-            .fixedSize(horizontal: false, vertical: true).minimumScaleFactor(0.6)
-            .padding(.top, isStop ? 16 : 22).padding(.leading, isStop ? -3 : 0).accessibilityAddTraits(.isHeader).accessibilityIdentifier("urgency")
-        Text(advice.title).type(19, 620).fixedSize(horizontal: false, vertical: true).padding(.top, isStop ? 2 : 8).padding(.bottom, advice.isGeneral && !isStop ? 6 : 14)
-        if advice.isGeneral, !isStop { GeneralNote().padding(.bottom, 14) }
-        if isStop {
-            Steps(steps: advice.steps, isBig: true)
-            if advice.isGeneral { GeneralNote().padding(.top, 12) }
-            Para(advice.meaning, size: 16).padding(.top, 14)
-        } else {
-            if !advice.steps.isEmpty { Para(advice.meaning).padding(.bottom, 14); Steps(steps: advice.steps) } else { Rule(color: Look.ink, height: 2.5); Para(advice.meaning, size: 18).padding(.top, 14) }
+    @ViewBuilder private var stop: some View {
+        StopPanel(title: advice.title).padding(.top, 14)
+        SectionTitle("Do this")
+        Steps(steps: advice.steps, isStop: true)
+        SectionTitle("What it means")
+        meaning
+        if let save { SaveRow(saved: $saved, save: save).padding(.top, 16) }
+    }
+    @ViewBuilder private var calm: some View {
+        Text(advice.urgency.words).headline().padding(.top, 14).padding(.bottom, 14).accessibilityAddTraits(.isHeader).accessibilityIdentifier("urgency")
+        if advice.drive != nil || advice.stopsIfFlashing { drive }
+        SectionTitle("What it means").padding(.top, advice.drive == nil && !advice.stopsIfFlashing ? -22 : 0)
+        meaning
+        if !advice.steps.isEmpty { SectionTitle("What to do"); Steps(steps: advice.steps) }
+        if let n = advice.note { Hint(n).padding(.top, 10) }
+    }
+    private var meaning: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Para((advice.urgency == .stop || advice.title.isEmpty ? "" : advice.title + ". ") + advice.meaning)
+            if advice.urgency == .stop, let n = advice.note { Para(n).padding(.top, 6) }
+            SourceLines(sources: advice.sources)
+            if advice.isGeneral { GeneralNote() }
         }
-        if let n = advice.note { Para(n, size: 16).foregroundStyle(isStop ? Look.ink : Look.soft).padding(.top, 12) }
+    }
+    private var drive: some View {
+        VStack(spacing: 0) {
+            if let d = advice.drive { line(.wheel, "Can I keep driving?", d.rawValue, Look.link, Look.soft, Look.ink) }
+            if advice.stopsIfFlashing { line(.warning, "If it starts flashing", "Pull over and stop", Look.stop, Look.stop, Look.stop).background(Look.stopTint) }
+        }
+        .background(Look.card).clipShape(.rect(cornerRadius: Look.Corner.card)).padding(.horizontal, 16 - Look.side)
+    }
+    private func line(_ icon: Glyph.Kind, _ ask: String, _ answer: String, _ a: Color, _ b: Color, _ c: Color) -> some View {
+        HStack(spacing: 13) {
+            Glyph(icon, size: 24, color: a)
+            VStack(alignment: .leading, spacing: 1) { Text(ask).type(15).foregroundStyle(b); Text(answer).type(17, 600).foregroundStyle(c) }.fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 16).padding(.vertical, 11).frame(minHeight: 66).accessibilityElement(children: .combine)
     }
 
     @ViewBuilder private var foot: some View {
         if advice.urgency == .stop { HelpButtons() }
-        else if let saved { Button("Saved. Open it") { app.tab = .garage; app.paths[.garage] = [.incident(saved)] }.buttonStyle(.outlined).accessibilityIdentifier("open-saved") }
-        else if let save, advice.urgency != .info { Button("Save it to my car\u{2019}s history") { saved = save() }.buttonStyle(.main).accessibilityIdentifier("save") }
+        else if let save, advice.urgency != .info {
+            HStack(spacing: 10) {
+                CallButton()
+                Button { if let saved { app.open(.saved(saved, isNew: true)) } else { let id = save(); saved = id; app.open(.saved(id, isNew: true)) } } label: { IconLabel(saved == nil ? .save : .saved, saved == nil ? "Save this" : "Saved") }.buttonStyle(.main).accessibilityIdentifier("save")
+            }
+        }
         else { Button("Done") { app.home() }.buttonStyle(.main).accessibilityIdentifier("done") }
+    }
+}
+
+struct SaveRow: View {
+    @Environment(AppModel.self) private var app
+    @Binding var saved: UUID?
+    let save: () -> UUID
+    var body: some View {
+        Button { let id = saved ?? save(); saved = id; app.open(.saved(id, isNew: true)) } label: { IconLabel(saved == nil ? .save : .saved, saved == nil ? "Save this for later" : "Saved") }.buttonStyle(.quiet).padding(.horizontal, 16 - Look.side).accessibilityIdentifier("save")
+    }
+}
+
+/// Asks who to call, then calls.
+struct CallButton: View {
+    @Environment(AppModel.self) private var app
+    var kind = MainButton.Kind.tinted
+    @State private var isCalling = false
+    var body: some View {
+        Button { isCalling = true } label: { IconLabel(.phone, "Call for help") }.buttonStyle(MainButton(kind: kind)).accessibilityIdentifier("call")
+            .confirmationDialog("Who do you want to call?", isPresented: $isCalling, titleVisibility: .visible) {
+                Button("Emergency, 911") { Caller.call("911") }
+                if !app.garage.helpNumber.isEmpty { Button("\(app.garage.helpName.isEmpty ? "My helper" : app.garage.helpName), \(app.garage.helpNumber)") { Caller.call(app.garage.helpNumber) } }
+                else { Button("Add my roadside number") { app.open(.settings) } }
+            } message: { Text("Call 911 if anyone is hurt, there is fire, or the car is in the way of traffic.") }
     }
 }
 
 /// The two things someone at the side of the road needs.
 struct HelpButtons: View {
-    @Environment(AppModel.self) private var app
-    @State private var isCalling = false
+    var kind = MainButton.Kind.stop
+    var body: some View { VStack(spacing: 10) { CallButton(kind: kind); LocationButton() } }
+}
+struct LocationButton: View {
     @State private var isSending = false
     var body: some View {
-        HStack(spacing: 10) {
-            Button("Call for help") { isCalling = true }.buttonStyle(MainButton(height: 62)).accessibilityIdentifier("call")
-            Button("Send my location") { isSending = true }.buttonStyle(MainButton(kind: .outlined, height: 62)).accessibilityIdentifier("send-location")
-        }
-        .confirmationDialog("Who do you want to call?", isPresented: $isCalling, titleVisibility: .visible) {
-            Button("Emergency, 911") { Caller.call("911") }
-            if !app.garage.helpNumber.isEmpty { Button("\(app.garage.helpName.isEmpty ? "My helper" : app.garage.helpName), \(app.garage.helpNumber)") { Caller.call(app.garage.helpNumber) } }
-            else { Button("Add my roadside number") { app.open(.settings) } }
-        } message: { Text("Call 911 if anyone is hurt, there is fire, or the car is in the way of traffic.") }
-        .sheet(isPresented: $isSending) { LocationSheet() }
-        .task { if Launch.open == "location" { isSending = true } }
+        Button { isSending = true } label: { IconLabel(.pin, "Send my location") }.buttonStyle(.tinted).accessibilityIdentifier("send-location")
+            .sheet(isPresented: $isSending) { LocationSheet() }
+            .task { if Launch.open == "location" { isSending = true } }
     }
 }
 
@@ -100,14 +184,14 @@ struct LocationSheet: View {
     @State private var place = Place()
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack { Text("Send my location").type(24, 720).tracking(-0.4); Spacer(); Button { dismiss() } label: { Glyph(.close, size: 22).frame(width: 44, height: 44, alignment: .trailing) }.accessibilityLabel("Close").accessibilityIdentifier("close") }.padding(.top, 18)
+            HStack { Text("Send my location").type(24, 720); Spacer(); Button { dismiss() } label: { Glyph(.close, size: 22).frame(width: 44, height: 44, alignment: .trailing) }.accessibilityLabel("Close").accessibilityIdentifier("close") }.padding(.top, 18)
             switch place.status {
             case .idle, .looking:
                 Para("Finding where you are. Stay clear of traffic while you wait.").padding(.top, 10)
-                ProgressView().tint(Look.ink).padding(.top, 24)
+                ProgressView().padding(.top, 24)
             case let .found(a, b, within):
                 let link = Place.link(a, b)
-                Text(String(format: "%.5f, %.5f", a, b)).type(30, 660, width: 108).padding(.top, 16).minimumScaleFactor(0.6).lineLimit(1)
+                Text(String(format: "%.5f, %.5f", a, b)).type(28, 660).padding(.top, 16).minimumScaleFactor(0.6).lineLimit(1)
                 let near = max(within, 5)
                 Para("Within about \(app.garage.usesKilometers ? "\(near) meters" : "\(near * 33 / 10) feet"). Choose who gets it on the next screen. We don\u{2019}t keep it.").padding(.top, 8)
                 Spacer(minLength: 20)
@@ -124,67 +208,105 @@ struct LocationSheet: View {
             Spacer(minLength: 0)
         }
         .foregroundStyle(Look.ink).padding(.horizontal, Look.side).padding(.bottom, 12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .presentationDetents([.height(330)]).presentationBackground(Look.page).environment(\.colorScheme, .light)
+        .presentationDetents([.height(340), .large]).presentationBackground(Look.page)
         .task { place.find() }
     }
 }
 
-/// A single big light on the dark dash.
-struct BigLamp: View {
+/// "Is it this one?" The drawing large, then what it is doing. One light can mean different things.
+struct CheckScreen: View {
     @Environment(AppModel.self) private var app
     let sign: String
-    var color: LightColor? = nil
-    var beat: Lamp.Beat = .steady
-    var height: CGFloat = 104
+    /// Set when the light was found in a photo.
+    var match: PhotoMatch? = nil
     var body: some View {
-        Lamp(app.art(sign), color ?? app.color(sign), height: height, maxWidth: 230, beat: beat, glow: 2.3).padding(.top, 26).padding(.bottom, 44)
-    }
-}
-
-/// "What is it doing?" One light can mean different things.
-struct HowScreen: View {
-    @Environment(AppModel.self) private var app
-    let sign: String
-    var body: some View {
-        let light = app.library.light(sign, guide: app.guide)
-        Screen { Text(light?.light.name ?? app.name(sign)) } dash: { BigLamp(sign: sign, height: 92) } page: {
-            Text("What is it doing?").headline().padding(.top, 24).padding(.bottom, 14)
-            Rule()
-            if let light {
-                ForEach(Array(light.light.states.enumerated()), id: \.offset) { i, s in
-                    Row(id: "state-\(i)") { app.open(.answer(sign, i)) } label: {
-                        RowLabel(title: s.label) { LampTile(art: app.art(sign), color: s.color ?? light.light.color, size: 58, beat: s.when.beat) }
+        let found = app.library.light(sign, guide: app.guide), states = found?.light.states ?? [], color = found?.light.color ?? app.color(sign)
+        Screen(bar: { if match != nil { Button("Retake") { app.cover = .camera }.buttonStyle(TextButton()).accessibilityIdentifier("retake") } }, page: {
+            Text("Is it this one?").headline().padding(.top, 6).padding(.bottom, 16).accessibilityAddTraits(.isHeader).accessibilityIdentifier("title")
+            panel(color)
+            if states.contains(where: { $0.when == .flashing || $0.when == .flashThenSteady }) { Hint("Once you\u{2019}re parked, watch it for a few seconds.").padding(.top, 16) }
+            Color.clear.frame(height: 14)
+            Card {
+                if states.count > 1 {
+                    ForEach(Array(states.enumerated()), id: \.offset) { i, s in
+                        let w = Self.words(s, among: states)
+                        Row(id: "state-\(i)") { app.open(.answer(sign, i)) } label: { RowLabel(title: w.title, detail: w.detail) { BeatTile(art: app.art(sign), color: s.color ?? color, beat: s.when.beat) } }
                     }
+                } else {
+                    Row(id: "state-0") { app.open(.answer(sign, states.isEmpty ? nil : 0)) } label: { RowLabel(title: "Yes, that\u{2019}s it") { BeatTile(art: app.art(sign), color: color, beat: .steady) } }
                 }
-                Row(id: "state-unsure") { app.open(.answer(sign, nil)) } label: { RowLabel("I\u{2019}m not sure", detail: "You get the most careful answer.") }
+                Row(id: "state-unsure") { app.open(states.count > 1 ? .answer(sign, nil) : .allLights) } label: {
+                    RowLabel(title: "Not sure", detail: states.count > 1 ? "You\u{2019}ll get the safer advice" : "Compare it with the other lights") { Glyph(.question, size: 24, color: .white).frame(width: 92, height: 56).background(Look.dash, in: .rect(cornerRadius: Look.Corner.tile)).overlay { RoundedRectangle(cornerRadius: Look.Corner.tile).strokeBorder(Look.dashEdge, lineWidth: 1) } }
+                }
             }
-            Button { app.cover = .pickLights([sign]) } label: { RowLabel("Other lights are on too") }.buttonStyle(Quiet()).accessibilityIdentifier("more-lights")
-            if light?.isGeneral == true { GeneralNote().padding(.top, 10) }
+            VStack(spacing: 6) {
+                Button("No, show me other lights", action: other).buttonStyle(.tinted).accessibilityIdentifier("other-lights")
+                Button("More than one light is on") { app.cover = .pickLights([sign]) }.buttonStyle(TextButton()).accessibilityIdentifier("more-lights")
+            }
+            .padding(.horizontal, 16 - Look.side).padding(.top, 16)
+        })
+    }
+    @ViewBuilder private func panel(_ color: LightColor) -> some View {
+        if let match, let photo = app.photo {
+            DashPanel {
+                VStack(spacing: 0) {
+                    MarkedPhoto(session: photo, order: [match.id], height: 232)
+                    HStack(spacing: 12) { Lamp(app.art(sign), color, height: 26, maxWidth: 40); Text(app.name(sign)).type(20, 600) }.padding(.vertical, 16)
+                }
+            }
+        } else {
+            DashPanel(hasTicks: true) {
+                VStack(spacing: 22) {
+                    Lamp(app.art(sign), color, height: 108, maxWidth: 170)
+                    Text(app.name(sign)).type(20, 600).multilineTextAlignment(.center).padding(.horizontal, 24)
+                }
+                .frame(minHeight: 252)
+            }
+            .accessibilityElement(children: .combine)
         }
+    }
+    private func other() {
+        if let match, let id = app.photo?.id { app.open(.pick(id, match.id)) }
+        else if case .allLights = app.paths[app.tab]?.dropLast().last { app.back() } else { app.open(.allLights) }
+    }
+    /// Plain "stays on" and "flashing" become an answer to the question. Longer cases keep their own words.
+    static func words(_ s: LightCase, among all: [LightCase]) -> (title: String, detail: String?) {
+        if ["Stays on", "Comes on and stays on", "Comes on while driving and stays on"].contains(s.label) { return ("Yes, it stays on", nil) }
+        if ["Flashes", "Flashing", "Blinks", "Flashes while driving", "Flashes while you drive", "Flashing while driving", "Keeps flashing while driving"].contains(s.label) { return ("Yes, it\u{2019}s flashing", "On, off, on, off") }
+        return (s.label, nil)
     }
 }
 
 struct LightAnswer: View {
     @Environment(AppModel.self) private var app
     let sign: String
+    /// Nil means the driver isn't sure what the light is doing.
     let state: Int?
     var body: some View {
         if let found = app.library.light(sign, guide: app.guide) {
-            let light = found.light, i = index(light), s = light.states[i]
-            AdviceScreen(advice: Advice(urgency: s.urgency, title: s.title, meaning: s.meaning, steps: s.steps ?? [], note: s.note, sources: [s.source], isGeneral: found.isGeneral),
-                         save: { app.save(lights: [LitLight(sign, state: state == nil ? nil : i)], urgency: s.urgency) }, glow: s.urgency == .stop ? (s.color ?? light.color).color : nil) {
-                BigLamp(sign: sign, color: s.color ?? light.color, beat: s.when.beat)
-            } more: {
-                VStack(spacing: 0) {
-                    Rule().padding(.top, 18)
-                    if let t = light.startupText, light.startup == true { Fact(label: "At the start", text: t) }
-                    if let looks = light.looks { Fact(label: "Looks like", text: looks + ".") }
-                    if let id = system { Row(id: "system") { app.open(.system(id)) } label: { RowLabel("How it works") } }
-                    if s.urgency != .info { Row(id: "more-lights") { app.cover = .pickLights([sign]) } label: { RowLabel("Other lights are on too") } }
-                    if s.urgency != .info { Row(id: "questions") { app.open(.questions([LitLight(sign, state: i)])) } label: { RowLabel("Answer a few questions", detail: "Helps you and your mechanic.") } }
-                }
+            let light = found.light, i = index(light), s = light.states[i], steps = s.steps ?? []
+            let flash = s.urgency != .stop && s.when != .flashing && app.library.whenFlashing(sign, guide: app.guide) == .stop
+            AdviceScreen(advice: Advice(urgency: s.urgency, title: s.title, meaning: s.meaning, steps: steps, note: s.note, sources: [s.source], isGeneral: found.isGeneral, drive: Drive.advice(s.urgency, steps: steps), stopsIfFlashing: flash),
+                         save: { app.save(lights: [LitLight(sign, state: state == nil ? nil : i)], urgency: s.urgency) }) {
+                AnswerHead(title: light.name, detail: state == nil && light.states.count > 1 ? "Not sure, so this is the safer advice" : light.states.count > 1 ? s.label : nil) { LampTile(art: app.art(sign), color: s.color ?? light.color, beat: s.when.beat) }
+            } more: { more(light, s, i) }
+        } else {
+            AdviceScreen(advice: Advice(urgency: .unsure, title: "", meaning: "We don\u{2019}t have a checked answer for this light.", steps: ["Look it up in your owner\u{2019}s manual", "If the car feels wrong, stop somewhere safe"], note: nil, sources: [])) { AnswerHead(title: app.name(sign)) { LampTile(art: app.art(sign), color: app.color(sign)) } } more: { EmptyView() }
+        }
+    }
+    @ViewBuilder private func more(_ light: Light, _ s: LightCase, _ i: Int) -> some View {
+        if s.urgency != .info || system != nil || light.looks != nil || light.startup == true {
+        SectionTitle("More about this light")
+        Card {
+            if s.urgency != .info {
+                Row(id: "more-lights") { app.cover = .pickLights([sign]) } label: { RowLabel("Other lights are on too") }
+                Row(id: "questions") { app.open(.questions([LitLight(sign, state: i)])) } label: { RowLabel("Answer a few questions", detail: "Helps you and your mechanic") }
             }
-        } else { UnknownLight(sign: sign) }
+            if let id = system { Row(id: "system") { app.open(.system(id)) } label: { RowLabel("How it works") } }
+            if let t = light.startupText, light.startup == true { Fact(label: "When you start the car", text: t) }
+            if let looks = light.looks { Fact(label: "Looks like", text: looks) }
+        }
+        }
     }
     /// When the driver isn't sure, the most careful case that isn't just a normal start.
     private func index(_ l: Light) -> Int {
@@ -201,14 +323,6 @@ struct LightAnswer: View {
     }
 }
 
-private struct UnknownLight: View {
-    @Environment(AppModel.self) private var app
-    let sign: String
-    var body: some View {
-        AdviceScreen(advice: Advice(urgency: .unsure, title: app.name(sign), meaning: "We don\u{2019}t have a checked answer for this light.", steps: ["Look it up in your owner\u{2019}s manual", "If the car feels wrong, stop somewhere safe"], note: nil, sources: [])) { BigLamp(sign: sign) } more: { EmptyView() }
-    }
-}
-
 struct MessageAnswer: View {
     @Environment(AppModel.self) private var app
     let index: Int
@@ -216,30 +330,14 @@ struct MessageAnswer: View {
         let all = app.guide.allMessages
         if all.indices.contains(index) {
             let m = all[index]
-            AdviceScreen(advice: Advice(urgency: m.urgency, title: m.title, meaning: m.meaning, steps: m.steps ?? [], note: m.note, sources: [m.source]), save: { app.save(messages: [m.text], urgency: m.urgency) }) { CarScreenText(text: m.text) } more: {
+            AdviceScreen(advice: Advice(urgency: m.urgency, title: m.title, meaning: m.meaning, steps: m.steps ?? [], note: m.note, sources: [m.source]), save: { app.save(messages: [m.text], urgency: m.urgency) }) {
+                AnswerHead(title: "\u{201C}\(m.text)\u{201D}", detail: "On the car\u{2019}s screen") { IconTile(icon: .message) }
+            } more: {
                 if let s = m.sign, app.guide.light(s) != nil {
-                    Rule().padding(.top, 18)
-                    Row(id: "message-light") { app.open(app.page(for: s)) } label: { RowLabel(title: "\(app.name(s)) light", detail: "It can come on with this message.") { LampTile(art: app.art(s), color: app.color(s), size: 48) } }
+                    Card { Row(id: "message-light") { app.open(app.page(for: s)) } label: { RowLabel(title: "\(app.name(s)) light", detail: "It can come on with this message") { LampTile(art: app.art(s), color: app.color(s)) } } }.padding(.top, 24)
                 }
             }
         }
-    }
-}
-
-/// Words on the car's own screen, between the dials.
-struct CarScreenText: View {
-    @Environment(AppModel.self) private var app
-    let text: String
-    var body: some View {
-        GeometryReader { g in
-            ZStack {
-                if app.guide.isElectric { TouchFrame().padding(.horizontal, 44).padding(.vertical, 18) }
-                else { Cluster(chosen: "screen", hasStrip: false, hasInsets: false).frame(width: g.size.width * 1.62).position(x: g.size.width / 2, y: g.size.height / 2) }
-                Text(text).font(Archivo.fixed(18.5, 640)).multilineTextAlignment(.center).lineLimit(6).minimumScaleFactor(0.55).foregroundStyle(.white)
-                    .frame(width: g.size.width * (app.guide.isElectric ? 0.64 : 0.325), height: g.size.height * 0.62).position(x: g.size.width / 2, y: g.size.height / 2 - 4)
-            }
-        }
-        .frame(height: 232).clipped().accessibilityElement().accessibilityLabel("Your car\u{2019}s screen says: \(text)")
     }
 }
 
@@ -249,7 +347,7 @@ struct SymptomAnswer: View {
     var body: some View {
         if let s = app.guide.allSymptoms.first(where: { $0.id == id }) {
             AdviceScreen(advice: Advice(urgency: s.urgency, title: s.title, meaning: s.meaning, steps: s.steps ?? [], note: s.note, sources: [s.source]), save: { app.save(symptoms: [s.id], urgency: s.urgency) }) {
-                Text(s.name).font(Archivo.fixed(27, 700, 96)).tracking(-0.5).multilineTextAlignment(.center).foregroundStyle(.white).padding(.horizontal, 34).padding(.top, 34).padding(.bottom, 48)
+                AnswerHead(title: s.name, detail: "What you noticed") { IconTile(icon: .sound) }
             } more: { EmptyView() }
         }
     }

@@ -1,83 +1,88 @@
-# name, seconds to wait, what to open (_ is a space), more switches. In the order a driver meets them.
+# name, seconds to wait, what to open (_ is a space), more switches. In the order a driver meets them. Each is taken in light and dark.
 01-first-time 5 -
 02-which-one 4 version:nissan-altima-2019
 03-other-car 4 other
 04-car-number 5 vin
 05-car-number-no-camera 5 vin -dwDenied YES
-06-car-ready 5 ready -dwExample YES
-07-not-covered 5 notCovered -dwExample YES -dwCar other
-08-home 6 home -dwExample YES
-09-home-no-car 6 home
-10-home-any-car 6 home -dwExample YES -dwCar other
-11-all-lights 5 lights -dwExample YES
-12-describe 8 describe -dwExample YES
-13-describe-found 5 describe:yellow_car_with_squiggly_lines -dwExample YES
-14-describe-nothing 5 describe:purple_banana -dwExample YES
-15-describe-no-mic 6 describe:mic -dwExample YES -dwDenied YES
-16-camera 5 camera -dwExample YES -dwPicture dash-oil-tire-skid
-17-camera-refused 5 camera -dwExample YES -dwDenied YES
-18-photo-found 9 photo:dash-oil-tire-skid -dwExample YES
-19-photo-pick 9 photo:dash-oil-tire-skid:pick -dwExample YES
-19b-photo-not-sure 9 photo:dash-one-unsure -dwExample YES
-20-photo-blurry 9 photo:dash-blurry -dwExample YES
-21-messages 5 messages -dwExample YES
-22-message-answer 5 message:low_oil -dwExample YES
-23-symptoms 5 symptoms -dwExample YES
-24-symptom-answer 5 symptom:brake-screech -dwExample YES
-25-what-is-it-doing 5 light:engine -dwExample YES
-26-stop-now 5 answer:oil:0 -dwExample YES
-27-stop-now-more 5 answer:oil:0 -dwExample YES -dwDown YES
-28-checked-soon 5 answer:abs:0 -dwExample YES
-29-take-care 5 answer:tire:0 -dwExample YES
-30-just-so-you-know 5 answer:high:0 -dwExample YES
-31-not-sure-what-it-does 5 answer:engine -dwExample YES
-32-general-answer 5 answer:abs:0
-33-pick-lights 5 pickLights:abs -dwExample YES
-34-one-cause 5 together:abs,slip,slipOff -dwExample YES
-35-different-causes 5 together:oil,tire,engine -dwExample YES
-36-question 5 questions:abs,slip,slipOff -dwExample YES
-37-what-next 5 next:abs,slip,slipOff:pedal=normal,when=driving -dwExample YES
-38-what-next-stop 5 next:abs,brake:pedal=soft -dwExample YES
-39-help 5 roadside -dwExample YES
-40-help-steps 5 emergency:flat -dwExample YES
-41-help-overheat 5 emergency:overheat -dwExample YES
-42-location-refused 6 location -dwExample YES -dwDenied YES
-43-your-dash 5 gauge:strip -dwExample YES
-44-dash-temperature 5 gauge:temp -dwExample YES
-45-dash-any-car 5 dash
-46-startup 5 startup -dwExample YES
-47-parts 5 systems -dwExample YES
-48-part-skid 5 system:skid -dwExample YES
-49-buttons 5 buttons -dwExample YES
-50-button 5 button:auto-hold -dwExample YES
-51-hood 5 hood -dwExample YES
-52-ask 5 ask -dwExample YES
-53-ask-answer 5 ask:how_do_I_reset_the_tire_light? -dwExample YES
-54-ask-nothing 5 ask:who_won_the_game? -dwExample YES
-55-garage 5 garage -dwExample YES
-56-garage-empty 5 garage
-57-car 5 car -dwExample YES
-58-edit-car 5 edit -dwExample YES
-59-history 5 history -dwExample YES
-60-history-empty 5 history -dwExample YES -dwCar honda-civic-2024
-61-warning 5 incident:0 -dwExample YES
-62-warning-fixed 5 incident:1 -dwExample YES -dwDown YES
-63-mechanic-page 6 report -dwExample YES
-64-service 5 service -dwExample YES
-65-service-write 5 service:write -dwExample YES
-66-recalls 9 recalls -dwExample YES
-67-recalls-offline 5 recalls -dwExample YES -dwOffline YES
-68-reader 5 reader -dwExample YES
-69-reader-codes 7 reader -dwExample YES -dwReader faults
-70-reader-none 7 reader -dwExample YES -dwReader healthy
-71-reader-car-off 9 reader -dwExample YES -dwReader carOff
-72-reader-refused 5 reader -dwExample YES -dwDenied YES
-73-facts 5 facts -dwExample YES
-74-where-from 5 source:oil -dwExample YES
-75-offline 5 offline -dwExample YES -dwOffline YES
-76-settings 5 settings -dwExample YES
-77-about 5 about -dwExample YES
-78-home-tesla 6 home -dwExample YES -dwCar tesla-model-y-2020
-78b-dash-tesla 5 dash -dwExample YES -dwCar tesla-model-y-2020
-79-home-honda 6 home -dwExample YES -dwCar honda-cr-v-2024
-80-home-toyota 6 home -dwExample YES -dwCar toyota-rav4-2024
+06-no-manual-yet 5 notCovered -dwExample YES -dwCar other
+07-home 5 home -dwExample YES
+08-home-no-car 5 home
+09-home-other-car 5 home -dwExample YES -dwCar other
+10-home-tesla 5 home -dwExample YES -dwCar tesla-model-y-2020
+11-home-toyota 5 home -dwExample YES -dwCar toyota-rav4-2024
+12-home-honda 5 home -dwExample YES -dwCar honda-cr-v-2024
+13-all-lights 5 lights -dwExample YES
+14-camera 5 camera -dwExample YES -dwPicture dash-oil-tire-skid
+15-camera-refused 5 camera -dwExample YES -dwDenied YES
+16-photo-found 8 photo:dash-oil-tire-skid -dwExample YES
+17-photo-not-sure 8 photo:dash-one-unsure -dwExample YES
+18-photo-pick 8 photo:dash-oil-tire-skid:pick -dwExample YES
+19-photo-blurry 8 photo:dash-blurry -dwExample YES
+20-describe 5 describe -dwExample YES
+21-describe-found 5 describe:yellow_car_with_squiggly_lines -dwExample YES
+22-describe-nothing 5 describe:purple_banana -dwExample YES
+23-describe-no-mic 5 describe:mic -dwExample YES -dwDenied YES
+24-is-it-this-one 5 check:engine -dwExample YES
+25-is-it-this-one-tire 5 check:tire -dwExample YES
+26-is-it-this-one-oil 5 check:oil -dwExample YES
+27-answer 5 answer:engine:0 -dwExample YES
+28-answer-more 5 answer:engine:0 -dwExample YES -dwDown YES
+29-flashing-stop-now 5 answer:engine:1 -dwExample YES
+30-not-sure 5 answer:engine -dwExample YES
+31-stop-now-oil 5 answer:oil:0 -dwExample YES
+32-stop-now-oil-more 5 answer:oil:0 -dwExample YES -dwDown YES
+33-answer-take-care 5 answer:tire:0 -dwExample YES
+34-answer-just-so-you-know 5 answer:high:0 -dwExample YES
+35-answer-any-car 5 answer:abs:0
+36-pick-several 5 pickLights:abs -dwExample YES
+37-one-cause 5 together:abs,slip,slipOff -dwExample YES
+38-one-cause-more 5 together:abs,slip,slipOff -dwExample YES -dwDown YES
+39-different-causes 5 together:oil,tire,engine -dwExample YES
+40-question 5 questions:abs,slip,slipOff -dwExample YES
+41-what-next 5 next:abs,slip,slipOff:pedal=normal,when=driving -dwExample YES
+42-what-next-stop 5 next:abs,brake:pedal=soft -dwExample YES
+43-messages 5 messages -dwExample YES
+44-message-answer 5 message:low_oil -dwExample YES
+45-symptoms 5 symptoms -dwExample YES
+46-symptom-answer 5 symptom:brake-screech -dwExample YES
+47-saved-just-now 5 item:0:new -dwExample YES
+48-saved 5 saved -dwExample YES
+49-saved-empty 5 saved
+50-saved-light 5 item:1 -dwExample YES
+51-saved-notes 5 item:2 -dwExample YES -dwDown YES
+52-for-the-mechanic 6 report -dwExample YES
+53-help 5 help -dwExample YES
+54-help-flat 5 emergency:flat -dwExample YES
+55-help-overheat 5 emergency:overheat -dwExample YES
+56-location-refused 6 location -dwExample YES -dwDenied YES
+57-your-car 5 car -dwExample YES
+58-your-car-more 5 car -dwExample YES -dwDown YES
+59-your-car-none 5 car
+60-edit-car 5 edit -dwExample YES
+61-service 5 service -dwExample YES
+62-service-write 5 service:write -dwExample YES
+63-what-to-use 5 facts -dwExample YES
+64-recalls 9 recalls -dwExample YES
+65-recalls-offline 5 recalls -dwExample YES -dwOffline YES
+66-reader 5 reader -dwExample YES
+67-reader-codes 7 reader -dwExample YES -dwReader faults
+68-reader-no-codes 7 reader -dwExample YES -dwReader healthy
+69-reader-car-off 9 reader -dwExample YES -dwReader carOff
+70-dials 5 gauge:temp -dwExample YES
+71-dials-lights 5 gauge:strip -dwExample YES
+72-dials-tesla 5 dash -dwExample YES -dwCar tesla-model-y-2020
+73-start-the-car 5 startup -dwExample YES
+74-how-things-work 5 systems -dwExample YES
+75-skid-control 5 system:skid -dwExample YES
+76-buttons 5 buttons -dwExample YES
+77-button 5 button:auto-hold -dwExample YES
+78-under-the-hood 5 hood -dwExample YES
+79-ask 5 ask -dwExample YES
+80-ask-answer 5 ask:how_do_I_reset_the_tire_light? -dwExample YES
+81-ask-nothing 5 ask:who_won_the_game? -dwExample YES
+82-where-from 5 source:oil -dwExample YES
+83-settings 5 settings -dwExample YES
+84-where-answers-come-from 5 about -dwExample YES
+85-offline 5 offline -dwExample YES -dwOffline YES
+86-large-text-home 5 home -dwExample YES -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
+87-large-text-answer 5 answer:engine:0 -dwExample YES -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL

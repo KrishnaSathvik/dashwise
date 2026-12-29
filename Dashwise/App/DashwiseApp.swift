@@ -18,8 +18,7 @@ struct DashwiseApp: App {
             RootView()
                 .environment(app)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-                // The top of every screen is a dark dash, so the clock and battery stay white.
-                .preferredColorScheme(.dark)
+                .tint(Look.link)
         }
     }
 }
@@ -34,7 +33,7 @@ struct RootView: View {
         Group {
             if hasStarted { tabs } else { AddCarFlow(isFirst: true) { hasStarted = true } }
         }
-        .background(Look.dash.ignoresSafeArea())
+        .background(Look.page.ignoresSafeArea())
         .fullScreenCover(item: $app.cover) { CoverView(cover: $0) }
         .task { Opener.run(app) }
     }
@@ -64,32 +63,35 @@ struct RootView: View {
     @ViewBuilder private func home(_ tab: AppTab) -> some View {
         switch tab {
         case .home: HomeScreen()
-        case .dash: DashScreen()
-        case .garage: GarageScreen()
+        case .saved: SavedScreen()
+        case .help: HelpScreen()
         }
     }
 }
 
-/// Three words, no pictures. The one you're on has a bar above it.
 struct TabStrip: View {
     @Environment(AppModel.self) private var app
     var body: some View {
         HStack(spacing: 0) {
             ForEach(AppTab.allCases, id: \.self) { tab in
-                Button { if app.tab == tab { app.home() } else { app.tab = tab } } label: {
-                    Text(tab.title).font(Archivo.fixed(16, app.tab == tab ? 720 : 560))
-                        .foregroundStyle(app.tab == tab ? Look.ink : Look.soft)
-                        .padding(.top, 15).padding(.bottom, 13)
-                        .overlay(alignment: .top) { if app.tab == tab { Look.ink.frame(height: 3) } }
-                        .frame(maxWidth: .infinity).contentShape(.rect)
+                let on = app.tab == tab
+                Button { if on { app.home() } else { app.tab = tab } } label: {
+                    VStack(spacing: 3) {
+                        Image(systemName: on ? tab.icon + ".fill" : tab.icon).font(.system(size: 22, weight: .medium)).frame(height: 27)
+                        Text(tab.title).font(Letters.fixed(11, on ? 600 : 520))
+                    }
+                    .foregroundStyle(on ? Look.link : Look.soft)
+                    .padding(.top, 8).padding(.bottom, 2).frame(maxWidth: .infinity).contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                .accessibilityAddTraits(app.tab == tab ? .isSelected : [])
-                .accessibilityIdentifier("tab-" + tab.rawValue)
+                .accessibilityLabel(tab.title).accessibilityAddTraits(on ? .isSelected : []).accessibilityIdentifier("tab-" + tab.rawValue)
+                .accessibilityShowsLargeContentViewer { Label(tab.title, systemImage: tab.icon) }
             }
         }
+        .padding(.horizontal, 22)
         .overlay(alignment: .top) { Rule() }
         .background(Look.page.ignoresSafeArea(edges: .bottom))
+        .accessibilityElement(children: .contain).accessibilityAddTraits(.isTabBar)
     }
 }
 
@@ -97,7 +99,7 @@ struct PageView: View {
     let page: Page
     var body: some View {
         switch page {
-        case let .light(s): HowScreen(sign: s)
+        case let .check(s): CheckScreen(sign: s)
         case let .answer(s, i): LightAnswer(sign: s, state: i)
         case .allLights: AllLightsScreen()
         case let .describe(t): DescribeScreen(text: t)
@@ -110,7 +112,8 @@ struct PageView: View {
         case let .together(l): TogetherScreen(lit: l)
         case let .questions(l): QuestionsScreen(lit: l)
         case let .next(l, a): NextScreen(lit: l, answers: a)
-        case .roadside: RoadsideScreen()
+        case .roadside: HelpScreen(isTab: false)
+        case .dash: DashScreen()
         case let .emergency(id): EmergencyScreen(id: id)
         case .startup: StartupScreen()
         case .systems: SystemsScreen()
@@ -119,10 +122,9 @@ struct PageView: View {
         case let .button(id): ButtonScreen(id: id)
         case .hood: HoodScreen()
         case let .ask(q): AskScreen(question: q)
-        case let .gauge(id): DashScreen(start: id, isTab: false)
-        case let .car(id): CarScreen(id: id)
-        case let .history(id): HistoryScreen(id: id)
-        case let .incident(id): IncidentScreen(id: id)
+        case let .gauge(id): DashScreen(start: id)
+        case .car: CarScreen()
+        case let .saved(id, isNew): SavedItemScreen(id: id, isNew: isNew)
         case let .report(id): ReportScreen(id: id)
         case .offline: OfflineScreen()
         case let .service(id): ServiceScreen(id: id)
@@ -168,10 +170,11 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
         func go(_ p: Page...) { app.paths[app.tab] = p }
         switch parts[0] {
         case "home": break
-        case "dash": app.tab = .dash
-        case "garage": app.tab = .garage
+        case "saved": app.tab = .saved
+        case "help": app.tab = .help
+        case "dash": go(.dash)
         case "gauge": go(.gauge(a))
-        case "light": go(.light(a))
+        case "check": go(.check(a))
         case "answer": go(.answer(a, Int(b)))
         case "lights": go(.allLights)
         case "describe": go(.describe(a == "mic" ? "\u{1F3A4}" : a))
@@ -180,8 +183,8 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
         case "symptoms": go(.symptoms)
         case "symptom": go(.symptom(a))
         case "camera": app.cover = .camera
-        case "add", "other", "version", "ready": app.cover = .addCar
-        case "location": go(.roadside)
+        case "add", "other", "version": app.cover = .addCar
+        case "location": app.tab = .help
         case "vin": app.cover = .vin
         case "pickLights": app.cover = .pickLights([a])
         case "edit": app.cover = .editCar(car)
@@ -189,8 +192,7 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
         case "together": go(.together(three))
         case "questions": go(.questions(three))
         case "next": go(.next(three, Dictionary(uniqueKeysWithValues: b.split(separator: ",").map { p in let kv = p.split(separator: "="); return (String(kv[0]), String(kv[1])) })))
-        case "roadside": go(.roadside)
-        case "emergency": go(.emergency(a))
+        case "emergency": app.tab = .help; go(.emergency(a))
         case "startup": go(.startup)
         case "systems": go(.systems)
         case "system": go(.system(a))
@@ -198,19 +200,18 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
         case "button": go(.button(a))
         case "hood": go(.hood)
         case "ask": go(.ask(a))
-        case "car": app.tab = .garage; go(.car(car))
-        case "history": app.tab = .garage; go(.history(car))
-        case "incident": app.tab = .garage; go(.incident(app.garage.incidents.dropFirst(Int(a) ?? 0).first?.id ?? first))
-        case "report": app.tab = .garage; go(.report(car))
-        case "offline": app.tab = .garage; go(.offline)
-        case "service": app.tab = .garage; go(.service(car))
-        case "recalls": app.tab = .garage; go(.recalls(car))
-        case "reader": app.tab = .garage; go(.reader)
-        case "facts": app.tab = .garage; go(.facts(car))
+        case "car": go(.car)
+        case "item": app.tab = .saved; go(.saved(app.garage.incidents.dropFirst(Int(a) ?? 0).first?.id ?? first, isNew: b == "new"))
+        case "report": app.tab = .saved; go(.report(nil))
+        case "offline": go(.offline)
+        case "service": go(.service(car))
+        case "recalls": go(.recalls(car))
+        case "reader": go(.reader)
+        case "facts": go(.facts(car))
         case "source": if let s = app.guide.light(a)?.states.first?.source { go(.source(s)) }
         case "notCovered": go(.notCovered(car))
-        case "settings": app.tab = .garage; go(.settings)
-        case "about": app.tab = .garage; go(.about)
+        case "settings": go(.settings)
+        case "about": go(.about)
         default: break
         }
         #endif

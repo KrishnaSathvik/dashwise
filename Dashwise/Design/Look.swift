@@ -1,56 +1,63 @@
 import DashwiseKit
 import SwiftUI
 
-/// Colors belong to the lights. Everything else is black, white and gray.
+/// Every color, size and corner in the app. White, navy, blue and a little green. Red and amber are only for warning lights and for "stop".
 enum Look {
-    static let dash = Color(hex: 0x0B0B0D), panel = Color(hex: 0x141417), off = Color(hex: 0x2B2C31), dashLine = Color(hex: 0x33343A)
-    static let page = Color(hex: 0xFFFFFF), ink = Color(hex: 0x0D0D0F), soft = Color(hex: 0x5A5C63), line = Color(hex: 0xD9DADD), edge = Color(hex: 0x8B8D95)
-    static let white = Color(hex: 0xF4F5F7), dim = Color(hex: 0xB6B8C0)
-    static let red = Color(hex: 0xFF3B2C), yellow = Color(hex: 0xFFB21A), green = Color(hex: 0x38DB72), blue = Color(hex: 0x4F8FFF)
-    static let zone = Color(hex: 0x8E3029)
-    static let side: CGFloat = 22
+    static let page = Color(0xFFFFFF, dark: 0x081120), card = Color(0xF2F6FB, dark: 0x121F36)
+    static let ink = Color(0x0A1A33, dark: 0xF5F8FD), soft = Color(0x566580, dark: 0x9FAEC6)
+    static let line = Color(0xE1E8F1, dark: 0x22314C), edge = Color(0xB9C6D8, dark: 0x3B4F74)
+    /// The main button, and words that can be tapped.
+    static let blue = Color(0x0A5FF0, dark: 0x2670F5), link = Color(0x0A5FF0, dark: 0x6FA3FF)
+    static let tint = Color(0xE8F0FE, dark: 0x172B50), onTint = Color(0x0A56DB, dark: 0x8DB8FF)
+    static let green = Color(0x08764F, dark: 0x46D39A)
+    static let stop = Color(0xC4231A, dark: 0xFF8B80), stopTint = Color(0xFDECEA, dark: 0x3A1A20), stopFill = Color(0xC4231A, dark: 0xB3221A)
+    /// The piece of dashboard that lights sit on. Dark in both themes.
+    static let dash = Color(0x0B1830, dark: 0x020711), dashEdge = Color(0x0B1830, dark: 0x22314C), ticks = Color(0x223455, dark: 0x1C2B47)
+    static let panel = Color(hex: 0x101E38), off = Color(hex: 0x24344F), dashLine = Color(hex: 0x22314C), dim = Color(hex: 0xA9B8D0), white = Color(hex: 0xF4F7FB)
+    static let onDash = Color(hex: 0x8DB8FF)
+    static let zone = Color(hex: 0x9C3A33)
+    static let side: CGFloat = 20
+    enum Corner { static let panel: CGFloat = 28, card: CGFloat = 22, button: CGFloat = 18, tile: CGFloat = 14 }
 }
 
 extension Color {
     init(hex: UInt32) { self.init(.sRGB, red: Double(hex >> 16 & 255) / 255, green: Double(hex >> 8 & 255) / 255, blue: Double(hex & 255) / 255, opacity: 1) }
+    init(_ light: UInt32, dark: UInt32) {
+        self.init(uiColor: UIColor { UIColor(Color(hex: $0.userInterfaceStyle == .dark ? dark : light)) })
+    }
 }
 
 extension LightColor {
     var color: Color {
-        switch self { case .red: Look.red; case .yellow: Look.yellow; case .green: Look.green; case .blue: Look.blue; case .white: Look.white }
+        switch self {
+        case .red: Color(hex: 0xFF4B3E)
+        case .yellow: Color(hex: 0xFFB31A)
+        case .green: Color(hex: 0x3EDB86)
+        case .blue: Color(hex: 0x5B9BFF)
+        case .white: Look.white
+        }
     }
     var word: String { rawValue.capitalized }
 }
 
-/// Archivo, one variable font file. Weight 100 to 900, width 62 to 125.
-enum Archivo {
-    @MainActor private static var made: [String: UIFont] = [:]
-    @MainActor static func ui(_ size: CGFloat, _ weight: CGFloat, _ width: CGFloat) -> UIFont {
-        let key = "\(size)-\(weight)-\(width)"
-        if let f = made[key] { return f }
-        let axes: [Int: CGFloat] = [2_003_265_652: weight, 2_003_072_104: width] // wght, wdth
-        let d = UIFontDescriptor(fontAttributes: [.name: "Archivo-SemiBold", UIFontDescriptor.AttributeName(rawValue: kCTFontVariationAttribute as String): axes])
-        let f = UIFont(descriptor: d, size: size)
-        made[key] = f
-        return f
-    }
-    @MainActor static func scaled(_ size: CGFloat, _ weight: CGFloat, _ width: CGFloat, _ type: DynamicTypeSize) -> Font {
-        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(type))
-        let style: UIFont.TextStyle = size > 26 ? .largeTitle : .body
-        let factor = UIFontMetrics(forTextStyle: style).scaledValue(for: 100, compatibleWith: traits) / 100
-        return Font(ui((size * factor * 4).rounded() / 4, weight, width) as CTFont)
-    }
+/// The iPhone's own typeface. Sizes in use: 34, 20, 17, 15, 13. They follow the text size set on the phone.
+enum Letters {
+    static func weight(_ w: CGFloat) -> Font.Weight { w < 510 ? .regular : w < 590 ? .medium : w < 700 ? .semibold : .bold }
     /// For drawings, where the size must not change.
-    @MainActor static func fixed(_ size: CGFloat, _ weight: CGFloat = 560, _ width: CGFloat = 100) -> Font { Font(ui(size, weight, width) as CTFont) }
+    static func fixed(_ size: CGFloat, _ weight: CGFloat = 560, _ width: CGFloat = 100) -> Font { .system(size: size, weight: Self.weight(weight)) }
 }
 
 private struct Lettering: ViewModifier {
-    @Environment(\.dynamicTypeSize) private var type
-    let size: CGFloat, weight: CGFloat, width: CGFloat
-    func body(content: Content) -> some View { content.font(Archivo.scaled(size, weight, width, type)) }
+    @ScaledMetric private var size: CGFloat
+    let weight: CGFloat
+    init(size: CGFloat, weight: CGFloat) {
+        _size = ScaledMetric(wrappedValue: size, relativeTo: size > 26 ? .largeTitle : .body)
+        self.weight = weight
+    }
+    func body(content: Content) -> some View { content.font(.system(size: size, weight: Letters.weight(weight))) }
 }
 
 extension View {
-    func type(_ size: CGFloat, _ weight: CGFloat = 480, width: CGFloat = 100) -> some View { modifier(Lettering(size: size, weight: weight, width: width)) }
-    func headline(_ size: CGFloat = 31) -> some View { type(size, 720, width: 96).tracking(-size * 0.024).fixedSize(horizontal: false, vertical: true) }
+    func type(_ size: CGFloat, _ weight: CGFloat = 400) -> some View { modifier(Lettering(size: size, weight: weight)) }
+    func headline(_ size: CGFloat = 34) -> some View { type(size, 720).fixedSize(horizontal: false, vertical: true) }
 }

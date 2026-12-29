@@ -29,10 +29,11 @@ public struct Car: Codable, Hashable, Sendable, Identifiable {
     }
 }
 
-/// Something that happened with a car, as the driver saw it.
+/// Something the driver looked up and kept. It holds what they saw and their own notes, never how the car is doing.
 public struct Incident: Codable, Hashable, Sendable, Identifiable {
     public var id: UUID
-    public var car: UUID
+    /// Nil when no car was chosen yet.
+    public var car: UUID?
     public var date: Date
     public var miles: Int?
     public var lights: [LitLight]
@@ -43,13 +44,13 @@ public struct Incident: Codable, Hashable, Sendable, Identifiable {
     public var urgency: Urgency
     public var note: String
     public var photo: String?
-    public var fixed: Date?
+    /// What the mechanic said and did, typed in by the driver.
     public var found: String
     public var repair: String
     public var cost: Double?
-    public init(id: UUID = UUID(), car: UUID, date: Date = .now, miles: Int? = nil, lights: [LitLight] = [], messages: [String] = [], symptoms: [String] = [], answers: [String: String] = [:], urgency: Urgency, note: String = "", photo: String? = nil, fixed: Date? = nil, found: String = "", repair: String = "", cost: Double? = nil) {
+    public init(id: UUID = UUID(), car: UUID?, date: Date = .now, miles: Int? = nil, lights: [LitLight] = [], messages: [String] = [], symptoms: [String] = [], answers: [String: String] = [:], urgency: Urgency, note: String = "", photo: String? = nil, found: String = "", repair: String = "", cost: Double? = nil) {
         self.id = id; self.car = car; self.date = date; self.miles = miles; self.lights = lights; self.messages = messages; self.symptoms = symptoms; self.answers = answers
-        self.urgency = urgency; self.note = note; self.photo = photo; self.fixed = fixed; self.found = found; self.repair = repair; self.cost = cost
+        self.urgency = urgency; self.note = note; self.photo = photo; self.found = found; self.repair = repair; self.cost = cost
     }
 }
 
@@ -77,7 +78,7 @@ public struct Garage: Codable, Sendable {
     public init() {}
 
     public var car: Car? { cars.first { $0.id == current } ?? cars.first }
-    public func incidents(of car: UUID) -> [Incident] { incidents.filter { $0.car == car }.sorted { $0.date > $1.date } }
+    public func incidents(of car: UUID?) -> [Incident] { incidents.filter { $0.car == car }.sorted { $0.date > $1.date } }
     public func services(of car: UUID) -> [ServiceDone] { services.filter { $0.car == car }.sorted { $0.date > $1.date } }
     /// Takes the car and everything about it out. Returns the photo names that can go too.
     public mutating func remove(_ car: UUID) -> [String] {
@@ -86,41 +87,32 @@ public struct Garage: Codable, Sendable {
         if current == car { current = cars.first?.id }
         return photos
     }
-    /// How often one light has come on in this car, this time included.
-    public func times(_ sign: String, car: UUID) -> Int { incidents.filter { $0.car == car && $0.lights.contains { $0.sign == sign } }.count }
+    /// How often the driver has kept this light for this car, this time included.
+    public func times(_ sign: String, car: UUID?) -> Int { incidents.filter { $0.car == car && $0.lights.contains { $0.sign == sign } }.count }
 }
 
-/// When a service is due, from the manual's own numbers.
+/// One line of the manual's service plan, with what the driver wrote down. It says when the plan has it next, never that the car needs it.
 public struct ServiceDue: Sendable, Hashable, Identifiable {
-    public enum Standing: Sendable, Hashable { case overdue, soon, later, unknown }
     public let item: ServiceItem
     public let last: ServiceDone?
-    public let dueMiles: Int?
-    public let dueDate: Date?
-    public let standing: Standing
+    public let nextMiles: Int?
+    public let nextDate: Date?
     public var id: String { item.id }
 
-    public static func list(_ items: [ServiceItem], done: [ServiceDone], miles: Int?, now: Date = .now) -> [ServiceDue] {
+    public static func list(_ items: [ServiceItem], done: [ServiceDone], miles: Int?) -> [ServiceDue] {
         let calendar = Calendar(identifier: .gregorian)
         return items.map { item in
             let last = done.filter { $0.item == item.id }.max { $0.date < $1.date }
-            var dueMiles: Int?, dueDate: Date?
+            var nextMiles: Int?, nextDate: Date?
             if let last {
-                if let every = item.everyMiles, let at = last.miles { dueMiles = at + every }
-                if let months = item.everyMonths { dueDate = calendar.date(byAdding: .month, value: months, to: last.date) }
+                if let every = item.everyMiles, let at = last.miles { nextMiles = at + every }
+                if let months = item.everyMonths { nextDate = calendar.date(byAdding: .month, value: months, to: last.date) }
             } else if let miles, let every = item.everyMiles {
-                // Nothing recorded: the next round number in the manual's plan.
+                // Nothing written down: the next round number in the manual's plan.
                 let first = item.firstMiles ?? every
-                dueMiles = miles < first ? first : first + ((miles - first) / every + 1) * every
+                nextMiles = miles < first ? first : first + ((miles - first) / every + 1) * every
             }
-            var standing = Standing.unknown
-            if last != nil || miles != nil {
-                standing = .later
-                if let d = dueMiles, let miles { if last != nil, miles >= d { standing = .overdue } else if d - miles <= 1000 { standing = .soon } }
-                if let d = dueDate { if d < now { standing = .overdue } else if standing != .overdue, d.timeIntervalSince(now) < 30 * 86_400 { standing = .soon } }
-                if dueMiles == nil, dueDate == nil { standing = .unknown }
-            }
-            return ServiceDue(item: item, last: last, dueMiles: dueMiles, dueDate: dueDate, standing: standing)
+            return ServiceDue(item: item, last: last, nextMiles: nextMiles, nextDate: nextDate)
         }
     }
 }
