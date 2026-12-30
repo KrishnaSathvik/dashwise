@@ -14,9 +14,9 @@
 13-all-lights 5 lights -dwExample YES
 14-camera 5 camera -dwExample YES -dwPicture dash-oil-tire-skid
 15-camera-refused 5 camera -dwExample YES -dwDenied YES
-16-photo-found 8 photo:dash-oil-tire-skid -dwExample YES
-17-photo-not-sure 8 photo:dash-one-unsure -dwExample YES
-18-photo-pick 8 photo:dash-oil-tire-skid:pick -dwExample YES
+16-photo-found 60 photo:dash-oil-tire-skid -dwExample YES
+17-photo-not-sure 60 photo:dash-one-unsure -dwExample YES
+18-photo-pick 60 photo:dash-oil-tire-skid:pick -dwExample YES
 19-photo-blurry 8 photo:dash-blurry -dwExample YES
 20-describe 5 describe -dwExample YES
 21-describe-found 5 describe:yellow_car_with_squiggly_lines -dwExample YES

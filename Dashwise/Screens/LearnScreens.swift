@@ -224,7 +224,8 @@ struct ButtonScreen: View {
 struct KeyTile: View {
     let button: CarButton
     var body: some View {
-        KeyCap(button: button, isSmall: true).scaleEffect(0.36).frame(width: 62, height: 46).background(Look.dash).clipShape(.rect(cornerRadius: Look.Corner.tile))
+        KeyCap(button: button, isSmall: true, hasFrame: false).scaleEffect(0.36).frame(width: 62, height: 46).background(KeyCap.color).clipShape(.rect(cornerRadius: Look.Corner.tile))
+            .overlay { RoundedRectangle(cornerRadius: Look.Corner.tile).strokeBorder(KeyCap.edge, lineWidth: 1) }
     }
 }
 
@@ -234,9 +235,11 @@ struct KeyCap: View {
     let button: CarButton
     /// Too small for words that are not on the key itself.
     var isSmall = false
+    var hasFrame = true
+    static let color = Color(hex: 0x16243E), edge = Color(hex: 0x3B4F74)
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 18).fill(Color(hex: 0x16243E)).strokeBorder(Color(hex: 0x3B4F74), lineWidth: 2)
+            if hasFrame { RoundedRectangle(cornerRadius: 18).fill(Self.color).strokeBorder(Self.edge, lineWidth: 2) }
             if button.id == "hazard" { Triangle().stroke(LightColor.red.color, style: StrokeStyle(lineWidth: 5, lineJoin: .round)).padding(EdgeInsets(top: 24, leading: 50, bottom: 28, trailing: 50)) }
             else if let s = Self.pictures[button.id], let art = app.library.art[s] { ArtShape(art: art).fill(.white).frame(width: 78, height: 50) }
             else if isSmall, word == button.name || word.count > 6 { Image(systemName: "hand.tap").font(.system(size: 50, weight: .medium)).foregroundStyle(.white) }
@@ -373,7 +376,7 @@ struct AskScreen: View {
         }
         if found.count > 1 {
             SectionTitle("Or did you mean")
-            Card { ForEach(found.dropFirst()) { f in Row { if let p = page(f.place) { app.open(p) } else { text = f.title; asked = f.title } } label: { RowLabel(f.title, detail: f.text.count > 90 ? String(f.text.prefix(88)) + "\u{2026}" : f.text) } } }
+            Card { ForEach(found.dropFirst()) { f in Row { if let p = page(f.place) { app.open(p) } else { text = f.title; asked = f.title } } label: { RowLabel(f.title, detail: opening(f.text)) } } }
         }
         if app.guide.isGeneral { GeneralNote().padding(.top, 14) }
     }
@@ -381,6 +384,11 @@ struct AskScreen: View {
         if app.guide.isGeneral { return ["What do I do with a flat tire?", "Why is the check engine light on?", "How do anti-lock brakes work?", "What does skid control do?"] }
         return app.guide.isElectric ? ["What tire pressure does it need?", "How do I jump start it?", "Why is charging slow?", "How do I open the front trunk?"]
             : ["What tire pressure does it need?", "What gas should I use?", "How often should I change the oil?", "How do I jump start it?", "Where is the fuse box?"]
+    }
+    /// The first sentence, so that a row never ends in the middle of a word.
+    private func opening(_ t: String) -> String {
+        guard t.count > 90, let end = t.range(of: "[.!?] ", options: .regularExpression) else { return t }
+        return String(t[..<end.lowerBound]) + "."
     }
     private func page(_ p: Asker.Place) -> Page? {
         switch p {
