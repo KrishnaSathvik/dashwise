@@ -39,14 +39,13 @@ For the privacy questions: the app collects nothing. Looking up a car number or 
 
 ## What has been tested
 
-- The app builds on GitHub's Macs with Xcode 26. Fifteen walk-throughs in a simulator cover every flow, also flashing, not sure, setup skipped, the wrong light, no connection, permissions refused and large text. One of them checks that no screen says how the car is. Each of the fifteen has passed on the rebuilt app, but not yet all in one run: a slow test Mac once took too long to read a photo and once dropped a typed letter.
-- Every screen was photographed in light and in dark and looked at one by one. `scripts/screens.txt` lists all 87.
-- The facts and logic have their own tests, which run on every push.
+- The app builds on GitHub's Macs with Xcode 26. Sixteen walk-throughs in a simulator cover every flow, also flashing, not sure, setup skipped, the wrong light, words on the screen, no connection, permissions refused and large text. One of them checks that no screen says how the car is.
+- Every screen was photographed in light and in dark and looked at one by one. `scripts/screens.txt` lists all 92.
+- The facts and logic have their own tests, which run on every push. One checks that the title of every answer fits its steps and "Can I keep driving?".
 - The photo finder noticed about 7 of 10 lights in 12 real photos kept aside for the test. When it called a match clear, it was right 37 of 38 times with the car known, and 34 of 34 without. The driver confirms every match. See `scripts/finder/README.md`.
 
 ## What has not been tested
 
-- The version for TestFlight has not been built again since the app was rebuilt in the new look.
 - A real iPhone: camera, microphone, location and calls were only tried in a simulator.
 - The plug-in reader works with a made-up reader in the tests, never yet with a real one.
 - No light or answer has been checked in a real car.

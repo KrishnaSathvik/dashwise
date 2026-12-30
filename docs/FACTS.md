@@ -24,14 +24,14 @@ It comes from what the manual tells the driver to do, never from the light's col
 
 | Case | We say | Why |
 |---|---|---|
-| Low tire pressure, steady | Take care of it | Nissan, Toyota and Tesla say to stop and check. The first steps still say slow down and pull over somewhere safe. |
-| Emergency braking, rear braking, lane help, blind spot, highway steering or cruise problem | Get it checked | Nissan asks the driver to stop only to restart the car. The steps say so. |
-| Front sensor blocked (Altima) | Take care of it | The driver cleans the bumper. |
-| Passenger airbag off with an adult in the seat | Take care of it | The step to stop when it is safe stays. |
+| Low tire pressure, steady | Pull over and check your tires | Nissan, Toyota and Tesla say to stop and check. The first steps still say slow down and pull over somewhere safe. |
+| Emergency braking, rear braking, lane help, blind spot, highway steering or cruise problem | Pull over and restart the car (Altima), others Get it checked soon | Nissan asks the driver to stop only to restart the car. The steps say so. |
+| Front sensor blocked (Altima) | Pull over and clean the bumper | The driver cleans the bumper. |
+| Passenger airbag off with an adult in the seat | Stop and have them sit upright | The step to stop when it is safe stays. |
 | Red brake light with the anti-lock light (Honda) | Stop | More careful than Honda's own line, which says to see a dealer right away. |
 | Flashing check engine light (Altima) | Stop | One page allows a gentle drive under 45 mph, another says not to keep driving. |
 | Tesla message "Power limited - OK to drive" (BMS_a027) | Stop | The manual says not to drive, although the message says OK. |
-| Tesla "Vehicle may not restart: Service is required" | Get it checked | Three alerts show the same words, so we show one entry with the most careful advice. |
+| Tesla "Vehicle may not restart: Service is required" | Don't charge the car | Three alerts show the same words, so we show one entry with the most careful advice. |
 
 ## "Can I keep driving?"
 `Drive.swift` answers it from the urgency and the steps above, nothing else:
@@ -39,7 +39,7 @@ It comes from what the manual tells the driver to do, never from the light's col
 - The steps tell the driver to stop, pull over or do something before driving: the answer says to do that first.
 - Get it checked, with no such step: "Yes, for now", because the manual asks for a check, not a stop.
 - When a light means "stop" as soon as it flashes, the answer for the steady light says so in red.
-- For things to do this second, such as taking the wheel, and for anything the manual says to check "right away", the question is left out. It is never answered for messages, sounds or smells.
+- For things to do this second, such as taking the wheel, and for anything the manual says to check "right away", the question is left out. For messages, sounds and smells it only appears where the steps themselves say to stop first.
 
 ## Help for other cars
 - An entry needs two manuals, or one manual and a US government page. `basis` lists them. The rest say "Look this one up".

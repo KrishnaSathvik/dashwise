@@ -7,7 +7,7 @@
 Exit code 1 when something must be fixed. Lines that start with "look:" are only hints."""
 import json, pathlib, re, sys, unicodedata
 from fixes import CAR_WORDS, IDS, MERGE_MESSAGES, NAMES, PATCHES, RESTART, RESTART_NOTE, SIGN_IDS, WORDS, LOW_TIRE
-import general, links, questions
+import acts, general, links, questions
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -379,6 +379,7 @@ def main():
     out(OUT / "signs.json", [{k: v for k, v in s.items() if k[0] != "_"} for s in SIGNS])
     g, l, q = build_general(raws), build_links(raws), build_questions(raws)
     out(OUT / "general.json", g); out(OUT / "links.json", l); out(OUT / "questions.json", q)
+    for m in acts.apply(): bad("acts.py", f"no title for {m}")
     for text, want in EXAMPLES.items():
         got = search(text)
         if got[0] != want: bad(f"search '{text}'", f"wanted {want}, got {got}")
