@@ -185,13 +185,14 @@ struct RowLabel<Lead: View>: View {
     var detail: String? = nil
     var trailing: String? = nil
     var hasChevron = true
+    var detailColor = Look.soft
     @ViewBuilder var lead: Lead
     var body: some View {
         HStack(spacing: 14) {
             lead
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).type(17, detail == nil ? 520 : 600)
-                if let detail, !detail.isEmpty { Text(detail).type(15).foregroundStyle(Look.soft).fixedSize(horizontal: false, vertical: true) }
+                if let detail, !detail.isEmpty { Text(detail).type(15).foregroundStyle(detailColor).fixedSize(horizontal: false, vertical: true) }
             }
             .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
             if let trailing { Text(trailing).type(15).foregroundStyle(Look.soft).multilineTextAlignment(.trailing) }
@@ -201,8 +202,48 @@ struct RowLabel<Lead: View>: View {
     }
 }
 extension RowLabel where Lead == EmptyView {
-    init(_ title: String, detail: String? = nil, trailing: String? = nil, hasChevron: Bool = true) {
-        self.title = title; self.detail = detail; self.trailing = trailing; self.hasChevron = hasChevron; self.lead = EmptyView()
+    init(_ title: String, detail: String? = nil, trailing: String? = nil, hasChevron: Bool = true, detailColor: Color = Look.soft) {
+        self.title = title; self.detail = detail; self.trailing = trailing; self.hasChevron = hasChevron; self.detailColor = detailColor; self.lead = EmptyView()
+    }
+}
+
+/// The small square picture in front of a line. The same everywhere, so that long pages are easy to scan.
+struct RowIcon: View {
+    @Environment(\.dynamicTypeSize) private var textSize
+    let name: String
+    var color = Look.link
+    init(_ name: String, color: Color = Look.link) { self.name = name; self.color = color }
+    var body: some View {
+        // With very large letters the words need the room.
+        if !textSize.isAccessibilitySize {
+            Image(systemName: name).font(.system(size: 18, weight: .medium)).foregroundStyle(color).frame(width: 40, height: 40).background(Look.page, in: .rect(cornerRadius: 12)).accessibilityHidden(true)
+        }
+    }
+}
+
+/// A line that only tells something, with its small picture.
+struct Tell: View {
+    let icon: String
+    let title: String
+    var detail: String? = nil
+    var trailing: String? = nil
+    var color = Look.link
+    var body: some View { VStack(spacing: 0) { RowLabel(title: title, detail: detail, trailing: trailing, hasChevron: false) { RowIcon(icon, color: color) }; Rule() }.accessibilityElement(children: .combine) }
+}
+
+/// A page with nothing on it yet, or where something didn't work: what it is, why, and what to do.
+struct Blank: View {
+    let icon: String
+    let title: String
+    let text: String
+    var id = "blank"
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Image(systemName: icon).font(.system(size: 30, weight: .medium)).foregroundStyle(Look.link).frame(width: 76, height: 76).background(Look.tint, in: .rect(cornerRadius: Look.Corner.card)).accessibilityHidden(true)
+            Text(title).type(22, 680).fixedSize(horizontal: false, vertical: true).padding(.top, 18).accessibilityIdentifier(id).accessibilityAddTraits(.isHeader)
+            Para(text).foregroundStyle(Look.soft).padding(.top, 6)
+        }
+        .padding(.top, 10)
     }
 }
 

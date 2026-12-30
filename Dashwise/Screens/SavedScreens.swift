@@ -56,20 +56,36 @@ struct SavedScreen: View {
         let all = app.garage.incidents.sorted { $0.date > $1.date }
         Screen("Saved", hasBack: false) {
             if all.isEmpty {
-                Para("Nothing here yet. When you look up a light and tap \u{201C}Save this\u{201D}, it waits here for when you talk to a mechanic.").accessibilityIdentifier("nothing-saved")
-                Button("Look up a light") { app.tab = .home; app.home() }.buttonStyle(.main).padding(.horizontal, 16 - Look.side).padding(.top, 20)
+                Blank(icon: "bookmark", title: "Nothing here yet", text: "When you look up a light and tap \u{201C}Save this\u{201D}, it waits here for when you talk to a mechanic.", id: "nothing-saved")
+                Button("Look up a light") { app.tab = .home; app.home() }.buttonStyle(.main).padding(.horizontal, 16 - Look.side).padding(.top, 22)
+                SectionTitle("What you can keep")
+                Card {
+                    Tell(icon: "lightbulb", title: "The light you saw", detail: "And whether it stayed on or flashed")
+                    Tell(icon: "square.and.pencil", title: "Your note and a photo", detail: "What happened, in your words")
+                    Tell(icon: "doc.text", title: "A page for the mechanic", detail: "Send it or print it")
+                }
             } else {
                 Hint("What you looked up, ready for when you talk to a mechanic.").padding(.top, -8).padding(.bottom, 16)
-                Card {
-                    ForEach(all) { i in
-                        Row(id: "saved-item") { app.open(.saved(i.id, isNew: false)) } label: { RowLabel(title: app.title(i), detail: app.seen(i) + "\n" + [i.date.spoken, carName(i)].compactMap { $0 }.joined(separator: ", ")) { SavedTile(item: i, size: 50) } }
+                // With more than one car, each has its own list.
+                ForEach(groups(all), id: \.first?.id) { list in
+                    if app.garage.cars.count > 1 { SectionTitle(carName(list[0]) ?? "Without a car").padding(.top, list.first?.id == all.first?.id ? -18 : 0) }
+                    Card {
+                        ForEach(list) { i in
+                            Row(id: "saved-item") { app.open(.saved(i.id, isNew: false)) } label: { RowLabel(title: app.title(i), detail: app.seen(i) + "\n" + i.date.spoken) { SavedTile(item: i, size: 50) } }
+                        }
                     }
                 }
                 Button { app.open(.report(nil)) } label: { IconLabel(.page, "Show a mechanic") }.buttonStyle(.tinted).padding(.horizontal, 16 - Look.side).padding(.top, 16).accessibilityIdentifier("make-report")
             }
         }
     }
-    private func carName(_ i: Incident) -> String? { app.garage.cars.count < 2 ? nil : app.garage.cars.first { $0.id == i.car }?.shortName }
+    private func carName(_ i: Incident) -> String? { app.garage.cars.first { $0.id == i.car }?.shortName }
+    /// Newest first, and the car with the newest one first.
+    private func groups(_ all: [Incident]) -> [[Incident]] {
+        var cars: [UUID?] = []
+        for i in all where !cars.contains(i.car) { cars.append(i.car) }
+        return cars.map { c in all.filter { $0.car == c } }
+    }
 }
 
 /// One saved thing. Right after saving it says so, and offers what usually comes next.
@@ -111,8 +127,8 @@ struct SavedItemScreen: View {
         PhotosPicker(selection: $item, matching: .images) { IconLabel(.photo, i.photo == nil ? "Add a photo" : "Change the photo").type(17, 540).foregroundStyle(Look.link).frame(minHeight: 50).contentShape(.rect) }
         if isNew {
             Card {
-                Row(id: "another") { store(); app.home() } label: { RowLabel(title: "Look up another light") { Glyph(.search, color: Look.link) } }
-                Row(id: "road-help") { store(); app.open(.roadside) } label: { RowLabel(title: "Call for help") { Glyph(.phone, color: Look.link) } }
+                Row(id: "another") { store(); app.home() } label: { RowLabel(title: "Look up another light") { RowIcon("magnifyingglass") } }
+                Row(id: "road-help") { store(); app.open(.roadside) } label: { RowLabel(title: "Call for help") { RowIcon("phone") } }
             }
             .padding(.top, 10)
         } else {

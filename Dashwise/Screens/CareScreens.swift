@@ -105,23 +105,26 @@ struct RecallsScreen: View {
             Screen("Safety recalls", page: {
                 switch status {
                 case .waiting:
-                    Text("Did the carmaker find a safety problem?").type(20, 650).fixedSize(horizontal: false, vertical: true)
-                    Para("A recall means the carmaker must fix a safety problem for free. We ask the US road safety agency for the list for a \(car.fullName). Only the year, make and model are sent.").padding(.top, 8)
+                    Blank(icon: "exclamationmark.shield", title: "Did the carmaker find a safety problem?", text: "A recall means the carmaker must fix it for free. We ask the US road safety agency for the list for a \(car.fullName).")
+                    Card {
+                        Tell(icon: "lock", title: "Only the year, make and model are sent")
+                        Tell(icon: "car", title: "Your own car may not be on the list", detail: "You can check that next, with your car number")
+                    }
+                    .padding(.top, 20)
                 case .loading:
                     Para("Asking the road safety agency."); ProgressView().padding(.top, 20)
                 case let .done(list):
                     if list.isEmpty {
-                        Text("No recalls listed").type(20, 650).accessibilityIdentifier("no-recalls")
-                        Para("The agency has none for a \(car.fullName) today. New ones can appear at any time.").padding(.top, 8)
+                        Blank(icon: "doc.text.magnifyingglass", title: "No recalls listed", text: "The agency has none for a \(car.fullName) today. New ones can appear at any time.", id: "no-recalls")
                     } else {
                         Text(list.count == 1 ? "1 recall for this model" : "\(list.count) recalls for this model").type(20, 650).accessibilityIdentifier("recall-count")
                         Para("Your own car may not be one of them, or the repair may be done already. Check it with your car number.").padding(.top, 6).padding(.bottom, 16)
-                        Card { ForEach(list) { row($0) } }
+                        Card { ForEach(list.filter { $0.parkIt || $0.parkOutside } + list.filter { !$0.parkIt && !$0.parkOutside }) { row($0) } }
                         Hint("Open one to read it in the agency\u{2019}s own words.").padding(.top, 12)
                     }
-                case .offline: problem("No connection", "Recalls come from a government list on the internet. Try again when you have a signal.")
-                case .unknown: problem("The agency doesn\u{2019}t know this name", "Check how your car\u{2019}s model is written, or look it up with your car number.")
-                case .busy: problem("The list didn\u{2019}t answer", "Try again in a few minutes.")
+                case .offline: problem("wifi.slash", "No connection", "Recalls come from a government list on the internet. Try again when you have a signal.")
+                case .unknown: problem("questionmark.circle", "The agency doesn\u{2019}t know this name", "Check how your car\u{2019}s model is written, or look it up with your car number.")
+                case .busy: problem("clock", "The list didn\u{2019}t answer", "Try again in a few minutes.")
                 }
             }, foot: {
                 if case .done = status { Button("Check my exact car online") { openURL(Recall.checkPage) }.buttonStyle(.main).accessibilityIdentifier("check-vin") }
@@ -130,7 +133,14 @@ struct RecallsScreen: View {
             .task { if Launch.isStill { load(car) } }
         }
     }
-    private func problem(_ t: String, _ d: String) -> some View { VStack(alignment: .leading, spacing: 8) { Text(t).type(20, 650).accessibilityIdentifier("recall-problem"); Para(d) } }
+    @ViewBuilder private func problem(_ icon: String, _ t: String, _ d: String) -> some View {
+        Blank(icon: icon, title: t, text: d, id: "recall-problem")
+        SectionTitle("Until then")
+        Card {
+            Row(id: "recall-offline") { app.open(.offline) } label: { RowLabel(title: "What works without internet") { RowIcon("iphone") } }
+            Row(id: "recall-service") { app.open(.service(id)) } label: { RowLabel(title: "See the service plan") { RowIcon("wrench.and.screwdriver") } }
+        }
+    }
     private func load(_ car: Car) {
         status = .loading
         Task {
@@ -145,7 +155,7 @@ struct RecallsScreen: View {
                 HStack(spacing: 14) {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(r.part).type(17, 600).multilineTextAlignment(.leading)
-                        Text([r.date?.shortDay, r.parkIt ? "Don\u{2019}t drive it" : r.parkOutside ? "Park outside" : nil].compactMap { $0 }.joined(separator: ". ")).type(15).foregroundStyle(Look.soft)
+                        Text([r.date?.shortDay, r.parkIt ? "Don\u{2019}t drive it" : r.parkOutside ? "Park outside" : nil].compactMap { $0 }.joined(separator: ". ")).type(15).foregroundStyle(r.parkIt || r.parkOutside ? Look.stop : Look.soft)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     Chevron().rotationEffect(.degrees(open ? -90 : 90))
@@ -178,17 +188,28 @@ struct FactsScreen: View {
             Hint("Numbers from the manual for tires, fuel and fluids. They aren\u{2019}t readings from your car.").padding(.top, -8).padding(.bottom, 16)
             Card {
                 ForEach(g.allSpecs) { s in
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(s.name).type(15).foregroundStyle(Look.soft)
-                        Text(s.value).type(17, 600).fixedSize(horizontal: false, vertical: true)
-                        if let n = s.note { Hint(n) }
+                    HStack(alignment: .top, spacing: 14) {
+                        RowIcon(s.icon)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(s.name).type(15).foregroundStyle(Look.soft)
+                            Text(s.value).type(17, 600).fixedSize(horizontal: false, vertical: true)
+                            if let n = s.note { Hint(n) }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 12).overlay(alignment: .bottom) { Rule() }
+                    .padding(.vertical, 13).overlay(alignment: .bottom) { Rule() }
                     .accessibilityElement(children: .combine)
                 }
             }
             if let s = g.allSpecs.first?.source { SourceLine(source: Source(car: g.id, pages: s.pages, section: s.section, url: s.url)).padding(.top, 8) }
         }
+    }
+}
+
+extension Spec {
+    var icon: String {
+        ["fuel-type": "fuelpump", "tank": "fuelpump", "tire-pressure": "tirepressure", "tire-size": "tirepressure", "spare-pressure": "tirepressure", "wheel-nuts": "wrench.adjustable", "coolant": "thermometer.medium",
+         "washer": "windshield.front.and.wiper", "wiper-size": "windshield.front.and.wiper", "key-battery": "key", "tow": "truck.box", "load": "scalemass", "battery": "minus.plus.batteryblock", "big-battery": "bolt.car"][id] ?? "drop"
     }
 }
 
@@ -215,21 +236,25 @@ struct ReaderScreen: View {
         case let .connecting(name): wait("Connecting to \(name)", "This takes a few seconds.")
         case .reading: wait("Reading your car", "Leave the car switched on.")
         case .done: results
-        case .off: say("Bluetooth is off", "Turn it on in Control Center, then search again.")
-        case .refused: say("Dashwise can\u{2019}t use Bluetooth", "Turn it on for Dashwise in Settings. It is only used to talk to your reader.")
-        case .missing: say("No Bluetooth here", "This device can\u{2019}t talk to a reader.")
+        case .off: say("antenna.radiowaves.left.and.right.slash", "Bluetooth is off", "Turn it on in Control Center, then search again.")
+        case .refused: say("lock", "Dashwise can\u{2019}t use Bluetooth", "Turn it on for Dashwise in Settings. It is only used to talk to your reader.")
+        case .missing: say("antenna.radiowaves.left.and.right.slash", "No Bluetooth here", "This device can\u{2019}t talk to a reader.")
         case let .failed(f):
             switch f {
-            case .nothingFound: say("We didn\u{2019}t find a reader", "Check that its light is on, the car is switched on, and that it is made for iPhone. Many cheap ones only work with Android.")
-            case .notAReader: say("That one didn\u{2019}t answer", "It may be connected to another app, or not be made for iPhone.")
-            case .carOff: say("The car didn\u{2019}t answer", "Switch the car on and try again. The engine doesn\u{2019}t have to run.")
-            case .garbled: say("We got an answer we can\u{2019}t trust", "So we don\u{2019}t show it. Unplug the reader, plug it in again and retry.")
-            case .lost: say("The connection dropped", "Keep the phone close and try again.")
+            case .nothingFound: say("magnifyingglass", "We didn\u{2019}t find a reader", "Check that its light is on, the car is switched on, and that it is made for iPhone. Many cheap ones only work with Android.")
+            case .notAReader: say("questionmark.circle", "That one didn\u{2019}t answer", "It may be connected to another app, or not be made for iPhone.")
+            case .carOff: say("power", "The car didn\u{2019}t answer", "Switch the car on and try again. The engine doesn\u{2019}t have to run.")
+            case .garbled: say("exclamationmark.triangle", "We got an answer we can\u{2019}t trust", "So we don\u{2019}t show it. Unplug the reader, plug it in again and retry.")
+            case .lost: say("antenna.radiowaves.left.and.right.slash", "The connection dropped", "Keep the phone close and try again.")
             }
         }
     }
-    private func say(_ t: String, _ d: String) -> some View { VStack(alignment: .leading, spacing: 10) { Text(t).type(20, 650).accessibilityIdentifier("reader-problem"); Para(d) } }
-    private func wait(_ t: String, _ d: String) -> some View { VStack(alignment: .leading, spacing: 10) { Text(t).type(20, 650); Para(d); ProgressView().padding(.top, 14) } }
+    @ViewBuilder private func say(_ icon: String, _ t: String, _ d: String) -> some View {
+        Blank(icon: icon, title: t, text: d, id: "reader-problem")
+        SectionTitle("Check these")
+        Steps(steps: ["The reader is pushed all the way in", "The car is switched on", "Your phone is close to the reader"])
+    }
+    private func wait(_ t: String, _ d: String) -> some View { VStack(alignment: .leading, spacing: 0) { Blank(icon: "cable.connector", title: t, text: d); ProgressView().padding(.top, 22) } }
 
     @ViewBuilder private var results: some View {
         if let f = plug.faults {
@@ -308,8 +333,8 @@ struct SettingsScreen: View {
             HStack(spacing: 8) { unit("Miles", false); unit("Kilometers", true) }
             SectionTitle("About Dashwise")
             Card {
-                Row(id: "about") { app.open(.about) } label: { RowLabel("Where the answers come from") }
-                Row(id: "offline") { app.open(.offline) } label: { RowLabel("Works without internet") }
+                Row(id: "about") { app.open(.about) } label: { RowLabel(title: "Where the answers come from") { RowIcon("book") } }
+                Row(id: "offline") { app.open(.offline) } label: { RowLabel(title: "Works without internet") { RowIcon("wifi.slash") } }
             }
             SectionTitle("Your data")
             Para("Your cars, notes and photos stay on this phone. No account, no ads, no tracking.")

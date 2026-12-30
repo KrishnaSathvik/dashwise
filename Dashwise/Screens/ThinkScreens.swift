@@ -5,21 +5,34 @@ import SwiftUI
 struct TogetherScreen: View {
     @Environment(AppModel.self) private var app
     let lit: [LitLight]
+    @State private var saved: UUID?
     var body: some View {
         let t = app.library.together(lit, guide: app.guide)
-        if let link = t.link, t.first == nil { shared(link, t) } else { ranked(t) }
+        Group { if let link = t.link, t.first == nil { shared(link, t) } else { ranked(t) } }.sensoryFeedback(.success, trigger: saved)
+    }
+    private func save(_ t: Together) -> UUID { app.save(lights: lit, urgency: t.urgency) }
+    /// The questions help the mechanic, so they come after what to do.
+    private var ask: some View {
+        Card { Row(id: "questions") { app.open(.questions(lit)) } label: { RowLabel(title: "Answer a few questions", detail: "Helps you and your mechanic") { RowIcon("questionmark.bubble") } } }.padding(.top, 14)
     }
 
     private func shared(_ link: DashwiseKit.Link, _ t: Together) -> some View {
         let mine = lit.map(\.sign).filter { link.signs.contains($0) }, rest = t.unexplained, isStop = link.urgency == .stop
-        return Screen(page: {
+        return Screen(bar: { CloseButton() }, page: {
             DashPanel { lamps(Array(mine.prefix(4))) }.padding(.top, 6)
             PartPicture(part: link.part, name: link.partName, wires: min(mine.count, 4)).padding(.horizontal, 16 - Look.side)
-            Text(link.title).headline(28).padding(.top, 6).accessibilityIdentifier("shared-title").accessibilityAddTraits(.isHeader)
-            Para(link.why).padding(.top, 8).padding(.bottom, 16)
-            if isStop { StopPanel(title: "Pull over somewhere safe").padding(.bottom, 6) } else { verdict(link.urgency) }
-            SectionTitle("What to do")
-            Steps(steps: link.steps, isStop: isStop)
+            if isStop {
+                StopPanel(title: "This can\u{2019}t wait").padding(.top, 6)
+                SectionTitle("Do this")
+                Steps(steps: link.steps, isStop: true)
+                what(link)
+            } else {
+                Text(link.action).headline().padding(.top, 6).padding(.bottom, 14).accessibilityIdentifier("urgency").accessibilityAddTraits(.isHeader)
+                DriveCard(drive: Drive.advice(link.urgency, steps: link.steps))
+                what(link)
+                SectionTitle("What to do")
+                Steps(steps: link.steps)
+            }
             Color.clear.frame(height: 18)
             Card {
                 if let w = link.works { Fact(label: "Should still work", text: w) }
@@ -27,34 +40,38 @@ struct TogetherScreen: View {
                 ForEach((link.also ?? []).filter { a in !lit.contains { $0.sign == a.sign } }, id: \.self) { a in Row { app.open(app.page(for: a.sign)) } label: { RowLabel(title: a.text) { LampTile(art: app.art(a.sign), color: app.color(a.sign)) } } }
                 ForEach(rest, id: \.self) { s in Row { app.open(app.page(for: s)) } label: { RowLabel(title: app.name(s), detail: "Also on, and likely something else" + (app.flashNote(s).isEmpty ? "" : app.flashNote(s))) { LampTile(art: app.art(s), color: app.color(s)) } } }
             }
-            if link.isGuess { Hint("The shared cause is our best guess. A mechanic can confirm it.").padding(.top, 12) }
+            ask
+            if isStop { SaveRow(saved: $saved) { save(t) }.padding(.top, 12) }
+            if link.isGuess { Hint("The shared cause is our best guess. A mechanic can confirm it.").padding(.top, 14) }
             SourceLines(sources: sources(link)).padding(.top, 6)
-        }, foot: {
-            if t.urgency == .stop { HelpButtons() } else { Button("Answer a few questions") { app.open(.questions(lit)) }.buttonStyle(.main).accessibilityIdentifier("questions") }
-        })
+        }, foot: { if t.urgency == .stop { HelpButtons() } else { CallAndSave(saved: $saved) { save(t) } } })
     }
-    private func verdict(_ u: Urgency) -> some View {
-        HStack(spacing: 13) { Glyph(.wheel, size: 24, color: Look.link); Text(u.words).type(20, 650).accessibilityIdentifier("urgency"); Spacer(minLength: 0) }
-            .padding(16).background(Look.card, in: .rect(cornerRadius: Look.Corner.card)).padding(.horizontal, 16 - Look.side)
+    @ViewBuilder private func what(_ link: DashwiseKit.Link) -> some View {
+        SectionTitle("What it means")
+        Text(link.title).type(17, 600).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("shared-title")
+        Para(link.why).padding(.top, 4)
     }
     private func ranked(_ t: Together) -> some View {
-        let first = t.lights.first.map { app.name($0.sign).lowercasedFirst } ?? "this one"
-        return Screen(page: {
+        let first = t.lights.first.map { app.name($0.sign).lowercasedFirst } ?? "this one", top = lit.first { $0.sign == t.lights.first?.sign }
+        let advice = top.flatMap { app.library.likely($0, guide: app.guide, together: Set(lit.map(\.sign))) }
+        return Screen(bar: { CloseButton() }, page: {
             DashPanel { lamps(Array(t.lights.prefix(4).map(\.sign))) }.padding(.top, 6)
             Group {
                 if t.urgency == .stop { StopPanel(title: "Because of the \(first) light").padding(.top, 18) }
                 Text(t.urgency == .info ? "These show that something is on" : "Start with \(first)").headline(t.urgency == .stop ? 24 : 34).padding(.top, 20).accessibilityIdentifier("ranked-title").accessibilityAddTraits(.isHeader)
             }
-            Para(t.urgency == .info ? "They don\u{2019}t ask you to do anything." : "It is the most urgent one. The lights may have nothing to do with each other.").padding(.top, 8).padding(.bottom, 16)
+            Para(t.urgency == .info ? "Tap one to read more about it." : "It is the most urgent one. The lights may have nothing to do with each other.").padding(.top, 8).padding(.bottom, 16)
+            if t.urgency != .stop, let advice { DriveCard(drive: Drive.advice(advice.urgency, steps: advice.steps ?? [])).padding(.bottom, 12) }
             Card {
                 ForEach(Array(t.lights.enumerated()), id: \.offset) { _, l in
-                    Row(id: "ranked-" + l.sign) { app.open(app.page(for: l.sign)) } label: { RowLabel(title: app.name(l.sign), detail: l.urgency.words + app.flashNote(l.sign)) { LampTile(art: app.art(l.sign), color: app.color(l.sign)) } }
+                    Row(id: "ranked-" + l.sign) { app.open(app.page(for: l.sign)) } label: { RowLabel(title: app.name(l.sign), detail: l.action + app.flashNote(l.sign), detailColor: l.urgency == .stop ? Look.stop : Look.soft) { LampTile(art: app.art(l.sign), color: app.color(l.sign)) } }
                 }
             }
+            if t.urgency != .info { ask }
+            if t.urgency == .stop { SaveRow(saved: $saved) { save(t) }.padding(.top, 12) }
             if app.guide.isGeneral { GeneralNote().padding(.top, 14) }
         }, foot: {
-            if t.urgency == .stop { HelpButtons() } else if t.urgency == .info { Button("Done") { app.home() }.buttonStyle(.main) }
-            else { Button("Answer a few questions") { app.open(.questions(lit)) }.buttonStyle(.main).accessibilityIdentifier("questions") }
+            if t.urgency == .stop { HelpButtons() } else if t.urgency == .info { Button("Done") { app.home() }.buttonStyle(.main) } else { CallAndSave(saved: $saved) { save(t) } }
         })
     }
     /// Sources from this car first. Another carmaker's page is only shown when there is none.
@@ -164,13 +181,13 @@ struct QuestionsScreen: View {
         let q = all[min(at, all.count - 1)]
         Screen(bar: { Button("Skip") { step(all, nil) }.buttonStyle(TextButton()).accessibilityIdentifier("skip-question") }, page: {
             HStack(spacing: 5) { ForEach(0..<all.count, id: \.self) { i in Capsule().fill(i <= at ? Look.blue : Look.line).frame(height: 5) } }.padding(.top, 8).accessibilityElement().accessibilityLabel("Question \(min(at, all.count - 1) + 1) of \(all.count)")
-            Text(q.ask).headline().padding(.top, 24).padding(.bottom, 20).accessibilityAddTraits(.isHeader)
+            HStack(spacing: 8) { ForEach(lit.prefix(4), id: \.self) { LampTile(art: app.art($0.sign), color: app.color($0.sign), size: 38) } }.padding(.top, 22).accessibilityHidden(true)
+            Text(q.ask).headline().padding(.top, 16).padding(.bottom, 20).accessibilityAddTraits(.isHeader)
             Card {
                 ForEach(q.answers) { a in
                     Row(id: "answer-" + a.id) { withAnimation(.snappy(duration: 0.25)) { step(all, a.id) } } label: { RowLabel(a.text, trailing: answers[q.id] == a.id ? "Your answer" : nil) }
                 }
             }
-            HStack(spacing: 10) { ForEach(lit.prefix(4), id: \.self) { LampTile(art: app.art($0.sign), color: app.color($0.sign)) } }.padding(.top, 24)
         })
         .environment(\.goBack, { if at > 0 { at -= 1 } else { app.back() } })
     }
@@ -190,14 +207,16 @@ struct NextScreen: View {
         let t = app.library.together(lit, guide: app.guide)
         let o = app.library.interview.outcome(answers, lit: lit, start: t.urgency, guide: app.guide)
         let isWorse = o.urgency < t.urgency, isStop = o.urgency == .stop
-        Screen(page: {
+        let advice = self.advice(t)
+        Screen(bar: { CloseButton() }, page: {
             HStack(spacing: 10) { ForEach(lit.prefix(4), id: \.self) { LampTile(art: app.art($0.sign), color: app.color($0.sign)) } }.padding(.top, 4)
             if isStop { StopPanel(title: o.reasons.first?.text ?? "Pull over somewhere safe").padding(.top, 14) }
-            else { Text(o.urgency.words).headline().padding(.top, 14).accessibilityIdentifier("urgency").accessibilityAddTraits(.isHeader) }
+            else { Text(advice.action).headline().padding(.top, 14).accessibilityIdentifier("urgency").accessibilityAddTraits(.isHeader) }
             ForEach(isStop ? Array(o.reasons.dropFirst()) : o.reasons, id: \.self) { r in Para(r.text).padding(.top, 10) }
             if !isStop { ForEach(lit.filter { $0.state == nil && !app.flashNote($0.sign).isEmpty }, id: \.self) { l in Para("If the \(app.name(l.sign).lowercasedFirst) light flashes, stop now.").foregroundStyle(Look.stop).padding(.top, 10) } }
-            SectionTitle("What to do")
-            Steps(steps: isWorse ? ["Pull over somewhere safe", "Turn the car off", "Call for help"] : steps(t), isStop: isStop)
+            if !isStop { DriveCard(drive: Drive.advice(o.urgency, steps: advice.steps)).padding(.top, 14) }
+            SectionTitle(isStop ? "Do this" : "What to do")
+            Steps(steps: isWorse ? ["Pull over somewhere safe", "Turn the car off", "Call for help"] : advice.steps, isStop: isStop)
             if !o.hints.isEmpty { SectionTitle("Worth knowing"); Card { ForEach(o.hints, id: \.self) { Line($0.text) } } }
             if !o.tells.isEmpty { SectionTitle("Tell the mechanic"); Card { ForEach(o.tells, id: \.self) { Line($0) } } }
             SourceLines(sources: sources(o, t)).padding(.top, 10)
@@ -205,21 +224,17 @@ struct NextScreen: View {
             if isStop { SaveRow(saved: $saved) { save(o) }.padding(.top, 16) }
         }, foot: {
             if isStop { HelpButtons() } else {
-                Pair {
-                    CallButton()
-                    Button { let id = saved ?? save(o); saved = id; app.open(.saved(id, isNew: true)) } label: { IconLabel(saved == nil ? .save : .saved, saved == nil ? "Save this" : "Saved") }.buttonStyle(.main).accessibilityIdentifier("save")
-                }
+                CallAndSave(saved: $saved) { save(o) }
             }
         })
         .sensoryFeedback(.success, trigger: saved)
     }
     private func save(_ o: Interview.Outcome) -> UUID { app.save(lights: lit, answers: answers, urgency: o.urgency) }
-    private func steps(_ t: Together) -> [String] {
-        if let l = t.link, t.first == nil { return l.steps }
-        guard let s = t.lights.first?.sign, let light = app.library.light(s, guide: app.guide)?.light else { return [] }
-        let state = lit.first { $0.sign == s }?.state
-        let c = state.flatMap { light.states.indices.contains($0) ? light.states[$0] : nil } ?? light.states.min { $0.urgency < $1.urgency }
-        return c?.steps ?? []
+    /// The same advice as on the page before: the shared one, or that of the most urgent light.
+    private func advice(_ t: Together) -> (action: String, steps: [String]) {
+        if let l = t.link, t.first == nil { return (l.action, l.steps) }
+        guard let first = t.lights.first, let l = lit.first(where: { $0.sign == first.sign }) else { return ("Look it up in your manual", []) }
+        return (first.action, app.library.likely(l, guide: app.guide, together: Set(lit.map(\.sign)))?.steps ?? [])
     }
     private func sources(_ o: Interview.Outcome, _ t: Together) -> [Source] {
         var seen: Set<Source> = []

@@ -37,17 +37,30 @@ struct HomeScreen: View {
         Screen(hasBack: false, bar: { bar }, page: {
             Text("What light\ndo you see?").type(40, 720).tracking(-0.9).fixedSize(horizontal: false, vertical: true).padding(.top, 16).padding(.bottom, 22).accessibilityAddTraits(.isHeader)
             DashPanel { lights }
-            VStack(spacing: 12) {
-                Button { app.cover = .camera } label: { IconLabel(.camera, "Take a photo of your dash") }.buttonStyle(.main).accessibilityIdentifier("photo")
-                Button { app.open(.describe("")) } label: { IconLabel(.words, "Describe it in your own words") }.buttonStyle(MainButton(kind: .outline)).accessibilityIdentifier("describe")
-            }
-            .padding(.horizontal, 16 - Look.side).padding(.top, 20)
-            SectionTitle("Not a light?")
-            Card {
-                Row(id: "messages") { app.open(.messages) } label: { RowLabel(title: "Words on the car\u{2019}s screen") { Glyph(.message, color: Look.link) } }
-                Row(id: "symptoms") { app.open(.symptoms) } label: { RowLabel(title: "A sound, a smell or a feeling") { Glyph(.sound, color: Look.link) } }
-            }
+            Button { app.cover = .camera } label: { IconLabel(.camera, "Take a photo of your dash") }.buttonStyle(MainButton(height: 60)).accessibilityIdentifier("photo")
+                .padding(.horizontal, 16 - Look.side).padding(.top, 20)
+            Text("Can\u{2019}t find it, or not a light?").type(15, 540).foregroundStyle(Look.soft).fixedSize(horizontal: false, vertical: true).padding(.top, 20).padding(.bottom, 9).accessibilityAddTraits(.isHeader)
+            others.padding(.horizontal, 16 - Look.side)
         })
+    }
+    /// The other ways in: small, but always in sight.
+    private var others: some View {
+        let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+        return layout {
+            other("Describe it", .words, "describe", "Describe the light in your own words") { app.open(.describe("")) }
+            other("Words on screen", .message, "messages", "Words on the car\u{2019}s screen") { app.open(.messages) }
+            other("Sound or smell", .sound, "symptoms", "A sound, a smell or a feeling") { app.open(.symptoms) }
+        }
+    }
+    private func other(_ title: String, _ icon: Glyph.Kind, _ id: String, _ spoken: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 5) {
+                if !textSize.isAccessibilitySize { Glyph(icon, size: 19, color: Look.green) }
+                Text(title).type(13, 560).foregroundStyle(Look.ink).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.85)
+            }
+            .padding(.horizontal, 4).frame(maxWidth: .infinity, minHeight: 66).background(Look.card, in: .rect(cornerRadius: Look.Corner.button)).contentShape(.rect)
+        }
+        .buttonStyle(Quiet()).accessibilityLabel(spoken).accessibilityIdentifier(id)
     }
     private var bar: some View {
         HStack(spacing: 8) {

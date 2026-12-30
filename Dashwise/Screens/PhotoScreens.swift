@@ -209,7 +209,7 @@ struct ResultsScreen: View {
     @ViewBuilder private func row(_ s: PhotoSession, _ m: PhotoMatch, _ n: Int) -> some View {
         if let sign = s.sign(m) {
             HStack(spacing: 10) {
-                Button { app.open(app.page(for: sign)) } label: { RowLabel(title: "\(n + 1). \(app.name(sign))", detail: app.library.urgency(of: LitLight(sign), guide: app.guide).words + (s.chosen[m.id] == nil ? "" : ". You picked this"), hasChevron: false) { LampTile(art: app.art(sign), color: app.color(sign)) } }.accessibilityIdentifier("result-\(n)")
+                Button { app.open(app.page(for: sign)) } label: { RowLabel(title: "\(n + 1). \(app.name(sign))", detail: app.library.action(of: LitLight(sign), guide: app.guide) + (s.chosen[m.id] == nil ? "" : ". You picked this"), hasChevron: false, detailColor: app.library.urgency(of: LitLight(sign), guide: app.guide) == .stop ? Look.stop : Look.soft) { LampTile(art: app.art(sign), color: app.color(sign)) } }.accessibilityIdentifier("result-\(n)")
                 Button { app.open(.pick(s.id, m.id)) } label: { Text("Not this?").type(15, 540).foregroundStyle(Look.link).frame(minHeight: 48).contentShape(.rect) }.accessibilityLabel("Not \(app.name(sign))? Change it").accessibilityIdentifier("change-\(n)")
             }
             .buttonStyle(Quiet()).overlay(alignment: .bottom) { Rule() }
@@ -247,7 +247,7 @@ private struct Snippet: View {
 struct NothingHere: View {
     @Environment(AppModel.self) private var app
     var body: some View {
-        Screen("This photo is gone", page: { Para("Take a new one, or tap the light on the home screen.") }, foot: { Button("Take a photo") { app.cover = .camera }.buttonStyle(.main) })
+        Screen(page: { Blank(icon: "photo", title: "This photo is gone", text: "Take a new one, or tap the light on the home screen.") }, foot: { Button("Take a photo") { app.cover = .camera }.buttonStyle(.main) })
     }
 }
 

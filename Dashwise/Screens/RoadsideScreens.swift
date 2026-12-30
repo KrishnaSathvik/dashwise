@@ -15,13 +15,21 @@ struct HelpScreen: View {
             SectionTitle("First, get safe")
             Steps(steps: ["Pull over, away from traffic", "Turn on your hazard lights", "Get everyone out on the side away from cars"])
             SectionTitle("What happened?")
-            Card { ForEach(ordered) { e in Row(id: "emergency-" + e.id) { app.open(.emergency(e.id)) } label: { RowLabel(e.name) } } }
+            Card { ForEach(ordered) { e in Row(id: "emergency-" + e.id) { app.open(.emergency(e.id)) } label: { RowLabel(title: e.name) { RowIcon(e.icon) } } } }
             if app.guide.isGeneral { GeneralNote().padding(.top, 14) }
         }
     }
     private var ordered: [Emergency] {
         let first = ["flat", "dead-battery", "overheat", "brake-trouble", "oil-pressure", "out-of-charge", "wont-start", "crash", "blowout"]
         return app.guide.allEmergencies.enumerated().sorted { (first.firstIndex(of: $0.element.id) ?? 50 + $0.offset) < (first.firstIndex(of: $1.element.id) ?? 50 + $1.offset) }.map(\.element)
+    }
+}
+
+extension Emergency {
+    var icon: String {
+        ["flat": "tirepressure", "blowout": "tirepressure", "dead-battery": "minus.plus.batteryblock", "overheat": "thermometer.high", "oil-pressure": "drop", "brake-trouble": "brakesignal", "engine-stop": "power", "wont-start": "key",
+         "key-dead": "key", "locked-out": "lock", "gear-stuck": "parkingsign", "tow": "truck.box", "fuel-door": "fuelpump", "crash": "car", "stuck": "snowflake", "trunk": "shippingbox", "tailgate": "shippingbox",
+         "hood-no-power": "bolt.slash", "out-of-charge": "bolt.car", "doors-no-power": "door.left.hand.closed", "flooded": "water.waves"][id] ?? "wrench.adjustable"
     }
 }
 
@@ -41,7 +49,7 @@ struct EmergencyScreen: View {
                 Steps(steps: e.steps.map { $0.hasSuffix(".") ? String($0.dropLast()) : $0 })
                 SourceLine(source: e.source).padding(.top, 8)
                 if app.guide.isGeneral { GeneralNote() }
-            }, foot: { HelpButtons(kind: .filled) })
+            }, foot: { HelpButtons(kind: e.isStop ? .stop : .filled) })
         }
     }
 }

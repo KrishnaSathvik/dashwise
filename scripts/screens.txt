@@ -31,8 +31,8 @@
 30-not-sure 5 answer:engine -dwExample YES
 31-stop-now-oil 5 answer:oil:0 -dwExample YES
 32-stop-now-oil-more 5 answer:oil:0 -dwExample YES -dwDown YES
-33-answer-take-care 5 answer:tire:0 -dwExample YES
-34-answer-just-so-you-know 5 answer:high:0 -dwExample YES
+33-answer-tire 5 answer:tire:0 -dwExample YES
+34-answer-high-beams 5 answer:high:0 -dwExample YES
 35-answer-any-car 5 answer:abs:0
 36-pick-several 5 pickLights:abs -dwExample YES
 37-one-cause 5 together:abs,slip,slipOff -dwExample YES
@@ -86,3 +86,8 @@
 85-offline 5 offline -dwExample YES -dwOffline YES
 86-large-text-home 5 home -dwExample YES -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
 87-large-text-answer 5 answer:engine:0 -dwExample YES -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
+88-is-it-flashing 5 flashing:engine -dwExample YES
+89-learn-your-car 5 learn -dwExample YES
+90-nothing-to-do 5 answer:highAuto -dwExample YES
+91-flashing-large-text 5 flashing:engine -dwExample YES -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
+92-symptom-stop 5 symptom:overheating -dwExample YES

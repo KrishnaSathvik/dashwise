@@ -100,6 +100,7 @@ struct PageView: View {
     var body: some View {
         switch page {
         case let .check(s): CheckScreen(sign: s)
+        case let .flashing(s): FlashingScreen(sign: s)
         case let .answer(s, i): LightAnswer(sign: s, state: i)
         case .allLights: AllLightsScreen()
         case let .describe(t): DescribeScreen(text: t)
@@ -113,6 +114,7 @@ struct PageView: View {
         case let .questions(l): QuestionsScreen(lit: l)
         case let .next(l, a): NextScreen(lit: l, answers: a)
         case .roadside: HelpScreen(isTab: false)
+        case .learn: LearnScreen()
         case .dash: DashScreen()
         case let .emergency(id): EmergencyScreen(id: id)
         case .startup: StartupScreen()
@@ -175,6 +177,7 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
         case "dash": go(.dash)
         case "gauge": go(.gauge(a))
         case "check": go(.check(a))
+        case "flashing": go(.flashing(a))
         case "answer": go(.answer(a, Int(b)))
         case "lights": go(.allLights)
         case "describe": go(.describe(a == "mic" ? "\u{1F3A4}" : a))
@@ -201,6 +204,7 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
         case "hood": go(.hood)
         case "ask": go(.ask(a))
         case "car": go(.car)
+        case "learn": go(.learn)
         case "item": app.tab = .saved; go(.saved(app.garage.incidents.dropFirst(Int(a) ?? 0).first?.id ?? first, isNew: b == "new"))
         case "report": app.tab = .saved; go(.report(nil))
         case "offline": go(.offline)

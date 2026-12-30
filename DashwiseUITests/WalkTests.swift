@@ -62,7 +62,8 @@ import XCTest
         button("light-tire", app)
         see("Is it this one?", app)
         button("state-0", app)
-        see("Take care of it", app)
+        see("Pull over and check your tires", app)
+        see("Stop somewhere safe first", app)
         button("save", app)
         type("After a cold night", into: "note", app)
         app.swipeDown()
@@ -86,14 +87,25 @@ import XCTest
         see("Emergency, 911", app)
     }
 
-    /// Not sure what it's doing: the more careful answer, and it says why.
+    /// Not sure what it's doing: first how to tell, and only then the careful answer, which says why.
     func testNotSure() {
         let app = start(["-dwExample", "YES"])
         button("lamp-engine", app)
         button("state-unsure", app)
-        see("safer advice", app)
+        see("Is it flashing?", app)
+        XCTAssertFalse(app.staticTexts["Stop now"].exists)
+        button("flash-yes", app)
         see("Stop now", app)
         button("back", app)
+        button("flash-unsure", app)
+        see("careful advice", app)
+        see("It may be flashing", app)
+        button("steady-after-all", app)
+        see("Get it checked soon", app)
+        button("back", app)
+        button("flash-no", app)
+        see("Yes, for now", app)
+        button("back", app); button("back", app)
         button("state-0", app)
         see("If it starts flashing", app)
         see("Yes, for now", app)
@@ -181,6 +193,8 @@ import XCTest
         button("light-slipOff", app)
         button("chosen-done", app)
         fine(app.staticTexts["shared-title"])
+        see("Can I keep driving?", app)
+        fine(app.buttons["call"]); fine(app.buttons["save"])
         button("questions", app)
         for _ in 0..<8 where app.buttons["skip-question"].waitForExistence(timeout: 3) {
             app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'answer-'")).firstMatch.tap()
@@ -219,6 +233,7 @@ import XCTest
     func testLearn() {
         let app = start(["-dwExample", "YES"])
         button("car-switch", app)
+        button("learn", app)
         button("dash", app); button("part-fuel", app); button("back", app)
         button("startup", app); button("back", app)
         button("systems", app); button("system-skid", app); button("back", app); button("back", app)
@@ -228,6 +243,21 @@ import XCTest
         type("How do I reset the tire light?", into: "ask-field", app)
         app.typeText("\n")
         fine(app.staticTexts["answer-title"])
+    }
+
+    /// Words on the screen: the ones that can't wait are on top, and Done leads straight home.
+    func testWordsOnTheScreen() {
+        let app = start(["-dwExample", "YES"])
+        button("messages", app)
+        see("Stop for these", app)
+        type("low oil", into: "message-field", app)
+        saying("Low Oil Pressure", app)
+        see("Stop now", app)
+        button("close-answer", app)
+        see("What light", app)
+        button("symptoms", app)
+        button("sense-smell", app)
+        fine(app.buttons["symptom"].firstMatch)
     }
 
     /// Nothing allowed and no connection: still useful.

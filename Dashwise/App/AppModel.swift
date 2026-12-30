@@ -11,11 +11,11 @@ enum AppTab: String, CaseIterable { case home, saved, help
 /// Every page that can be opened from another one.
 enum Page: Hashable {
     /// "Is it this one?" and then what it means. A nil state is "not sure".
-    case check(String), answer(String, Int?), allLights, describe(String), messages, message(Int), symptoms, symptom(String)
+    case check(String), flashing(String), answer(String, Int?), allLights, describe(String), messages, message(Int), symptoms, symptom(String)
     case results(UUID), pick(UUID, Int)
     case together([LitLight]), questions([LitLight]), next([LitLight], [String: String])
     case roadside, emergency(String)
-    case dash, startup, systems, system(String), buttons, button(String), hood, ask(String), gauge(String)
+    case learn, dash, startup, systems, system(String), buttons, button(String), hood, ask(String), gauge(String)
     case saved(UUID, isNew: Bool), report(UUID?)
     case car, service(UUID), recalls(UUID), reader, facts(UUID), offline
     case source(Source), notCovered(UUID), settings, about

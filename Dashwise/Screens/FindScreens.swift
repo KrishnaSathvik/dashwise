@@ -133,12 +133,22 @@ struct DescribeScreen: View {
     }
     @ViewBuilder private var hints: some View {
         SectionTitle("Say what you see, like")
-        Card { ForEach(["Yellow car with squiggly lines", "Orange horseshoe with an exclamation mark", "Red oil can", "Steering wheel with an exclamation mark", "Two cars crashing"], id: \.self) { h in Row { text = h; isTyping = false } label: { RowLabel(h, hasChevron: false) } } }
+        // Only lights this car has, so that every example leads somewhere.
+        let ideas = [("slip", "Yellow car with squiggly lines"), ("tire", "Orange horseshoe with an exclamation mark"), ("oil", "Red oil can"), ("charge", "Red battery"), ("steering", "Steering wheel with an exclamation mark"), ("brake", "Red circle with an exclamation mark")]
+        Card { ForEach(ideas.filter { app.guide.light($0.0) != nil }, id: \.0) { s, h in Row { text = h; isTyping = false } label: { RowLabel(title: "\u{201C}\(h)\u{201D}", hasChevron: false) { LampTile(art: app.art(s), color: app.color(s)) } } } }
+        Card {
+            Row(id: "describe-photo") { app.cover = .camera } label: { RowLabel(title: "Take a photo instead") { RowIcon("camera") } }
+            Row(id: "describe-all") { app.open(.allLights) } label: { RowLabel(title: "Look through all lights") { RowIcon("square.grid.2x2") } }
+        }
+        .padding(.top, 14)
     }
     @ViewBuilder private var nothing: some View {
-        SectionTitle("No light matches that").accessibilityIdentifier("no-match")
-        Para("Try the color and one shape you can see, like \u{201C}red battery\u{201D}. Or look through all of them.")
-        Button("Show all lights") { app.open(.allLights) }.buttonStyle(.main).padding(.horizontal, 16 - Look.side).padding(.top, 18)
+        Blank(icon: "magnifyingglass", title: "No light matches that", text: "Try the color and one shape you can see, like \u{201C}red battery\u{201D}. Or find it another way.", id: "no-match").padding(.top, 16)
+        VStack(spacing: 10) {
+            Button("Show all lights") { app.open(.allLights) }.buttonStyle(.main)
+            Button { app.cover = .camera } label: { IconLabel(.camera, "Take a photo") }.buttonStyle(.tinted)
+        }
+        .padding(.horizontal, 16 - Look.side).padding(.top, 22)
     }
 }
 
@@ -148,10 +158,10 @@ struct MessagesScreen: View {
     @State private var text = ""
     var body: some View {
         let all = app.guide.allMessages
-        let found = text.plain.isEmpty ? all.indices.sorted { (all[$0].urgency, all[$0].text) < (all[$1].urgency, all[$1].text) } : MessageFinder(app.guide).find(text).map(\.index)
+        let found = text.plain.isEmpty ? Array(all.indices) : MessageFinder(app.guide).find(text).map(\.index)
         Screen("What does the screen say?") {
             if all.isEmpty {
-                Para(app.garage.car == nil ? "Messages differ from car to car. Choose yours to see its own." : "Messages differ from car to car, and we haven\u{2019}t read this car\u{2019}s manual. If a light is on with the message, look that up instead.")
+                Blank(icon: "text.alignleft", title: app.garage.car == nil ? "Every car has its own words" : "We don\u{2019}t have this car\u{2019}s messages", text: app.garage.car == nil ? "Choose your car to look up the message it shows." : "We haven\u{2019}t read its manual. If a light is on with the message, look that up instead.").padding(.top, -10)
                 Button(app.garage.car == nil ? "Choose my car" : "Look up a light") { app.garage.car == nil ? (app.cover = .addCar) : app.open(.allLights) }.buttonStyle(.main).padding(.horizontal, 16 - Look.side).padding(.top, 18)
             } else {
                 Field(hint: "Type the words you see", text: $text, id: "message-field").padding(.bottom, 14)
@@ -159,10 +169,26 @@ struct MessagesScreen: View {
                     Para("Your car\u{2019}s manual has no message like that. Check the spelling, or look up the light that is on.").padding(.vertical, 8)
                     Button("Show all lights") { app.open(.allLights) }.buttonStyle(.main).padding(.horizontal, 16 - Look.side).padding(.top, 10)
                 } else {
-                    Card { ForEach(found, id: \.self) { i in Row(id: "message-\(i)") { app.open(.message(i)) } label: { RowLabel("\u{201C}\(all[i].text)\u{201D}") } } }
+                    if text.plain.isEmpty {
+                        ForEach(Self.groups, id: \.title) { g in
+                            let here = found.filter { g.has.contains(all[$0].urgency) }.sorted { all[$0].text < all[$1].text }
+                            if !here.isEmpty { SectionTitle(g.title); list(here, all) }
+                        }
+                    } else { list(found, all) }
                 }
             }
         }
+    }
+}
+
+private extension MessagesScreen {
+    /// The ones that can't wait come first, because nobody reads a long list to the end.
+    static let groups: [(title: String, has: [Urgency])] = [("Stop for these", [.stop]), ("Get these checked", [.soon]), ("Things to do yourself", [.care, .unsure]), ("Just telling you something", [.info])]
+    func list(_ found: [Int], _ all: [CarMessage]) -> some View {
+        Card { ForEach(found, id: \.self) { i in
+            let m = all[i]
+            Row(id: "message-\(i)") { app.open(.message(i)) } label: { RowLabel(title: "\u{201C}\(m.text)\u{201D}", detail: m.title) { if m.urgency == .stop { RowIcon("exclamationmark.octagon.fill", color: Look.stop) } } }
+        } }
     }
 }
 
@@ -174,13 +200,13 @@ struct SymptomsScreen: View {
         Screen("What do you notice?", page: {
             if all.isEmpty {
                 Para("Sounds and smells differ from car to car, so we only list them for cars whose manual we have read. These steps are for any car.").padding(.bottom, 16)
-                Card { ForEach(app.guide.allEmergencies) { e in Row { app.open(.emergency(e.id)) } label: { RowLabel(e.name) } } }
+                Card { ForEach(app.guide.allEmergencies) { e in Row { app.open(.emergency(e.id)) } label: { RowLabel(title: e.name) { RowIcon(e.icon) } } } }
             } else {
                 HStack(spacing: 8) {
                     ForEach(Symptom.Sense.allCases.filter { s in all.contains { $0.sense == s } }, id: \.self) { s in Choice(title: s.word, isOn: sense == s, id: "sense-" + s.rawValue) { sense = s } }
                 }
                 .padding(.horizontal, 16 - Look.side).padding(.bottom, 14)
-                Card { ForEach(all.filter { $0.sense == sense }.sorted { $0.urgency < $1.urgency }) { s in Row(id: "symptom") { app.open(.symptom(s.id)) } label: { RowLabel(s.name) } } }
+                Card { ForEach(all.filter { $0.sense == sense }.sorted { $0.urgency < $1.urgency }) { s in Row(id: "symptom") { app.open(.symptom(s.id)) } label: { RowLabel(s.name, detail: s.action, detailColor: s.urgency == .stop ? Look.stop : Look.soft) } } }
                 Hint("Can\u{2019}t find it? If the car feels unsafe, stop somewhere safe and call for help.").padding(.top, 14)
             }
         }, foot: { CallButton() })

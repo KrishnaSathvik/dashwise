@@ -109,18 +109,21 @@ struct BeatTile: View {
     let art: SignArt?
     let color: LightColor
     let beat: Lamp.Beat
+    var size = CGSize(width: 92, height: 56)
+    var hasEdge = true
     var body: some View {
+        let k = size.height / 56
         Group {
             if beat != .steady, noFlashing || isCalm || Launch.isStill {
                 HStack(spacing: 0) {
-                    Lamp(art, color, height: 21, maxWidth: 34).frame(maxWidth: .infinity)
+                    Lamp(art, color, height: 21 * k, maxWidth: 34 * k).frame(maxWidth: .infinity)
                     Look.dashLine.frame(width: 1)
-                    Lamp(art, color, height: 21, maxWidth: 34, beat: .dim).frame(maxWidth: .infinity)
+                    Lamp(art, color, height: 21 * k, maxWidth: 34 * k, beat: .dim).frame(maxWidth: .infinity)
                 }
-            } else { Lamp(art, color, height: 26, maxWidth: 56, beat: beat) }
+            } else { Lamp(art, color, height: 26 * k, maxWidth: 56 * k, beat: beat) }
         }
-        .frame(width: 92, height: 56).background(Look.dash).clipShape(.rect(cornerRadius: Look.Corner.tile))
-        .overlay { RoundedRectangle(cornerRadius: Look.Corner.tile).strokeBorder(Look.dashEdge, lineWidth: 1) }
+        .frame(width: size.width, height: size.height).background(Look.dash).clipShape(.rect(cornerRadius: Look.Corner.tile))
+        .overlay { if hasEdge { RoundedRectangle(cornerRadius: Look.Corner.tile).strokeBorder(Look.dashEdge, lineWidth: 1) } }
         .accessibilityHidden(true)
     }
 }

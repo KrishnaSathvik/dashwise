@@ -128,6 +128,13 @@ private struct OtherCarScreen: View {
                 Field(hint: "Model, like Escape", text: $model, id: "model", caps: .words)
             }
             if !year.isEmpty, year.count >= 4, yearNumber == nil { Hint("Check the year.").padding(.top, 10) }
+            SectionTitle("What you get")
+            Card {
+                Tell(icon: "lightbulb", title: "What each light means", detail: "And what to do about it")
+                Tell(icon: "camera", title: "Finding lights in a photo")
+                Tell(icon: "lifepreserver", title: "Help on the road")
+            }
+            Hint("If we haven\u{2019}t read your car\u{2019}s manual yet, this is general help for any car. We\u{2019}ll tell you.").padding(.top, 12)
         }, foot: {
             Button("Use this car") {
                 guard let y = yearNumber else { return }
@@ -231,11 +238,11 @@ struct NotCoveredScreen: View {
         Screen("We don\u{2019}t have this car\u{2019}s manual yet", hasBack: done == nil, bar: { EmptyView() }, page: {
             Para("You still get help, but it is general: what several carmakers agree on. Your car may do some things differently, so check its own manual too.").padding(.bottom, 18)
             Card {
-                Fact(label: "Works", text: "Common lights, photos, roadside steps, saving what you saw and the page for your mechanic")
-                Fact(label: "Missing", text: "Your car\u{2019}s own messages, buttons, fluids and service plan")
+                Tell(icon: "checkmark", title: "What works", detail: "Common lights, photos, roadside steps, saving what you saw and the page for your mechanic", color: Look.green)
+                Tell(icon: "minus", title: "What\u{2019}s missing", detail: "Your car\u{2019}s own messages, buttons, fluids and service plan", color: Look.soft)
             }
             SectionTitle("Cars with their own manual")
-            Card { ForEach(app.library.guides) { g in Fact(label: g.yearsText, text: "\(g.make ?? "") \(g.model ?? "")\(g.id.hasPrefix("toyota") || g.id.hasPrefix("honda-cr") ? ", gas engine" : "")") } }
+            Card { ForEach(app.library.guides) { g in Tell(icon: "car", title: "\(g.make ?? "") \(g.model ?? "")", detail: g.id.hasPrefix("toyota") || g.id.hasPrefix("honda-cr") ? "Gas engine" : nil, trailing: g.yearsText) } }
         }, foot: {
             if let done { Button("Use general help", action: done).buttonStyle(.main).accessibilityIdentifier("use-general") }
             else { Button("Got it") { app.back() }.buttonStyle(.main) }

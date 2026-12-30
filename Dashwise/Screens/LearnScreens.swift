@@ -150,7 +150,10 @@ struct SystemsScreen: View {
     @Environment(AppModel.self) private var app
     var body: some View {
         Screen("How things work") {
-            Card { ForEach(app.guide.allSystems.sorted { $0.name < $1.name }) { s in Row(id: "system-" + s.id) { app.open(.system(s.id)) } label: { RowLabel(s.name) } } }
+            Hint("What each part does, what is normal, and what it can\u{2019}t do.").padding(.top, -8).padding(.bottom, 16)
+            Card { ForEach(app.guide.allSystems.sorted { $0.name < $1.name }) { s in Row(id: "system-" + s.id) { app.open(.system(s.id)) } label: {
+                RowLabel(title: s.name) { if let l = s.signs?.first(where: { app.guide.light($0) != nil }) { LampTile(art: app.art(l), color: app.color(l)) } else { IconTile(icon: .wheel) } }
+            } } }
             if app.guide.isGeneral { GeneralNote().padding(.top, 14) }
         }
     }
@@ -191,7 +194,7 @@ struct ButtonsScreen: View {
         let found = q.isEmpty ? all : all.filter { [$0.name, $0.official, $0.label, $0.where].compactMap { $0?.plain }.contains { $0.contains(q) } }
         Screen("What\u{2019}s this button?") {
             Field(hint: "What is printed on it?", text: $text, id: "button-field").padding(.bottom, 14)
-            if !found.isEmpty { Card { ForEach(found) { b in Row(id: "button-" + b.id) { app.open(.button(b.id)) } label: { RowLabel(b.name, detail: b.where) } } } }
+            if !found.isEmpty { Card { ForEach(found) { b in Row(id: "button-" + b.id) { app.open(.button(b.id)) } label: { RowLabel(title: b.name, detail: b.where) { KeyTile(button: b) } } } } }
             else { Para("We don\u{2019}t have a button like that for your car. Try one word, like \u{201C}OFF\u{201D} or \u{201C}mirror\u{201D}.").padding(.vertical, 16) }
         }
     }
@@ -217,16 +220,27 @@ struct ButtonScreen: View {
     }
 }
 
+/// The same key, small, in front of its name.
+struct KeyTile: View {
+    let button: CarButton
+    var body: some View {
+        KeyCap(button: button, isSmall: true).scaleEffect(0.36).frame(width: 62, height: 46).background(Look.dash).clipShape(.rect(cornerRadius: Look.Corner.tile))
+    }
+}
+
 /// The key as it looks in the car: its picture when we have one, otherwise the word on it.
 struct KeyCap: View {
     @Environment(AppModel.self) private var app
     let button: CarButton
+    /// Too small for words that are not on the key itself.
+    var isSmall = false
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 18).fill(Color(hex: 0x16243E)).strokeBorder(Color(hex: 0x3B4F74), lineWidth: 2)
             if button.id == "hazard" { Triangle().stroke(LightColor.red.color, style: StrokeStyle(lineWidth: 5, lineJoin: .round)).padding(EdgeInsets(top: 24, leading: 50, bottom: 28, trailing: 50)) }
             else if let s = Self.pictures[button.id], let art = app.library.art[s] { ArtShape(art: art).fill(.white).frame(width: 78, height: 50) }
-            else { Text(word).font(Letters.fixed(word.count > 8 ? 19 : 26, 660)).foregroundStyle(.white).multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.6).padding(.horizontal, 14) }
+            else if isSmall, word == button.name || word.count > 6 { Image(systemName: "hand.tap").font(.system(size: 50, weight: .medium)).foregroundStyle(.white) }
+            else { Text(word).font(Letters.fixed(isSmall ? 40 : word.count > 8 ? 19 : 26, 660)).foregroundStyle(.white).multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.6).padding(.horizontal, 14) }
         }
         .frame(width: 172, height: 108).accessibilityHidden(true)
     }
@@ -340,8 +354,9 @@ struct AskScreen: View {
                 SectionTitle(app.guide.isGeneral ? "People ask" : "People ask about this car")
                 Card { ForEach(ideas, id: \.self) { q in Row(id: "idea") { text = q; asked = q; isTyping = false } label: { RowLabel(q, hasChevron: false) } } }
             } else if found.isEmpty {
-                SectionTitle("We couldn\u{2019}t find that").accessibilityIdentifier("no-answer")
-                Para(app.guide.isGeneral ? "We don\u{2019}t have your car\u{2019}s manual, so we only know general things. Your own manual, or your dealer, can answer this." : "We only answer from what we read in your car\u{2019}s manual, and never guess. Try fewer words, or ask your dealer.")
+                Blank(icon: "book", title: "We couldn\u{2019}t find that", text: app.guide.isGeneral ? "We don\u{2019}t have your car\u{2019}s manual, so we only know general things. Your own manual, or your dealer, can answer this." : "We only answer from what we read in your car\u{2019}s manual, and never guess. Try fewer words, or ask your dealer.", id: "no-answer").padding(.top, 16)
+                SectionTitle("You could ask")
+                Card { ForEach(ideas.prefix(3), id: \.self) { q in Row(id: "idea") { text = q; asked = q; isTyping = false } label: { RowLabel(q, hasChevron: false) } } }
             } else { answers(found) }
         }
         .onChange(of: listener.text) { _, t in if !t.isEmpty { text = t } }
