@@ -108,8 +108,17 @@ struct PhotoSession: Identifiable {
     /// Adds or changes the car, or picks another one. It has other answers, so pages about the last one close.
     /// Finding a light goes on where it was, and an answer about a light becomes this car's own.
     func changeCar(_ edit: (inout Garage) -> Void) {
-        let old = guide
+        let old = guide, isFirst = garage.cars.isEmpty
         keeper.change(edit)
+        // What was saved before there was a car belongs to the first one.
+        if isFirst, let car {
+            keeper.change { g in
+                for i in g.incidents.indices where g.incidents[i].car == nil {
+                    g.incidents[i].car = car.id
+                    g.incidents[i].lights = g.incidents[i].lights.map { l in LitLight(l.sign, state: l.state.flatMap { same(l.sign, $0, old) }) }
+                }
+            }
+        }
         photo = nil
         for (tab, pages) in paths {
             var kept: [Page] = []
@@ -120,17 +129,20 @@ struct PhotoSession: Identifiable {
                 case .results: continue
                 case .together: kept.append(p)
                 case let .answer(sign, state):
-                    guard let new = guide.light(sign) else { break }
-                    guard let state else { kept.append(p); break }
-                    let before = library.light(sign, guide: old)?.light.states
-                    if new.states.count == 1 { kept.append(.answer(sign, 0)) }
-                    else if let when = before?[safe: state]?.when, let i = new.states.firstIndex(where: { $0.when == when || when == .any && $0.when == .steady || when == .steady && $0.when == .any }) { kept.append(.answer(sign, i)) }
+                    if state == nil { kept.append(p) } else if let i = same(sign, state ?? 0, old) { kept.append(.answer(sign, i)) }
                 default: break
                 }
                 break
             }
             paths[tab] = kept
         }
+    }
+
+    /// The same thing a light did, as this car's guide counts it. Nil when this car has no such answer.
+    private func same(_ sign: String, _ state: Int, _ old: Guide) -> Int? {
+        guard let states = library.light(sign, guide: guide)?.light.states, let when = library.light(sign, guide: old)?.light.states[safe: state]?.when else { return nil }
+        if states.count == 1 { return 0 }
+        return states.firstIndex { $0.when == when } ?? (when == .any ? states.firstIndex { $0.when == .steady } : when == .steady ? states.firstIndex { $0.when == .any } : nil)
     }
 
     func miles(_ n: Int) -> String {

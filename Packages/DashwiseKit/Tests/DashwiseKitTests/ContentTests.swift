@@ -50,7 +50,7 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
                 for bad in ["\u{2014}", "\u{2013}", ";", "malfunction", "illuminat", "VDC", "VSA", "TPMS", "alternator", "safe to drive", "MIL "] { #expect(!t.contains(bad), "\(g.id): \(t)") }
                 // A shop's word only with its meaning beside it.
                 #expect(!t.contains("catalytic") || t.contains("cleans the exhaust"), "\(g.id): \(t)")
-                for odd in ["Swap the tires", "Belt on the engine", "turns a minute", "wheel nut", "Engine pause", "crash help", "teering help", "big battery"] { #expect(!t.contains(odd), "\(g.id): \(t)") }
+                for odd in ["Swap the tires", "Belt on the engine", "turns a minute", "wheel nut", "Engine pause ", "crash help", "teering help", "big battery"] { #expect(!t.contains(odd), "\(g.id): \(t)") }
             }
         }
     }

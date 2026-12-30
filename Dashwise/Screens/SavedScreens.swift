@@ -127,6 +127,7 @@ struct SavedItemScreen: View {
         PhotosPicker(selection: $item, matching: .images) { IconLabel(.photo, i.photo == nil ? "Add a photo" : "Change the photo").type(17, 540).foregroundStyle(Look.link).frame(minHeight: 50).contentShape(.rect) }
         if isNew {
             Card {
+                if app.car == nil { Row(id: "saved-add-car") { store(); app.cover = .addCar } label: { RowLabel(title: "Add your car", detail: "Its name goes on the page for your mechanic") { RowIcon("car") } } }
                 Row(id: "another") { store(); app.home() } label: { RowLabel(title: "Look up another light") { RowIcon("magnifyingglass") } }
                 Row(id: "road-help") { store(); app.open(.roadside) } label: { RowLabel(title: "Call for help") { RowIcon("phone") } }
             }
