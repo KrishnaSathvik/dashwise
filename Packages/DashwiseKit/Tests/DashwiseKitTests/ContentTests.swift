@@ -51,6 +51,49 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
             }
         }
     }
+    /// Every title says what to do, and never something else than "Can I keep driving?" or the steps under it.
+    @Test func titlesSayWhatToDo() {
+        func check(_ a: some Advised, _ drive: Drive?, _ place: String) {
+            let t = a.action, steps = a.steps ?? [], stopsFirst = ["Stop and ", "Pull over and ", "Park and "].contains { t.hasPrefix($0) }
+            #expect(t.count <= 34 && !t.isEmpty && !t.hasSuffix("."), "\(place): \(t)")
+            for vague in ["take care", "just so you know", "not sure"] { #expect(!t.lowercased().contains(vague), "\(place): \(t)") }
+            if a.act == nil {
+                #expect(a.urgency != .care && a.urgency != .unsure, "\(place) has no title of its own")
+                #expect(a.urgency != .info || steps.isEmpty, "\(place) says there is nothing to do, but has steps")
+            }
+            switch drive {
+            case .stopFirst: #expect(stopsFirst, "\(place): \(t), but the driver should stop first")
+            case .yes, .forNow, .buckled: #expect(!stopsFirst && !t.hasPrefix("Stop now"), "\(place): \(t), but the driver may go on")
+            case .stepsFirst: #expect(t == "Release the parking brake", "\(place): \(t)")
+            case .no: #expect(["Stop now", "Slow down and stop", "Get away now"].contains(t), "\(place): \(t)")
+            case nil: break
+            }
+            #expect(a.urgency == .stop || t != "Stop now", "\(place)")
+        }
+        for g in library.guides + [library.general] {
+            for l in g.lights { for s in l.states { check(s, Drive.advice(s.urgency, steps: s.steps ?? []), "\(g.id) \(l.sign) \(s.label)") } }
+            for m in g.allMessages { check(m, m.urgency == .stop ? .no : Drive.stated(m.urgency, steps: m.steps ?? []), "\(g.id) \(m.text)") }
+            for s in g.allSymptoms { check(s, s.urgency == .stop ? .no : Drive.stated(s.urgency, steps: s.steps ?? []), "\(g.id) \(s.name)") }
+        }
+        for l in library.links {
+            let drive = Drive.advice(l.urgency, steps: l.steps), stopsFirst = l.action.hasPrefix("Stop and ")
+            #expect((drive == .stopFirst) == stopsFirst, "\(l.id): \(l.action)")
+            #expect((drive == .no) == (l.action == "Stop now"), "\(l.id): \(l.action)")
+        }
+        #expect(altima.light("tire")?.states[0].action == "Pull over and check your tires")
+        #expect(library.action(of: LitLight("oil"), guide: altima) == "Stop now")
+    }
+    /// The step that helps someone tell flashing from steady is for exactly these, and both answers must exist.
+    @Test func onlySomeLightsNeedTheFlashingStep() {
+        var found: [String] = []
+        for g in library.guides + [library.general] {
+            for l in g.lights where library.whenFlashing(l.sign, guide: g) == .stop {
+                found.append("\(g.id) \(l.sign)")
+                #expect(l.states.contains { $0.when == .flashing && $0.urgency == .stop } && l.states.contains { ($0.when == .steady || $0.when == .any) && $0.urgency > .stop })
+            }
+        }
+        #expect(found.sorted() == ["general engine", "honda-civic-2024 engine", "honda-cr-v-2024 engine", "nissan-altima-2019 engine"])
+    }
     @Test func picksTheRightManual() {
         #expect(library.guide(make: "NISSAN", model: "Altima", year: 2019)?.id == "nissan-altima-2019")
         #expect(library.guide(make: "Nissan", model: "Altima", year: 2020) == nil)

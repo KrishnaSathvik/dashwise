@@ -1,20 +1,32 @@
 import Foundation
 
-/// What to do, in the only five ways the app says it. Comes from what a manual tells the driver to do, never from a light's color.
+/// How urgent something is. Comes from what a manual tells the driver to do, never from a light's color.
 public enum Urgency: String, Codable, Sendable, CaseIterable, Comparable {
     case stop, soon, care, unsure, info
-    public var words: String {
-        switch self {
-        case .stop: "Stop now"
-        case .soon: "Get it checked soon"
-        case .care: "Take care of it"
-        case .info: "Just so you know"
-        case .unsure: "Not sure yet"
-        }
-    }
     private var rank: Int { Self.allCases.firstIndex(of: self)! }
     /// Smaller is more urgent, so the first one of a sorted list comes first on the screen.
     public static func < (a: Self, b: Self) -> Bool { a.rank < b.rank }
+}
+
+/// Anything that ends in advice. Its title always says what to do, and never something its own steps don't say.
+public protocol Advised: Sendable {
+    var urgency: Urgency { get }
+    /// What to do, in a few words, where the usual words don't fit.
+    var act: String? { get }
+    var steps: [String]? { get }
+}
+extension Advised {
+    /// The title of the answer: "Stop now", "Get it checked soon", "Fill up soon".
+    public var action: String {
+        if let act { return act }
+        let all = (steps ?? []).joined(separator: " / ").lowercased()
+        switch urgency {
+        case .stop: return "Stop now"
+        case .soon: return all.contains("right away") || all.contains("immediately") ? "Get it checked right away" : "Get it checked soon"
+        case .info: return steps?.first ?? "Nothing you need to do"
+        case .care, .unsure: return steps?.first ?? "Look it up in your manual"
+        }
+    }
 }
 
 /// Where a fact can be read by the driver.
@@ -40,11 +52,12 @@ extension Sourced {
 public enum Behavior: String, Codable, Sendable, CaseIterable { case any, steady, flashing, flashThenSteady, startup }
 
 /// One thing a light can mean on this car.
-public struct LightCase: Codable, Hashable, Sendable, Sourced {
+public struct LightCase: Codable, Hashable, Sendable, Sourced, Advised {
     public let when: Behavior
     public let label: String
     public let color: LightColor?
     public let urgency: Urgency
+    public let act: String?
     public let title: String
     public let meaning: String
     public let steps: [String]?
@@ -71,10 +84,11 @@ public struct Light: Codable, Hashable, Sendable, Identifiable {
     public var worst: Urgency { states.map(\.urgency).min() ?? .unsure }
 }
 
-public struct CarMessage: Codable, Hashable, Sendable, Sourced {
+public struct CarMessage: Codable, Hashable, Sendable, Sourced, Advised {
     public let text: String
     public let sign: String?
     public let urgency: Urgency
+    public let act: String?
     public let title: String
     public let meaning: String
     public let steps: [String]?
@@ -160,6 +174,11 @@ public struct Emergency: Codable, Hashable, Sendable, Sourced, Identifiable {
     public let basis: [String]?
 }
 
+extension Emergency {
+    /// Pages for a car that must not be driven on. There, calling for help is red, as on "Stop now".
+    public var isStop: Bool { ["overheat", "oil-pressure", "brake-trouble", "engine-stop", "blowout", "crash", "flooded"].contains(id) }
+}
+
 public struct ServiceItem: Codable, Hashable, Sendable, Sourced, Identifiable {
     public let id: String
     public let name: String
@@ -173,12 +192,13 @@ public struct ServiceItem: Codable, Hashable, Sendable, Sourced, Identifiable {
     public let url: String?
 }
 
-public struct Symptom: Codable, Hashable, Sendable, Sourced, Identifiable {
+public struct Symptom: Codable, Hashable, Sendable, Sourced, Identifiable, Advised {
     public enum Sense: String, Codable, Sendable, CaseIterable { case sound, smell, feel, see }
     public let id: String
     public let sense: Sense
     public let name: String
     public let urgency: Urgency
+    public let act: String?
     public let title: String
     public let meaning: String
     public let steps: [String]?

@@ -128,6 +128,7 @@
      "when": "any",
      "label": "Red PARK on the screen",
      "urgency": "info",
+     "act": "Shift out of Park to go",
      "title": "The parking brake is on",
      "meaning": "The parking brake is holding the back wheels.",
      "steps": [
@@ -182,6 +183,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "care",
+     "act": "Pull over and check your tires",
      "title": "Check your tire pressure",
      "meaning": "The air pressure in one or more tires is off.",
      "steps": [
@@ -227,6 +229,7 @@
      "when": "any",
      "label": "Red on the screen",
      "urgency": "care",
+     "act": "Buckle up",
      "title": "Someone is not buckled up",
      "meaning": "A seat with someone or something on it has no belt fastened.",
      "steps": [
@@ -298,6 +301,7 @@
      "when": "any",
      "label": "Shows OFF at the top of the screen",
      "urgency": "info",
+     "act": "Check who sits there",
      "title": "Passenger airbag is off",
      "meaning": "The car turns this airbag off when the seat is empty or holds a small person or some child seats. It won’t open in a crash.",
      "steps": [
@@ -398,6 +402,7 @@
      "when": "any",
      "label": "Blue on the screen",
      "urgency": "info",
+     "act": "Dim them near other cars",
      "title": "High beams are on",
      "meaning": "The brightest headlights are on. The car won’t dim them for you.",
      "steps": [
@@ -510,6 +515,7 @@
      "when": "any",
      "label": "Yellow on the screen",
      "urgency": "care",
+     "act": "Turn skid control back on",
      "title": "Skid control is turned down",
      "meaning": "The setting for getting unstuck is on, so the wheels are allowed to spin.",
      "steps": [
@@ -538,6 +544,7 @@
      "when": "any",
      "label": "Blue on the screen",
      "urgency": "info",
+     "act": "Leave it on while you tow",
      "title": "Trailer mode is on",
      "meaning": "Your car is set up for pulling a trailer.",
      "steps": [
@@ -564,6 +571,7 @@
      "when": "any",
      "label": "Yellow on the screen",
      "urgency": "care",
+     "act": "Turn on trailer mode if you tow",
      "title": "Trailer lights found, trailer mode off",
      "meaning": "Something is plugged into the trailer socket, but trailer mode is off. This usually means a bike rack or carrier.",
      "steps": [
@@ -619,6 +627,7 @@
      "when": "any",
      "label": "Gray on the screen",
      "urgency": "info",
+     "act": "Press the accelerator to go",
      "title": "Your car is holding the brakes",
      "meaning": "The brakes stay on while you’re stopped, even with your foot off the pedal.",
      "steps": [
@@ -646,6 +655,7 @@
      "when": "any",
      "label": "Red on the screen",
      "urgency": "care",
+     "act": "Stop and close every door",
      "title": "A door or trunk is open",
      "meaning": "At least one door, the trunk or the front trunk isn’t fully closed.",
      "steps": [
@@ -673,6 +683,7 @@
      "when": "any",
      "label": "Blue on the screen",
      "urgency": "info",
+     "act": "Turn on the heat in the app",
      "title": "The big battery is cold",
      "meaning": "Some of the battery’s energy can’t be used until it warms up. Charging, speeding up and slowing by the motor may be weaker.",
      "steps": [
@@ -700,6 +711,7 @@
      "when": "any",
      "label": "Green on the screen",
      "urgency": "info",
+     "act": "Use the brake to slow down",
      "title": "The car slows less by itself",
      "meaning": "When you lift off the accelerator, your car slows down less than usual. This can happen when the battery is cold or full.",
      "steps": [
@@ -726,6 +738,7 @@
      "when": "any",
      "label": "Yellow on the screen",
      "urgency": "unsure",
+     "act": "Read the message on the screen",
      "title": "Your car has less power",
      "meaning": "The battery is low, the car is being heated or cooled, or it found a problem with the motor electronics.",
      "steps": [
@@ -754,6 +767,7 @@
      "when": "any",
      "label": "Blue number on the screen",
      "urgency": "info",
+     "act": "Press the brake to cancel it",
      "title": "Cruise control is on",
      "meaning": "Your car is keeping the set speed and a gap to the car ahead.",
      "steps": [
@@ -804,6 +818,7 @@
      "when": "any",
      "label": "Shown while stopped",
      "urgency": "info",
+     "act": "Check the road, then go",
      "title": "Cruise control has stopped the car",
      "meaning": "The car is stopped and waiting for you.",
      "steps": [
@@ -831,6 +846,7 @@
      "when": "any",
      "label": "Blue wheel on the screen",
      "urgency": "info",
+     "act": "Keep your hands on the wheel",
      "title": "Your car is helping to steer",
      "meaning": "It keeps the car in its lane. You must keep your hands on the wheel and watch the road.",
      "steps": [
@@ -871,6 +887,7 @@
      "when": "any",
      "label": "Shown with a warning chime",
      "urgency": "care",
+     "act": "Take the wheel now",
      "title": "Your car can’t steer right now",
      "meaning": "The highway steering help has stopped working. You need to steer.",
      "steps": [
@@ -922,6 +939,7 @@
      "when": "any",
      "label": "Red icon",
      "urgency": "info",
+     "act": "Touch it to switch it off",
      "title": "The car is watching for trouble",
      "meaning": "While parked and locked, the cameras record if something suspicious happens nearby. This uses battery.",
      "steps": [
@@ -972,6 +990,7 @@
      "when": "any",
      "label": "Green dot on the screen",
      "urgency": "info",
+     "act": "Keep your eyes on the road",
      "title": "The camera checks you’re paying attention",
      "meaning": "The camera inside watches the driver while driving help is on.",
      "steps": [
@@ -998,6 +1017,7 @@
      "when": "any",
      "label": "At the top of the screen",
      "urgency": "info",
+     "act": "Tap it to see more",
      "title": "Someone is viewing the car’s location",
      "meaning": "The Tesla app or another app is looking at where the car is.",
      "steps": [
@@ -1060,6 +1080,7 @@
      "when": "steady",
      "label": "Green, steady",
      "urgency": "info",
+     "act": "Unplug when you’re ready",
      "title": "Charging is finished",
      "meaning": "The battery has reached the level you set.",
      "steps": [
@@ -1086,6 +1107,7 @@
      "when": "steady",
      "label": "Blue, steady",
      "urgency": "info",
+     "act": "Check your charging schedule",
      "title": "Plugged in but not charging yet",
      "meaning": "The charger is connected. The car may be waiting for the time you set.",
      "steps": [
@@ -1100,6 +1122,7 @@
      "when": "flashing",
      "label": "Blue, blinking",
      "urgency": "info",
+     "act": "Wait a moment",
      "title": "Talking to the charger",
      "meaning": "Charging hasn’t started yet.",
      "steps": [
@@ -1126,6 +1149,7 @@
      "when": "steady",
      "label": "Yellow, steady",
      "urgency": "care",
+     "act": "Push the plug all the way in",
      "title": "The plug isn’t fully in",
      "meaning": "The charger isn’t fully connected.",
      "steps": [
@@ -1165,6 +1189,7 @@
      "when": "any",
      "label": "Red",
      "urgency": "care",
+     "act": "Read the message on the screen",
      "title": "Charging has stopped",
      "meaning": "The car found a problem while charging and stopped.",
      "steps": [
@@ -1270,6 +1295,7 @@
    "text": "Unable to charge: Service is required",
    "sign": "electric",
    "urgency": "soon",
+   "act": "Don’t charge the car",
    "title": "Problem with the big battery",
    "meaning": "Your car found an electrical problem in the big battery system while parked. It may not charge or drive.",
    "steps": [
@@ -1287,6 +1313,7 @@
    "text": "Vehicle may not restart: Service is required",
    "sign": "electric",
    "urgency": "soon",
+   "act": "Don’t charge the car",
    "title": "Problem with the big battery",
    "meaning": "Your car found a problem in the big battery system. It may not charge, drive or start again after you stop.",
    "steps": [
@@ -1338,6 +1365,7 @@
    "text": "Maximum battery charge level reduced: OK to drive - Schedule service",
    "sign": "electric",
    "urgency": "soon",
+   "act": "Get it checked if it stays",
    "title": "The battery can’t fill up fully",
    "meaning": "A problem inside the battery limits how much it can charge, so you have less range. Charging won’t start above 50%.",
    "steps": [
@@ -1352,6 +1380,7 @@
    "text": "Unable to charge - Maximum charge level reached: Reduced maximum charge level - Schedule service",
    "sign": "electric",
    "urgency": "soon",
+   "act": "Get it checked if it stays",
    "title": "The battery won’t charge past 50%",
    "meaning": "A problem inside the battery stops it from charging above half.",
    "steps": [
@@ -1366,6 +1395,7 @@
    "text": "Front motor disabled - OK to drive: Vehicle power may be limited",
    "sign": "electric",
    "urgency": "soon",
+   "act": "Get it checked if it comes back",
    "title": "The front motor is off",
    "meaning": "The rear motor keeps the car moving, but you may have less power and speed.",
    "steps": [
@@ -1395,6 +1425,7 @@
    "text": "Assist for low brake performance activated: To stop, keep brake pedal firmly pressed",
    "sign": "brake",
    "urgency": "care",
+   "act": "Keep pressing the brake",
    "title": "The car is adding brake force",
    "meaning": "The brakes weren’t slowing the car as well as they should, so the car is helping. The pedal may pull away from your foot and you may hear a pumping sound.",
    "steps": [
@@ -1410,6 +1441,7 @@
    "text": "Rear tire tread depth low - Schedule service: Inspect tires for rotation/replacement",
    "sign": "tire",
    "urgency": "soon",
+   "act": "Get the tires checked soon",
    "title": "The back tires are worn",
    "meaning": "The back tires are more worn than the front ones. This isn’t a flat tire.",
    "steps": [
@@ -1425,6 +1457,7 @@
    "text": "Automatic Emergency Braking is unavailable: Feature may be restored on next drive",
    "sign": "emergencyBrakeOff",
    "urgency": "care",
+   "act": "Check again on your next drive",
    "title": "Emergency braking is off",
    "meaning": "Your car won’t brake by itself in an emergency during this drive. The normal brakes aren’t affected.",
    "steps": [
@@ -1439,6 +1472,7 @@
    "text": "Self-Driving features temporarily unavailable: Features may be restored on next drive",
    "sign": "steeringAssist",
    "urgency": "care",
+   "act": "Drive the car yourself",
    "title": "Driving help is off for now",
    "meaning": "Highway steering help, cruise control, emergency braking and crash warnings may not work on this drive.",
    "steps": [
@@ -1454,6 +1488,7 @@
    "text": "Autosteer speed limit exceeded: Take control of steering wheel",
    "sign": "steeringAssist",
    "urgency": "care",
+   "act": "Take the wheel now",
    "title": "Too fast for highway steering help",
    "meaning": "Highway steering help has switched off because you went over its speed limit.",
    "steps": [
@@ -1468,6 +1503,7 @@
    "text": "Take over immediately",
    "sign": "takeOver",
    "urgency": "care",
+   "act": "Take the wheel now",
    "title": "Your car can’t steer right now",
    "meaning": "The highway steering help has stopped working. You need to steer.",
    "steps": [
@@ -1482,6 +1518,7 @@
    "text": "Cruise control unavailable: Reduced front camera visibility",
    "sign": "cruise",
    "urgency": "care",
+   "act": "Drive the car yourself",
    "title": "The front camera can’t see well",
    "meaning": "Cruise control and highway steering help are off because the front camera is blocked or blinded.",
    "steps": [
@@ -1498,6 +1535,7 @@
    "text": "Cruise control unavailable: Continue driving to allow cameras to calibrate",
    "sign": "cruise",
    "urgency": "info",
+   "act": "Keep driving as normal",
    "title": "The cameras are still learning",
    "meaning": "Cruise control and highway steering help come on once the cameras are set. This usually takes 20 to 25 miles.",
    "steps": [
@@ -1512,6 +1550,7 @@
    "text": "Cruise control unavailable",
    "sign": "cruise",
    "urgency": "care",
+   "act": "Drive the car yourself",
    "title": "Cruise control is off",
    "meaning": "Something is stopping cruise control from working right now.",
    "steps": [
@@ -1527,6 +1566,7 @@
    "text": "Camera blocked or blinded: Clean camera or wait for it to regain visibility",
    "sign": "camera",
    "urgency": "care",
+   "act": "Clean the cameras after this drive",
    "title": "A camera can’t see",
    "meaning": "Dirt, rain, fog, snow, glare or darkness may be blocking a camera.",
    "steps": [
@@ -1543,6 +1583,7 @@
    "text": "Front camera visibility limited: Self-Driving features may be limited",
    "sign": "camera",
    "urgency": "care",
+   "act": "Drive on to where you’re going",
    "title": "Film on the windshield",
    "meaning": "A hazy film on the glass is blocking the front camera, so driving help may be limited.",
    "steps": [
@@ -1558,6 +1599,7 @@
    "text": "Vehicle Hold feature unavailable: Keep brake pedal pressed while stopped",
    "sign": "holdFault",
    "urgency": "care",
+   "act": "Keep your foot on the brake",
    "title": "Brake hold isn’t working",
    "meaning": "Your car won’t hold itself still when you stop.",
    "steps": [
@@ -1573,6 +1615,7 @@
    "text": "Vehicle automatically parked to prevent rollaway: Fasten seatbelt and close door to stay in gear",
    "sign": "park",
    "urgency": "info",
+   "act": "Buckle up and close the door",
    "title": "The car put itself in Park",
    "meaning": "It thought you were getting out, so it shifted to Park to keep the car from rolling.",
    "steps": [
@@ -1589,6 +1632,7 @@
    "text": "Cabin occupancy radar obstructed: Remove obstruction near the dome lights",
    "sign": "passengerAirbag",
    "urgency": "care",
+   "act": "Clear the area by the roof lights",
    "title": "Something blocks the seat sensor",
    "meaning": "Something near the inside roof lights is blocking the sensor that looks for people in the seats.",
    "steps": [
@@ -1603,6 +1647,7 @@
    "text": "Drive Disabled - Requires Authentication",
    "sign": "keyMissing",
    "urgency": "care",
+   "act": "Use your key card",
    "title": "The car can’t find your key",
    "meaning": "Your phone or key fob wasn’t found, or it’s been two minutes since you used the key card.",
    "steps": [
@@ -1618,6 +1663,7 @@
    "text": "Charging adapter has electric arc flash hazard: Use different charging equipment",
    "sign": "plug",
    "urgency": "care",
+   "act": "Stop using this adapter",
    "title": "Dangerous charging adapter",
    "meaning": "The adapter you’re using could cause a dangerous spark if you unplug it while charging. It can hurt you badly.",
    "steps": [
@@ -1635,6 +1681,7 @@
    "text": "Unable to charge - Wall connection too hot: Outlet or Wall Connector wiring must be checked",
    "sign": "plug",
    "urgency": "soon",
+   "act": "Get the wiring checked",
    "title": "Your home wiring is too hot",
    "meaning": "The wiring behind your charger is overheating, so the car stopped charging.",
    "steps": [
@@ -1648,6 +1695,7 @@
    "text": "Charge rate reduced - Wall connection hot: Outlet or Wall Connector wiring must be checked",
    "sign": "plug",
    "urgency": "soon",
+   "act": "Get the wiring checked",
    "title": "Your home wiring is getting hot",
    "meaning": "The wiring behind your charger is getting hot, so the car is charging more slowly.",
    "steps": [
@@ -1661,6 +1709,7 @@
    "text": "Unable to charge - Charge handle too hot: Check charge handle or charge port for debris",
    "sign": "plug",
    "urgency": "care",
+   "act": "Check the plug for dirt",
    "title": "The charging plug is too hot",
    "meaning": "The plug or socket overheated, so charging stopped.",
    "steps": [
@@ -1676,6 +1725,7 @@
    "text": "Unable to charge - Wall Connector too hot: Let Wall Connector cool and try again",
    "sign": "plug",
    "urgency": "care",
+   "act": "Let the charger cool",
    "title": "The home charger is too hot",
    "meaning": "The charger on the wall overheated, so charging stopped.",
    "steps": [
@@ -1691,6 +1741,7 @@
    "text": "Charging equipment not recognized: Try again or try different equipment",
    "sign": "plug",
    "urgency": "care",
+   "act": "Try a different charger",
    "title": "The car can’t read the charger",
    "meaning": "The car can’t tell if a cable is plugged in, or which kind it is.",
    "steps": [
@@ -1704,6 +1755,7 @@
    "text": "Charging equipment communication lost: Check power source and charging equipment",
    "sign": "plug",
    "urgency": "care",
+   "act": "Check the charger has power",
    "title": "The charger went quiet",
    "meaning": "The car lost contact with the charger, so charging stopped.",
    "steps": [
@@ -1718,6 +1770,7 @@
    "text": "Charging equipment not ready: See equipment instructions to start charging",
    "sign": "plug",
    "urgency": "care",
+   "act": "Follow the steps on the charger",
    "title": "The charger is waiting",
    "meaning": "The charger hasn’t agreed to start. It may be on a timer or need you to sign in.",
    "steps": [
@@ -1731,6 +1784,7 @@
    "text": "Charge port latch not engaged: Fully insert charge cable or check for obstruction",
    "sign": "plugLoose",
    "urgency": "care",
+   "act": "Push the plug all the way in",
    "title": "The plug isn’t locked in",
    "meaning": "The car can’t lock the plug, so charging is slow and fast chargers won’t work.",
    "steps": [
@@ -1745,6 +1799,7 @@
    "text": "Charging stopped - Charge cable disconnected: Close charge port - Press brake pedal and retry",
    "sign": "plug",
    "urgency": "care",
+   "act": "Plug it in again",
    "title": "The cable came out while charging",
    "meaning": "The charging cable was unplugged before charging was stopped.",
    "steps": [
@@ -1760,6 +1815,7 @@
    "text": "Cable blocked - Charge port latch may be frozen: Try using Defrost Car button in Mobile App",
    "sign": "plug",
    "urgency": "care",
+   "act": "Push it in and try again",
    "title": "The plug may be frozen",
    "meaning": "Ice may be stopping the car from letting go of the cable.",
    "steps": [
@@ -1776,6 +1832,7 @@
    "text": "Charge rate reduced - Charge port may be frozen: Try using Defrost Car button in Mobile App",
    "sign": "plug",
    "urgency": "care",
+   "act": "Push the plug all the way in",
    "title": "Ice in the charging socket",
    "meaning": "Ice may be stopping the plug from locking in, so charging is slower.",
    "steps": [
@@ -1804,6 +1861,7 @@
    "text": "Charge handle still detected after unlatch request: Use charge port manual release cable if needed",
    "sign": "plug",
    "urgency": "care",
+   "act": "Release the plug by hand",
    "title": "The charging plug is stuck",
    "meaning": "The car thinks the plug is still in, even after you asked it to let go.",
    "steps": [
@@ -1821,6 +1879,7 @@
    "text": "Charging stopped - Power lost while charging: Check power source and charging equipment",
    "sign": "plug",
    "urgency": "care",
+   "act": "Check the charger has power",
    "title": "The charger lost power",
    "meaning": "This is usually a problem with the outlet or charger, not your car.",
    "steps": [
@@ -1836,6 +1895,7 @@
    "text": "Charging stopped due to large voltage drop: Remove extension cords / Have wiring inspected",
    "sign": "plug",
    "urgency": "care",
+   "act": "Take away extension cords",
    "title": "The outlet can’t keep up",
    "meaning": "The power from the outlet dropped too much, so charging stopped.",
    "steps": [
@@ -2956,6 +3016,7 @@
    "sense": "feel",
    "name": "Brake pedal pulses in a hard stop",
    "urgency": "info",
+   "act": "Keep pressing the brake",
    "title": "The anti-lock brakes are working",
    "meaning": "This is normal. The car is keeping the wheels from locking.",
    "steps": [
@@ -2971,6 +3032,7 @@
    "sense": "feel",
    "name": "Brake pedal pulls away from your foot",
    "urgency": "care",
+   "act": "Keep pressing the brake",
    "title": "The car is adding brake force",
    "meaning": "The car adds force when the brakes aren’t slowing it enough. You may hear a pumping sound from the front.",
    "steps": [
@@ -3004,6 +3066,7 @@
    "sense": "feel",
    "name": "Sudden shaking or a rough ride",
    "urgency": "stop",
+   "act": "Slow down and stop",
    "title": "A tire may be damaged",
    "meaning": "A sudden change in how the car rides can mean a tire is damaged.",
    "steps": [
@@ -3050,6 +3113,7 @@
    "sense": "sound",
    "name": "Popping, hissing, smoke or heat",
    "urgency": "stop",
+   "act": "Get away now",
    "title": "Possible battery fire",
    "meaning": "After the car has been in water, these signs can mean a fire is starting.",
    "steps": [
@@ -3156,6 +3220,7 @@
    "sense": "see",
    "name": "Mist inside a headlight or tail light",
    "urgency": "info",
+   "act": "Get it checked if water collects",
    "title": "Water mist in the light",
    "meaning": "This is normal after a wash or in damp weather. It often clears by itself.",
    "steps": [
@@ -3170,6 +3235,7 @@
    "sense": "see",
    "name": "Fluid under the car",
    "urgency": "unsure",
+   "act": "Look for messages on the screen",
    "title": "Something may be leaking",
    "meaning": "Fluid under the car can mean a leak. A small pool of plain water is normal and comes from the air conditioning.",
    "steps": [
@@ -3186,6 +3252,7 @@
    "sense": "see",
    "name": "Window won’t close or drops too far",
    "urgency": "care",
+   "act": "Reset the window",
    "title": "The window has lost its position",
    "meaning": "You can teach the window its position again.",
    "steps": [

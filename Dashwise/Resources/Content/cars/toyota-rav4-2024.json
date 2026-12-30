@@ -323,6 +323,7 @@
      "when": "steady",
      "label": "Comes on and stays on",
      "urgency": "care",
+     "act": "Pull over and check your tires",
      "title": "A tire is low on air",
      "meaning": "At least one tire is low or flat. Driving on a low tire can make you lose control.",
      "steps": [
@@ -371,6 +372,7 @@
      "when": "flashing",
      "label": "Flashes while you drive",
      "urgency": "info",
+     "act": "Drive gently",
      "title": "Skid control is working",
      "meaning": "The car is helping you keep grip.",
      "steps": [
@@ -429,6 +431,7 @@
      "when": "any",
      "label": "On or flashing, no buzzer",
      "urgency": "care",
+     "act": "Read the message on the screen",
      "title": "Emergency braking is paused",
      "meaning": "It can’t work for the moment. It also shows when you turned it, or skid control, off.",
      "steps": [
@@ -456,6 +459,7 @@
      "when": "steady",
      "label": "Comes on in orange, with a buzzer",
      "urgency": "care",
+     "act": "Steer as normal yourself",
      "title": "Lane help has a problem",
      "meaning": "The system that helps you stay in your lane is not working right.",
      "steps": [
@@ -528,6 +532,7 @@
      "when": "flashing",
      "label": "Flashes, no buzzer",
      "urgency": "care",
+     "act": "Clean the bumper sensors",
      "title": "Parking sensors are blocked",
      "meaning": "A sensor may be dirty or covered with ice.",
      "steps": [
@@ -543,6 +548,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "info",
+     "act": "Look around when you park",
      "title": "Parking sensors are off",
      "meaning": "The parking sensors are switched off.",
      "steps": [
@@ -585,6 +591,7 @@
      "when": "flashing",
      "label": "Flashes, no buzzer",
      "urgency": "care",
+     "act": "Clean the bumper sensors",
      "title": "Parking crash help is paused",
      "meaning": "A sensor may be dirty or covered with ice.",
      "steps": [
@@ -600,6 +607,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "info",
+     "act": "Brake yourself when parking",
      "title": "Parking crash help is off",
      "meaning": "The system that can brake for you while parking is switched off.",
      "steps": [
@@ -642,6 +650,7 @@
      "when": "flashing",
      "label": "Flashes, no buzzer",
      "urgency": "care",
+     "act": "Clean the rear bumper",
      "title": "Rear bumper is dirty",
      "meaning": "Dirt on the rear bumper is blocking the sensor.",
      "steps": [
@@ -657,6 +666,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "info",
+     "act": "Look both ways when backing up",
      "title": "Rear traffic alert is off",
      "meaning": "The alert for cars crossing behind you is switched off.",
      "steps": [
@@ -683,6 +693,7 @@
      "when": "any",
      "label": "Comes on, no buzzer",
      "urgency": "care",
+     "act": "Take your foot off the gas",
      "title": "Both pedals are pressed",
      "meaning": "The car is holding back the engine because the gas and brake are pressed together.",
      "steps": [
@@ -698,6 +709,7 @@
      "when": "any",
      "label": "Comes on, with a buzzer",
      "urgency": "care",
+     "act": "Read the message on the screen",
      "title": "Pedal safety system message",
      "meaning": "The car limited its power, or the pedal safety system has a problem. The message on the screen says which.",
      "steps": [
@@ -726,6 +738,7 @@
      "when": "steady",
      "label": "Stays on while stopped",
      "urgency": "info",
+     "act": "Press the gas to go",
      "title": "The car is holding the brakes",
      "meaning": "The brakes are keeping the car still for you.",
      "steps": [
@@ -767,6 +780,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "info",
+     "act": "Release the parking brake",
      "title": "Parking brake is on",
      "meaning": "The parking brake is set. The light goes off once it is fully released.",
      "steps": [
@@ -781,6 +795,7 @@
      "when": "flashing",
      "label": "Flashes",
      "urgency": "care",
+     "act": "Use the parking brake switch again",
      "title": "Parking brake isn’t fully on or off",
      "meaning": "The parking brake may not be fully set or fully released.",
      "steps": [
@@ -807,6 +822,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
+     "act": "Fill up soon",
      "title": "Fuel is low",
      "meaning": "You have about 2.2 gallons or less left.",
      "steps": [
@@ -833,6 +849,7 @@
      "when": "any",
      "label": "On or flashing",
      "urgency": "care",
+     "act": "Buckle up",
      "title": "Someone is not buckled up",
      "meaning": "You or your front passenger is not buckled up.",
      "steps": [
@@ -861,6 +878,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
+     "act": "Ask them to buckle up",
      "title": "Someone in back isn’t buckled",
      "meaning": "A person in the back seat is not buckled up.",
      "steps": [
@@ -937,6 +955,7 @@
      "when": "any",
      "label": "Stays on",
      "urgency": "info",
+     "act": "Dim them near other cars",
      "title": "High beams are on",
      "meaning": "Your bright lights are on.",
      "steps": [
@@ -1012,6 +1031,7 @@
      "when": "any",
      "label": "Shows with a message",
      "urgency": "info",
+     "act": "Read the message on the screen",
      "title": "Message about your key",
      "meaning": "It shows on the screen with a message about the key or starting the car.",
      "steps": [
@@ -1062,6 +1082,7 @@
      "when": "any",
      "label": "Stays on",
      "urgency": "info",
+     "act": "Stay ready to brake",
      "title": "Cruise is on",
      "meaning": "This kind of cruise control also keeps a gap to the car ahead.",
      "steps": [
@@ -1088,6 +1109,7 @@
      "when": "any",
      "label": "Stays on",
      "urgency": "info",
+     "act": "Stay ready to brake",
      "title": "Cruise speed is set",
      "meaning": "Cruise control is holding the speed you chose.",
      "steps": [
@@ -1338,6 +1360,7 @@
      "when": "any",
      "label": "Stays on",
      "urgency": "info",
+     "act": "Turn it back on for normal roads",
      "title": "Skid control is off",
      "meaning": "You switched off the system that helps stop skids.",
      "steps": [
@@ -1366,6 +1389,7 @@
      "when": "any",
      "label": "Comes on in the side mirror",
      "urgency": "info",
+     "act": "Look before you change lanes",
      "title": "A car is beside you",
      "meaning": "There may be a car in your blind spot.",
      "steps": [
@@ -1430,6 +1454,7 @@
      "when": "flashing",
      "label": "Flashes",
      "urgency": "care",
+     "act": "Slow down with the brake",
      "title": "Downhill help is not holding you",
      "meaning": "You may be over 15 mph, touching a pedal or in the wrong gear, or the brakes may be too hot. It also flashes while it switches off.",
      "steps": [
@@ -1496,6 +1521,7 @@
      "when": "steady",
      "label": "OFF stays lit with an adult in the seat",
      "urgency": "care",
+     "act": "Have your passenger sit upright",
      "title": "Passenger airbag is off",
      "meaning": "The front passenger airbags will not work in a crash. The seat may not be sensing the adult right.",
      "steps": [
@@ -1525,6 +1551,7 @@
      "when": "steady",
      "label": "Stays on in white or green",
      "urgency": "info",
+     "act": "Keep both hands on the wheel",
      "title": "Lane help is on",
      "meaning": "White means it is on. Green means it is turning the wheel a little for you.",
      "steps": [
@@ -1539,6 +1566,7 @@
      "when": "flashing",
      "label": "Flashes in orange",
      "urgency": "care",
+     "act": "Steer back into your lane",
      "title": "You’re drifting out of your lane",
      "meaning": "The car thinks you are leaving your lane.",
      "steps": [
@@ -1566,6 +1594,7 @@
      "when": "flashThenSteady",
      "label": "Flashes 10 seconds, then stays on",
      "urgency": "care",
+     "act": "Slow down",
      "title": "Roads may be icy",
      "meaning": "It is about 37 degrees Fahrenheit or colder outside.",
      "steps": [
@@ -1687,6 +1716,7 @@
    "text": "High Power Consumption Partial Limit On AC/Heater Operation",
    "sign": "charge",
    "urgency": "soon",
+   "act": "Get it checked if it comes often",
    "title": "The car is saving power",
    "meaning": "The battery may be wearing out, or it may not be charging right.",
    "steps": [
@@ -1701,6 +1731,7 @@
    "text": "Engine Oil Level Low Add or Replace",
    "sign": "oil",
    "urgency": "care",
+   "act": "Park and check the oil",
    "title": "Engine oil may be low",
    "meaning": "Your engine may need more oil. Parking on a slope can also set this off.",
    "steps": [
@@ -1717,6 +1748,7 @@
    "text": "Maintenance Required Soon",
    "sign": "service",
    "urgency": "care",
+   "act": "Plan your next service",
    "title": "Service is due soon",
    "meaning": "It comes on about 4,500 miles after the reminder was last reset.",
    "steps": [
@@ -1731,6 +1763,7 @@
    "text": "Maintenance Required Visit Your Dealer",
    "sign": "service",
    "urgency": "care",
+   "act": "Book a service now",
    "title": "Service is due now",
    "meaning": "It comes on about 5,000 miles after the reminder was last reset.",
    "steps": [
@@ -1745,6 +1778,7 @@
    "text": "Shift to P when Parked",
    "sign": "gearbox",
    "urgency": "care",
+   "act": "Shift to Park",
    "title": "Car is not in Park",
    "meaning": "You opened your door with the car still on and not in Park.",
    "steps": [
@@ -1758,6 +1792,7 @@
    "text": "Auto Power OFF to Conserve Battery",
    "sign": "charge",
    "urgency": "care",
+   "act": "Start the engine",
    "title": "The car turned itself off",
    "meaning": "It switched off to save the battery.",
    "steps": [
@@ -1773,6 +1808,7 @@
    "text": "Radar Cruise Control Unavailable See Owner’s Manual",
    "sign": "cruiseFollow",
    "urgency": "care",
+   "act": "Keep your own distance",
    "title": "Cruise is paused",
    "meaning": "The cruise control that follows traffic is off until the problem in the message is solved.",
    "steps": [
@@ -1787,6 +1823,7 @@
    "text": "Radar Cruise Control Unavailable",
    "sign": "cruiseFollow",
    "urgency": "care",
+   "act": "Keep your own distance",
    "title": "Cruise is paused",
    "meaning": "The cruise control that follows traffic can’t be used for the moment.",
    "steps": [
@@ -1801,6 +1838,7 @@
    "text": "A message about the front camera",
    "sign": "emergencyBrakeOff",
    "urgency": "care",
+   "act": "Do what the message says",
    "title": "Front camera can’t see",
    "meaning": "Emergency braking, lane help, auto high beams, sign reading and cruise that follows traffic may stop working for now.",
    "steps": [
@@ -1816,6 +1854,7 @@
    "text": "A message about the radar sensor",
    "sign": "emergencyBrakeOff",
    "urgency": "care",
+   "act": "Do what the message says",
    "title": "Front sensor can’t see",
    "meaning": "Emergency braking, lane help and cruise that follows traffic may stop working for now.",
    "steps": [
@@ -1892,6 +1931,7 @@
    "text": "Parking Brake Temporarily Unavailable",
    "sign": "park",
    "urgency": "care",
+   "act": "Wait a minute",
    "title": "Parking brake needs a short rest",
    "meaning": "You used it many times in a row, so it is cooling down.",
    "steps": [
@@ -1905,6 +1945,7 @@
    "text": "Parking Brake Unavailable",
    "sign": "parkFault",
    "urgency": "soon",
+   "act": "Try the parking brake switch again",
    "title": "Parking brake may have a problem",
    "meaning": "The parking brake is not responding.",
    "steps": [
@@ -1919,6 +1960,7 @@
    "text": "Parking Brake ON",
    "sign": "park",
    "urgency": "care",
+   "act": "Stop and release the parking brake",
    "title": "Parking brake is still on",
    "meaning": "The parking brake is still set while the car is moving.",
    "steps": [
@@ -1946,6 +1988,7 @@
    "text": "Press Brake More to Activate",
    "sign": "autoStop",
    "urgency": "info",
+   "act": "Press the brake harder",
    "title": "Press the brake harder",
    "meaning": "The engine will turn off at the stop if you press the brake pedal further.",
    "steps": [],
@@ -1982,6 +2025,7 @@
    "text": "Stop & Start System Unavailable",
    "sign": "autoStopOff",
    "urgency": "info",
+   "act": "Keep driving as normal",
    "title": "The engine pause is not available",
    "meaning": "The engine will keep running at stops for now.",
    "steps": [
@@ -1996,6 +2040,7 @@
    "text": "Blind Spot Monitor Unavailable",
    "sign": "blindSpot",
    "urgency": "care",
+   "act": "Clean the back bumper",
    "title": "Blind spot warning is blocked",
    "meaning": "Ice, snow or mud may be on the back bumper, where the sensors are.",
    "steps": [
@@ -3019,6 +3064,7 @@
    "name": "Brake pedal shakes in a hard stop",
    "sense": "feel",
    "urgency": "info",
+   "act": "Keep pressing the brake",
    "title": "This is normal",
    "meaning": "The car is keeping the wheels from locking. The pedal may shake or sink a little.",
    "steps": [
@@ -3045,6 +3091,7 @@
    "name": "Steering wheel gets heavy after a lot of turning",
    "sense": "feel",
    "urgency": "care",
+   "act": "Turn the wheel less",
    "title": "Steering help is cooling down",
    "meaning": "The motor that helps you steer cuts back so it doesn’t get too hot. It should be normal again within 10 minutes.",
    "steps": [
@@ -3103,6 +3150,7 @@
    "name": "Parking brake won’t let go",
    "sense": "feel",
    "urgency": "soon",
+   "act": "Don’t drive until it lets go",
    "title": "Don’t drive with it on",
    "meaning": "Driving with the parking brake on can overheat the brakes, and then they may not stop the car as well.",
    "steps": [
@@ -3303,6 +3351,7 @@
    "name": "Engine turns slowly and won’t start",
    "sense": "sound",
    "urgency": "soon",
+   "act": "Follow the dead battery steps",
    "title": "Battery may be low",
    "meaning": "The battery may be empty, or its cables may be loose or dirty. Dim lights and a weak horn are signs too.",
    "steps": [
@@ -3318,6 +3367,7 @@
    "name": "Windows keep fogging up",
    "sense": "see",
    "urgency": "info",
+   "act": "Turn on the defroster",
    "title": "Damp air is inside the car",
    "meaning": "This happens easily when the air in the car is humid, or when the car is reusing inside air.",
    "steps": [
@@ -3334,6 +3384,7 @@
    "name": "Odd smell from the air vents",
    "sense": "smell",
    "urgency": "info",
+   "act": "Switch to outside air",
    "title": "Smells can build up in the vents",
    "meaning": "Smells from inside and outside the car can collect in the air system.",
    "steps": [

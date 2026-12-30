@@ -103,6 +103,7 @@
      "when": "steady",
      "label": "On while the parking brake is set",
      "urgency": "care",
+     "act": "Release the parking brake",
      "title": "Parking brake is on",
      "meaning": "On some cars this light also shows that the parking brake is set. It should go off when you release it.",
      "steps": [
@@ -258,6 +259,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -369,6 +371,7 @@
      "when": "any",
      "label": "Stays on",
      "urgency": "care",
+     "act": "Fill up soon",
      "title": "Fuel is low",
      "meaning": "Your tank is getting low.",
      "steps": [
@@ -395,6 +398,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
+     "act": "Park and tighten the fuel cap",
      "title": "Fuel cap is loose",
      "meaning": "The fuel cap may not be tight.",
      "steps": [
@@ -420,6 +424,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
+     "act": "Book a service soon",
      "title": "Service is due",
      "meaning": "The car counts how long the engine oil lasts. It is time to plan a service.",
      "steps": [
@@ -517,6 +522,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -538,6 +544,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -559,6 +566,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -580,6 +588,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "care",
+     "act": "Pull over and check your tires",
      "title": "A tire is low on air",
      "meaning": "At least one tire is low. Driving on a low tire can overheat it or make it fail.",
      "steps": [
@@ -657,6 +666,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "care",
+     "act": "Release the parking brake",
      "title": "Parking brake is on",
      "meaning": "The parking brake is set.",
      "steps": [
@@ -812,6 +822,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
+     "act": "Press the brake pedal",
      "title": "Press the brake pedal",
      "meaning": "The car wants your foot on the brake before it starts or changes gear.",
      "steps": [
@@ -838,6 +849,7 @@
      "when": "flashing",
      "label": "Flashes while driving",
      "urgency": "care",
+     "act": "Slow down and steer gently",
      "title": "Skid control is helping you",
      "meaning": "Your tires are slipping and the car is helping you keep control.",
      "steps": [
@@ -879,6 +891,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "care",
+     "act": "Turn skid control back on",
      "title": "Skid control is off or turned down",
      "meaning": "The car helps less when the wheels spin.",
      "steps": [
@@ -948,6 +961,7 @@
      "when": "steady",
      "label": "On with an adult in the seat",
      "urgency": "care",
+     "act": "Stop and have them sit upright",
      "title": "Airbag is off for your passenger",
      "meaning": "The seat may not be reading your passenger correctly.",
      "steps": [
@@ -977,6 +991,7 @@
      "when": "any",
      "label": "On or flashing, with a chime",
      "urgency": "care",
+     "act": "Buckle up",
      "title": "Someone is not buckled up",
      "meaning": "Someone in the car is not wearing a seat belt.",
      "steps": [
@@ -1004,6 +1019,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
+     "act": "Read the message on the screen",
      "title": "Read the message on the screen",
      "meaning": "This light comes with a message. What to do depends on that message.",
      "steps": [
@@ -1031,6 +1047,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
+     "act": "Stop and close every door",
      "title": "A door is open",
      "meaning": "A door is open or not fully shut.",
      "steps": [
@@ -1056,6 +1073,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
+     "act": "Stop and close the trunk",
      "title": "The trunk is open",
      "meaning": "The trunk is open or not fully shut.",
      "steps": [
@@ -1081,6 +1099,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -1111,6 +1130,7 @@
      "when": "flashing",
      "label": "Flashes when you try to start",
      "urgency": "care",
+     "act": "Switch off, then on again",
      "title": "Your key is not recognized",
      "meaning": "The engine may not start until the car knows your key.",
      "steps": [
@@ -1137,6 +1157,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
+     "act": "Check your key",
      "title": "The car can’t sense your key",
      "meaning": "The key may be outside the car, or its battery may be weak.",
      "steps": [
@@ -1166,6 +1187,7 @@
      "when": "any",
      "label": "Shows on the screen",
      "urgency": "care",
+     "act": "Stop and take a break",
      "title": "You may be getting tired",
      "meaning": "The car thinks your driving looks tired.",
      "steps": [
@@ -1192,6 +1214,7 @@
      "when": "any",
      "label": "Shows with a warning sound",
      "urgency": "care",
+     "act": "Brake now",
      "title": "You may hit something ahead",
      "meaning": "The car thinks you are about to hit something in front of you.",
      "steps": [
@@ -1248,6 +1271,7 @@
      "when": "any",
      "label": "Stays on",
      "urgency": "care",
+     "act": "Leave more room in front",
      "title": "Emergency braking is off",
      "meaning": "The car won’t brake for you in an emergency. Your normal brakes still work.",
      "steps": [
@@ -1311,6 +1335,7 @@
      "when": "flashing",
      "label": "Flashes, or the wheel shakes",
      "urgency": "care",
+     "act": "Steer back into your lane",
      "title": "You are leaving your lane",
      "meaning": "The car thinks you are crossing a lane line.",
      "steps": [
@@ -1365,6 +1390,7 @@
      "when": "any",
      "label": "On in the mirror or on the screen",
      "urgency": "care",
+     "act": "Don’t move over yet",
      "title": "A car is beside you",
      "meaning": "There is a car in the next lane where it is hard to see.",
      "steps": [
@@ -1638,6 +1664,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -1659,6 +1686,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -1680,6 +1708,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -1701,6 +1730,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -1722,6 +1752,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -1743,6 +1774,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -1764,6 +1796,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -1785,6 +1818,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "unsure",
+     "act": "Look it up in your manual",
      "title": "Look this one up",
      "meaning": "We haven’t read enough manuals to say how urgent this light is.",
      "steps": [
@@ -1806,6 +1840,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
+     "act": "Slow down",
      "title": "The road may be icy",
      "meaning": "It is close to freezing outside.",
      "steps": [
@@ -1831,6 +1866,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
+     "act": "Top up the washer fluid",
      "title": "Washer fluid is low",
      "meaning": "The fluid that cleans your windshield is running out.",
      "steps": [

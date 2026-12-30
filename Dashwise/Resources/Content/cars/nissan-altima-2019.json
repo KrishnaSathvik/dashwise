@@ -112,6 +112,7 @@
      "when": "steady",
      "label": "On while the parking brake is set",
      "urgency": "care",
+     "act": "Release the parking brake",
      "title": "Parking brake is on",
      "meaning": "On some cars this light also shows that the parking brake is set. It should go off when you release it.",
      "steps": [
@@ -197,6 +198,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "care",
+     "act": "Release the parking brake",
      "title": "Parking brake is on",
      "meaning": "The electric parking brake is set.",
      "steps": [
@@ -289,6 +291,7 @@
      "when": "steady",
      "label": "Comes on while driving and stays on",
      "urgency": "care",
+     "act": "Pull over and check your tires",
      "title": "A tire is low on air",
      "meaning": "At least one tire is low. Driving on a low tire can ruin it or make it fail.",
      "steps": [
@@ -337,6 +340,7 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
+     "act": "Read the message on the screen",
      "title": "Read the message on the screen",
      "meaning": "This light comes with a message on the screen. It can be the key, washer fluid, parking brake, a door or trunk, the fuel cap or a low tire.",
      "steps": [
@@ -393,6 +397,7 @@
      "when": "any",
      "label": "Light and chime",
      "urgency": "care",
+     "act": "Buckle up",
      "title": "Someone is not buckled up",
      "meaning": "It reminds you and your front passenger to fasten your seat belts.",
      "steps": [
@@ -487,6 +492,7 @@
      "when": "steady",
      "label": "On with an adult in the seat",
      "urgency": "care",
+     "act": "Stop and have them sit upright",
      "title": "Airbag is off for your passenger",
      "meaning": "The seat may not be reading your passenger correctly, so the airbags in front of them would stay off. A small adult can also cause this.",
      "steps": [
@@ -542,6 +548,7 @@
      "when": "steady",
      "label": "On",
      "urgency": "info",
+     "act": "Dim them near other cars",
      "title": "High beams are on",
      "meaning": "Your high beams are on. The light also shows when you flash them.",
      "steps": [
@@ -605,6 +612,7 @@
      "when": "startup",
      "label": "On 20 seconds, then blinks 10 seconds, engine off",
      "urgency": "info",
+     "act": "Drive normally before the test",
      "title": "Not ready for an emissions test",
      "meaning": "The car needs more driving before a state emissions test can be done.",
      "steps": [
@@ -680,6 +688,7 @@
      "when": "flashing",
      "label": "Flashes while driving",
      "urgency": "care",
+     "act": "Slow down and steer gently",
      "title": "The road is slippery",
      "meaning": "Skid control is helping you right now. Your tires are close to losing grip.",
      "steps": [
@@ -764,6 +773,7 @@
      "when": "steady",
      "label": "On after you turned it off",
      "urgency": "care",
+     "act": "Turn skid control back on",
      "title": "Skid control is switched off",
      "meaning": "Skid control was turned off in the car’s settings. Nissan says to leave it on unless you are freeing the car from mud or snow.",
      "steps": [
@@ -810,6 +820,7 @@
      "when": "steady",
      "label": "On without you turning it off",
      "urgency": "soon",
+     "act": "Pull over and restart the car",
      "title": "Emergency braking has a problem",
      "meaning": "The car may not warn you or brake for you if you are about to hit something. Your normal brakes are separate from this.",
      "steps": [
@@ -828,6 +839,7 @@
      "when": "steady",
      "label": "On after you turned it off",
      "urgency": "care",
+     "act": "Turn it back on",
      "title": "Emergency braking is switched off",
      "meaning": "Someone turned it off in the car’s settings. The car won’t brake for you.",
      "steps": [
@@ -845,6 +857,7 @@
      "when": "flashing",
      "label": "Blinks",
      "urgency": "care",
+     "act": "Leave more room in front",
      "title": "Emergency braking is paused",
      "meaning": "Something is blocking its view, like fog or dirt on the windshield, strong sun or a very hot car.",
      "steps": [
@@ -874,6 +887,7 @@
      "when": "steady",
      "label": "On without you turning it off",
      "urgency": "soon",
+     "act": "Pull over and restart the car",
      "title": "Rear emergency braking has a problem",
      "meaning": "The car may not brake for you when you back up toward something.",
      "steps": [
@@ -891,6 +905,7 @@
      "when": "steady",
      "label": "On after you turned it off",
      "urgency": "care",
+     "act": "Look behind you when backing up",
      "title": "Rear emergency braking is switched off",
      "meaning": "Someone turned it off in the car’s settings.",
      "steps": [
@@ -907,6 +922,7 @@
      "when": "flashing",
      "label": "Blinks",
      "urgency": "care",
+     "act": "Look behind you when backing up",
      "title": "Rear emergency braking is paused",
      "meaning": "The car can’t use it for the moment.",
      "steps": [
@@ -921,6 +937,7 @@
      "when": "flashing",
      "label": "Flashes on the screen with three chimes while backing up",
      "urgency": "care",
+     "act": "Press the brake and hold it",
      "title": "Something is behind you",
      "meaning": "The car thinks you may hit something and is about to brake.",
      "steps": [
@@ -947,6 +964,7 @@
      "when": "steady",
      "label": "Gray",
      "urgency": "info",
+     "act": "Keep steering yourself",
      "title": "Highway steering help is waiting",
      "meaning": "It is switched on but not steering right now.",
      "steps": [
@@ -963,6 +981,7 @@
      "when": "steady",
      "label": "Green",
      "urgency": "info",
+     "act": "Keep both hands on the wheel",
      "title": "Highway steering help is on",
      "meaning": "The car is helping to keep you near the middle of your lane.",
      "steps": [
@@ -978,6 +997,7 @@
      "when": "steady",
      "label": "Yellow or orange",
      "urgency": "soon",
+     "act": "Pull over and restart the car",
      "title": "Highway steering help has a problem",
      "meaning": "The highway steering help turned itself off. You can still steer the car.",
      "steps": [
@@ -1021,6 +1041,7 @@
      "when": "steady",
      "label": "Blue",
      "urgency": "info",
+     "act": "Keep both hands on the wheel",
      "title": "Highway help is on",
      "meaning": "The car is holding your speed and gap. You are still the one driving.",
      "steps": [
@@ -1048,6 +1069,7 @@
      "when": "flashing",
      "label": "Blinks and the wheel shakes",
      "urgency": "care",
+     "act": "Steer back into your lane",
      "title": "You are drifting out of your lane",
      "meaning": "The car thinks you are crossing a lane line without signaling.",
      "steps": [
@@ -1065,6 +1087,7 @@
      "when": "steady",
      "label": "Stays on orange",
      "urgency": "soon",
+     "act": "Pull over and restart the car",
      "title": "Lane help has a problem",
      "meaning": "The car can’t help you stay in your lane right now.",
      "steps": [
@@ -1120,6 +1143,7 @@
      "when": "steady",
      "label": "Light by the mirror is on",
      "urgency": "care",
+     "act": "Don’t move over yet",
      "title": "A car is beside you",
      "meaning": "There is a car in the lane next to you or just behind it.",
      "steps": [
@@ -1135,6 +1159,7 @@
      "when": "flashing",
      "label": "Light by the mirror flashes with chimes",
      "urgency": "care",
+     "act": "Wait until it is clear",
      "title": "Don’t move over",
      "meaning": "You are signaling toward a car that is beside you. When backing up, it means a car is coming from that side.",
      "steps": [
@@ -1151,6 +1176,7 @@
      "when": "any",
      "label": "Orange picture with a problem message",
      "urgency": "soon",
+     "act": "Pull over and restart the car",
      "title": "Blind spot warning has a problem",
      "meaning": "Blind spot warnings and the alert for cars crossing behind you are off.",
      "steps": [
@@ -1247,6 +1273,7 @@
      "when": "steady",
      "label": "Green",
      "urgency": "info",
+     "act": "Stay ready to brake",
      "title": "Cruise is set",
      "meaning": "The car holds your speed and slows down for the car in front.",
      "steps": [
@@ -1261,6 +1288,7 @@
      "when": "flashing",
      "label": "Blinks with a chime",
      "urgency": "care",
+     "act": "Press the brake now",
      "title": "You are too close",
      "meaning": "The car in front slowed down or someone cut in, and your car can’t slow down enough by itself.",
      "steps": [
@@ -1277,6 +1305,7 @@
      "when": "steady",
      "label": "Yellow or orange",
      "urgency": "soon",
+     "act": "Pull over and restart the car",
      "title": "Cruise has a problem",
      "meaning": "Cruise control that follows traffic is not working.",
      "steps": [
@@ -1308,6 +1337,7 @@
      "when": "any",
      "label": "Shows on the screen with a chime",
      "urgency": "care",
+     "act": "Brake now",
      "title": "You may hit the car ahead",
      "meaning": "The car thinks you are about to hit something in front of you.",
      "steps": [
@@ -1358,6 +1388,7 @@
      "when": "any",
      "label": "Shows while highway help is on",
      "urgency": "care",
+     "act": "Hold the steering wheel",
      "title": "Put your hands on the wheel",
      "meaning": "The car can’t feel your hands on the steering wheel.",
      "steps": [
@@ -1438,6 +1469,7 @@
    "text": "Tire Pressure Low - Add Air",
    "sign": "tire",
    "urgency": "care",
+   "act": "Pull over and check your tires",
    "title": "A tire is low on air",
    "meaning": "At least one tire is low. The message comes back each time you switch the car on until the tire is fixed.",
    "steps": [
@@ -1474,6 +1506,7 @@
    "text": "Malfunction",
    "sign": "emergencyBrake",
    "urgency": "soon",
+   "act": "Pull over and restart the car",
    "title": "Emergency braking has a problem",
    "meaning": "The car may not brake for you if you are about to hit something.",
    "steps": [
@@ -1492,6 +1525,7 @@
    "text": "Malfunction: See Owner’s Manual",
    "sign": "rearBrake",
    "urgency": "soon",
+   "act": "Pull over and restart the car",
    "title": "A driver aid has a problem",
    "meaning": "One of these is not working: the alert for cars crossing behind you, speed limit sign reading, or rear emergency braking.",
    "steps": [
@@ -1511,6 +1545,7 @@
    "text": "Not Available System Malfunction",
    "sign": "laneFault",
    "urgency": "soon",
+   "act": "Pull over and restart the car",
    "title": "A driver aid has a problem",
    "meaning": "One of these is not working: cruise control that follows traffic, blind spot warning, or lane help.",
    "steps": [
@@ -1529,6 +1564,7 @@
    "text": "System Fault",
    "sign": "rearBrake",
    "urgency": "soon",
+   "act": "Pull over and restart the car",
    "title": "Rear emergency braking has a problem",
    "meaning": "The car may not brake for you when you back up.",
    "steps": [
@@ -1546,6 +1582,7 @@
    "text": "Driver Attention Alert Malfunction",
    "sign": "attention",
    "urgency": "soon",
+   "act": "Pull over and restart the car",
    "title": "Tired driver alert has a problem",
    "meaning": "The alert that notices tired driving is not working.",
    "steps": [
@@ -1563,6 +1600,7 @@
    "text": "Not Available Front Radar Blocked",
    "sign": "emergencyBrake",
    "urgency": "care",
+   "act": "Pull over and clean the bumper",
    "title": "Front sensor is blocked",
    "meaning": "Something is covering the front sensor. Emergency braking and cruise control that follows traffic may be off.",
    "steps": [
@@ -1655,6 +1693,7 @@
    "text": "Headlight System Error: See Owner’s Manual",
    "sign": "headlightFault",
    "urgency": "unsure",
+   "act": "Check that your headlights work",
    "title": "Headlight problem",
    "meaning": "The car has found a problem with the headlights.",
    "steps": [
@@ -1670,6 +1709,7 @@
    "text": "Parking Sensor Error: See Owner’s Manual",
    "sign": "parkingSensor",
    "urgency": "unsure",
+   "act": "Look around when you park",
    "title": "Parking sensor problem",
    "meaning": "The sensors that beep when you get close to things may not work.",
    "steps": [
@@ -1685,6 +1725,7 @@
    "text": "Low Fuel",
    "sign": "fuel",
    "urgency": "care",
+   "act": "Fill up soon",
    "title": "Fuel is low",
    "meaning": "Your tank is getting low.",
    "steps": [
@@ -1699,6 +1740,7 @@
    "text": "Loose Fuel Cap",
    "sign": "fuelCap",
    "urgency": "care",
+   "act": "Park and tighten the fuel cap",
    "title": "Fuel cap is loose",
    "meaning": "The cap was not tightened properly after filling up.",
    "steps": [
@@ -1713,6 +1755,7 @@
    "text": "Low Washer Fluid",
    "sign": "washer",
    "urgency": "care",
+   "act": "Top up the washer fluid",
    "title": "Washer fluid is low",
    "meaning": "The fluid that cleans your windshield is running out.",
    "steps": [
@@ -1727,6 +1770,7 @@
    "text": "Release Parking Brake",
    "sign": "park",
    "urgency": "care",
+   "act": "Stop and release the parking brake",
    "title": "Parking brake is still on",
    "meaning": "You are driving with the parking brake set.",
    "steps": [
@@ -1741,6 +1785,7 @@
    "text": "Door Open",
    "sign": "door",
    "urgency": "care",
+   "act": "Stop and close every door",
    "title": "A door is open",
    "meaning": "A door is open or not fully shut.",
    "steps": [
@@ -1756,6 +1801,7 @@
    "text": "Trunk Open",
    "sign": "trunk",
    "urgency": "care",
+   "act": "Stop and close the trunk",
    "title": "The trunk is open",
    "meaning": "The trunk is open or not fully shut.",
    "steps": [
@@ -1771,6 +1817,7 @@
    "text": "No Key Detected",
    "sign": "keyMissing",
    "urgency": "care",
+   "act": "Find your key before you go",
    "title": "The key is not in the car",
    "meaning": "The car is on but the key is outside.",
    "steps": [
@@ -1785,6 +1832,7 @@
    "text": "Key ID Incorrect",
    "sign": "keyMissing",
    "urgency": "care",
+   "act": "Use this car’s own key",
    "title": "The car doesn’t know this key",
    "meaning": "The car does not recognize the key, so the engine will not start.",
    "steps": [
@@ -1798,6 +1846,7 @@
    "text": "Key Battery Low",
    "sign": "keyMissing",
    "urgency": "care",
+   "act": "Replace the key battery",
    "title": "Key battery is low",
    "meaning": "The battery inside your key is running out.",
    "steps": [
@@ -1811,6 +1860,7 @@
    "text": "Engine start picture (key and button)",
    "sign": "keyMissing",
    "urgency": "care",
+   "act": "Touch the button with your key",
    "title": "Touch the button with your key",
    "meaning": "The key battery is so low that the car can’t sense it. You can still start the car.",
    "steps": [
@@ -1826,6 +1876,7 @@
    "text": "Shift to Park",
    "sign": "gearbox",
    "urgency": "care",
+   "act": "Shift to Park",
    "title": "Put the car in Park",
    "meaning": "You switched the car off but it is not in Park. You will hear a chime too.",
    "steps": [
@@ -1840,6 +1891,7 @@
    "text": "Push ignition to OFF",
    "sign": "keyMissing",
    "urgency": "care",
+   "act": "Switch the car fully off",
    "title": "The car is not fully off",
    "meaning": "The lever is in Park but the power is still partly on.",
    "steps": [
@@ -1854,6 +1906,7 @@
    "text": "Reminder: Turn OFF headlights",
    "sign": "side",
    "urgency": "care",
+   "act": "Switch the headlights off",
    "title": "Your headlights are still on",
    "meaning": "You are leaving the car with the headlights on.",
    "steps": [
@@ -1867,6 +1920,7 @@
    "text": "Low Outside Temperature",
    "sign": "ice",
    "urgency": "care",
+   "act": "Watch for icy spots",
    "title": "It is close to freezing outside",
    "meaning": "It is colder than 37 degrees Fahrenheit.",
    "steps": [
@@ -1881,6 +1935,7 @@
    "text": "Driver Attention Alert - Take a Break?",
    "sign": "attention",
    "urgency": "care",
+   "act": "Stop and take a break",
    "title": "You may be getting tired",
    "meaning": "The car thinks your driving looks tired or distracted.",
    "steps": [
@@ -1895,6 +1950,7 @@
    "text": "Unavailable: Side Radar Obstruction",
    "sign": "blindSpot",
    "urgency": "care",
+   "act": "Check your blind spots yourself",
    "title": "Blind spot sensors are blocked",
    "meaning": "Water, ice or dirt is covering the sensors near the back bumper. Blind spot warnings and the alert for cars crossing behind you are off.",
    "steps": [
@@ -1912,6 +1968,7 @@
    "text": "Not Available Parking Brake On",
    "sign": "cruiseFollow",
    "urgency": "care",
+   "act": "Release the parking brake",
    "title": "Cruise control can’t turn on",
    "meaning": "Cruise control that follows traffic can’t work while the parking brake is set.",
    "steps": [
@@ -1925,6 +1982,7 @@
    "text": "Not Available Seat Belt Not Fastened",
    "sign": "cruiseFollow",
    "urgency": "care",
+   "act": "Fasten your seat belt",
    "title": "Cruise control needs your seat belt",
    "meaning": "Cruise control that follows traffic turns off when your seat belt is not fastened.",
    "steps": [
@@ -1938,6 +1996,7 @@
    "text": "Not Available Poor Road Conditions",
    "sign": "cruiseFollow",
    "urgency": "care",
+   "act": "Slow down",
    "title": "The road is too slippery",
    "meaning": "A wheel slipped, so cruise control and lane help turned off.",
    "steps": [
@@ -1952,6 +2011,7 @@
    "text": "Currently Not Available",
    "sign": "cruiseFollow",
    "urgency": "care",
+   "act": "Drive without them for now",
    "title": "Cruise or lane help turned off",
    "meaning": "Cruise control or lane help stopped because a wheel slipped or skid control is off.",
    "steps": [
@@ -1966,6 +2026,7 @@
    "text": "Shipping Mode On Push Storage Fuse",
    "sign": "fuses",
    "urgency": "care",
+   "act": "Push the switch in",
    "title": "A storage switch is not pushed in",
    "meaning": "A switch used when the car sits for a long time is not pushed in.",
    "steps": [
@@ -1981,6 +2042,7 @@
    "text": "Check Back Seat For All Articles",
    "sign": "seatRear",
    "urgency": "care",
+   "act": "Look in the back seat",
    "title": "Check the back seat",
    "meaning": "You opened a back door before this trip.",
    "steps": [
@@ -1994,6 +2056,7 @@
    "text": "Push brake and start switch to drive (picture)",
    "sign": "ready",
    "urgency": "info",
+   "act": "Hold the brake and press start",
    "title": "Ready to start",
    "meaning": "Press the brake and the start button to start the engine. It also shows after a remote start.",
    "steps": [
@@ -2042,6 +2105,7 @@
    "text": "Timer Alert - Have a break?",
    "sign": "attention",
    "urgency": "info",
+   "act": "Take a break if you need one",
    "title": "Time for a break",
    "meaning": "The reminder you set has been reached.",
    "steps": [
@@ -2056,6 +2120,7 @@
    "text": "Unavailable: High Camera Temperature",
    "sign": "signs",
    "urgency": "info",
+   "act": "Cool the car down",
    "title": "Windshield camera is too hot",
    "meaning": "The camera is too hot, so the car can’t read speed limit signs for now.",
    "steps": [
@@ -2070,6 +2135,7 @@
    "text": "Unavailable: High Cabin Temperature",
    "sign": "lane",
    "urgency": "info",
+   "act": "Cool the car down",
    "title": "Windshield camera is too hot",
    "meaning": "The camera is too hot, so lane help is off for now.",
    "steps": [
@@ -4026,6 +4092,7 @@
    "name": "Exhaust smell inside the car",
    "sense": "smell",
    "urgency": "soon",
+   "act": "Open the windows, get it checked",
    "title": "Exhaust gas may be getting in",
    "meaning": "Exhaust gas can make you pass out or kill you. You can’t see or smell the most dangerous part of it.",
    "steps": [
@@ -4100,6 +4167,7 @@
    "name": "Shift lever won’t leave Park",
    "sense": "feel",
    "urgency": "soon",
+   "act": "Press the brake and try again",
    "title": "Lever is stuck in Park",
    "meaning": "The car’s battery may be low. If the engine is running, your brake lights may not work.",
    "steps": [
@@ -4116,6 +4184,7 @@
    "name": "Brake pedal shakes when braking hard",
    "sense": "feel",
    "urgency": "info",
+   "act": "Keep pressing the brake",
    "title": "Anti-lock brakes are working",
    "meaning": "The car is keeping the wheels from locking. It also means the road may be slippery.",
    "steps": [
@@ -4174,6 +4243,7 @@
    "name": "Car pulls to one side after water",
    "sense": "feel",
    "urgency": "care",
+   "act": "Drive slowly and dry the brakes",
    "title": "Your brakes are wet",
    "meaning": "After a car wash or deep water, stopping takes longer and the car may pull to one side.",
    "steps": [
@@ -4223,6 +4293,7 @@
    "name": "A squeak now and then when braking",
    "sense": "sound",
    "urgency": "info",
+   "act": "Get it checked if it won’t stop",
    "title": "Often normal",
    "meaning": "A squeak or squeal now and then during gentle stops can be normal in some weather.",
    "steps": [
@@ -4282,6 +4353,7 @@
    "name": "Oil gets lower between services",
    "sense": "see",
    "urgency": "care",
+   "act": "Check the oil regularly",
    "title": "Some of this is normal",
    "meaning": "Nissan says adding some oil between oil changes can be normal. Too little oil can ruin the engine.",
    "steps": [
@@ -4298,6 +4370,7 @@
    "name": "Wipers chatter or smear",
    "sense": "sound",
    "urgency": "care",
+   "act": "Clean the windshield and blades",
    "title": "Dirty glass or worn blades",
    "meaning": "Wax or dirt may be on the glass or blades. Worn blades can also scratch the windshield.",
    "steps": [
@@ -4357,6 +4430,7 @@
    "name": "Smell of gas",
    "sense": "smell",
    "urgency": "soon",
+   "act": "Keep flames away and get it fixed",
    "title": "Fuel may be leaking",
    "meaning": "Nissan says to find the cause and have it fixed right away.",
    "steps": [
@@ -4406,6 +4480,7 @@
    "name": "Fog inside a headlight",
    "sense": "see",
    "urgency": "info",
+   "act": "Get it checked if drops collect",
    "title": "Usually normal",
    "meaning": "Rain or a car wash can fog the inside of the lights for a while.",
    "steps": [
@@ -4420,6 +4495,7 @@
    "name": "Bulge, crack or deep cut in a tire",
    "sense": "see",
    "urgency": "soon",
+   "act": "Get the tire replaced",
    "title": "The tire needs replacing",
    "meaning": "A tire with a bulge, cracks, deep cuts or heavy wear should be replaced.",
    "steps": [

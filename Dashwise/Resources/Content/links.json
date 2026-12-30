@@ -279,6 +279,7 @@
    "safetyFault"
   ],
   "needs": 3,
+  "act": "Take a short drive",
   "title": "Did the battery go flat lately?",
   "why": "Honda says these lights can come on together after the battery was disconnected or went flat. A short drive above 12 mph should turn them off.",
   "works": "Your normal brakes and steering still work.",
@@ -351,6 +352,7 @@
   "must": [
    "parkFault"
   ],
+  "act": "Lighten the load",
   "title": "Is the car very full?",
   "why": "Honda says these lights can come on together for a while when the car is over its weight limit.",
   "works": "Your normal brakes and steering still work.",
@@ -402,6 +404,7 @@
    "emergencyBrakeOff"
   ],
   "needs": 2,
+  "act": "Turn skid control back on",
   "title": "Skid control off limits emergency braking",
   "why": "Toyota says the emergency braking light also shows when skid control is switched off. The car then only warns you and no longer brakes for you.",
   "works": "Your normal brakes and steering still work.",
@@ -439,6 +442,7 @@
    "emergencyBrakeOff"
   ],
   "needs": 2,
+  "act": "Stop and clean the windshield",
   "title": "The windshield camera may be blocked",
   "why": "One camera at the top of the windshield does several of these jobs. Dirt, snow, fog or heat can switch them off together, so our best guess is the camera.",
   "works": "Your normal brakes and steering still work.",
@@ -512,6 +516,7 @@
    "cruiseFollow"
   ],
   "needs": 2,
+  "act": "Stop and clean the front bumper",
   "title": "The front sensor may be blocked",
   "why": "Emergency braking and the cruise control that follows traffic use the same sensor at the front. If something covers it, both can switch off.",
   "works": "Your normal brakes still work.",
@@ -577,6 +582,7 @@
   "must": [
    "slipOff"
   ],
+  "act": "Turn skid control back on",
   "title": "Skid control off, other help off",
   "why": "Nissan says cruise control and lane help stop working when a wheel slips or skid control is switched off.",
   "works": "Your normal brakes and steering still work.",

@@ -124,6 +124,7 @@
      "when": "steady",
      "label": "On with the parking brake set",
      "urgency": "info",
+     "act": "Release the parking brake",
      "title": "Parking brake is on",
      "meaning": "The parking brake is holding the car. The light goes off when you release it.",
      "steps": [
@@ -376,6 +377,7 @@
      "when": "steady",
      "label": "Comes on",
      "urgency": "info",
+     "act": "Change gear when you can",
      "title": "A good time to change gear",
      "meaning": "The car suggests changing up or down a gear.",
      "steps": [],
@@ -425,6 +427,7 @@
      "when": "any",
      "label": "On or flashing, with beeps",
      "urgency": "care",
+     "act": "Buckle up",
      "title": "Someone is not buckled up",
      "meaning": "You or a passenger is not wearing a seat belt. The beeps stop once everyone is buckled.",
      "steps": [
@@ -467,6 +470,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "care",
+     "act": "Fill up soon",
      "title": "Fuel is running low",
      "meaning": "About 1.8 gallons are left.",
      "steps": [
@@ -617,6 +621,7 @@
      "when": "steady",
      "label": "On with an adult in the seat",
      "urgency": "care",
+     "act": "Have your passenger sit upright",
      "title": "Airbag is off for your passenger",
      "meaning": "The seat may not be reading the person correctly. An adult should not ride there while this light is on.",
      "steps": [
@@ -719,6 +724,7 @@
      "when": "steady",
      "label": "On after the battery was disconnected",
      "urgency": "care",
+     "act": "Take a short drive",
      "title": "Resetting after battery work",
      "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
      "steps": [
@@ -748,6 +754,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "care",
+     "act": "Turn skid control back on",
      "title": "Skid control is turned down",
      "meaning": "Someone pressed the skid control off button. The car helps less when the wheels spin.",
      "steps": [
@@ -764,6 +771,7 @@
      "when": "steady",
      "label": "On after the battery was disconnected",
      "urgency": "care",
+     "act": "Take a short drive",
      "title": "Resetting after battery work",
      "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
      "steps": [
@@ -793,6 +801,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "care",
+     "act": "Pull over and check your tires",
      "title": "A tire is low on air",
      "meaning": "One or more tires are much too low, or the system needs a reset. A tire that is very low can overheat and fail.",
      "steps": [
@@ -839,6 +848,7 @@
      "when": "steady",
      "label": "On after the battery was disconnected",
      "urgency": "care",
+     "act": "Take a short drive",
      "title": "Resetting after battery work",
      "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
      "steps": [
@@ -880,6 +890,7 @@
      "when": "flashing",
      "label": "Flashing very fast, or not at all",
      "urgency": "care",
+     "act": "Check your signal lights",
      "title": "A signal light may be out",
      "meaning": "One of the turn signal lights may not be working.",
      "steps": [
@@ -1010,6 +1021,7 @@
      "when": "flashing",
      "label": "Flashing when you try to start",
      "urgency": "care",
+     "act": "Switch off, then on again",
      "title": "Your key is not recognized",
      "meaning": "The engine will not start until the car recognizes your key.",
      "steps": [
@@ -1155,6 +1167,7 @@
      "when": "steady",
      "label": "On with a beep",
      "urgency": "unsure",
+     "act": "Read the message on the screen",
      "title": "Read the message on the screen",
      "meaning": "The car found a problem and shows a message. What to do depends on that message.",
      "steps": [
@@ -1277,6 +1290,7 @@
      "when": "steady",
      "label": "White",
      "urgency": "info",
+     "act": "Set a speed to start it",
      "title": "Cruise is ready",
      "meaning": "It is switched on but not controlling your speed yet.",
      "steps": [
@@ -1330,6 +1344,7 @@
      "when": "steady",
      "label": "On for a while with a heavy load",
      "urgency": "care",
+     "act": "Lighten the load",
      "title": "The car may be too heavy",
      "meaning": "Cruise control that follows traffic can pause when the car is over its weight limit.",
      "steps": [
@@ -1345,6 +1360,7 @@
      "when": "steady",
      "label": "On after the battery was disconnected",
      "urgency": "care",
+     "act": "Take a short drive",
      "title": "Resetting after battery work",
      "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
      "steps": [
@@ -1395,6 +1411,7 @@
      "when": "steady",
      "label": "White",
      "urgency": "info",
+     "act": "Set a speed to start it",
      "title": "Cruise control is ready",
      "meaning": "No speed is set yet.",
      "steps": [
@@ -1484,6 +1501,7 @@
      "when": "steady",
      "label": "On for a while with a heavy load",
      "urgency": "care",
+     "act": "Lighten the load",
      "title": "The car may be too heavy",
      "meaning": "Lane help can pause when the car is over its weight limit.",
      "steps": [
@@ -1526,6 +1544,7 @@
      "when": "steady",
      "label": "On when the camera or sensors are dirty",
      "urgency": "care",
+     "act": "Stop and wipe it clean",
      "title": "A camera or sensor is blocked",
      "meaning": "Dirt, mud, snow or ice covers a camera or sensor. The help comes back once it can see.",
      "steps": [
@@ -1543,6 +1562,7 @@
      "when": "steady",
      "label": "On when it is very hot",
      "urgency": "care",
+     "act": "Cool the car down",
      "title": "The camera is too hot",
      "meaning": "The camera behind the mirror turned itself off to cool down.",
      "steps": [
@@ -1558,6 +1578,7 @@
      "when": "steady",
      "label": "On for a while with a heavy load",
      "urgency": "care",
+     "act": "Lighten the load",
      "title": "The car may be too heavy",
      "meaning": "Some of the crash help can pause when the car is over its weight limit.",
      "steps": [
@@ -1573,6 +1594,7 @@
      "when": "steady",
      "label": "On after the battery was disconnected",
      "urgency": "care",
+     "act": "Take a short drive",
      "title": "Resetting after battery work",
      "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
      "steps": [
@@ -1612,6 +1634,7 @@
      "when": "steady",
      "label": "Green and gray",
      "urgency": "info",
+     "act": "Turn it back on in the menu",
      "title": "Some crash help is off",
      "meaning": "One or more of these systems is switched off, but not all.",
      "steps": [
@@ -1626,6 +1649,7 @@
      "when": "steady",
      "label": "Gray",
      "urgency": "care",
+     "act": "Turn crash help back on",
      "title": "All crash help is off",
      "meaning": "All four systems that help you avoid a crash are switched off.",
      "steps": [
@@ -1652,6 +1676,7 @@
      "when": "steady",
      "label": "Light in a side mirror is on",
      "urgency": "care",
+     "act": "Look before you move over",
      "title": "A car is beside you",
      "meaning": "It is beside or behind you, where it is hard to see.",
      "steps": [
@@ -1667,6 +1692,7 @@
      "when": "flashing",
      "label": "Flashing with three beeps",
      "urgency": "care",
+     "act": "Stay in your lane",
      "title": "Don’t move over yet",
      "meaning": "You signaled toward a lane where the car has spotted another car.",
      "steps": [
@@ -1749,6 +1775,7 @@
   {
    "text": "Driver attention level low. Time for a break.",
    "urgency": "care",
+   "act": "Stop and rest",
    "title": "You seem tired",
    "meaning": "The car noticed you may be sleepy or distracted. It beeps and shakes the wheel.",
    "steps": [
@@ -1763,6 +1790,7 @@
   {
    "text": "Driver attention level low",
    "urgency": "care",
+   "act": "Plan a break soon",
    "title": "You may be getting tired",
    "meaning": "The car noticed signs that you are less alert.",
    "steps": [
@@ -1777,6 +1805,7 @@
    "text": "Some driver assist systems cannot operate: Camera temperature too high.",
    "sign": "safetyFault",
    "urgency": "care",
+   "act": "Cool the car down",
    "title": "The camera is too hot",
    "meaning": "The camera behind the mirror is too hot, so some driving help is off for now.",
    "steps": [
@@ -1792,6 +1821,7 @@
    "text": "Some driver assist systems cannot operate: Clean front windshield or poor viewing condition.",
    "sign": "safetyFault",
    "urgency": "care",
+   "act": "Park and clean the windshield",
    "title": "The camera cannot see well",
    "meaning": "The windshield is dirty or the weather is bad, so some driving help is off.",
    "steps": [
@@ -1807,6 +1837,7 @@
    "text": "Blind spot information system not available",
    "sign": "blindSpot",
    "urgency": "care",
+   "act": "Check your blind spots yourself",
    "title": "Blind spot warning is off",
    "meaning": "The car cannot watch your blind spots right now. Mud, snow, ice or heat near the sensor can cause this.",
    "steps": [
@@ -1821,6 +1852,7 @@
    "text": "To start, touch start button with emblem side of remote",
    "sign": "keyMissing",
    "urgency": "care",
+   "act": "Touch the button with your key",
    "title": "The key battery is weak",
    "meaning": "The car cannot sense your key, so the engine will not start yet.",
    "steps": [
@@ -1837,6 +1869,7 @@
    "text": "Maintenance Due Soon",
    "sign": "service",
    "urgency": "care",
+   "act": "Book a service soon",
    "title": "Service is coming up",
    "meaning": "The engine oil has 15 percent or less of its life left.",
    "steps": [
@@ -1850,6 +1883,7 @@
    "text": "Maintenance Due Now",
    "sign": "service",
    "urgency": "care",
+   "act": "Book a service now",
    "title": "Service is due now",
    "meaning": "The engine oil is almost used up, with 5 percent or less left.",
    "steps": [
@@ -1863,6 +1897,7 @@
    "text": "Maintenance Past Due",
    "sign": "service",
    "urgency": "soon",
+   "act": "Get it serviced right away",
    "title": "Service is overdue",
    "meaning": "The engine oil is past its life. A number with a minus shows how far you have driven past it.",
    "steps": [
@@ -1876,6 +1911,7 @@
    "text": "Calibration failed to start",
    "sign": "tire",
    "urgency": "care",
+   "act": "Park and start it again",
    "title": "The tire reset did not start",
    "meaning": "The car could not start learning your new tire pressures.",
    "steps": [
@@ -1891,6 +1927,7 @@
    "text": "Lane departure",
    "sign": "lane",
    "urgency": "care",
+   "act": "Steer back into your lane",
    "title": "You are leaving your lane",
    "meaning": "The car thinks you are crossing a lane line or leaving the road.",
    "steps": [
@@ -1916,6 +1953,7 @@
    "text": "Stopped",
    "sign": "cruiseFollow",
    "urgency": "info",
+   "act": "Stay in the car",
    "title": "Cruise control stopped the car",
    "meaning": "The car stopped behind the car ahead and is holding still.",
    "steps": [
@@ -3000,6 +3038,7 @@
    "sense": "feel",
    "name": "Brake pedal shakes when braking hard",
    "urgency": "info",
+   "act": "Keep pressing the brake",
    "title": "Anti-lock brakes are working",
    "meaning": "The shaking and motor sounds are normal when you brake hard or on slippery roads.",
    "steps": [
@@ -3026,6 +3065,7 @@
    "sense": "feel",
    "name": "Steering gets heavy while parking",
    "urgency": "care",
+   "act": "Stop turning the wheel for a while",
    "title": "Steering help is hot",
    "meaning": "A lot of turning at very low speed can heat it up. It comes back once it cools down.",
    "steps": [
@@ -3117,6 +3157,7 @@
    "sense": "sound",
    "name": "Heavy metal knocking from the engine",
    "urgency": "care",
+   "act": "Check which gas you use",
    "title": "It may be the wrong gas",
    "meaning": "Gas with a number that is too low can cause this and can damage the engine.",
    "steps": [

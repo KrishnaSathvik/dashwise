@@ -1,7 +1,7 @@
 import Foundation
 
 /// "Can I keep driving?" for a light, answered only from what the checked advice already says. Nil where the question doesn't help.
-/// Not used for sounds, smells or messages: their advice says too little about driving on.
+/// Sounds, smells and messages only get it where their own steps say to stop first: they say too little about driving on.
 public enum Drive: String, Sendable, CaseIterable {
     case forNow = "Yes, for now"
     case yes = "Yes"
@@ -25,5 +25,12 @@ public enum Drive: String, Sendable, CaseIterable {
             if has(" now", "park,", "hold the brake", "right away", "look", "steer", "brake pedal", "press the brake", "switch the car", "key", "plug", "read the message", "off the gas", "parking brake switch", "in front", "slow down") { return nil }
             return .yes
         }
+    }
+    /// Only what the steps say outright.
+    public static func stated(_ urgency: Urgency, steps: [String]) -> Drive? {
+        let all = steps.joined(separator: " / ").lowercased()
+        guard urgency == .soon || urgency == .care else { return nil }
+        if all.contains("before driving") { return .stepsFirst }
+        return ["pull over", "stop somewhere", "stop safely", "stop when it is safe", "park somewhere", "stop and release"].contains { all.contains($0) } ? .stopFirst : nil
     }
 }
