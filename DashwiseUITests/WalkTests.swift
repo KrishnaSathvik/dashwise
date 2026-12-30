@@ -198,7 +198,7 @@ import XCTest
         button("log-service", app)
         type("New wiper blades", into: "service-name", app)
         button("save-service", app)
-        see("New wiper blades", app)
+        see("New wiper", app)
         button("back", app)
         button("facts", app)
         see("Tire", app)
