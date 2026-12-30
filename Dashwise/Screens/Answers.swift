@@ -333,7 +333,11 @@ struct FlashingScreen: View {
                 if let flash { choice("It flashes", "On, off, on, off", light, .slow, "flash-yes") { app.open(.answer(sign, flash.offset)) } }
             }
             .padding(.horizontal, 16 - Look.side)
-            Card { Row(id: "flash-unsure") { app.open(.answer(sign, nil)) } label: { RowLabel("I still can\u{2019}t tell", detail: "You\u{2019}ll get the careful advice, just in case") } }.padding(.top, 12)
+            Card {
+                Row(id: "flash-unsure") { app.open(.answer(sign, nil)) } label: { RowLabel("I still can\u{2019}t tell", detail: "You\u{2019}ll get the careful advice, just in case") }
+                if let start = all.first(where: { $0.element.when == .startup }) { Row(id: "flash-start") { app.open(.answer(sign, start.offset)) } label: { RowLabel("Only when I switched the car on", detail: "That means something else") } }
+            }
+            .padding(.top, 12)
         }
     }
     private func choice(_ title: String, _ detail: String, _ light: Light?, _ beat: Lamp.Beat, _ id: String, action: @escaping () -> Void) -> some View {

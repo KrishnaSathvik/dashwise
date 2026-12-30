@@ -19,6 +19,7 @@ struct ServiceScreen: View {
                     Hint("What the manual plans for a \(car.shortName). We can\u{2019}t see what your car needs.").padding(.top, -8).padding(.bottom, 14)
                     Card { Row(id: "update-miles") { app.cover = .editCar(id) } label: { RowLabel("Your miles", detail: car.miles == nil ? "Add them to see what comes next in the plan" : "You typed these in", trailing: car.miles.map(app.miles)) } }
                     SectionTitle("The plan in the manual")
+                    Hint("Tap one when it has been done, to write it down.").padding(.top, -6).padding(.bottom, 10)
                     Card { ForEach(plan) { d in Row(id: "due-" + d.id) { logging = d.item } label: { RowLabel(d.item.shortName, detail: words(d)) } } }
                 }
                 if !done.isEmpty {
