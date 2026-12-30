@@ -164,6 +164,8 @@ import XCTest
         let app = start(["-dwExample", "YES", "-dwPicture", "dash-oil-tire-skid"])
         button("photo", app)
         button("shutter", app)
+        // Reading a photo takes a slow Mac much longer than a phone.
+        XCTAssert(app.buttons["confirm"].waitForExistence(timeout: 90))
         button("confirm", app)
         fine(app.staticTexts["ranked-title"])
         see("Stop now", app)
