@@ -37,6 +37,7 @@ struct NearbyCard: View {
     @State private var wanted: Nearby?
     var body: some View {
         Card { ForEach(all, id: \.self) { n in Row(id: "nearby-\(n)") { wanted = n } label: { RowLabel(title: n.title + " nearby", detail: "Opens Maps") { RowIcon(n.icon) } } } }.opensMaps($wanted)
+            .task { if Launch.open == "help:tow", all.contains(.tow) { wanted = .tow } }
     }
 }
 

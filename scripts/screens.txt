@@ -103,3 +103,8 @@
 102-help-no-car 5 help
 103-welcome-large-text 5 - -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
 104-learn-no-car 5 learn
+105-is-it-this-one-no-car 5 check:engine
+106-answer-no-car 5 answer:engine:0
+107-answer-no-car-more 5 answer:engine:0 -dwDown YES
+108-stop-now-no-car 5 answer:engine:1
+109-tow-no-connection 6 help:tow -dwOffline YES
