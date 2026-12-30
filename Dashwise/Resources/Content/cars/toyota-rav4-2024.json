@@ -152,7 +152,7 @@
      "title": "Problem with the parking brake",
      "meaning": "Something in the parking brake is not working right.",
      "steps": [
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "with": [],
      "pages": [],
@@ -181,7 +181,7 @@
      "steps": [
       "Fill up if the tank is empty",
       "Tighten the fuel cap",
-      "Have the car checked as soon as you can"
+      "Have the car checked right away"
      ],
      "note": "If gas or a loose cap was the cause, the light goes off after several trips. If it stays on, contact a dealer as soon as possible.",
      "with": [],
@@ -209,7 +209,7 @@
      "title": "Airbag or belt problem",
      "meaning": "The airbags, the front passenger seat sensor or the seat belt tighteners have a problem. They may not protect you in a crash.",
      "steps": [
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "note": "If this light never comes on when you start the car, have that checked right away too.",
      "with": [],
@@ -237,7 +237,7 @@
      "title": "Problem with the anti-lock brakes",
      "meaning": "The anti-lock brakes, or the system that adds force when you brake hard, have a problem.",
      "steps": [
-      "Have the brakes checked as soon as you can"
+      "Have the brakes checked right away"
      ],
      "note": "If this light never comes on when you start the car, have that checked right away too.",
      "with": [],
@@ -268,7 +268,7 @@
      "steps": [
       "Hold the wheel firmly",
       "Turn it with more force",
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "note": "A weak battery can also turn this light on.",
      "with": [],
@@ -298,7 +298,7 @@
      "steps": [
       "Hold the wheel firmly",
       "Turn it with more force",
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "note": "A weak battery can also turn this light on.",
      "with": [],
@@ -391,7 +391,7 @@
      "meaning": "The system that helps stop skids, or the one that helps on hills, has a problem.",
      "steps": [
       "Drive gently",
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "with": [],
      "pages": [],
@@ -420,7 +420,7 @@
      "meaning": "The system that can brake for you before a crash is not working right.",
      "steps": [
       "Leave more room ahead",
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "with": [],
      "pages": [],
@@ -493,7 +493,7 @@
      "title": "Engine pause has a problem",
      "meaning": "The system that turns the engine off at stops has a problem.",
      "steps": [
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "with": [],
      "pages": [],
@@ -521,7 +521,7 @@
      "meaning": "The sensors that beep when something is close are not working right.",
      "steps": [
       "Look around yourself when parking",
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "with": [],
      "pages": [],
@@ -580,7 +580,7 @@
      "meaning": "The system that can brake for you while parking is not working right.",
      "steps": [
       "Brake yourself when parking",
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "with": [],
      "pages": [],
@@ -639,7 +639,7 @@
      "meaning": "The system that warns you about cars crossing behind is not working right.",
      "steps": [
       "Look both ways when backing up",
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "with": [],
      "pages": [],
@@ -757,7 +757,7 @@
      "meaning": "The system that holds the car at a stop is not working right.",
      "steps": [
       "Keep your foot on the brake",
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "with": [],
      "pages": [],
@@ -1678,8 +1678,9 @@
    "title": "Key system problem",
    "meaning": "The system that senses your key may not be working right.",
    "steps": [
-    "Have it checked as soon as you can"
+    "Have it checked right away"
    ],
+   "drive": "Only to get it checked",
    "pages": [],
    "section": "If a warning message is displayed",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
@@ -1691,8 +1692,9 @@
    "title": "Engine has a problem",
    "meaning": "The engine, or a part of it, is not working right.",
    "steps": [
-    "Have it checked as soon as you can"
+    "Have it checked right away"
    ],
+   "drive": "Only to get it checked",
    "pages": [],
    "section": "If a warning message is displayed",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
@@ -1704,8 +1706,9 @@
    "meaning": "The part named in the message is not working right.",
    "steps": [
     "Read which part it names",
-    "Have it checked as soon as you can"
+    "Have it checked right away"
    ],
+   "drive": "Only to get it checked",
    "note": "The exact words on your screen name the part.",
    "pages": [],
    "section": "If a warning message is displayed",
@@ -1722,6 +1725,7 @@
    "steps": [
     "Have it checked if it comes often"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "Toyota says to have it checked when you see it often.",
    "pages": [],
    "section": "If a warning message is displayed",
@@ -1740,6 +1744,7 @@
     "Check the oil with the dipstick",
     "Add oil if it is low"
    ],
+   "drive": "Stop somewhere safe first",
    "pages": [],
    "section": "If a warning message is displayed",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
@@ -1754,6 +1759,7 @@
    "steps": [
     "Plan your next service"
    ],
+   "drive": "Yes",
    "note": "The reminder has to be reset after the service.",
    "pages": [],
    "section": "If a warning message is displayed",
@@ -1770,6 +1776,7 @@
     "Book the service",
     "Ask them to reset the reminder"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "If a warning message is displayed",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
@@ -1815,6 +1822,7 @@
     "Keep your own distance",
     "Read the message on the screen"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "If a warning message is displayed",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
@@ -1830,6 +1838,7 @@
     "Keep your own distance",
     "Try it again later"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "If a warning message is displayed",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020405"
@@ -1845,6 +1854,7 @@
     "Drive as if they are off",
     "Do what the message says"
    ],
+   "drive": "Yes",
    "note": "The exact words on your screen say what to do.",
    "pages": [],
    "section": "If a warning message is displayed",
@@ -1861,6 +1871,7 @@
     "Drive as if they are off",
     "Do what the message says"
    ],
+   "drive": "Yes",
    "note": "The exact words on your screen say what to do.",
    "pages": [],
    "section": "If a warning message is displayed",
@@ -1904,8 +1915,9 @@
    "title": "All-wheel drive has a problem",
    "meaning": "The all-wheel drive is not working right.",
    "steps": [
-    "Have it checked as soon as you can"
+    "Have it checked right away"
    ],
+   "drive": "Only to get it checked",
    "pages": [],
    "section": "Driving assist systems",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417",
@@ -1937,6 +1949,7 @@
    "steps": [
     "Don’t use the switch for 1 minute"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "Parking brake",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020405"
@@ -1952,6 +1965,7 @@
     "Use the parking brake switch a few times",
     "If the message stays, have it checked"
    ],
+   "drive": "Do the steps below first",
    "pages": [],
    "section": "Parking brake",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020405"
@@ -1966,6 +1980,7 @@
    "steps": [
     "Stop and release the parking brake"
    ],
+   "drive": "Stop somewhere safe first",
    "pages": [],
    "section": "Parking brake",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020405"
@@ -1980,6 +1995,7 @@
     "Press the brake pedal",
     "Have it checked"
    ],
+   "drive": "Only to get it checked",
    "pages": [],
    "section": "Brake Hold",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020406"
@@ -1992,6 +2008,7 @@
    "title": "Press the brake harder",
    "meaning": "The engine will turn off at the stop if you press the brake pedal further.",
    "steps": [],
+   "drive": "Yes",
    "pages": [],
    "section": "Stop & Start system",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050412"
@@ -2005,6 +2022,7 @@
    "steps": [
     "Have it checked"
    ],
+   "drive": "Only to get it checked",
    "pages": [],
    "section": "Stop & Start system",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050412"
@@ -2031,6 +2049,7 @@
    "steps": [
     "Keep driving as normal"
    ],
+   "drive": "Yes",
    "note": "You may also see it if the engine was started with the hood open.",
    "pages": [],
    "section": "Stop & Start system",
@@ -2047,6 +2066,7 @@
     "Clean the back bumper",
     "Look before you change lanes"
    ],
+   "drive": "Yes",
    "note": "It can take about an hour of driving to come back. If the message stays, have it checked.",
    "pages": [],
    "section": "BSM (Blind Spot Monitor)",
@@ -2062,6 +2082,7 @@
     "Have it checked",
     "Look before you change lanes"
    ],
+   "drive": "Only to get it checked",
    "pages": [],
    "section": "BSM (Blind Spot Monitor)",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050406"
@@ -2075,6 +2096,7 @@
    "steps": [
     "Have it checked"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "AHB (Automatic High Beam)",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se030402"
@@ -3070,6 +3092,7 @@
    "steps": [
     "Keep pressing the brake"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "Driving assist systems",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se050417"
@@ -3098,6 +3121,7 @@
     "Turn the wheel less",
     "Or stop and turn the engine off"
    ],
+   "drive": "Yes",
    "note": "If a steering wheel light is on, follow that light instead.",
    "pages": [],
    "section": "Driving assist systems",
@@ -3157,6 +3181,7 @@
     "Hold the brake pedal and press the switch",
     "If it stays on, call your dealer"
    ],
+   "drive": "Not until the brake lets go",
    "pages": [],
    "section": "Parking brake",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch04se020405"
@@ -3171,6 +3196,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "If you think something is wrong",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
@@ -3185,6 +3211,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
+   "drive": "Not on a flat tire",
    "note": "Don’t keep driving on a flat tire.",
    "pages": [],
    "section": "If you think something is wrong",
@@ -3200,6 +3227,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
+   "drive": "Not if it reaches the red zone at H",
    "note": "If it reaches the red zone at H, stop somewhere safe right away.",
    "pages": [],
    "section": "If you think something is wrong",
@@ -3215,6 +3243,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "If you think something is wrong",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
@@ -3229,6 +3258,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "If you think something is wrong",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
@@ -3243,6 +3273,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "If you think something is wrong",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
@@ -3257,6 +3288,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "If you think something is wrong",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
@@ -3271,6 +3303,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "If you think something is wrong",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
@@ -3285,6 +3318,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "Losing power can also mean the engine is too hot. Check the temperature dial.",
    "pages": [],
    "section": "If you think something is wrong",
@@ -3300,6 +3334,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "If you think something is wrong",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
@@ -3314,6 +3349,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "If you think something is wrong",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"
@@ -3328,6 +3364,7 @@
    "steps": [
     "Contact your dealer as soon as you can"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "If the brake warning light is on too, stop somewhere safe and don’t drive on.",
    "pages": [],
    "section": "If you think something is wrong",
@@ -3375,6 +3412,7 @@
     "Turn on A/C",
     "Switch to outside air"
    ],
+   "drive": "Do the steps below first",
    "pages": [],
    "section": "Automatic air conditioning system",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch05se010402"
@@ -3390,6 +3428,7 @@
    "steps": [
     "Switch to outside air before you park"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "Automatic air conditioning system",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch05se010402"

@@ -91,3 +91,5 @@
 90-nothing-to-do 5 answer:highAuto -dwExample YES
 91-flashing-large-text 5 flashing:engine -dwExample YES -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
 92-symptom-stop 5 symptom:overheating -dwExample YES
+93-message-get-checked 5 message:CVT -dwExample YES
+94-smell 5 symptom:exhaust-smell -dwExample YES

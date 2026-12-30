@@ -18,7 +18,7 @@ struct Advice {
     var stopsIfFlashing = false
     /// Why this can't wait, when it says "Stop now".
     var why = "This can\u{2019}t wait"
-    var spoken: String { ([action + ".", title == action ? "" : title + ".", meaning] + steps.map { $0 + "." } + [note ?? "", stopsIfFlashing ? "If it starts flashing, pull over and stop." : ""]).joined(separator: " ") }
+    var spoken: String { ([action + ".", urgency == .stop ? "" : drive.map { "Can I keep driving? " + $0.rawValue + "." } ?? "", title == action ? "" : title + ".", meaning] + steps.map { $0 + "." } + [note ?? "", stopsIfFlashing ? "If it starts flashing, pull over and stop." : ""]).joined(separator: " ") }
 }
 
 /// The light or the words this answer is about, small, above the answer.
@@ -417,7 +417,7 @@ struct MessageAnswer: View {
         let all = app.guide.allMessages
         if all.indices.contains(index) {
             let m = all[index]
-            AdviceScreen(advice: Advice(urgency: m.urgency, action: m.action, title: m.title, meaning: m.meaning, steps: m.steps ?? [], note: m.note, sources: [m.source], drive: Drive.stated(m.urgency, steps: m.steps ?? [])), save: { app.save(messages: [m.text], urgency: m.urgency) }) {
+            AdviceScreen(advice: Advice(urgency: m.urgency, action: m.action, title: m.title, meaning: m.meaning, steps: m.steps ?? [], note: m.note, sources: [m.source], drive: m.drive), save: { app.save(messages: [m.text], urgency: m.urgency) }) {
                 AnswerHead(title: "\u{201C}\(m.text)\u{201D}", detail: "On the car\u{2019}s screen") { IconTile(icon: .message) }
             } more: {
                 if let s = m.sign, app.guide.light(s) != nil {
@@ -433,7 +433,7 @@ struct SymptomAnswer: View {
     let id: String
     var body: some View {
         if let s = app.guide.allSymptoms.first(where: { $0.id == id }) {
-            AdviceScreen(advice: Advice(urgency: s.urgency, action: s.action, title: s.title, meaning: s.meaning, steps: s.steps ?? [], note: s.note, sources: [s.source], drive: Drive.stated(s.urgency, steps: s.steps ?? [])), save: { app.save(symptoms: [s.id], urgency: s.urgency) }) {
+            AdviceScreen(advice: Advice(urgency: s.urgency, action: s.action, title: s.title, meaning: s.meaning, steps: s.steps ?? [], note: s.note, sources: [s.source], drive: s.drive), save: { app.save(symptoms: [s.id], urgency: s.urgency) }) {
                 AnswerHead(title: s.name, detail: "What you noticed") { IconTile(icon: .sound) }
             } more: { EmptyView() }
         }

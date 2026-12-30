@@ -40,7 +40,8 @@ import XCTest
         button("lamp-engine", app)
         see("Is it this one?", app)
         button("state-0", app)
-        see("Get it checked soon", app)
+        see("Get it checked right away", app)
+        see("Only to get it checked", app)
         see("General help", app)
         button("save", app)
         see("It\u{2019}s here when you talk to a mechanic", app)
@@ -245,7 +246,7 @@ import XCTest
         fine(app.staticTexts["answer-title"])
     }
 
-    /// Words on the screen: the ones that can't wait are on top, and Done leads straight home.
+    /// Words on the screen: the ones that can't wait are on top, and Done leads straight home. A smell says if you can drive on.
     func testWordsOnTheScreen() {
         let app = start(["-dwExample", "YES"])
         button("messages", app)
@@ -257,7 +258,9 @@ import XCTest
         see("What light", app)
         button("symptoms", app)
         button("sense-smell", app)
-        fine(app.buttons["symptom"].firstMatch)
+        saying("Exhaust smell", app)
+        see("Can I keep driving", app)
+        see("Only with all windows open", app)
     }
 
     /// Nothing allowed and no connection: still useful.

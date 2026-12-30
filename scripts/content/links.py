@@ -30,6 +30,14 @@ LINKS = [
   "also": [{"sign": "oil", "text": "Engine still running? Turn it off now. Low oil pressure can ruin it."}],
   "sources": [(N, L, "oil", None), (N, L, "steering", None), (N, L, "engine", None), (N, S, "steering", None), (N, S, "brakes", None)]},
 
+ # Nissan says to have both checked. Toyota and Honda say right away.
+ {"id": "abs-slip", "signs": ["abs", "slip", "slipOff"], "needs": 2, "must": ["abs"], "title": "These lights likely share one cause",
+  "why": "Anti-lock brakes and skid control both work through the brakes at each wheel. Our best guess is one shared problem, such as a part that measures how fast a wheel turns.",
+  "works": "Your normal brakes and steering still work.", "lost": "Help against locked wheels in a hard stop, and help if the car slides.",
+  "urgency": "soon", "steps": ["Leave more room and brake gently", "Slow down on wet or icy roads", "Have it checked as soon as you can"],
+  "part": "wheel-sensor", "partName": "Wheel sensors", "certainty": "likely", "cars": [N],
+  "also": [{"sign": "brake", "text": "Red brake light on too? Stop the car."}],
+  "sources": [(N, L, "abs", None), (N, S, "antilock", None), (N, S, "skid", None)]},
  {"id": "abs-slip", "signs": ["abs", "slip", "slipOff"], "needs": 2, "must": ["abs"], "title": "These lights likely share one cause",
   "why": "Anti-lock brakes and skid control both work through the brakes at each wheel. Our best guess is one shared problem, such as a part that measures how fast a wheel turns.",
   "works": "Your normal brakes and steering still work.", "lost": "Help against locked wheels in a hard stop, and help if the car slides.",

@@ -46,7 +46,7 @@ LIGHTS = {
         ["Hold the wheel firmly", "Have it checked right away"])]),
     "engine": ([N, R, C, V], [
         s("steady", "Stays on", "soon", "Something in the engine needs checking",
-          "The system that keeps the exhaust clean has found a problem.", ["Check the fuel cap is tight", "Fill up if the tank is almost empty", "Have it checked soon"], "After you tighten the cap, the light can take a few trips to go off."),
+          "The system that keeps the exhaust clean has found a problem.", ["Check the fuel cap is tight", "Fill up if the tank is almost empty", "Have it checked right away"], "After you tighten the cap, the light can take a few trips to go off."),
         s("flashing", "Flashes", "stop", "The engine isn't burning fuel properly",
           "Driving on like this can ruin the parts that clean the exhaust.",
           ["Pull over somewhere safe", "Don't keep driving like this", "Have it checked right away"])]),
@@ -75,7 +75,7 @@ LIGHTS = {
     "park": ([N, T, V], [s("steady", "Stays on", "care", "Parking brake is on", "The parking brake is set.",
         ["Release the parking brake", "Check the light is off before driving"])]),
     "parkFault": ([N, R, C, T, V], [s("any", "Comes on in yellow", "soon", "Problem with the parking brake",
-        "The electric parking brake may not be working properly. It might not hold the car.", ["Have the brakes checked"])]),
+        "The electric parking brake may not be working properly. It might not hold the car.", ["Have the brakes checked right away"])]),
     "brakeYellow": ([T, R], [s("any", "Yellow brake light", "stop", "A brake system has a problem",
         "Something that helps the brakes may not be working.",
         ["Press the brake pedal firmly", "Stop somewhere safe", "Have it checked right away"],
@@ -90,7 +90,7 @@ LIGHTS = {
     "slip": ([N, R, C, T, V, ESC], [
         s("flashing", "Flashes while driving", "care", "Skid control is helping you", "Your tires are slipping and the car is helping you keep control.",
           ["Slow down and steer gently"]),
-        s("steady", "Stays on", "soon", "Skid control may be off", "The car may not help you if it starts to slide.", ["Drive gently", "Have it checked"])]),
+        s("steady", "Stays on", "soon", "Skid control may be off", "The car may not help you if it starts to slide.", ["Drive gently", "Have it checked right away"])]),
     "slipOff": ([N, R, C, T, V, ESC], [s("steady", "Stays on", "care", "Skid control is off or turned down",
         "The car helps less when the wheels spin.", ["Turn skid control back on"], "It also comes back on when you restart the car.")]),
     "airbag": ([N, R, C, T, V], [s("any", "Stays on, or never comes on", "stop", "Airbags may not work",

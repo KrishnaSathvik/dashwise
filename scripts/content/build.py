@@ -38,15 +38,7 @@ def bad(where, what): problems.append(f"{where}: {what}")
 def look(where, what): hints.append(f"{where}: {what}")
 
 def load(path): return json.loads(path.read_text())
-def out(path, data): save(path, curl(soften(data)))
-
-def soften(x):
-    """Our phrase for this urgency is "Get it checked soon", so its steps shouldn't say "right away"."""
-    if isinstance(x, list): return [soften(v) for v in x]
-    if not isinstance(x, dict): return x
-    x = {k: soften(v) for k, v in x.items()}
-    if x.get("urgency") == "soon" and x.get("steps"): x["steps"] = [re.sub(r"^(Have .*checked|Have a dealer check it) right away$", r"\1 as soon as you can", s) for s in x["steps"]]
-    return x
+def out(path, data): save(path, curl(data))
 
 def curl(x, key=None):
     """Printed apostrophes, only at the very end, so that every check above still sees the plain ones"""

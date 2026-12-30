@@ -184,6 +184,66 @@
   "partName": "Wheel sensors",
   "certainty": "likely",
   "cars": [
+   "nissan-altima-2019"
+  ],
+  "also": [
+   {
+    "sign": "brake",
+    "text": "Red brake light on too? Stop the car."
+   }
+  ],
+  "sources": [
+   {
+    "car": "nissan-altima-2019",
+    "pages": [
+     "2-10"
+    ],
+    "url": "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/altima/2019/2019-nissan-altima-owner-manual.pdf"
+   },
+   {
+    "car": "nissan-altima-2019",
+    "pages": [
+     "5-171",
+     "5-172"
+    ],
+    "url": "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/altima/2019/2019-nissan-altima-owner-manual.pdf"
+   },
+   {
+    "car": "nissan-altima-2019",
+    "pages": [
+     "5-172",
+     "5-173",
+     "5-174"
+    ],
+    "url": "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/altima/2019/2019-nissan-altima-owner-manual.pdf"
+   }
+  ]
+ },
+ {
+  "id": "abs-slip",
+  "signs": [
+   "abs",
+   "slip",
+   "slipOff"
+  ],
+  "needs": 2,
+  "must": [
+   "abs"
+  ],
+  "title": "These lights likely share one cause",
+  "why": "Anti-lock brakes and skid control both work through the brakes at each wheel. Our best guess is one shared problem, such as a part that measures how fast a wheel turns.",
+  "works": "Your normal brakes and steering still work.",
+  "lost": "Help against locked wheels in a hard stop, and help if the car slides.",
+  "urgency": "soon",
+  "steps": [
+   "Leave more room and brake gently",
+   "Slow down on wet or icy roads",
+   "Have it checked right away"
+  ],
+  "part": "wheel-sensor",
+  "partName": "Wheel sensors",
+  "certainty": "likely",
+  "cars": [
    "*"
   ],
   "also": [
@@ -732,7 +792,7 @@
   "steps": [
    "Keep your foot on the brake when stopped",
    "Shift to Park when you stop",
-   "Have it checked as soon as you can"
+   "Have it checked right away"
   ],
   "part": "brakes",
   "partName": "Parking brake",

@@ -112,7 +112,7 @@
      "meaning": "The electric parking brake has a problem. It may not hold the car.",
      "steps": [
       "Don’t use the parking brake",
-      "Have a dealer check it as soon as you can"
+      "Have a dealer check it right away"
      ],
      "with": [],
      "pages": [],
@@ -175,7 +175,7 @@
      "steps": [
       "Don’t use the parking brake",
       "Shift to park when you stop",
-      "Have a dealer check it as soon as you can"
+      "Have a dealer check it right away"
      ],
      "with": [],
      "pages": [],
@@ -282,7 +282,7 @@
      "meaning": "Something is wrong with the parts that keep the exhaust clean. Honda warns that driving on with this light can damage those parts and the engine.",
      "steps": [
       "Avoid high speeds",
-      "Have a dealer check it as soon as you can"
+      "Have a dealer check it right away"
      ],
      "with": [],
      "pages": [],
@@ -392,7 +392,7 @@
      "meaning": "The part that sends engine power to the wheels has a problem.",
      "steps": [
       "Speed up gently",
-      "Have a dealer check it as soon as you can"
+      "Have a dealer check it right away"
      ],
      "with": [],
      "pages": [],
@@ -542,7 +542,7 @@
      "title": "Anti-lock brakes are off",
      "meaning": "The normal brakes still work. The wheels can lock and slide if you brake hard.",
      "steps": [
-      "Have a dealer check it as soon as you can"
+      "Have a dealer check it right away"
      ],
      "note": "If the red brake light is on too, stop somewhere safe.",
      "with": [],
@@ -701,7 +701,7 @@
      "title": "Skid control may be off",
      "meaning": "The car may not help you in a skid. Hill start help can be affected too.",
      "steps": [
-      "Have a dealer check it as soon as you can"
+      "Have a dealer check it right away"
      ],
      "with": [],
      "pages": [],
@@ -1704,6 +1704,7 @@
     "Check all four tires with a gauge",
     "Have a dealer check the car"
    ],
+   "drive": "Yes, for now",
    "note": "This message is normal while the small spare is on.",
    "pages": [],
    "section": "If a Tire Goes Flat",
@@ -1719,6 +1720,7 @@
     "Stop somewhere safe",
     "Rest as long as you need"
    ],
+   "drive": "Stop somewhere safe first",
    "note": "If you keep driving, it can come back after about 15 minutes.",
    "pages": [],
    "section": "Driver Information Interface",
@@ -1734,6 +1736,7 @@
    "steps": [
     "Plan a break soon"
    ],
+   "drive": "Yes",
    "note": "If you feel tired, stop and rest even if the car says nothing.",
    "pages": [],
    "section": "Driver Information Interface",
@@ -1751,6 +1754,7 @@
     "Cool the car with the air conditioning",
     "Aim the air at the windshield"
    ],
+   "drive": "Yes",
    "note": "Parking in the shade helps.",
    "pages": [],
    "section": "Front Sensor Camera",
@@ -1768,6 +1772,7 @@
     "Clean the windshield",
     "If it stays on, see a dealer"
    ],
+   "drive": "Stop somewhere safe first",
    "pages": [],
    "section": "Front Sensor Camera",
    "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390633.html"
@@ -1783,6 +1788,7 @@
     "Check your blind spots yourself",
     "Clear off any mud, snow or ice"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "Blind Spot Information System",
    "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-387767.html"
@@ -1814,6 +1820,7 @@
    "steps": [
     "Book a service soon"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "To Use Maintenance Minder",
    "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391987.html"
@@ -1828,6 +1835,7 @@
    "steps": [
     "Book a service as soon as possible"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "To Use Maintenance Minder",
    "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391987.html"
@@ -1842,6 +1850,7 @@
    "steps": [
     "Have the car serviced right away"
    ],
+   "drive": "Only to get it checked",
    "pages": [],
    "section": "To Use Maintenance Minder",
    "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391987.html"
@@ -1857,6 +1866,7 @@
     "Park and shift to park",
     "Start the reset again"
    ],
+   "drive": "Do the steps below first",
    "note": "The small spare or snow chains can stop the reset.",
    "pages": [],
    "section": "Tire Pressure Monitoring System (TPMS)",
@@ -1883,6 +1893,7 @@
    "steps": [
     "Steer back into your lane"
    ],
+   "drive": "Yes, if you steer yourself",
    "note": "The wheel may shake or turn a little to help you.",
    "pages": [],
    "section": "Road Departure Mitigation System",
@@ -1909,6 +1920,7 @@
    "steps": [
     "Stay in the car"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "Adaptive Cruise Control (ACC) with Low Speed Follow",
    "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-388743.html"
@@ -3105,6 +3117,7 @@
    "steps": [
     "Have a dealer check the brakes"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "Brake System",
    "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-390787.html"
@@ -3132,6 +3145,7 @@
    "steps": [
     "Keep pressing the pedal firmly"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "Anti-lock Brake System (ABS)",
    "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391197.html"
@@ -3160,6 +3174,7 @@
     "Stop turning the wheel for a while",
     "Do not hold it fully to one side"
    ],
+   "drive": "Do the steps below first",
    "note": "If the steering light is on too, follow that light instead.",
    "pages": [],
    "section": "Precautions While Driving",
@@ -3175,6 +3190,7 @@
    "steps": [
     "Have a dealer check the tires"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "Checking Tires",
    "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-14555.html"
@@ -3187,8 +3203,9 @@
    "title": "The tire may be damaged",
    "meaning": "Honda lists bumps and bulges as damage to look for when you check the tires.",
    "steps": [
-    "Have the tire checked as soon as you can"
+    "Have the tire checked right away"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "Checking Tires",
    "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-14555.html"
@@ -3203,6 +3220,7 @@
    "steps": [
     "Have the exhaust checked for leaks"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "Never run the engine in a closed garage.",
    "pages": [],
    "section": "Carbon Monoxide Gas",
@@ -3251,6 +3269,7 @@
    "steps": [
     "Fill up with 87 or higher"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "Fuel Information",
    "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/a3a02424iom/enu/details/131240047-391772.html"

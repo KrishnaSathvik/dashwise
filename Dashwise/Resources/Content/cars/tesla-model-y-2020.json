@@ -1287,6 +1287,7 @@
     "Book service as soon as you can",
     "Book it even if the message goes"
    ],
+   "drive": "Only to get it checked",
    "pages": [],
    "section": "Troubleshooting Alerts, PM_a092, PMF_a092 or PMR_a092",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -1304,6 +1305,7 @@
     "If so, call Roadside Assistance",
     "Otherwise book service if it stays"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "If you notice a strange smell, a strange sound or damage near the battery, stop using the car at once.",
    "pages": [],
    "section": "Troubleshooting Alerts, BMS_a123",
@@ -1322,6 +1324,7 @@
     "If so, call Roadside Assistance",
     "Otherwise book service if it stays"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "Three different problems show these same words. This is the most careful advice for all three.",
    "codes": [
     "BMS_a035",
@@ -1341,6 +1344,7 @@
     "Book service as soon as you can",
     "Keep the battery above 30%"
    ],
+   "drive": "Yes, for now",
    "note": "Tesla says you can keep driving while this shows.",
    "pages": [],
    "section": "Troubleshooting Alerts, BMS_a068",
@@ -1356,6 +1360,7 @@
     "Book service soon",
     "Keep the battery above 30%"
    ],
+   "drive": "Yes, for now",
    "note": "Tesla says you can keep driving while this shows.",
    "pages": [],
    "section": "Troubleshooting Alerts, BMS_a067",
@@ -1371,6 +1376,7 @@
    "steps": [
     "Book service if the message stays"
    ],
+   "drive": "Yes, for now",
    "note": "Tesla says you can keep driving while this shows.",
    "pages": [],
    "section": "Troubleshooting Alerts, BMS_a074",
@@ -1386,6 +1392,7 @@
    "steps": [
     "Book service if the message stays"
    ],
+   "drive": "Yes, for now",
    "note": "Tesla says you can keep driving while this shows.",
    "pages": [],
    "section": "Troubleshooting Alerts, BMS_a079",
@@ -1402,6 +1409,7 @@
     "Drive on to where you’re going",
     "Book service if it comes back"
    ],
+   "drive": "Yes, for now",
    "note": "Tesla says you can keep driving while this shows. If it’s gone on the next drive, you don’t need to do anything.",
    "pages": [],
    "section": "Troubleshooting Alerts, DI_a138",
@@ -1416,6 +1424,7 @@
    "steps": [
     "Book service"
    ],
+   "drive": "Yes, for now",
    "note": "Tesla says you can drive for now. Driving for a long time with this message can ruin the transmission.",
    "pages": [],
    "section": "Troubleshooting Alerts, DIF_a251 or DIR_a251",
@@ -1432,6 +1441,7 @@
     "Keep the brake pedal pressed firmly",
     "Do not pump the pedal"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "Tesla says the feel and sound are normal. If the brakes stay weak, contact Tesla to have them checked.",
    "pages": [],
    "section": "Troubleshooting Alerts, ESP_a118",
@@ -1448,6 +1458,7 @@
     "Look at how worn all tires are",
     "Book service to swap the tires around"
    ],
+   "drive": "Not on worn out tires",
    "note": "The tires may need replacing if they’re too worn. Worn tires grip less on wet roads.",
    "pages": [],
    "section": "Troubleshooting Alerts, DI_a190",
@@ -1464,6 +1475,7 @@
     "Check again on your next drive",
     "Book service if it keeps coming back"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "Troubleshooting Alerts, APP_w009",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -1480,6 +1492,7 @@
     "Look for other messages on the screen",
     "Book service if it keeps coming back"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "Troubleshooting Alerts, APP_w048",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -1495,6 +1508,7 @@
     "Take the steering wheel now",
     "Steer yourself for this whole drive"
    ],
+   "drive": "Yes, if you steer yourself",
    "pages": [],
    "section": "Troubleshooting Alerts, APP_w218",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -1510,6 +1524,7 @@
     "Take the steering wheel now",
     "Drive the car yourself"
    ],
+   "drive": "Yes, if you steer yourself",
    "pages": [],
    "section": "Autosteer",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-20F2262F-CDF6-408E-A752-2AD9B0CC2FD6.html"
@@ -1526,6 +1541,7 @@
     "Clean the top middle of the windshield",
     "Book service if it stays"
    ],
+   "drive": "Yes",
    "note": "Tesla says you can keep driving while this shows.",
    "pages": [],
    "section": "Troubleshooting Alerts, APP_w222",
@@ -1541,6 +1557,7 @@
    "steps": [
     "Keep driving as normal"
    ],
+   "drive": "Yes",
    "note": "If it isn’t done after 100 miles, book service.",
    "pages": [],
    "section": "Troubleshooting Alerts, APP_w224",
@@ -1557,6 +1574,7 @@
     "Drive the car yourself",
     "Book service if it keeps coming back"
    ],
+   "drive": "Yes",
    "note": "Tesla says you can keep driving while this shows.",
    "pages": [],
    "section": "Troubleshooting Alerts, DI_a175",
@@ -1574,6 +1592,7 @@
     "Clean the cameras before your next drive",
     "Book service if it stays"
    ],
+   "drive": "Yes",
    "note": "Tesla says you can keep driving while this shows.",
    "pages": [],
    "section": "Troubleshooting Alerts, APP_w304",
@@ -1590,6 +1609,7 @@
     "Drive on to where you’re going",
     "Book a cleaning if it comes back"
    ],
+   "drive": "Yes",
    "note": "The spot is inside the camera cover, so Tesla cleans it.",
    "pages": [],
    "section": "Troubleshooting Alerts, APP_w396",
@@ -1606,6 +1626,7 @@
     "Keep the brake pedal pressed when stopped",
     "Book service if it stays"
    ],
+   "drive": "Yes",
    "note": "Tesla says you can keep driving while this shows.",
    "pages": [],
    "section": "Troubleshooting Alerts, DI_a245",
@@ -1623,6 +1644,7 @@
     "Close the door",
     "Press the brake and shift again"
    ],
+   "drive": "Do the steps below first",
    "note": "This is normal. Don’t count on it, and always shift to Park yourself.",
    "pages": [],
    "section": "Troubleshooting Alerts, DI_a166, EPBL_a195 or EPBR_a195",
@@ -1639,6 +1661,7 @@
     "Remove anything near the roof lights",
     "Book service if the message stays"
    ],
+   "drive": "Do the steps below first",
    "pages": [],
    "section": "Troubleshooting Alerts, ICR_a137",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -3006,6 +3029,7 @@
    "steps": [
     "Contact Tesla to replace the pads"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "Brakes can also squeal in rain, cold or damp weather, or with new pads. If the sound stays, have them checked.",
    "pages": [],
    "section": "Braking and Stopping",
@@ -3023,6 +3047,7 @@
     "Keep pressing firmly",
     "Do not pump the pedal"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "Braking and Stopping",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html"
@@ -3039,6 +3064,7 @@
     "Keep the pedal pressed firmly",
     "Contact Tesla if the brakes stay weak"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "Troubleshooting Alerts",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -3056,6 +3082,7 @@
     "If one shows, stop when safe",
     "Contact Tesla"
    ],
+   "drive": "Not if a brake light is on",
    "note": "The pedal can also feel stiffer when the car uses the normal brakes to help it slow down.",
    "pages": [],
    "section": "Braking and Stopping",
@@ -3089,6 +3116,7 @@
    "steps": [
     "Have the wheels balanced"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "A short shake as you cross a lane line is the lane warning, and it’s normal.",
    "pages": [],
    "section": "Tire Care and Maintenance",
@@ -3104,6 +3132,7 @@
    "steps": [
     "Have the wheels checked"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "Tire Care and Maintenance",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html"
@@ -3151,6 +3180,7 @@
     "Watch out for people walking",
     "Book service"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
    "section": "Pedestrian Warning System",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-5D8F5B42-90F9-4ED7-9B36-A54BFED1030C.html"
@@ -3226,6 +3256,7 @@
    "steps": [
     "Contact Tesla if water collects inside"
    ],
+   "drive": "Yes",
    "pages": [],
    "section": "Lights",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-371B94E9-E74F-4BBB-9A55-5F4182894B99.html"
@@ -3242,6 +3273,7 @@
     "Look for messages on the screen",
     "Contact Tesla if it isn’t water"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "Don’t touch or taste the fluid.",
    "pages": [],
    "section": "Maintenance Service Intervals",
@@ -3261,6 +3293,7 @@
     "Lower it all the way",
     "Raise it again"
    ],
+   "drive": "Do the steps below first",
    "note": "Use the switch on the driver’s door. If it doesn’t help after two tries, contact Tesla.",
    "pages": [],
    "section": "Windows",

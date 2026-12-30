@@ -1478,6 +1478,7 @@
     "Look at all four tires",
     "Add air to the door label number"
    ],
+   "drive": "Stop somewhere safe first",
    "pages": [
     "2-34",
     "2-12"
@@ -1514,6 +1515,7 @@
     "Turn the car off, then on again",
     "If it stays on, have it checked"
    ],
+   "drive": "Stop somewhere safe first",
    "note": "You only stop so you can restart the car.",
    "pages": [
     "2-36",
@@ -1533,6 +1535,7 @@
     "Turn the car off, then on again",
     "If it stays on, have it checked"
    ],
+   "drive": "Stop somewhere safe first",
    "note": "You only stop so you can restart the car.",
    "pages": [
     "2-35",
@@ -1553,6 +1556,7 @@
     "Turn the car off, then on again",
     "If it stays on, have it checked"
    ],
+   "drive": "Stop somewhere safe first",
    "note": "You only stop so you can restart the car.",
    "pages": [
     "2-37",
@@ -1572,6 +1576,7 @@
     "Turn the car off, then on again",
     "If it stays on, have it checked"
    ],
+   "drive": "Stop somewhere safe first",
    "note": "You only stop so you can restart the car.",
    "pages": [
     "2-37",
@@ -1590,6 +1595,7 @@
     "Turn the car off, then on again",
     "If it stays on, have it checked"
    ],
+   "drive": "Stop somewhere safe first",
    "note": "You only stop so you can restart the car.",
    "pages": [
     "2-35",
@@ -1609,6 +1615,7 @@
     "Turn the car off, then on again",
     "If it stays, have it checked"
    ],
+   "drive": "Stop somewhere safe first",
    "note": "It can also show on long bridges, in deserts or in snowy fields. Then it is normal and you can turn the help back on later.",
    "pages": [
     "2-38",
@@ -1626,6 +1633,7 @@
    "steps": [
     "Have it checked"
    ],
+   "drive": "Only to get it checked",
    "pages": [
     "2-36"
    ]
@@ -1640,6 +1648,7 @@
     "Hold the brake pedal yourself when stopped",
     "Have it checked"
    ],
+   "drive": "Only to get it checked",
    "pages": [
     "2-37",
     "5-28"
@@ -1655,6 +1664,7 @@
     "Slow down now",
     "Have it checked as soon as possible"
    ],
+   "drive": "Yes, but slowly",
    "pages": [
     "2-39",
     "5-166",
@@ -1671,6 +1681,7 @@
     "Check all four tires with a gauge",
     "Have the system checked"
    ],
+   "drive": "Yes, for now",
    "pages": [
     "2-34"
    ]
@@ -1684,6 +1695,7 @@
    "steps": [
     "Have it checked"
    ],
+   "drive": "Yes, if the engine is running",
    "note": "If the engine is already running, Nissan says you can drive, but have it checked.",
    "pages": [
     "2-33"
@@ -1700,6 +1712,7 @@
     "Check that your headlights work",
     "Ask a dealer about it"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "Nissan’s manual only says there is an error. It doesn’t say how urgent it is, so ask a dealer.",
    "pages": [
     "2-35"
@@ -1716,6 +1729,7 @@
     "Look around you when you park",
     "Ask a dealer about it"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "Nissan’s manual only says there is an error. It doesn’t say how urgent it is, so ask a dealer.",
    "pages": [
     "2-35"
@@ -1731,6 +1745,7 @@
    "steps": [
     "Fill up as soon as you can"
    ],
+   "drive": "Yes",
    "note": "A small reserve is left when the needle reaches 0.",
    "pages": [
     "2-34"
@@ -1747,6 +1762,7 @@
     "Park somewhere safe",
     "Tighten the fuel cap"
    ],
+   "drive": "Stop somewhere safe first",
    "pages": [
     "2-34"
    ]
@@ -1761,6 +1777,7 @@
    "steps": [
     "Top up the washer fluid"
    ],
+   "drive": "Yes",
    "note": "Not every car has this message.",
    "pages": [
     "2-34"
@@ -1777,6 +1794,7 @@
     "Stop safely",
     "Release the parking brake"
    ],
+   "drive": "Stop somewhere safe first",
    "pages": [
     "2-34"
    ]
@@ -1792,6 +1810,7 @@
     "Stop safely",
     "Close all doors firmly"
    ],
+   "drive": "Stop somewhere safe first",
    "note": "Shown as a picture of the car.",
    "pages": [
     "2-34"
@@ -1808,6 +1827,7 @@
     "Stop safely",
     "Close the trunk firmly"
    ],
+   "drive": "Stop somewhere safe first",
    "note": "Shown as a picture of the car.",
    "pages": [
     "2-34"
@@ -1824,6 +1844,7 @@
     "Find the key before you drive off",
     "Keep it inside the car"
    ],
+   "drive": "Do the steps below first",
    "pages": [
     "2-33"
    ]
@@ -1852,6 +1873,7 @@
    "steps": [
     "Replace the key battery"
    ],
+   "drive": "Yes",
    "pages": [
     "2-33"
    ]
@@ -1927,6 +1949,7 @@
     "Watch for icy spots",
     "Leave more room to stop"
    ],
+   "drive": "Yes",
    "pages": [
     "2-35"
    ]
@@ -1942,6 +1965,7 @@
     "Stop somewhere safe",
     "Take a break"
    ],
+   "drive": "Stop somewhere safe first",
    "pages": [
     "2-36"
    ]
@@ -1957,6 +1981,7 @@
     "Check your blind spots yourself",
     "Clean the rear bumper corners"
    ],
+   "drive": "Yes",
    "note": "It turns back on by itself once the sensors are clear.",
    "pages": [
     "2-35",
@@ -1974,6 +1999,7 @@
    "steps": [
     "Release the parking brake"
    ],
+   "drive": "Do the steps below first",
    "pages": [
     "2-36"
    ]
@@ -1988,6 +2014,7 @@
    "steps": [
     "Fasten your seat belt"
    ],
+   "drive": "Yes, once everyone is buckled up",
    "pages": [
     "2-38"
    ]
@@ -2003,6 +2030,7 @@
     "Slow down",
     "Drive without cruise control"
    ],
+   "drive": "Yes, but slowly",
    "pages": [
     "2-38"
    ]
@@ -2018,6 +2046,7 @@
     "Drive without them for now",
     "Check skid control is on"
    ],
+   "drive": "Yes",
    "pages": [
     "2-38"
    ]
@@ -2032,6 +2061,7 @@
    "steps": [
     "Push in the switch in the fuse panel"
    ],
+   "drive": "Do the steps below first",
    "note": "The fuse panel is on the dash, left of the steering wheel.",
    "pages": [
     "2-36",
@@ -2111,6 +2141,7 @@
    "steps": [
     "Take a break if you need one"
    ],
+   "drive": "Yes",
    "note": "You can change it in the car’s settings.",
    "pages": [
     "2-35"
@@ -2126,6 +2157,7 @@
    "steps": [
     "Cool the inside of the car"
    ],
+   "drive": "Yes",
    "pages": [
     "2-35",
     "2-36"
@@ -2141,6 +2173,7 @@
    "steps": [
     "Cool the inside of the car"
    ],
+   "drive": "Yes",
    "pages": [
     "2-38"
    ]
@@ -4099,6 +4132,7 @@
     "Open all the windows fully",
     "Have the car checked immediately"
    ],
+   "drive": "Only with all windows open",
    "pages": [
     "5-4"
    ]
@@ -4113,6 +4147,7 @@
    "steps": [
     "Have the exhaust checked by a mechanic"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [
     "5-4"
    ]
@@ -4174,6 +4209,7 @@
     "Press the brake firmly and try again",
     "Have the car checked as soon as possible"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [
     "5-23",
     "5-24"
@@ -4192,6 +4228,7 @@
     "Don’t pump it",
     "Slow down and leave more room"
    ],
+   "drive": "Yes",
    "pages": [
     "5-171",
     "5-172"
@@ -4221,6 +4258,7 @@
     "Hold the wheel firmly, turn slowly",
     "If the light is on, have it checked"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [
     "5-169",
     "5-170"
@@ -4250,6 +4288,7 @@
     "Drive slowly and leave more room",
     "Press the brake lightly to dry it"
    ],
+   "drive": "Yes, but slowly",
    "note": "Nissan says to avoid high speeds until the brakes feel normal.",
    "pages": [
     "5-170"
@@ -4284,6 +4323,7 @@
     "Have the brakes checked",
     "Do it as soon as you can"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [
     "8-21"
    ]
@@ -4299,6 +4339,7 @@
    "steps": [
     "If it doesn’t stop, have it checked"
    ],
+   "drive": "Yes",
    "note": "A scraping sound that stays while you drive is different.",
    "pages": [
     "8-21"
@@ -4314,6 +4355,7 @@
    "steps": [
     "Have the brakes checked"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [
     "8-21"
    ]
@@ -4329,6 +4371,7 @@
     "Check the level only when cold",
     "Have it checked"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [
     "8-7"
    ]
@@ -4343,6 +4386,7 @@
    "steps": [
     "Have the brakes checked"
    ],
+   "drive": "Not if the level is below MIN",
    "note": "If the level is below MIN, do not drive until the brakes are checked.",
    "pages": [
     "8-13"
@@ -4360,6 +4404,7 @@
     "Check the dipstick regularly",
     "Add oil if it is below L"
    ],
+   "drive": "Not if the oil is below L",
    "pages": [
     "8-8",
     "8-9"
@@ -4377,6 +4422,7 @@
     "Clean the windshield and the blades",
     "Replace the blades if it doesn’t help"
    ],
+   "drive": "Do the steps below first",
    "pages": [
     "8-20"
    ]
@@ -4392,6 +4438,7 @@
     "Have the car checked immediately",
     "Check no floor mat is in the way"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [
     "9-4"
    ]
@@ -4407,6 +4454,7 @@
     "Check the air in all tires",
     "Have the wheels checked"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [
     "9-3"
    ]
@@ -4421,6 +4469,7 @@
    "steps": [
     "Have the wheels balanced"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [
     "9-3"
    ]
@@ -4438,6 +4487,7 @@
     "Look under the car for wet spots",
     "Have it fixed immediately"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [
     "9-5",
     "8-2"
@@ -4454,6 +4504,7 @@
     "Look at the color and the spot",
     "Have it fixed immediately"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "Clear water dripping after you used the air conditioning is normal.",
    "pages": [
     "9-5"
@@ -4470,6 +4521,7 @@
     "Check you used 87 fuel or higher",
     "Have it checked"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "A light knock for a moment when speeding up or climbing a hill is normal.",
    "pages": [
     "10-6"
@@ -4486,6 +4538,7 @@
    "steps": [
     "If big drops collect, have it checked"
    ],
+   "drive": "Yes",
    "pages": [
     "8-26"
    ]
@@ -4501,6 +4554,7 @@
    "steps": [
     "Have the tire replaced"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [
     "8-40"
    ]
@@ -4515,6 +4569,7 @@
    "steps": [
     "Have the steering checked"
    ],
+   "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [
     "9-4",
     "9-3"

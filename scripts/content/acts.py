@@ -6,6 +6,7 @@ disagrees with its steps or with "Can I keep driving?".
 """
 import json, sys
 from pathlib import Path
+import drives
 
 R = Path(__file__).resolve().parents[2] / "Dashwise/Resources/Content"
 # What it means -> what the answer's title tells the driver to do. Key may be "urgency|title".
@@ -243,6 +244,9 @@ def apply():
         for kind, sign, o in items:
             put(o, act(f.name, kind, sign, o))
             if "act" not in o and (o["urgency"] in ("care", "unsure") or o["urgency"] == "info" and o.get("steps")): missing.append(f"{f.stem}: {o['title']}")
+        for o in (g.get("messages") or []) + (g.get("symptoms") or []):
+            try: drives.put(f.stem, o)
+            except KeyError: missing.append(f"driving on, {f.stem}: {o.get('text') or o['name']}")
         save(f, g)
     links = json.loads((R / "links.json").read_text())
     for l in links: put(l, LINKS.get(l["id"]))

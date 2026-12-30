@@ -238,7 +238,7 @@
      "meaning": "The steering wheel may get harder to turn. You can still steer.",
      "steps": [
       "Hold the wheel firmly",
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "with": []
     }
@@ -286,7 +286,7 @@
      "steps": [
       "Check the fuel cap is tight",
       "Fill up if the tank is almost empty",
-      "Have it checked soon"
+      "Have it checked right away"
      ],
      "with": [],
      "note": "After you tighten the cap, the light can take a few trips to go off."
@@ -327,7 +327,7 @@
      "meaning": "The part that sends engine power to the wheels has a problem.",
      "steps": [
       "Speed up gently",
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "with": []
     }
@@ -639,7 +639,7 @@
      "meaning": "Your normal brakes still work, but the wheels could lock if you brake hard.",
      "steps": [
       "Leave more room and brake gently",
-      "Have it checked as soon as you can"
+      "Have it checked right away"
      ],
      "with": [],
      "note": "If the red brake light is on too, stop somewhere safe."
@@ -696,7 +696,7 @@
      "title": "Problem with the parking brake",
      "meaning": "The electric parking brake may not be working properly. It might not hold the car.",
      "steps": [
-      "Have the brakes checked"
+      "Have the brakes checked right away"
      ],
      "with": []
     }
@@ -865,7 +865,7 @@
      "meaning": "The car may not help you if it starts to slide.",
      "steps": [
       "Drive gently",
-      "Have it checked"
+      "Have it checked right away"
      ],
      "with": []
     }

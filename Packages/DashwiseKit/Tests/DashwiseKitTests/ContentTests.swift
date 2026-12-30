@@ -63,17 +63,17 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
             }
             switch drive {
             case .stopFirst: #expect(stopsFirst, "\(place): \(t), but the driver should stop first")
-            case .yes, .forNow, .buckled: #expect(!stopsFirst && !t.hasPrefix("Stop now"), "\(place): \(t), but the driver may go on")
-            case .stepsFirst: #expect(t == "Release the parking brake", "\(place): \(t)")
+            case let d? where d.goesOn || d == .toShop: #expect(!stopsFirst && !t.hasPrefix("Stop now"), "\(place): \(t), but the driver may go on")
+            case .stepsFirst: #expect(!stopsFirst && !steps.isEmpty && t != "Nothing you need to do", "\(place): \(t)")
             case .no: #expect(["Stop now", "Slow down and stop", "Get away now"].contains(t), "\(place): \(t)")
-            case nil: break
+            default: break
             }
             #expect(a.urgency == .stop || t != "Stop now", "\(place)")
         }
         for g in library.guides + [library.general] {
             for l in g.lights { for s in l.states { check(s, Drive.advice(s.urgency, steps: s.steps ?? []), "\(g.id) \(l.sign) \(s.label)") } }
-            for m in g.allMessages { check(m, m.urgency == .stop ? .no : Drive.stated(m.urgency, steps: m.steps ?? []), "\(g.id) \(m.text)") }
-            for s in g.allSymptoms { check(s, s.urgency == .stop ? .no : Drive.stated(s.urgency, steps: s.steps ?? []), "\(g.id) \(s.name)") }
+            for m in g.allMessages { check(m, m.urgency == .stop ? .no : m.drive, "\(g.id) \(m.text)") }
+            for s in g.allSymptoms { check(s, s.urgency == .stop ? .no : s.drive, "\(g.id) \(s.name)") }
         }
         for l in library.links {
             let drive = Drive.advice(l.urgency, steps: l.steps), stopsFirst = l.action.hasPrefix("Stop and ")
@@ -188,12 +188,38 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
         let bad = library.interview.outcome(["pedal": "soft"], lit: lit, start: .soon, guide: altima)
         #expect(bad.urgency == .stop && bad.reasons.count == 1)
     }
-    /// "Can I keep driving?" never says yes where the advice says to stop, and never answers for a sound or a smell.
+    /// Every sound, smell and message answers "Can I keep driving?", unless it says to stop now, needs nothing, or the car isn't driving.
+    @Test func drivingOnWithASoundOrAMessage() {
+        for g in library.guides {
+            let list = g.allSymptoms.map { ($0.name, $0.urgency, $0.action, $0.steps, $0.drive) } + g.allMessages.map { ($0.text, $0.urgency, $0.action, $0.steps, $0.drive) }
+            for (name, urgency, action, steps, drive) in list {
+                let words = (steps ?? []).joined(separator: " ").lowercased()
+                if urgency == .stop || action == "Nothing you need to do" { #expect(drive == nil, "\(g.id) \(name)"); continue }
+                #expect(drive != .no, "\(g.id) \(name)")
+                if drive?.goesOn == true { for bad in ["pull over", "stop somewhere", "stop safely", "park somewhere", "don\u{2019}t drive", "right away", "immediately"] { #expect(!words.contains(bad), "\(g.id) \(name): \(words)") } }
+                if words.contains("pull over") || words.contains("stop somewhere") || words.contains("park somewhere") { #expect(drive == .stopFirst, "\(g.id) \(name)") }
+            }
+            #expect(g.allSymptoms.allSatisfy { $0.drive != nil || $0.urgency == .stop || $0.action == "Nothing you need to do" || $0.id == "slow-crank" }, "\(g.id)")
+        }
+        #expect(altima.allSymptoms.first { $0.id == "brake-screech" }?.drive == .unsaid)
+        #expect(altima.allSymptoms.first { $0.id == "exhaust-smell" }?.drive == .airedOut)
+    }
+    /// Where a manual says "immediately", the answer says "right away", also with several lights on.
+    @Test func asUrgentAsTheManual() {
+        let rav4 = library.guide("toyota-rav4-2024"), crv = library.guide("honda-cr-v-2024")
+        for g in [rav4, crv, library.general] {
+            #expect(library.action(of: LitLight("abs"), guide: g) == "Get it checked right away" && library.action(of: LitLight("engine"), guide: g) == "Get it checked right away")
+            #expect(library.together([LitLight("abs"), LitLight("slip")], guide: g).link?.action == "Get it checked right away")
+        }
+        #expect(library.together([LitLight("abs"), LitLight("slip")], guide: altima).link?.action == "Get it checked soon")
+        #expect(Drive.advice(.soon, steps: ["Have it checked right away"]) == .toShop)
+    }
+    /// "Can I keep driving?" never says yes where the advice says to stop.
     @Test func driving() {
         for g in library.guides + [library.general] { for l in g.lights { for s in l.states {
             let d = Drive.advice(s.urgency, steps: s.steps ?? []), words = (s.steps ?? []).joined(separator: " ").lowercased()
             #expect((d == .no) == (s.urgency == .stop))
-            if d == .yes || d == .forNow || d == .buckled { for bad in ["pull over", "stop somewhere", "don\u{2019}t drive", "right away", "immediately"] { #expect(!words.contains(bad), "\(g.id) \(l.sign): \(words)") } }
+            if d?.goesOn == true { for bad in ["pull over", "stop somewhere", "don\u{2019}t drive", "right away", "immediately"] { #expect(!words.contains(bad), "\(g.id) \(l.sign): \(words)") } }
         } } }
         let engine = altima.light("engine")!
         #expect(engine.states.contains { $0.when == .steady && Drive.advice($0.urgency, steps: $0.steps ?? []) == .forNow })

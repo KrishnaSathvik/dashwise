@@ -92,6 +92,8 @@ public struct CarMessage: Codable, Hashable, Sendable, Sourced, Advised {
     public let title: String
     public let meaning: String
     public let steps: [String]?
+    /// "Can I keep driving?" Nil when it says to stop now, when nothing is needed, or when the car is parked anyway.
+    public let drive: Drive?
     public let note: String?
     public let pages: [String]?
     public let section: String?
@@ -202,6 +204,8 @@ public struct Symptom: Codable, Hashable, Sendable, Sourced, Identifiable, Advis
     public let title: String
     public let meaning: String
     public let steps: [String]?
+    /// "Can I keep driving?" Nil when it says to stop now, when nothing is needed, or when the car is parked anyway.
+    public let drive: Drive?
     public let note: String?
     public let pages: [String]?
     public let section: String?

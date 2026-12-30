@@ -34,12 +34,15 @@ It comes from what the manual tells the driver to do, never from the light's col
 | Tesla "Vehicle may not restart: Service is required" | Don't charge the car | Three alerts show the same words, so we show one entry with the most careful advice. |
 
 ## "Can I keep driving?"
-`Drive.swift` answers it from the urgency and the steps above, nothing else:
+For lights, `Drive.swift` answers it from the urgency and the steps above, nothing else:
 - Stop: "No. Pull over and stop".
 - The steps tell the driver to stop, pull over or do something before driving: the answer says to do that first.
 - Get it checked, with no such step: "Yes, for now", because the manual asks for a check, not a stop.
+- The manual says to have it checked immediately: the title is "Get it checked right away" and the answer "Only to get it checked".
 - When a light means "stop" as soon as it flashes, the answer for the steady light says so in red.
-- For things to do this second, such as taking the wheel, and for anything the manual says to check "right away", the question is left out. For messages, sounds and smells it only appears where the steps themselves say to stop first.
+- For things to do this second, such as taking the wheel, the question is left out.
+
+For sounds, smells, feelings and messages it is decided one by one in `scripts/content/drives.py`, from what that car's manual says about driving on. For example, Nissan says to drive with all windows open when exhaust gets in, and to avoid high speeds with wet brakes. Where a manual only says to have it checked, the answer is "The manual doesn't say. If in doubt, don't". A message that sends the driver to a dealer says "Only to get it checked". The question is left out where the car is parked, plugged in or won't start. `build.py` stops when a new entry has no decision.
 
 ## Help for other cars
 - An entry needs two manuals, or one manual and a US government page. `basis` lists them. The rest say "Look this one up".
