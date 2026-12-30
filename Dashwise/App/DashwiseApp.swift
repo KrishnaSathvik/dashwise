@@ -31,7 +31,7 @@ struct RootView: View {
     var body: some View {
         @Bindable var app = app
         Group {
-            if hasStarted { tabs } else { AddCarFlow(isFirst: true) { hasStarted = true } }
+            if hasStarted { tabs } else { WelcomeScreen { hasStarted = true } }
         }
         .background(Look.page.ignoresSafeArea())
         .fullScreenCover(item: $app.cover) { CoverView(cover: $0) }
@@ -63,6 +63,7 @@ struct RootView: View {
     @ViewBuilder private func home(_ tab: AppTab) -> some View {
         switch tab {
         case .home: HomeScreen()
+        case .car: CarScreen()
         case .saved: SavedScreen()
         case .help: HelpScreen()
         }
@@ -88,7 +89,7 @@ struct TabStrip: View {
                 .accessibilityShowsLargeContentViewer { Label(tab.title, systemImage: tab.icon) }
             }
         }
-        .padding(.horizontal, 22)
+        .padding(.horizontal, 10)
         .overlay(alignment: .top) { Rule() }
         .background(Look.page.ignoresSafeArea(edges: .bottom))
         .accessibilityElement(children: .contain).accessibilityAddTraits(.isTabBar)
@@ -125,7 +126,6 @@ struct PageView: View {
         case .hood: HoodScreen()
         case let .ask(q): AskScreen(question: q)
         case let .gauge(id): DashScreen(start: id)
-        case .car: CarScreen()
         case let .saved(id, isNew): SavedItemScreen(id: id, isNew: isNew)
         case let .report(id): ReportScreen(id: id)
         case .offline: OfflineScreen()
@@ -186,7 +186,7 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
         case "symptoms": go(.symptoms)
         case "symptom": go(.symptom(a))
         case "camera": app.cover = .camera
-        case "add", "other", "version": app.cover = .addCar
+        case "add", "make", "other", "year": app.cover = .addCar
         case "location": app.tab = .help
         case "vin": app.cover = .vin
         case "pickLights": app.cover = .pickLights([a])
@@ -203,15 +203,15 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
         case "button": go(.button(a))
         case "hood": go(.hood)
         case "ask": go(.ask(a))
-        case "car": go(.car)
-        case "learn": go(.learn)
+        case "car": app.tab = .car
+        case "learn": app.tab = .car; go(.learn)
         case "item": app.tab = .saved; go(.saved(app.garage.incidents.dropFirst(Int(a) ?? 0).first?.id ?? first, isNew: b == "new"))
         case "report": app.tab = .saved; go(.report(nil))
         case "offline": go(.offline)
-        case "service": go(.service(car))
-        case "recalls": go(.recalls(car))
-        case "reader": go(.reader)
-        case "facts": go(.facts(car))
+        case "service": app.tab = .car; go(.service(car))
+        case "recalls": app.tab = .car; go(.recalls(car))
+        case "reader": app.tab = .car; go(.reader)
+        case "facts": app.tab = .car; go(.facts(car))
         case "source": if let s = app.guide.light(a)?.states.first?.source { go(.source(s)) }
         case "notCovered": go(.notCovered(car))
         case "settings": go(.settings)

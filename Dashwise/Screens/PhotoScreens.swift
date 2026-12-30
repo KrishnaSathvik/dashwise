@@ -72,7 +72,7 @@ struct CameraScreen: View {
         case .ready: CameraPreview(session: camera.engine.session)
         case .starting: EmptyView()
         case .refused: notice("The camera is turned off for Dashwise", "Turn it on in Settings, or choose a photo you already took.", hasSettings: true)
-        case .missing: notice("No camera here", "Choose a photo you already took, or tap the light on the home screen.", hasSettings: false)
+        case .missing: notice("No camera here", "Choose a photo you already took, or tap the light on the Home tab.", hasSettings: false)
         }
     }
     private func notice(_ title: String, _ text: String, hasSettings: Bool) -> some View {
@@ -247,7 +247,7 @@ private struct Snippet: View {
 struct NothingHere: View {
     @Environment(AppModel.self) private var app
     var body: some View {
-        Screen(page: { Blank(icon: "photo", title: "This photo is gone", text: "Take a new one, or tap the light on the home screen.") }, foot: { Button("Take a photo") { app.cover = .camera }.buttonStyle(.main) })
+        Screen(page: { Blank(icon: "photo", title: "This photo is gone", text: "Take a new one, or tap the light on the Home tab.") }, foot: { Button("Take a photo") { app.cover = .camera }.buttonStyle(.main) })
     }
 }
 

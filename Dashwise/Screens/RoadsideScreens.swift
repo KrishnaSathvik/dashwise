@@ -1,7 +1,7 @@
 import DashwiseKit
 import SwiftUI
 
-/// The Help tab. Calling comes first, then getting safe, then what happened.
+/// The Help tab. Calling comes first, then who is near, getting safe, and what happened.
 struct HelpScreen: View {
     @Environment(AppModel.self) private var app
     var isTab = true
@@ -11,7 +11,8 @@ struct HelpScreen: View {
                 CallButton(kind: .filled)
                 LocationButton()
             }
-            .padding(.horizontal, 16 - Look.side)
+            .padding(.horizontal, 16 - Look.side).padding(.bottom, 14)
+            NearbyCard(all: [.tow, app.guide.make == "Tesla" ? .tesla : .shop])
             SectionTitle("First, get safe")
             Steps(steps: ["Pull over, away from traffic", "Turn on your hazard lights", "Get everyone out on the side away from cars"])
             SectionTitle("What happened?")
@@ -65,11 +66,11 @@ struct SourceScreen: View {
         Screen("Where this comes from", page: {
             HStack(alignment: .top, spacing: 14) {
                 Image(systemName: "book").font(.system(size: 26, weight: .medium)).foregroundStyle(Look.green)
-                Text(book?.title ?? "What several owner\u{2019}s manuals agree on").type(20, 650).fixedSize(horizontal: false, vertical: true)
+                Text(book?.title ?? "Several owner\u{2019}s manuals").type(20, 650).fixedSize(horizontal: false, vertical: true)
             }
             .padding(.bottom, 14)
             if own.isGeneral, book == nil {
-                Para("For cars whose manual we haven\u{2019}t read, we only say what at least two of these agree on.").padding(.bottom, 14)
+                Para("This is general advice for any car. We only say what at least two of these agree on.").padding(.bottom, 14)
                 Card { ForEach((app.library.general.sources ?? [:]).values.sorted { $0.title < $1.title }, id: \.self) { b in Line(b.title) } }
             } else {
                 Card {

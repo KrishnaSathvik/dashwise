@@ -179,7 +179,7 @@
      "label": "On while the engine runs",
      "urgency": "stop",
      "title": "Battery is not charging",
-     "meaning": "The part that charges the battery may not be working. The car can run out of power.",
+     "meaning": "The charging system, which keeps the battery charged, may not be working. The car can run out of power.",
      "steps": [
       "Pull over somewhere safe",
       "Call a dealer or repair shop"
@@ -196,7 +196,7 @@
   },
   {
    "sign": "steering",
-   "name": "Steering help",
+   "name": "Power steering",
    "looks": "A steering wheel, often with an exclamation mark",
    "color": "yellow",
    "colorSure": false,
@@ -205,7 +205,7 @@
      "when": "any",
      "label": "On while the engine runs",
      "urgency": "stop",
-     "title": "Steering help may be off",
+     "title": "Power steering may be off",
      "meaning": "The steering wheel may get much harder to turn. You can still steer.",
      "steps": [
       "Hold the wheel firmly",
@@ -225,7 +225,7 @@
   },
   {
    "sign": "steeringYellow",
-   "name": "Steering help reduced",
+   "name": "Power steering reduced",
    "looks": "A steering wheel with an exclamation mark, in yellow",
    "color": "yellow",
    "colorSure": false,
@@ -234,7 +234,7 @@
      "when": "any",
      "label": "Comes on in yellow",
      "urgency": "soon",
-     "title": "Steering help may be weaker",
+     "title": "Power steering may be weaker",
      "meaning": "The steering wheel may get harder to turn. You can still steer.",
      "steps": [
       "Hold the wheel firmly",
@@ -282,7 +282,7 @@
      "label": "Stays on",
      "urgency": "soon",
      "title": "Something in the engine needs checking",
-     "meaning": "The system that keeps the exhaust clean has found a problem.",
+     "meaning": "The emissions system, which keeps the exhaust clean, has found a problem.",
      "steps": [
       "Check the fuel cap is tight",
       "Fill up if the tank is almost empty",
@@ -324,7 +324,7 @@
      "label": "On or flashing",
      "urgency": "soon",
      "title": "Transmission problem",
-     "meaning": "The part that sends engine power to the wheels has a problem.",
+     "meaning": "The transmission, which sends engine power to the wheels, has a problem.",
      "steps": [
       "Speed up gently",
       "Have it checked right away"
@@ -424,11 +424,11 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
-     "act": "Book a service soon",
+     "act": "Schedule service soon",
      "title": "Service is due",
      "meaning": "The car counts how long the engine oil lasts. It is time to plan a service.",
      "steps": [
-      "Book a service soon"
+      "Schedule service soon"
      ],
      "with": []
     }
@@ -465,7 +465,7 @@
   },
   {
    "sign": "autoStopOff",
-   "name": "Engine pause turned off",
+   "name": "Auto stop-start off",
    "looks": "A letter A in a circle arrow with the word OFF",
    "color": "yellow",
    "colorSure": false,
@@ -474,7 +474,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "info",
-     "title": "The engine pause is turned off",
+     "title": "Auto stop-start is turned off",
      "meaning": "The engine keeps running when you stop.",
      "steps": [],
      "with": []
@@ -488,7 +488,7 @@
   },
   {
    "sign": "autoStopFault",
-   "name": "Engine pause problem",
+   "name": "Auto stop-start problem",
    "looks": "A letter A in a circle arrow, flashing or in yellow",
    "color": "yellow",
    "colorSure": true,
@@ -497,8 +497,8 @@
      "when": "any",
      "label": "Flashes or stays on in yellow",
      "urgency": "soon",
-     "title": "Engine pause has a problem",
-     "meaning": "The system that pauses the engine at stops is not working properly.",
+     "title": "Auto stop-start has a problem",
+     "meaning": "Auto stop-start, which turns the engine off at stops to save gas, is not working properly.",
      "steps": [
       "Have it checked"
      ],
@@ -711,7 +711,7 @@
   },
   {
    "sign": "brakeYellow",
-   "name": "Brake help problem",
+   "name": "Brake assist problem",
    "looks": "The word BRAKE, or the brake circle, in yellow",
    "color": "yellow",
    "colorSure": false,
@@ -1178,7 +1178,7 @@
   },
   {
    "sign": "attention",
-   "name": "Tired driver alert",
+   "name": "Drowsy driver alert",
    "looks": "A coffee cup",
    "color": "yellow",
    "colorSure": false,
@@ -1317,7 +1317,7 @@
   },
   {
    "sign": "lane",
-   "name": "Lane help",
+   "name": "Lane assist",
    "looks": "A car between two dashed lane lines",
    "color": "green",
    "colorSure": true,
@@ -1326,7 +1326,7 @@
      "when": "steady",
      "label": "Stays on in green or white",
      "urgency": "info",
-     "title": "Lane help is on",
+     "title": "Lane assist is on",
      "meaning": "The car watches the lane lines for you. Keep your hands on the wheel.",
      "steps": [],
      "with": []
@@ -1354,8 +1354,8 @@
   },
   {
    "sign": "laneFault",
-   "name": "Lane help problem",
-   "looks": "The lane help picture in yellow",
+   "name": "Lane assist problem",
+   "looks": "The lane assist picture in yellow",
    "color": "yellow",
    "colorSure": true,
    "states": [
@@ -1363,7 +1363,7 @@
      "when": "any",
      "label": "Stays on in yellow",
      "urgency": "soon",
-     "title": "Lane help has a problem",
+     "title": "Lane assist has a problem",
      "meaning": "The car can’t help you stay in your lane right now.",
      "steps": [
       "Watch the lane yourself",
@@ -1435,7 +1435,7 @@
   },
   {
    "sign": "cruiseFollow",
-   "name": "Cruise that follows traffic",
+   "name": "Adaptive cruise control",
    "looks": "A car with a speed dial, or the back of a car with lines below it",
    "color": "green",
    "colorSure": true,
@@ -1866,11 +1866,11 @@
      "when": "any",
      "label": "Comes on",
      "urgency": "care",
-     "act": "Top up the washer fluid",
+     "act": "Refill the washer fluid",
      "title": "Washer fluid is low",
      "meaning": "The fluid that cleans your windshield is running out.",
      "steps": [
-      "Top up the washer fluid"
+      "Refill the washer fluid"
      ],
      "with": []
     }
@@ -2234,7 +2234,7 @@
   },
   {
    "id": "steering",
-   "name": "Steering help",
+   "name": "Power steering",
    "what": "It makes the steering wheel easy to turn.",
    "normal": "It can get weaker for a while after a lot of turning when you park.",
    "off": "You can still steer, but the wheel is much harder to turn.",

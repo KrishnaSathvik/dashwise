@@ -14,20 +14,21 @@ struct ServiceScreen: View {
             Screen("Service", page: {
                 if plan.isEmpty {
                     Text(guide.isGeneral ? "We don\u{2019}t have this car\u{2019}s plan" : guide.make == "Toyota" ? "Toyota keeps the plan in a separate book" : "This car tells you when").type(20, 650).fixedSize(horizontal: false, vertical: true)
-                    Para(guide.isGeneral ? "Its own manual has the dates. You can still write down what was done." : "Its owner\u{2019}s manual gives no dates, so we don\u{2019}t either. Ask your dealer, and write down here what was done.").padding(.top, 6)
+                    Para(guide.isGeneral ? "Its own manual has it. You can still keep a list of what was done." : "Its owner\u{2019}s manual gives no dates, so we don\u{2019}t either. Ask your dealer, and keep a list here of what was done.").padding(.top, 6)
                 } else {
                     Hint("What the manual plans for a \(car.shortName). We can\u{2019}t see what your car needs.").padding(.top, -8).padding(.bottom, 14)
+                    EngineCard(car: car, guide: guide)
                     Card { Row(id: "update-miles") { app.cover = .editCar(id) } label: { RowLabel("Your miles", detail: car.miles == nil ? "Add them to see what comes next in the plan" : "You typed these in", trailing: car.miles.map(app.miles)) } }
                     SectionTitle("The plan in the manual")
-                    Hint("Tap one when it has been done, to write it down.").padding(.top, -6).padding(.bottom, 10)
+                    Hint("Tap one when it\u{2019}s done, to add it to your history.").padding(.top, -6).padding(.bottom, 10)
                     Card { ForEach(plan) { d in Row(id: "due-" + d.id) { logging = d.item } label: { RowLabel(d.item.shortName, detail: words(d)) } } }
                 }
                 if !done.isEmpty {
-                    SectionTitle("What you wrote down")
+                    SectionTitle("Service history")
                     Card { ForEach(done) { d in RowLabel(d.name, detail: [d.date.shortDay, d.miles.map(app.miles), d.cost.map { $0.formatted(.currency(code: "USD").precision(.fractionLength(0))) }].compactMap { $0 }.joined(separator: ", "), hasChevron: false).overlay(alignment: .bottom) { Rule() } } }
                 }
                 if let s = plan.first?.item.source { SourceLine(source: Source(car: car.guide, pages: s.pages, section: s.section, url: s.url)).padding(.top, 8) }
-            }, foot: { Button("Write down a service") { isAddingOther = true }.buttonStyle(.main).accessibilityIdentifier("log-service") })
+            }, foot: { Button("Add a service") { isAddingOther = true }.buttonStyle(.main).accessibilityIdentifier("log-service") })
             .task { if Launch.open == "service:write" { logging = plan.first?.item } }
             .sheet(item: $logging) { LogService(car: car, item: $0, items: []) }
             .sheet(isPresented: $isAddingOther) { LogService(car: car, item: nil, items: guide.service(version: car.version)) }
@@ -63,17 +64,17 @@ private struct LogService: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .top) { Text(what?.shortName ?? "What was done?").headline(26); Spacer(); Button { dismiss() } label: { Glyph(.close, size: 18, color: Look.soft).frame(width: 44, height: 34, alignment: .topTrailing) }.accessibilityLabel("Close") }.padding(.top, 24)
-                if let h = item?.hard { Hint(h.hasSuffix(".") ? h : "If you use the car hard: \(h.lowercasedFirst).").padding(.top, 6) }
+                if let h = item?.hard { Hint(h.hasSuffix(".") ? h : "If you often tow, or drive in heat, dust or stop-and-go traffic: \(h.lowercasedFirst).").padding(.top, 6) }
                 if item == nil {
                     Field(hint: "Like: new wiper blades", text: $name, id: "service-name").padding(.top, 14)
                     if !items.isEmpty { Menu { ForEach(items) { i in Button(i.shortName) { picked = i; name = i.shortName } } } label: { Text("Or pick from the plan").type(17, 500).foregroundStyle(Look.link).frame(minHeight: 46) } }
                 }
                 DatePicker(selection: $date, in: ...Date.now, displayedComponents: .date) { Text("Date").type(17) }.tint(Look.blue).padding(.vertical, 12)
                 HStack(alignment: .top, spacing: 12) {
-                    labelled(app.garage.usesKilometers ? "Kilometers then" : "Miles then") { Field(hint: "Like 46000", text: $miles, id: "service-miles", keyboard: .numberPad) }
-                    labelled("Cost, if you like") { Field(hint: "Like 60", text: $cost, id: "service-cost", keyboard: .decimalPad) }
+                    labelled(app.garage.usesKilometers ? "Kilometers" : "Miles") { Field(hint: "Like 46000", text: $miles, id: "service-miles", keyboard: .numberPad) }
+                    labelled("Cost (optional)") { Field(hint: "Like 60", text: $cost, id: "service-cost", keyboard: .decimalPad) }
                 }
-                Button("Write it down", action: save)
+                Button("Save", action: save)
                     .buttonStyle(.main).disabled(what == nil && name.trimmingCharacters(in: .whitespaces).isEmpty).padding(.top, 20).accessibilityIdentifier("save-service")
             }
             .padding(.horizontal, Look.side).padding(.bottom, 20)
@@ -109,7 +110,7 @@ struct RecallsScreen: View {
                     Blank(icon: "exclamationmark.shield", title: "Did the carmaker find a safety problem?", text: "A recall means the carmaker must fix it for free. We ask the US road safety agency for the list for a \(car.fullName).")
                     Card {
                         Tell(icon: "lock", title: "Only the year, make and model are sent")
-                        Tell(icon: "car", title: "Your own car may not be on the list", detail: "You can check that next, with your car number")
+                        Tell(icon: "car", title: "Your own car may not be on the list", detail: "You can check that next, with your VIN")
                     }
                     .padding(.top, 20)
                 case .loading:
@@ -119,12 +120,12 @@ struct RecallsScreen: View {
                         Blank(icon: "doc.text.magnifyingglass", title: "No recalls listed", text: "The agency has none for a \(car.fullName) today. New ones can appear at any time.", id: "no-recalls")
                     } else {
                         Text(list.count == 1 ? "1 recall for this model" : "\(list.count) recalls for this model").type(20, 650).accessibilityIdentifier("recall-count")
-                        Para("Your own car may not be one of them, or the repair may be done already. Check it with your car number.").padding(.top, 6).padding(.bottom, 16)
+                        Para("Your own car may not be one of them, or the repair may be done already. Check it with your VIN.").padding(.top, 6).padding(.bottom, 16)
                         Card { ForEach(list.filter { $0.parkIt || $0.parkOutside } + list.filter { !$0.parkIt && !$0.parkOutside }) { row($0) } }
                         Hint("Open one to read it in the agency\u{2019}s own words.").padding(.top, 12)
                     }
                 case .offline: problem("wifi.slash", "No connection", "Recalls come from a government list on the internet. Try again when you have a signal.")
-                case .unknown: problem("questionmark.circle", "The agency doesn\u{2019}t know this name", "Check how your car\u{2019}s model is written, or look it up with your car number.")
+                case .unknown: problem("questionmark.circle", "The agency doesn\u{2019}t know this name", "Check how your car\u{2019}s model is written, or look it up with your VIN.")
                 case .busy: problem("clock", "The list didn\u{2019}t answer", "Try again in a few minutes.")
                 }
             }, foot: {
@@ -185,8 +186,8 @@ struct FactsScreen: View {
     let id: UUID
     var body: some View {
         let g = app.guide(of: id)
-        Screen("What to use") {
-            Hint("Numbers from the manual for tires, fuel and fluids. They aren\u{2019}t readings from your car.").padding(.top, -8).padding(.bottom, 16)
+        Screen(g.isElectric ? "Tires and fluids" : "Tires, fuel and fluids") {
+            Hint("The numbers in the manual. They aren\u{2019}t readings from your car.").padding(.top, -8).padding(.bottom, 16)
             Card {
                 ForEach(g.allSpecs) { s in
                     HStack(alignment: .top, spacing: 14) {
@@ -219,7 +220,7 @@ struct ReaderScreen: View {
     @Environment(AppModel.self) private var app
     @State private var plug = Plug()
     var body: some View {
-        Screen("Plug-in reader", page: { content }, foot: { foot })
+        Screen("Plug-in code reader", page: { content }, foot: { foot })
             .onDisappear { plug.stop() }
             .task { if Launch.reader != nil || (Launch.isDenied && Launch.open == "reader") { plug.search() } }
     }
@@ -227,7 +228,7 @@ struct ReaderScreen: View {
         switch plug.status {
         case .idle:
             DashPanel { PlugPicture().padding(.top, 14).padding(.bottom, 8) }
-            Para("When the check engine light is on, the car keeps a code that says why. A small Bluetooth reader, sold at car part stores, lets your phone read it.").padding(.top, 18).padding(.bottom, 8)
+            Para("When the check engine light is on, the car stores a code that says why. A small Bluetooth reader (OBD2), sold at auto parts stores, lets your phone read it.").padding(.top, 18).padding(.bottom, 8)
             Steps(steps: ["Get a reader that says it works with iPhone", "Park, and set the parking brake", "Plug it in under the dash, near your knees", "Switch the car on, then search"])
             Hint("Dashwise only reads. It can\u{2019}t change or clear anything in your car.").padding(.top, 12)
         case .searching:
@@ -262,7 +263,7 @@ struct ReaderScreen: View {
             let now = f.stored, maybe = f.pending.filter { !f.stored.contains($0) }, old = f.permanent.filter { !f.stored.contains($0) && !f.pending.contains($0) }
             if now.isEmpty, maybe.isEmpty, old.isEmpty {
                 Text(f.unread.isEmpty ? "The reader found no codes" : "We couldn\u{2019}t read everything").type(20, 650).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("reader-title")
-                Para(f.unread.isEmpty ? "It covers the engine and what cleans the exhaust. Brakes, airbags and tires keep their own codes, so a light can still be right." : "The car didn\u{2019}t give every list, so there may be codes we can\u{2019}t see.").padding(.top, 10)
+                Para(f.unread.isEmpty ? "It covers the engine and the emissions system. Brakes, airbags and tires keep their own codes, so a light can still be right." : "The car didn\u{2019}t give every list, so there may be codes we can\u{2019}t see.").padding(.top, 10)
             } else {
                 Text(now.count + maybe.count + old.count == 1 ? "The reader found 1 code" : "The reader found \(now.count + maybe.count + old.count) codes").type(20, 650).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("reader-title")
                 Para("A code says what the car noticed. It doesn\u{2019}t say which part to replace.").padding(.top, 8).padding(.bottom, 12)
@@ -273,8 +274,8 @@ struct ReaderScreen: View {
                 SectionTitle("What the reader shows right now")
                 Card {
                 if let v = l.batteryVolts { Fact(label: "Battery", text: "\(v.formatted(.number.precision(.fractionLength(1)))) volts") }
-                if let t = l.coolantFahrenheit, let c = l.coolantCelsius { Fact(label: "Engine heat", text: app.garage.usesKilometers ? "\(c) \u{00B0}C" : "\(t) \u{00B0}F") }
-                if let r = l.rpm { Fact(label: "Engine", text: r == 0 ? "Not running" : "\(r.formatted()) turns a minute") }
+                if let t = l.coolantFahrenheit, let c = l.coolantCelsius { Fact(label: "Engine temperature", text: app.garage.usesKilometers ? "\(c) \u{00B0}C" : "\(t) \u{00B0}F") }
+                if let r = l.rpm { Fact(label: "Engine speed", text: r == 0 ? "Not running" : "\(r.formatted()) rpm") }
                 if let p = l.fuelPercent { Fact(label: "Fuel", text: "\(p)% full") }
                 }
             }
@@ -284,6 +285,7 @@ struct ReaderScreen: View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(alignment: .firstTextBaseline) { Text(app.library.codes[c]?.meaning ?? c.area).type(17, 600).fixedSize(horizontal: false, vertical: true); Spacer(minLength: 12); Text(c.code).type(17, 600).foregroundStyle(Look.soft) }
             Text(app.library.codes[c] == nil ? (c.isMakerSpecific ? "Only this carmaker uses this code. A dealer or mechanic can look it up." : "A mechanic can look this code up.") : (extra ?? c.area)).type(15).foregroundStyle(Look.soft).fixedSize(horizontal: false, vertical: true)
+            if let shop = app.library.codes[c]?.official { Text("A shop calls it: \(shop)").type(13).foregroundStyle(Look.soft).fixedSize(horizontal: false, vertical: true) }
         }
         .padding(.vertical, 13).overlay(alignment: .bottom) { Rule() }
     }
@@ -326,8 +328,8 @@ struct SettingsScreen: View {
     @State private var isErasing = false
     var body: some View {
         Screen("Settings") {
-            SectionTitle("Who helps you on the road?").padding(.top, -16)
-            Hint("Your insurance, auto club or a friend. It shows when you tap \u{201C}Call for help\u{201D}.").padding(.top, -4).padding(.bottom, 12)
+            SectionTitle("Your roadside help number").padding(.top, -16)
+            Hint("Your insurance, auto club or a friend. You\u{2019}ll see it when you tap \u{201C}Call for help\u{201D}.").padding(.top, -4).padding(.bottom, 12)
             Field(hint: "Name", text: $name, id: "help-name", caps: .words)
             Field(hint: "Phone number", text: $number, id: "help-number", keyboard: .phonePad).padding(.top, 10)
             SectionTitle("Distances")
@@ -346,7 +348,7 @@ struct SettingsScreen: View {
         .onChange(of: number) { store() }
         .confirmationDialog("Erase everything in Dashwise?", isPresented: $isErasing, titleVisibility: .visible) {
             Button("Erase everything", role: .destructive) { name = ""; number = ""; app.photo = nil; app.keeper.eraseAll(); app.paths = [:] }
-        } message: { Text("All cars, saved lights, photos and service notes. This can\u{2019}t be undone.") }
+        } message: { Text("All cars, saved lights, photos and service history. This can\u{2019}t be undone.") }
     }
     private func store() { app.keeper.change { $0.helpName = name; $0.helpNumber = number } }
     private func unit(_ t: String, _ km: Bool) -> some View { Choice(title: t, isOn: app.garage.usesKilometers == km, id: "unit-" + t) { app.keeper.change { $0.usesKilometers = km } } }

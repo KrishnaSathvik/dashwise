@@ -347,9 +347,11 @@ struct GeneralNote: View {
     @Environment(AppModel.self) private var app
     var body: some View {
         if app.garage.car == nil {
-            Button { app.cover = .addCar } label: { (Text("General help for any car. ").foregroundStyle(Look.soft) + Text("Choose yours for its own answer").foregroundStyle(Look.link)).type(15).multilineTextAlignment(.leading).frame(minHeight: 44).contentShape(.rect) }
-                .buttonStyle(Quiet()).accessibilityIdentifier("general-note")
-        } else { Hint("General help. We don\u{2019}t have your car\u{2019}s manual, so check it there too.").accessibilityIdentifier("general-note") }
+            VStack(alignment: .leading, spacing: 10) {
+                Hint("This is general advice for any car.")
+                Card { Row(id: "general-note") { app.cover = .addCar } label: { RowLabel(title: "Add your car", detail: "If we have its manual, you get its own answer") { RowIcon("car") } } }
+            }
+        } else { Hint("This is general advice. We don\u{2019}t have your car\u{2019}s manual, so check it there too.").accessibilityIdentifier("general-note") }
     }
 }
 

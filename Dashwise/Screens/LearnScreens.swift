@@ -10,7 +10,7 @@ struct DashScreen: View {
     private struct Spot { let id: String; let n: Int; let label: CGPoint; let at: CGPoint }
     var body: some View {
         let g = app.guide, spots = self.spots(g), part = chosen ?? start ?? (spots.contains { $0.id == "temp" } ? "temp" : spots.first?.id ?? "strip")
-        Screen("What the dials show") {
+        Screen("What the gauges show") {
             Hint("Tap any part to learn it. This is a drawing, not your car\u{2019}s own numbers.").padding(.top, -8).padding(.bottom, 16)
             DashPanel { board(g, spots, part).padding(.top, 8) }
             Group {
@@ -79,9 +79,9 @@ struct DashScreen: View {
     }
     @ViewBuilder private func strip(_ g: Guide) -> some View {
         SectionTitle("The lights").accessibilityIdentifier("part-title")
-        Para("Red usually needs you first and yellow soon, but the color alone doesn\u{2019}t tell you everything. Green, blue and white mostly show that something is on.").padding(.bottom, 16)
+        Para("Red is usually more urgent than yellow, but the color alone doesn\u{2019}t tell you everything. Green, blue and white mostly show that something is on.").padding(.bottom, 16)
         Button("See all \(g.lights.count) lights") { app.open(.allLights) }.buttonStyle(.main).padding(.horizontal, 16 - Look.side).accessibilityIdentifier("see-all")
-        if g.isGeneral { Hint("The dials differ from car to car. This drawing shows a common layout.").padding(.top, 14) }
+        if g.isGeneral { Hint("Gauges differ from car to car. This drawing shows a common layout.").padding(.top, 14) }
     }
 }
 
@@ -104,7 +104,7 @@ private struct TempScale: View {
             c.draw(Text("H").font(Letters.fixed(20, 700)).foregroundStyle(Look.ink), at: CGPoint(x: m.x + 138, y: 50)); label("Too hot", CGPoint(x: m.x + 138, y: 71), 640)
             label("Normal", CGPoint(x: m.x, y: 144), 700)
         }
-        .frame(height: 156).accessibilityElement().accessibilityLabel("The dial from cold on the left to too hot on the right. Most of it is normal.")
+        .frame(height: 156).accessibilityElement().accessibilityLabel("The gauge from cold on the left to too hot on the right. Most of it is normal.")
     }
 }
 
@@ -213,6 +213,7 @@ struct ButtonScreen: View {
                 if let t = b.where { Fact(label: "Where", text: t) }
                 if let t = b.how { Fact(label: "Use it", text: t) }
                 if let t = b.limits { Fact(label: "Keep in mind", text: t) }
+                if let t = b.official, t.plain != b.name.plain { Fact(label: "What the manual calls it", text: t) }
                 }
                 SourceLine(source: b.source).padding(.top, 8)
             }
@@ -264,6 +265,7 @@ struct HoodScreen: View {
         Screen(app.guide.isElectric ? "Under the front hood" : "Under the hood") {
             Para("Park, switch off and let it cool first.").padding(.top, -6).padding(.bottom, 16)
             if placed.count > 2 { DashPanel { bay(placed).padding(20) } }
+            if let car = app.car { EngineCard(car: car, guide: app.guide).padding(.top, 14) }
             if placed.count > 2, let e = engine { Hint("Places are about right for the \(e).").padding(.top, 12) }
             else if placed.count <= 2 { Hint("We don\u{2019}t have a drawing for this car. Its manual shows where each part is.") }
             Color.clear.frame(height: 16)

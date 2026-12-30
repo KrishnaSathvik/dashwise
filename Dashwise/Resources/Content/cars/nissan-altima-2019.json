@@ -64,7 +64,7 @@
      "label": "Comes on while the engine runs",
      "urgency": "stop",
      "title": "Battery is not charging",
-     "meaning": "The part that keeps your battery charged may not be working. A belt on the engine may be loose, broken or missing.",
+     "meaning": "The charging system, which keeps the battery charged, may not be working. A belt on the engine may be loose, broken or missing.",
      "steps": [
       "Pull over somewhere safe",
       "Turn the engine off",
@@ -317,7 +317,7 @@
       "Check all four tires with a gauge",
       "Have the system checked"
      ],
-     "note": "This also happens after fitting the spare or a wheel without a sensor.",
+     "note": "This also happens after putting on the spare or a wheel without a sensor.",
      "with": [],
      "pages": [
       "2-13"
@@ -356,7 +356,7 @@
   },
   {
    "sign": "steering",
-   "name": "Steering help",
+   "name": "Power steering",
    "official": "Power steering warning light",
    "color": "yellow",
    "colorSure": false,
@@ -369,7 +369,7 @@
      "when": "any",
      "label": "On while the engine runs",
      "urgency": "soon",
-     "title": "Steering help is off",
+     "title": "Power steering is off",
      "meaning": "You can still steer, but the wheel will be much harder to turn. You will feel it most in sharp turns and at low speed.",
      "steps": [
       "Hold the wheel firmly, take turns slowly",
@@ -577,7 +577,7 @@
      "label": "Stays on",
      "urgency": "soon",
      "title": "Something in the engine needs checking",
-     "meaning": "The system that keeps the exhaust clean has found a problem. A loose fuel cap or running out of fuel can also cause it.",
+     "meaning": "The emissions system, which keeps the exhaust clean, has found a problem. A loose fuel cap or running out of fuel can also cause it.",
      "steps": [
       "Check the fuel cap is tight",
       "Add fuel if you are low",
@@ -616,7 +616,7 @@
      "title": "Not ready for an emissions test",
      "meaning": "The car needs more driving before a state emissions test can be done.",
      "steps": [
-      "Drive normally before booking the test"
+      "Drive normally before scheduling the test"
      ],
      "with": [],
      "pages": [
@@ -952,7 +952,7 @@
   },
   {
    "sign": "steeringAssist",
-   "name": "Highway steering help",
+   "name": "Highway steering assist",
    "official": "Steering Assist status indicator/warning",
    "color": "green",
    "colorSure": true,
@@ -965,7 +965,7 @@
      "label": "Gray",
      "urgency": "info",
      "act": "Keep steering yourself",
-     "title": "Highway steering help is waiting",
+     "title": "Highway steering assist is waiting",
      "meaning": "It is switched on but not steering right now.",
      "steps": [
       "Keep steering yourself"
@@ -982,7 +982,7 @@
      "label": "Green",
      "urgency": "info",
      "act": "Keep both hands on the wheel",
-     "title": "Highway steering help is on",
+     "title": "Highway steering assist is on",
      "meaning": "The car is helping to keep you near the middle of your lane.",
      "steps": [
       "Keep both hands on the wheel"
@@ -998,8 +998,8 @@
      "label": "Yellow or orange",
      "urgency": "soon",
      "act": "Pull over and restart the car",
-     "title": "Highway steering help has a problem",
-     "meaning": "The highway steering help turned itself off. You can still steer the car.",
+     "title": "Highway steering assist has a problem",
+     "meaning": "Highway steering assist turned itself off. You can still steer the car.",
      "steps": [
       "Pull over when it’s safe",
       "Turn the car off, then on again",
@@ -1016,7 +1016,7 @@
   },
   {
    "sign": "proPilot",
-   "name": "Highway driving help",
+   "name": "Highway driving assist",
    "official": "ProPILOT Assist status indicator",
    "color": "blue",
    "colorSure": true,
@@ -1057,7 +1057,7 @@
   },
   {
    "sign": "lane",
-   "name": "Lane help",
+   "name": "Lane assist",
    "official": "Lane Departure Warning (LDW) indicator",
    "color": "yellow",
    "colorSure": true,
@@ -1088,7 +1088,7 @@
      "label": "Stays on orange",
      "urgency": "soon",
      "act": "Pull over and restart the car",
-     "title": "Lane help has a problem",
+     "title": "Lane assist has a problem",
      "meaning": "The car can’t help you stay in your lane right now.",
      "steps": [
       "Pull over when it’s safe",
@@ -1106,7 +1106,7 @@
   },
   {
    "sign": "laneAssist",
-   "name": "Lane help on",
+   "name": "Lane assist on",
    "official": "Intelligent Lane Intervention (I-LI) indicator",
    "color": "green",
    "colorSure": false,
@@ -1248,7 +1248,7 @@
   },
   {
    "sign": "cruiseFollow",
-   "name": "Cruise that follows traffic",
+   "name": "Adaptive cruise control",
    "official": "Intelligent Cruise Control (ICC) system indicator",
    "color": "green",
    "colorSure": true,
@@ -1352,7 +1352,7 @@
   },
   {
    "sign": "carAhead",
-   "name": "Car ahead seen",
+   "name": "Car ahead detected",
    "official": "Vehicle ahead detection indicator",
    "color": "yellow",
    "colorSure": false,
@@ -1528,7 +1528,7 @@
    "sign": "rearBrake",
    "urgency": "soon",
    "act": "Pull over and restart the car",
-   "title": "A driver aid has a problem",
+   "title": "A driver assist system has a problem",
    "meaning": "One of these is not working: the alert for cars crossing behind you, speed limit sign reading, or rear emergency braking.",
    "steps": [
     "Pull over when it’s safe",
@@ -1549,8 +1549,8 @@
    "sign": "laneFault",
    "urgency": "soon",
    "act": "Pull over and restart the car",
-   "title": "A driver aid has a problem",
-   "meaning": "One of these is not working: cruise control that follows traffic, blind spot warning, or lane help.",
+   "title": "A driver assist system has a problem",
+   "meaning": "One of these is not working: cruise control that follows traffic, blind spot warning, or lane assist.",
    "steps": [
     "Pull over when it’s safe",
     "Turn the car off, then on again",
@@ -1588,7 +1588,7 @@
    "sign": "attention",
    "urgency": "soon",
    "act": "Pull over and restart the car",
-   "title": "Tired driver alert has a problem",
+   "title": "Drowsy driver alert has a problem",
    "meaning": "The alert that notices tired driving is not working.",
    "steps": [
     "Pull over when it’s safe",
@@ -1771,11 +1771,11 @@
    "text": "Low Washer Fluid",
    "sign": "washer",
    "urgency": "care",
-   "act": "Top up the washer fluid",
+   "act": "Refill the washer fluid",
    "title": "Washer fluid is low",
    "meaning": "The fluid that cleans your windshield is running out.",
    "steps": [
-    "Top up the washer fluid"
+    "Refill the washer fluid"
    ],
    "drive": "Yes",
    "note": "Not every car has this message.",
@@ -2025,7 +2025,7 @@
    "urgency": "care",
    "act": "Slow down",
    "title": "The road is too slippery",
-   "meaning": "A wheel slipped, so cruise control and lane help turned off.",
+   "meaning": "A wheel slipped, so cruise control and lane assist turned off.",
    "steps": [
     "Slow down",
     "Drive without cruise control"
@@ -2040,8 +2040,8 @@
    "sign": "cruiseFollow",
    "urgency": "care",
    "act": "Drive without them for now",
-   "title": "Cruise or lane help turned off",
-   "meaning": "Cruise control or lane help stopped because a wheel slipped or skid control is off.",
+   "title": "Cruise or lane assist turned off",
+   "meaning": "Cruise control or lane assist stopped because a wheel slipped or skid control is off.",
    "steps": [
     "Drive without them for now",
     "Check skid control is on"
@@ -2169,7 +2169,7 @@
    "urgency": "info",
    "act": "Cool the car down",
    "title": "Windshield camera is too hot",
-   "meaning": "The camera is too hot, so lane help is off for now.",
+   "meaning": "The camera is too hot, so lane assist is off for now.",
    "steps": [
     "Cool the inside of the car"
    ],
@@ -2204,7 +2204,7 @@
   {
    "id": "rpm",
    "name": "Engine speed",
-   "what": "Shows how fast the engine is turning, in thousands of turns a minute.",
+   "what": "Shows how fast the engine is turning, in thousands of rpm.",
    "rows": [
     {
      "label": "Below the red zone",
@@ -2222,7 +2222,7 @@
   {
    "id": "temp",
    "name": "Engine temperature",
-   "what": "The small dial on the left, marked C to H. It shows how hot the engine is.",
+   "what": "The small gauge on the left, marked C to H. It shows how hot the engine is.",
    "rows": [
     {
      "label": "Inside the marked zone",
@@ -2244,7 +2244,7 @@
   {
    "id": "fuel",
    "name": "Fuel level",
-   "what": "The small dial on the right, marked 0 to 1. The arrow by the pump shows which side the fuel door is on, the driver’s side.",
+   "what": "The small gauge on the right, marked 0 to 1. The arrow by the pump shows which side the fuel door is on, the driver’s side.",
    "rows": [
     {
      "label": "1",
@@ -2468,7 +2468,7 @@
   },
   {
    "id": "steering-assist",
-   "name": "Highway steering help",
+   "name": "Highway steering assist",
    "official": "Steering Assist switch",
    "where": "Left side of the dash",
    "label": "A steering wheel",
@@ -2579,7 +2579,7 @@
   },
   {
    "id": "highway-help",
-   "name": "Highway driving help",
+   "name": "Highway driving assist",
    "official": "ProPILOT Assist switch",
    "where": "Right side of the steering wheel",
    "label": "A car inside a circle",
@@ -2633,7 +2633,7 @@
   },
   {
    "id": "recirculate",
-   "name": "Reuse inside air",
+   "name": "Recirculate air",
    "official": "Air recirculation button",
    "where": "Climate buttons in the middle of the dash",
    "label": "A car with a curved arrow inside",
@@ -2698,7 +2698,7 @@
   },
   {
    "id": "lane-help",
-   "name": "Lane help",
+   "name": "Lane assist",
    "official": "Dynamic driver assistance switch",
    "where": "Left side of the dash, on some cars",
    "label": "A car inside a circle",
@@ -2795,7 +2795,7 @@
   },
   {
    "id": "lane",
-   "name": "Lane help",
+   "name": "Lane assist",
    "what": "It warns you when you drift and helps bring you back into your lane. Only some cars have it.",
    "how": "A camera watches the lane lines. The car briefly brakes the wheels on one side to nudge you back.",
    "normal": "You may hear the brakes working. That is normal.",
@@ -2867,7 +2867,7 @@
   },
   {
    "id": "cruise-follow",
-   "name": "Cruise that follows traffic",
+   "name": "Adaptive cruise control",
    "what": "It holds your speed and slows down to keep a gap to the car in front. Only some cars have it.",
    "how": "A sensor in the front of the car watches the road up to about 650 feet ahead. The car uses the gas and brakes for you.",
    "normal": "You may hear the brakes working. That is normal, and your brake lights come on.",
@@ -2887,7 +2887,7 @@
   },
   {
    "id": "propilot",
-   "name": "Highway driving help",
+   "name": "Highway driving assist",
    "what": "It holds your speed and gap, and helps steer to keep you in your lane. Only some cars have it.",
    "how": "A camera watches the lane lines and a sensor watches the car in front.",
    "normal": "If you take your hands off the wheel, the car warns you, taps the brakes, then slowly stops with the hazard lights on.",
@@ -2946,7 +2946,7 @@
   },
   {
    "id": "driver-alert",
-   "name": "Tired driver alert",
+   "name": "Drowsy driver alert",
    "what": "It suggests a break when your driving looks tired or distracted.",
    "how": "It learns how you steer over time and notices when that changes.",
    "off": "The car won’t suggest a break.",
@@ -2977,7 +2977,7 @@
   },
   {
    "id": "steering",
-   "name": "Steering help",
+   "name": "Power steering",
    "what": "It makes the steering wheel easy to turn.",
    "how": "A motor helps you turn the wheel. If you turn the wheel a lot while parking, the help drops for a while so it doesn’t overheat.",
    "normal": "A noise from the front of the car while you turn the wheel is normal.",
@@ -3043,7 +3043,7 @@
   },
   {
    "id": "hill-start",
-   "name": "Hill start help",
+   "name": "Hill start assist",
    "what": "It holds the brakes for a moment when you start on a hill, so the car doesn’t roll back.",
    "how": "It works by itself when you move your foot from the brake to the gas.",
    "off": "The car may roll back when you let go of the brake on a hill.",
@@ -3108,7 +3108,7 @@
    "name": "Engine cooling",
    "what": "It keeps the engine from getting too hot.",
    "how": "A liquid called coolant carries heat away and a fan helps. The fan can start at any time, even with the engine off.",
-   "normal": "The temperature dial moves a little with the weather and how you drive.",
+   "normal": "The temperature gauge moves a little with the weather and how you drive.",
    "off": "The engine can overheat, be ruined or catch fire.",
    "signs": [],
    "pages": [
@@ -3153,7 +3153,7 @@
   },
   {
    "id": "engine-clean",
-   "name": "Exhaust cleaning",
+   "name": "Emissions system",
    "what": "It keeps the exhaust cleaner.",
    "how": "A very hot part in the exhaust burns off harmful gases. The check engine light comes on when something here is wrong.",
    "off": "The car may run poorly, use more fuel and damage those parts.",
@@ -3478,7 +3478,7 @@
   },
   {
    "id": "oil-capacity",
-   "name": "Oil needed for a change",
+   "name": "Oil needed for an oil change",
    "value": "2.5 engine: about 5 3/8 quarts. 2.0 turbo engine: about 5 quarts",
    "note": "With a new filter. Always check with the dipstick.",
    "pages": [
@@ -3553,7 +3553,7 @@
   },
   {
    "id": "wheel-nuts",
-   "name": "Wheel nut tightness",
+   "name": "Lug nut tightness",
    "value": "83 ft-lb",
    "note": "Tighten them again after 600 miles.",
    "pages": [
@@ -3657,7 +3657,7 @@
     "Raise the hood and get everyone out, well away from traffic.",
     "Block the wheel diagonally across from the flat one.",
     "Take the spare, jack and wrench from under the trunk floor.",
-    "Loosen each wheel nut one or two turns.",
+    "Loosen each lug nut one or two turns.",
     "Jack up the car at the marked point until the tire is clear, then swap it.",
     "Tighten the nuts evenly, lower the car, then tighten them again.",
     "Check the spare’s air and have the nuts tightened to 83 ft-lb soon."
@@ -3779,7 +3779,7 @@
   },
   {
    "id": "tire-rotation",
-   "name": "Swap the tires around (2.5 engine)",
+   "name": "Rotate the tires (2.5 engine)",
    "everyMiles": 5000,
    "kind": "rotate",
    "pages": [
@@ -3790,7 +3790,7 @@
   },
   {
    "id": "brake-pads",
-   "name": "Brake pads and discs (2.5 engine)",
+   "name": "Brake pads and rotors (2.5 engine)",
    "everyMiles": 10000,
    "everyMonths": 12,
    "kind": "check",
@@ -3839,7 +3839,7 @@
   },
   {
    "id": "awd-fluid",
-   "name": "All-wheel drive oils (2.5 engine)",
+   "name": "All-wheel drive fluids (2.5 engine)",
    "everyMiles": 10000,
    "everyMonths": 12,
    "kind": "check",
@@ -3914,7 +3914,7 @@
   },
   {
    "id": "drive-belt",
-   "name": "Belt on the engine (2.5 engine)",
+   "name": "Drive belt (2.5 engine)",
    "everyMiles": 10000,
    "everyMonths": 12,
    "firstMiles": 40000,
@@ -3950,7 +3950,7 @@
   },
   {
    "id": "tire-rotation-turbo",
-   "name": "Swap the tires around (2.0 turbo engine)",
+   "name": "Rotate the tires (2.0 turbo engine)",
    "everyMiles": 7500,
    "kind": "rotate",
    "pages": [
@@ -3960,7 +3960,7 @@
   },
   {
    "id": "brake-pads-turbo",
-   "name": "Brake pads and discs (2.0 turbo engine)",
+   "name": "Brake pads and rotors (2.0 turbo engine)",
    "everyMiles": 7500,
    "everyMonths": 12,
    "kind": "check",
@@ -4072,7 +4072,7 @@
   },
   {
    "id": "drive-belt-turbo",
-   "name": "Belt on the engine (2.0 turbo engine)",
+   "name": "Drive belt (2.0 turbo engine)",
    "everyMiles": 7500,
    "everyMonths": 12,
    "firstMiles": 30000,
@@ -4158,7 +4158,7 @@
    "sense": "feel",
    "urgency": "stop",
    "title": "Engine is not running right",
-   "meaning": "The engine may not be burning fuel properly. Driving on can overheat and ruin the part that cleans the exhaust.",
+   "meaning": "The engine may not be burning fuel properly. Driving on can overheat and ruin the catalytic converter, the part that cleans the exhaust.",
    "steps": [
     "Pull over somewhere safe",
     "Don’t keep driving",
@@ -4252,7 +4252,7 @@
    "name": "Steering wheel is very heavy",
    "sense": "feel",
    "urgency": "soon",
-   "title": "Steering help is weak or off",
+   "title": "Power steering is weak or off",
    "meaning": "It can get heavy after a lot of turning while parking. If the steering light is on too, the help has stopped.",
    "steps": [
     "Hold the wheel firmly, turn slowly",
@@ -4269,7 +4269,7 @@
    "name": "Noise at the front while steering",
    "sense": "sound",
    "urgency": "info",
-   "title": "Steering help is working",
+   "title": "Power steering is working",
    "meaning": "A noise from the front of the car while you turn the wheel fast is normal.",
    "steps": [],
    "pages": [
@@ -4307,7 +4307,7 @@
     "Stand back from the car",
     "Call for help"
    ],
-   "note": "The temperature dial will usually read very high too.",
+   "note": "The temperature gauge will usually read very high too.",
    "pages": [
     "6-11"
    ]

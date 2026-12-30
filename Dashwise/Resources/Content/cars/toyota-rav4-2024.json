@@ -92,7 +92,7 @@
      "label": "Comes on",
      "urgency": "stop",
      "title": "Battery is not charging",
-     "meaning": "The part that keeps your battery charged has a problem.",
+     "meaning": "The charging system, which keeps the battery charged, has a problem.",
      "steps": [
       "Pull over somewhere safe right away",
       "Call your Toyota dealer"
@@ -250,7 +250,7 @@
   },
   {
    "sign": "steering",
-   "name": "Steering help",
+   "name": "Power steering",
    "official": "Electric power steering system warning light (red)",
    "color": "red",
    "colorSure": true,
@@ -263,7 +263,7 @@
      "when": "any",
      "label": "Comes on in red, with a buzzer",
      "urgency": "soon",
-     "title": "Steering help is off",
+     "title": "Power steering is off",
      "meaning": "The steering wheel gets extremely heavy to turn.",
      "steps": [
       "Hold the wheel firmly",
@@ -280,7 +280,7 @@
   },
   {
    "sign": "steeringYellow",
-   "name": "Steering help reduced",
+   "name": "Power steering reduced",
    "official": "Electric power steering system warning light (yellow)",
    "color": "yellow",
    "colorSure": true,
@@ -293,7 +293,7 @@
      "when": "any",
      "label": "Comes on in yellow, with a buzzer",
      "urgency": "soon",
-     "title": "Steering help is reduced",
+     "title": "Power steering is reduced",
      "meaning": "The steering wheel may feel heavier than usual.",
      "steps": [
       "Hold the wheel firmly",
@@ -447,7 +447,7 @@
   },
   {
    "sign": "laneFault",
-   "name": "Lane help problem",
+   "name": "Lane assist problem",
    "official": "LTA indicator (orange)",
    "color": "yellow",
    "colorSure": true,
@@ -460,7 +460,7 @@
      "label": "Comes on in orange, with a buzzer",
      "urgency": "care",
      "act": "Steer as normal yourself",
-     "title": "Lane help has a problem",
+     "title": "Lane assist has a problem",
      "meaning": "The system that helps you stay in your lane is not working right.",
      "steps": [
       "Steer as normal yourself",
@@ -477,7 +477,7 @@
   },
   {
    "sign": "autoStopFault",
-   "name": "Engine pause problem",
+   "name": "Auto stop-start problem",
    "official": "Stop & Start cancel indicator (flashing)",
    "color": "yellow",
    "colorSure": false,
@@ -490,7 +490,7 @@
      "when": "flashing",
      "label": "Flashes",
      "urgency": "soon",
-     "title": "Engine pause has a problem",
+     "title": "Auto stop-start has a problem",
      "meaning": "The system that turns the engine off at stops has a problem.",
      "steps": [
       "Have it checked right away"
@@ -563,7 +563,7 @@
   },
   {
    "sign": "parkBrakeOff",
-   "name": "Parking crash help off",
+   "name": "Auto-braking when parking off",
    "official": "PKSB OFF indicator",
    "color": "yellow",
    "colorSure": false,
@@ -576,7 +576,7 @@
      "when": "flashing",
      "label": "Flashes, with a buzzer",
      "urgency": "soon",
-     "title": "Parking crash help has a problem",
+     "title": "Auto-braking when parking has a problem",
      "meaning": "The system that can brake for you while parking is not working right.",
      "steps": [
       "Brake yourself when parking",
@@ -592,7 +592,7 @@
      "label": "Flashes, no buzzer",
      "urgency": "care",
      "act": "Clean the bumper sensors",
-     "title": "Parking crash help is paused",
+     "title": "Auto-braking when parking is paused",
      "meaning": "A sensor may be dirty or covered with ice.",
      "steps": [
       "Clean the bumper sensors",
@@ -608,7 +608,7 @@
      "label": "Stays on",
      "urgency": "info",
      "act": "Brake yourself when parking",
-     "title": "Parking crash help is off",
+     "title": "Auto-braking when parking is off",
      "meaning": "The system that can brake for you while parking is switched off.",
      "steps": [
       "Brake yourself when parking"
@@ -1070,7 +1070,7 @@
   },
   {
    "sign": "cruiseFollow",
-   "name": "Cruise that follows traffic",
+   "name": "Adaptive cruise control",
    "official": "Dynamic radar cruise control indicator",
    "color": "green",
    "colorSure": false,
@@ -1297,7 +1297,7 @@
   },
   {
    "sign": "autoStopOff",
-   "name": "Engine pause turned off",
+   "name": "Auto stop-start off",
    "official": "Stop & Start cancel indicator",
    "color": "yellow",
    "colorSure": false,
@@ -1310,7 +1310,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "info",
-     "title": "The engine pause is turned off",
+     "title": "Auto stop-start is turned off",
      "meaning": "The engine will keep running at stops.",
      "steps": [],
      "with": [],
@@ -1455,7 +1455,7 @@
      "label": "Flashes",
      "urgency": "care",
      "act": "Slow down with the brake",
-     "title": "Downhill help is not holding you",
+     "title": "Downhill speed control is not holding you",
      "meaning": "You may be over 15 mph, touching a pedal or in the wrong gear, or the brakes may be too hot. It also flashes while it switches off.",
      "steps": [
       "Slow down with the brake pedal",
@@ -1539,7 +1539,7 @@
   },
   {
    "sign": "lane",
-   "name": "Lane help",
+   "name": "Lane assist",
    "official": "LTA indicator",
    "color": "green",
    "colorSure": true,
@@ -1552,7 +1552,7 @@
      "label": "Stays on in white or green",
      "urgency": "info",
      "act": "Keep both hands on the wheel",
-     "title": "Lane help is on",
+     "title": "Lane assist is on",
      "meaning": "White means it is on. Green means it is turning the wheel a little for you.",
      "steps": [
       "Keep both hands on the wheel"
@@ -1661,7 +1661,7 @@
    "sign": "charge",
    "urgency": "stop",
    "title": "Battery is not charging",
-   "meaning": "The part that keeps your battery charged may have a problem.",
+   "meaning": "The charging system, which keeps the battery charged, may have a problem.",
    "steps": [
     "Pull over somewhere safe right away",
     "Call your Toyota dealer"
@@ -1769,11 +1769,11 @@
    "text": "Maintenance Required Visit Your Dealer",
    "sign": "service",
    "urgency": "care",
-   "act": "Book a service now",
+   "act": "Schedule service now",
    "title": "Service is due now",
    "meaning": "It comes on about 5,000 miles after the reminder was last reset.",
    "steps": [
-    "Book the service",
+    "Schedule the service",
     "Ask them to reset the reminder"
    ],
    "drive": "Yes",
@@ -1849,7 +1849,7 @@
    "urgency": "care",
    "act": "Do what the message says",
    "title": "Front camera can’t see",
-   "meaning": "Emergency braking, lane help, auto high beams, sign reading and cruise that follows traffic may stop working for now.",
+   "meaning": "Emergency braking, lane assist, auto high beams, sign reading and cruise control that follows traffic may stop working for now.",
    "steps": [
     "Drive as if they are off",
     "Do what the message says"
@@ -1866,7 +1866,7 @@
    "urgency": "care",
    "act": "Do what the message says",
    "title": "Front sensor can’t see",
-   "meaning": "Emergency braking, lane help and cruise that follows traffic may stop working for now.",
+   "meaning": "Emergency braking, lane assist and cruise control that follows traffic may stop working for now.",
    "steps": [
     "Drive as if they are off",
     "Do what the message says"
@@ -1927,7 +1927,7 @@
    "text": "Traction Control Turned OFF",
    "sign": "slipOff",
    "urgency": "stop",
-   "title": "Wheel spin help is off",
+   "title": "Traction control is off",
    "meaning": "You may have pressed the skid control button. In the mud or rock setting, it can mean the brakes got too hot.",
    "steps": [
     "Stop somewhere safe if you picked mud or rock",
@@ -2017,7 +2017,7 @@
    "text": "Non-Dedicated Battery",
    "sign": "autoStopFault",
    "urgency": "soon",
-   "title": "Wrong battery may be fitted",
+   "title": "It may be the wrong battery",
    "meaning": "The battery may not be the kind made for cars that turn the engine off at stops.",
    "steps": [
     "Have it checked"
@@ -2044,7 +2044,7 @@
    "sign": "autoStopOff",
    "urgency": "info",
    "act": "Keep driving as normal",
-   "title": "The engine pause is not available",
+   "title": "Auto stop-start is not available",
    "meaning": "The engine will keep running at stops for now.",
    "steps": [
     "Keep driving as normal"
@@ -2151,15 +2151,15 @@
    "rows": [
     {
      "label": "Near F when you add gas",
-     "text": "The dial may not change right away."
+     "text": "The gauge may not change right away."
     },
     {
      "label": "On a hill or in a curve",
-     "text": "The dial can be wrong for a while."
+     "text": "The gauge can be wrong for a while."
     },
     {
      "label": "After adding only a little gas",
-     "text": "The dial may not change at first."
+     "text": "The gauge may not change at first."
     }
    ],
    "pages": [],
@@ -2222,7 +2222,7 @@
    "where": "Near the driver",
    "label": "A car with wavy lines and OFF",
    "what": "Turns off the help that stops the wheels spinning, which can help you rock the car out of mud or snow.",
-   "how": "Press it once quickly to turn off the wheel spin help. Stop and hold it for more than 3 seconds to turn off all of it. Press again to turn it back on.",
+   "how": "Press it once quickly to turn off traction control. Stop and hold it for more than 3 seconds to turn off all of it. Press again to turn it back on.",
    "limits": "Holding it also stops the car from braking for you before a crash. Everything comes back when you turn the engine off. Leave it on for normal driving.",
    "pages": [],
    "section": "Driving assist systems",
@@ -2256,7 +2256,7 @@
   },
   {
    "id": "lane-help",
-   "name": "Lane help",
+   "name": "Lane assist",
    "official": "LTA switch",
    "where": "Steering wheel",
    "label": "A car between two lane lines",
@@ -2295,7 +2295,7 @@
   },
   {
    "id": "auto-stop-off",
-   "name": "Engine pause off",
+   "name": "Auto stop-start off",
    "official": "Stop & Start cancel switch",
    "where": "Near the driver",
    "label": "A circled A with an arrow and OFF",
@@ -2360,7 +2360,7 @@
   },
   {
    "id": "recirculate",
-   "name": "Reuse inside air",
+   "name": "Recirculate air",
    "official": "Outside/recirculated air mode switch",
    "where": "Climate buttons in the middle of the dash",
    "label": "A car with a curved arrow inside",
@@ -2496,7 +2496,7 @@
   },
   {
    "id": "hill-start",
-   "name": "Hill start help",
+   "name": "Hill start assist",
    "what": "It helps stop the car from rolling back when you start off uphill.",
    "how": "When you let go of the brake on a hill, it holds the car for up to 2 seconds.",
    "limits": "It may not hold on steep or icy hills. Don’t use it to stay parked on a slope.",
@@ -2507,7 +2507,7 @@
   },
   {
    "id": "steering",
-   "name": "Steering help",
+   "name": "Power steering",
    "what": "A motor makes the wheel easy to turn.",
    "how": "If you turn the wheel a lot over a long time, the help drops so the motor can cool.",
    "normal": "The wheel can feel heavy after a lot of turning, for example when parking. It should be normal again within 10 minutes.",
@@ -2545,7 +2545,7 @@
   },
   {
    "id": "trailer",
-   "name": "Trailer sway help",
+   "name": "Trailer sway control",
    "what": "If a trailer starts to swing from side to side, the car brakes single wheels and cuts power to calm it.",
    "how": "It works by itself and a light blinks.",
    "off": "It is off whenever skid control is off.",
@@ -2607,7 +2607,7 @@
   },
   {
    "id": "lane",
-   "name": "Lane help",
+   "name": "Lane assist",
    "what": "It warns you when you drift out of your lane and can turn the wheel a little to bring you back.",
    "how": "A front camera reads the lane lines from about 32 mph. With the cruise control that follows traffic on, it also helps keep you in the middle.",
    "normal": "The light is white when it is on, green when it is turning the wheel, and blinks orange when you drift. It stays quiet when you signal.",
@@ -2622,7 +2622,7 @@
   },
   {
    "id": "cruise",
-   "name": "Cruise that follows traffic",
+   "name": "Adaptive cruise control",
    "what": "It holds the speed you choose and slows down or stops when the car ahead does.",
    "how": "A sensor looks up to about 328 feet ahead. When the car ahead moves again after a stop, press +RES or the gas to go.",
    "normal": "The car can speed up a little when you signal to pass at 50 mph or more. It can go faster than your set speed on steep downhills.",
@@ -2637,7 +2637,7 @@
   },
   {
    "id": "auto-stop",
-   "name": "Engine pause at stops",
+   "name": "Auto stop-start",
    "what": "It turns the engine off when you stop, for example at a red light, to save gas. Only some cars have it.",
    "how": "It works in Drive with your seat belt on. Let go of the brake and the engine starts again by itself.",
    "normal": "It often leaves the engine running, for example with the air conditioning on, a cold engine or in slow traffic. The wheel can feel heavy for a moment as the engine starts.",
@@ -2840,7 +2840,7 @@
   },
   {
    "id": "oil-capacity",
-   "name": "Oil needed for a change",
+   "name": "Oil needed for an oil change",
    "value": "About 4.5 quarts with a new filter",
    "note": "Always check with the dipstick.",
    "pages": [],
@@ -2894,7 +2894,7 @@
   },
   {
    "id": "wheel-nuts",
-   "name": "Wheel nut tightness",
+   "name": "Lug nut tightness",
    "value": "76 foot-pounds",
    "pages": [],
    "section": "Maintenance data (fuel, oil level, etc.)",
@@ -2902,7 +2902,7 @@
   },
   {
    "id": "load",
-   "name": "Most the car can carry",
+   "name": "Weight limit",
    "value": "900 pounds, people and bags together",
    "pages": [],
    "section": "Maintenance data (fuel, oil level, etc.)",
@@ -3115,7 +3115,7 @@
    "sense": "feel",
    "urgency": "care",
    "act": "Turn the wheel less",
-   "title": "Steering help is cooling down",
+   "title": "Power steering is cooling down",
    "meaning": "The motor that helps you steer cuts back so it doesn’t get too hot. It should be normal again within 10 minutes.",
    "steps": [
     "Turn the wheel less",
@@ -3319,7 +3319,7 @@
     "Contact your dealer as soon as you can"
    ],
    "drive": "The manual doesn’t say. If in doubt, don’t",
-   "note": "Losing power can also mean the engine is too hot. Check the temperature dial.",
+   "note": "Losing power can also mean the engine is too hot. Check the temperature gauge.",
    "pages": [],
    "section": "If you think something is wrong",
    "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2024/om42f42u/ch07se020402"

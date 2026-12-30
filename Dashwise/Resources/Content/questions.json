@@ -159,7 +159,7 @@
      "id": "spare",
      "text": "The spare is on",
      "effect": {
-      "hint": "The warning is often on while a spare is fitted. Don’t go over 50 mph on a small spare.",
+      "hint": "The warning is often on while a spare is on. Don’t go over 50 mph on a small spare.",
       "tell": "The spare tire is on.",
       "sources": [
        {
@@ -403,10 +403,10 @@
     },
     {
      "id": "battery",
-     "text": "After the battery went flat",
+     "text": "After the battery died",
      "effect": {
       "hint": "Honda says a short drive above 12 mph should turn this light off after battery work.",
-      "tell": "It came on after the battery went flat or was replaced.",
+      "tell": "It came on after the battery died or was replaced.",
       "signs": [
        "parkFault",
        "slip",
@@ -594,7 +594,7 @@
      "text": "The steering is heavy",
      "effect": {
       "urgency": "stop",
-      "why": "Honda says to stop somewhere safe and restart the engine when the steering help has a problem.",
+      "why": "Honda says to stop somewhere safe and restart the engine when the power steering has a problem.",
       "tell": "The steering is heavy.",
       "cars": [
        "honda-cr-v-2024",

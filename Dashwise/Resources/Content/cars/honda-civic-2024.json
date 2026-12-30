@@ -244,7 +244,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "soon",
-     "title": "Exhaust cleaning system problem",
+     "title": "Emissions system problem",
      "meaning": "Something is wrong with the parts that keep the exhaust clean. Honda warns that driving on with this light can damage those parts and the engine.",
      "steps": [
       "Avoid high speeds",
@@ -303,7 +303,7 @@
      "label": "Stays on",
      "urgency": "stop",
      "title": "The battery is not charging",
-     "meaning": "The part that charges the battery has a problem. The car can run out of power.",
+     "meaning": "The charging system, which keeps the battery charged, has a problem. The car can run out of power.",
      "steps": [
       "Stop somewhere safe",
       "Call a dealer right away"
@@ -402,7 +402,7 @@
      "label": "Flashing",
      "urgency": "soon",
      "title": "Transmission problem",
-     "meaning": "The part that sends engine power to the wheels has a problem. If the car feels weak, Honda also says to avoid high speed.",
+     "meaning": "The transmission, which sends engine power to the wheels, has a problem. If the car feels weak, Honda also says to avoid high speed.",
      "steps": [
       "Speed up gently",
       "Have a dealer check it right away"
@@ -525,7 +525,7 @@
      "label": "Still on when the engine is warm",
      "urgency": "soon",
      "title": "Temperature sensor may be wrong",
-     "meaning": "The part that measures engine temperature may have a problem.",
+     "meaning": "The sensor that measures engine temperature may have a problem.",
      "steps": [
       "Have a dealer check the car"
      ],
@@ -641,7 +641,7 @@
   },
   {
    "sign": "steering",
-   "name": "Steering help",
+   "name": "Power steering",
    "official": "Electric Power Steering (EPS) System Indicator",
    "color": "yellow",
    "colorSure": false,
@@ -652,8 +652,8 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "stop",
-     "title": "Steering help problem",
-     "meaning": "The system that makes steering easy has a problem. The wheel may get much harder to turn.",
+     "title": "Power steering problem",
+     "meaning": "The power steering, which makes the wheel easy to turn, has a problem. The wheel may get much harder to turn.",
      "steps": [
       "Stop somewhere safe",
       "Restart the engine",
@@ -670,7 +670,7 @@
      "label": "On, and the screen says do not drive",
      "urgency": "stop",
      "title": "Do not drive the car",
-     "meaning": "The steering help has a serious problem.",
+     "meaning": "The power steering has a serious problem.",
      "steps": [
       "Stop somewhere safe right away",
       "Call a dealer"
@@ -711,7 +711,7 @@
      "label": "Stays on",
      "urgency": "soon",
      "title": "Skid control may be off",
-     "meaning": "The car may not help you in a skid. Hill start help can be affected too.",
+     "meaning": "The car may not help you in a skid. Hill start assist can be affected too.",
      "steps": [
       "Have a dealer check it right away"
      ],
@@ -726,7 +726,7 @@
      "urgency": "care",
      "act": "Take a short drive",
      "title": "Resetting after battery work",
-     "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
+     "meaning": "This can come on after the battery was disconnected or died. Honda says a short drive above 12 mph should turn it off.",
      "steps": [
       "Drive a short distance above 12 mph",
       "Check that the light goes off",
@@ -773,7 +773,7 @@
      "urgency": "care",
      "act": "Take a short drive",
      "title": "Resetting after battery work",
-     "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
+     "meaning": "This can come on after the battery was disconnected or died. Honda says a short drive above 12 mph should turn it off.",
      "steps": [
       "Drive a short distance above 12 mph",
       "Check that the light goes off",
@@ -850,7 +850,7 @@
      "urgency": "care",
      "act": "Take a short drive",
      "title": "Resetting after battery work",
-     "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
+     "meaning": "This can come on after the battery was disconnected or died. Honda says a short drive above 12 mph should turn it off.",
      "steps": [
       "Drive a short distance above 12 mph",
       "Check that the light goes off",
@@ -1133,7 +1133,7 @@
   },
   {
    "sign": "individual",
-   "name": "Your own mode",
+   "name": "Custom mode",
    "official": "INDIVIDUAL Mode Indicator",
    "color": "white",
    "colorSure": false,
@@ -1144,7 +1144,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "info",
-     "title": "Your own drive mode is on",
+     "title": "Your custom drive mode is on",
      "meaning": "The car uses the settings you picked. Only manual cars have this.",
      "steps": [],
      "with": [],
@@ -1208,7 +1208,7 @@
   },
   {
    "sign": "autoStopWait",
-   "name": "Engine pause not available",
+   "name": "Auto stop-start not available",
    "official": "Auto Idle Stop Suspend Indicator",
    "color": "white",
    "colorSure": false,
@@ -1231,7 +1231,7 @@
   },
   {
    "sign": "autoStopOff",
-   "name": "Engine pause turned off",
+   "name": "Auto stop-start off",
    "official": "Auto Idle Stop OFF Indicator",
    "color": "yellow",
    "colorSure": false,
@@ -1242,8 +1242,8 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "info",
-     "title": "You turned the engine pause off",
-     "meaning": "The engine keeps running when you stop. The pause comes back the next time you start the car.",
+     "title": "You turned auto stop-start off",
+     "meaning": "The engine keeps running when you stop. Auto stop-start comes back the next time you start the car.",
      "steps": [],
      "with": [],
      "pages": [],
@@ -1254,7 +1254,7 @@
   },
   {
    "sign": "autoStopFault",
-   "name": "Engine pause problem",
+   "name": "Auto stop-start problem",
    "official": "Auto Idle Stop System Indicator (Amber)",
    "color": "yellow",
    "colorSure": true,
@@ -1265,8 +1265,8 @@
      "when": "flashing",
      "label": "Flashing",
      "urgency": "soon",
-     "title": "Engine pause has a problem",
-     "meaning": "The system that pauses the engine at stops is not working properly.",
+     "title": "Auto stop-start has a problem",
+     "meaning": "Auto stop-start, which turns the engine off at stops to save gas, is not working properly.",
      "steps": [
       "Have a dealer check the car"
      ],
@@ -1279,7 +1279,7 @@
   },
   {
    "sign": "cruiseFollow",
-   "name": "Cruise that follows traffic",
+   "name": "Adaptive cruise control",
    "official": "Adaptive Cruise Control (ACC) with Low Speed Follow Indicator (White/Green)",
    "color": "green",
    "colorSure": true,
@@ -1362,7 +1362,7 @@
      "urgency": "care",
      "act": "Take a short drive",
      "title": "Resetting after battery work",
-     "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
+     "meaning": "This can come on after the battery was disconnected or died. Honda says a short drive above 12 mph should turn it off.",
      "steps": [
       "Drive a short distance above 12 mph",
       "Check that the light goes off",
@@ -1439,7 +1439,7 @@
   },
   {
    "sign": "lane",
-   "name": "Lane help",
+   "name": "Lane assist",
    "official": "Lane Keeping Assist System (LKAS) Indicator (White/Green)",
    "color": "green",
    "colorSure": true,
@@ -1450,7 +1450,7 @@
      "when": "steady",
      "label": "White",
      "urgency": "info",
-     "title": "Lane help is ready",
+     "title": "Lane assist is ready",
      "meaning": "It is on but not steering yet. It is waiting to see the lane lines.",
      "steps": [],
      "with": [],
@@ -1463,7 +1463,7 @@
      "when": "steady",
      "label": "Green",
      "urgency": "info",
-     "title": "Lane help is working",
+     "title": "Lane assist is working",
      "meaning": "The car sees the lane lines and helps you stay in the middle. Keep your hands on the wheel.",
      "steps": [],
      "with": [],
@@ -1475,7 +1475,7 @@
   },
   {
    "sign": "laneFault",
-   "name": "Lane help problem",
+   "name": "Lane assist problem",
    "official": "Lane Keeping Assist System (LKAS) Indicator (Amber)",
    "color": "yellow",
    "colorSure": true,
@@ -1486,7 +1486,7 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "soon",
-     "title": "Lane help has a problem",
+     "title": "Lane assist has a problem",
      "meaning": "The car will not help you stay in your lane.",
      "steps": [
       "Steer and watch the lane yourself",
@@ -1503,7 +1503,7 @@
      "urgency": "care",
      "act": "Lighten the load",
      "title": "The car may be too heavy",
-     "meaning": "Lane help can pause when the car is over its weight limit.",
+     "meaning": "Lane assist can pause when the car is over its weight limit.",
      "steps": [
       "Lighten the load",
       "If it stays on, see a dealer"
@@ -1517,7 +1517,7 @@
   },
   {
    "sign": "safetyFault",
-   "name": "Crash help problem",
+   "name": "Crash prevention problem",
    "official": "Safety Support Indicator (Amber)",
    "color": "yellow",
    "colorSure": true,
@@ -1528,8 +1528,8 @@
      "when": "steady",
      "label": "Stays on",
      "urgency": "soon",
-     "title": "Some crash help is not working",
-     "meaning": "One of the systems that help you avoid a crash has a problem. This can be emergency braking, lane help or blind spot warning.",
+     "title": "Some crash prevention is not working",
+     "meaning": "One of the systems that help you avoid a crash has a problem. This can be emergency braking, lane assist or blind spot warning.",
      "steps": [
       "Drive as if they are off",
       "Have a dealer check the car"
@@ -1580,7 +1580,7 @@
      "urgency": "care",
      "act": "Lighten the load",
      "title": "The car may be too heavy",
-     "meaning": "Some of the crash help can pause when the car is over its weight limit.",
+     "meaning": "Some of the crash prevention can pause when the car is over its weight limit.",
      "steps": [
       "Lighten the load",
       "If it stays on, see a dealer"
@@ -1596,7 +1596,7 @@
      "urgency": "care",
      "act": "Take a short drive",
      "title": "Resetting after battery work",
-     "meaning": "This can come on after the battery was disconnected or went flat. Honda says a short drive above 12 mph should turn it off.",
+     "meaning": "This can come on after the battery was disconnected or died. Honda says a short drive above 12 mph should turn it off.",
      "steps": [
       "Drive a short distance above 12 mph",
       "Check that the light goes off",
@@ -1611,7 +1611,7 @@
   },
   {
    "sign": "safetyOn",
-   "name": "Crash help",
+   "name": "Crash prevention",
    "official": "Safety Support Indicator (Green/Gray)",
    "color": "green",
    "colorSure": true,
@@ -1622,7 +1622,7 @@
      "when": "steady",
      "label": "Green",
      "urgency": "info",
-     "title": "All crash help is on",
+     "title": "All crash prevention is on",
      "meaning": "All the systems that help you avoid a crash are switched on.",
      "steps": [],
      "with": [],
@@ -1635,7 +1635,7 @@
      "label": "Green and gray",
      "urgency": "info",
      "act": "Turn it back on in the menu",
-     "title": "Some crash help is off",
+     "title": "Some crash prevention is off",
      "meaning": "One or more of these systems is switched off, but not all.",
      "steps": [
       "Turn them on in the screen menu"
@@ -1649,8 +1649,8 @@
      "when": "steady",
      "label": "Gray",
      "urgency": "care",
-     "act": "Turn crash help back on",
-     "title": "All crash help is off",
+     "act": "Turn crash prevention back on",
+     "title": "All crash prevention is off",
      "meaning": "All four systems that help you avoid a crash are switched off.",
      "steps": [
       "Turn them on in the screen menu"
@@ -1746,8 +1746,8 @@
    "text": "Do not drive",
    "sign": "steering",
    "urgency": "stop",
-   "title": "Serious steering help problem",
-   "meaning": "This shows with the steering light. The steering help has a serious problem.",
+   "title": "Serious power steering problem",
+   "meaning": "This shows with the steering light. The power steering has a serious problem.",
    "steps": [
     "Stop somewhere safe right away",
     "Call a dealer"
@@ -1875,11 +1875,11 @@
    "text": "Maintenance Due Soon",
    "sign": "service",
    "urgency": "care",
-   "act": "Book a service soon",
+   "act": "Schedule service soon",
    "title": "Service is coming up",
    "meaning": "The engine oil has 15 percent or less of its life left.",
    "steps": [
-    "Book a service soon"
+    "Schedule service soon"
    ],
    "drive": "Yes",
    "pages": [],
@@ -1890,11 +1890,11 @@
    "text": "Maintenance Due Now",
    "sign": "service",
    "urgency": "care",
-   "act": "Book a service now",
+   "act": "Schedule service now",
    "title": "Service is due now",
    "meaning": "The engine oil is almost used up, with 5 percent or less left.",
    "steps": [
-    "Book a service as soon as possible"
+    "Schedule service as soon as possible"
    ],
    "drive": "Yes",
    "pages": [],
@@ -2007,7 +2007,7 @@
    "rows": [
     {
      "label": "Near E",
-     "text": "Fill up now. Running out can make the engine run badly and damage the exhaust cleaning parts."
+     "text": "Fill up now. Running out can make the engine run badly and damage the parts that clean the exhaust."
     },
     {
      "label": "Low fuel light",
@@ -2093,10 +2093,10 @@
   },
   {
    "id": "auto-stop-off",
-   "name": "Engine pause off",
+   "name": "Auto stop-start off",
    "official": "Auto Idle Stop OFF Button",
    "what": "Stops the engine from pausing at red lights.",
-   "how": "Press it once. The engine pause comes back the next time you start the car.",
+   "how": "Press it once. Auto stop-start comes back the next time you start the car.",
    "pages": [],
    "section": "Auto Idle Stop",
    "url": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202424IOM/enu/details/131229047-297057.html"
@@ -2136,7 +2136,7 @@
   },
   {
    "id": "lane-help",
-   "name": "Lane help",
+   "name": "Lane assist",
    "official": "LKAS Button",
    "what": "Helps you stay in the middle of your lane on a freeway.",
    "how": "Press it to turn it on or off. The light is white when ready and green when working.",
@@ -2168,7 +2168,7 @@
   },
   {
    "id": "recirculate",
-   "name": "Reuse inside air",
+   "name": "Recirculate air",
    "official": "Recirculation Button",
    "what": "Uses the air inside the car instead of outside air.",
    "how": "Press it to switch between inside and outside air.",
@@ -2281,9 +2281,9 @@
   },
   {
    "id": "crash-help",
-   "name": "Crash help settings",
+   "name": "Crash prevention settings",
    "official": "Safety Support Switch",
-   "what": "Opens the screen where you turn emergency braking, lane help and blind spot warning on or off.",
+   "what": "Opens the screen where you turn emergency braking, lane assist and blind spot warning on or off.",
    "how": "Press it, roll the wheel to the one you want, then push the wheel.",
    "limits": "You cannot turn emergency braking off while driving.",
    "pages": [],
@@ -2430,7 +2430,7 @@
   },
   {
    "id": "steering",
-   "name": "Steering help",
+   "name": "Power steering",
    "what": "Makes the steering wheel easy to turn.",
    "how": "It is electric. It can get hot if you turn the wheel a lot while parking, then helps less until it cools.",
    "normal": "The wheel can get heavier after a lot of turning at very low speed.",
@@ -2447,7 +2447,7 @@
    "name": "Fuel",
    "what": "Automatic cars run on regular gas, 87 or higher. Manual cars need premium, 91 or higher.",
    "how": "Up to 15 percent ethanol is fine. Do not use gas with methanol.",
-   "limits": "Gas with a lower number can make the engine knock and damage it.",
+   "limits": "Gas with a lower octane number can make the engine knock and damage it.",
    "signs": [
     "fuel"
    ],
@@ -2471,7 +2471,7 @@
   },
   {
    "id": "cruise",
-   "name": "Cruise that follows traffic",
+   "name": "Adaptive cruise control",
    "what": "Holds your speed and keeps a gap to the car ahead, down to a stop.",
    "how": "Set a speed at about 25 mph or more. The brake pedal or the cancel button stops it.",
    "normal": "A beep tells you when it turns itself off.",
@@ -2503,7 +2503,7 @@
   },
   {
    "id": "lane",
-   "name": "Lane help",
+   "name": "Lane assist",
    "what": "Helps you stay in your lane on freeways.",
    "how": "A camera watches the lane lines. The car steers a little and shakes the wheel if you drift.",
    "normal": "The wheel shakes lightly when you drift.",
@@ -2548,7 +2548,7 @@
   },
   {
    "id": "auto-stop",
-   "name": "Engine pause at stops",
+   "name": "Auto stop-start",
    "what": "Turns the engine off when you stop, to save fuel.",
    "how": "It starts again when you lift off the brake.",
    "normal": "The engine goes quiet at a stop and a green light comes on.",
@@ -2565,7 +2565,7 @@
   },
   {
    "id": "low-speed-braking",
-   "name": "Parking crash help",
+   "name": "Auto-braking when parking",
    "what": "Helps you avoid hitting a wall or object at very low speed.",
    "how": "Sensors in the bumpers spot objects. The car can brake or cut engine power.",
    "off": "You get no braking help when parking.",
@@ -2580,7 +2580,7 @@
   },
   {
    "id": "engine-clean",
-   "name": "Exhaust cleaning",
+   "name": "Emissions system",
    "what": "Keeps the exhaust cleaner.",
    "how": "The car checks these parts by itself and turns on the check engine light if something is wrong.",
    "off": "Driving on can damage these parts and the engine.",
@@ -2690,7 +2690,7 @@
   },
   {
    "id": "oil-capacity",
-   "name": "Oil needed for a change",
+   "name": "Oil needed for an oil change",
    "value": "1.5 engine: 3.7 quarts with a new filter. 2.0 engine: 4.4 quarts with a new filter",
    "pages": [],
    "section": "Specifications",
@@ -2749,7 +2749,7 @@
     "Set the parking brake. Shift to park, or reverse if manual.",
     "Turn on the hazard lights and switch the car off.",
     "Get everyone out and block the opposite wheel.",
-    "Loosen each wheel nut about one turn.",
+    "Loosen each lug nut about one turn.",
     "Put the jack under the point nearest the flat tire.",
     "Lift the car until the tire is off the ground.",
     "Swap the tire and put the nuts back on.",
@@ -3080,7 +3080,7 @@
    "name": "Steering gets heavy while parking",
    "urgency": "care",
    "act": "Stop turning the wheel for a while",
-   "title": "Steering help is hot",
+   "title": "Power steering is hot",
    "meaning": "A lot of turning at very low speed can heat it up. It comes back once it cools down.",
    "steps": [
     "Stop turning the wheel for a while",
@@ -3177,7 +3177,7 @@
    "urgency": "care",
    "act": "Check which gas you use",
    "title": "It may be the wrong gas",
-   "meaning": "Gas with a number that is too low can cause this and can damage the engine.",
+   "meaning": "Gas with too low an octane number can cause this and can damage the engine.",
    "steps": [
     "Use 87 or higher, 91 for manual"
    ],

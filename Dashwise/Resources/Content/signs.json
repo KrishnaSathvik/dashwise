@@ -154,7 +154,7 @@
  },
  {
   "id": "steering",
-  "name": "Steering help",
+  "name": "Power steering",
   "looks": "A steering wheel, often with an exclamation mark",
   "color": "yellow",
   "otherColors": [
@@ -191,7 +191,7 @@
  },
  {
   "id": "steeringYellow",
-  "name": "Steering help reduced",
+  "name": "Power steering reduced",
   "looks": "A steering wheel with an exclamation mark, in yellow",
   "color": "yellow",
   "otherColors": [],
@@ -541,7 +541,7 @@
  },
  {
   "id": "autoStopWait",
-  "name": "Engine pause not available",
+  "name": "Auto stop-start not available",
   "looks": "A letter A in a circle arrow, crossed out or in another color",
   "color": "white",
   "otherColors": [
@@ -575,7 +575,7 @@
  },
  {
   "id": "autoStopOff",
-  "name": "Engine pause turned off",
+  "name": "Auto stop-start off",
   "looks": "A letter A in a circle arrow with the word OFF",
   "color": "yellow",
   "otherColors": [
@@ -612,7 +612,7 @@
  },
  {
   "id": "autoStopFault",
-  "name": "Engine pause problem",
+  "name": "Auto stop-start problem",
   "looks": "A letter A in a circle arrow, flashing or in yellow",
   "color": "yellow",
   "otherColors": [],
@@ -982,7 +982,7 @@
  },
  {
   "id": "brakeYellow",
-  "name": "Brake help problem",
+  "name": "Brake assist problem",
   "looks": "The word BRAKE, or the brake circle, in yellow",
   "color": "yellow",
   "otherColors": [],
@@ -1733,7 +1733,7 @@
  },
  {
   "id": "attention",
-  "name": "Tired driver alert",
+  "name": "Drowsy driver alert",
   "looks": "A coffee cup",
   "color": "yellow",
   "otherColors": [
@@ -1941,7 +1941,7 @@
  },
  {
   "id": "parkBrakeOff",
-  "name": "Parking crash help off",
+  "name": "Auto-braking when parking off",
   "looks": "A car with an arrow behind it and the word OFF",
   "color": "yellow",
   "otherColors": [],
@@ -1977,7 +1977,7 @@
  },
  {
   "id": "safetyFault",
-  "name": "Crash help problem",
+  "name": "Crash prevention problem",
   "looks": "A car with lines around it, in yellow",
   "color": "yellow",
   "otherColors": [],
@@ -2015,7 +2015,7 @@
  },
  {
   "id": "safetyOn",
-  "name": "Crash help",
+  "name": "Crash prevention",
   "looks": "A car with lines around it, in green or gray",
   "color": "green",
   "otherColors": [
@@ -2050,7 +2050,7 @@
  },
  {
   "id": "lane",
-  "name": "Lane help",
+  "name": "Lane assist",
   "looks": "A car between two dashed lane lines",
   "color": "green",
   "otherColors": [
@@ -2091,7 +2091,7 @@
  },
  {
   "id": "laneAssist",
-  "name": "Lane help on",
+  "name": "Lane assist on",
   "looks": "A car inside a circle with lane lines",
   "color": "green",
   "otherColors": [
@@ -2125,8 +2125,8 @@
  },
  {
   "id": "laneFault",
-  "name": "Lane help problem",
-  "looks": "The lane help picture in yellow",
+  "name": "Lane assist problem",
+  "looks": "The lane assist picture in yellow",
   "color": "yellow",
   "otherColors": [],
   "system": "lane",
@@ -2271,7 +2271,7 @@
  },
  {
   "id": "steeringAssist",
-  "name": "Highway steering help",
+  "name": "Highway steering assist",
   "looks": "A steering wheel, often next to your set speed",
   "color": "green",
   "otherColors": [
@@ -2309,7 +2309,7 @@
  },
  {
   "id": "proPilot",
-  "name": "Highway driving help",
+  "name": "Highway driving assist",
   "looks": "A small car inside a circle",
   "color": "blue",
   "otherColors": [
@@ -2562,7 +2562,7 @@
  },
  {
   "id": "cruiseFollow",
-  "name": "Cruise that follows traffic",
+  "name": "Adaptive cruise control",
   "looks": "A car with a speed dial, or the back of a car with lines below it",
   "color": "green",
   "otherColors": [
@@ -2676,7 +2676,7 @@
  },
  {
   "id": "carAhead",
-  "name": "Car ahead seen",
+  "name": "Car ahead detected",
   "looks": "The back of a car on a road",
   "color": "white",
   "otherColors": [
@@ -4135,7 +4135,7 @@
  },
  {
   "id": "individual",
-  "name": "Your own mode",
+  "name": "Custom mode",
   "looks": "The word INDIVIDUAL",
   "color": "white",
   "otherColors": [],

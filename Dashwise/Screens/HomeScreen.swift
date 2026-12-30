@@ -53,8 +53,8 @@ struct HomeScreen: View {
         let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
         return layout {
             other("Describe it", .words, "describe", "Describe the light in your own words") { app.open(.describe("")) }
-            other("Words on screen", .message, "messages", "Words on the car\u{2019}s screen") { app.open(.messages) }
-            other("Sound or smell", .sound, "symptoms", "A sound, a smell or a feeling") { app.open(.symptoms) }
+            other("Message from the car", .message, "messages", "A message on the car\u{2019}s screen") { app.open(.messages) }
+            other("Sound, smell or feel", .sound, "symptoms", "A sound, a smell or a feeling") { app.open(.symptoms) }
         }
     }
     private func other(_ title: String, _ icon: Glyph.Kind, _ id: String, _ spoken: String, action: @escaping () -> Void) -> some View {
@@ -69,19 +69,30 @@ struct HomeScreen: View {
     }
     private var bar: some View {
         HStack(spacing: 8) {
-            Button { app.open(.car) } label: {
-                HStack(spacing: 8) {
-                    if !textSize.isAccessibilitySize { CarPicture(car: app.car) }
-                    Text(app.car?.shortName ?? "Choose your car").type(17, 600).lineLimit(1).minimumScaleFactor(0.7)
-                    Image(systemName: "chevron.down").font(.system(size: 13, weight: .semibold)).foregroundStyle(Look.soft)
-                }
-                .frame(minHeight: 44).contentShape(.rect)
+            if let car = app.car {
+                Menu {
+                    ForEach(app.garage.cars) { c in
+                        Button { app.changeCar { $0.current = c.id } } label: { if c.id == car.id { Label(c.shortName, systemImage: "checkmark") } else { Text(c.shortName) } }
+                    }
+                    Divider()
+                    Button { app.cover = .addCar } label: { Label("Add a car", systemImage: "plus") }
+                } label: { name(car.shortName, "chevron.down") }
+                .accessibilityLabel("\(car.shortName). Switch cars").accessibilityIdentifier("car-switch")
+            } else {
+                Button { app.cover = .addCar } label: { name("Add your car", "plus") }.accessibilityIdentifier("car-switch")
             }
-            .accessibilityLabel(app.car.map { "\($0.shortName). Your car, service and recalls" } ?? "Choose your car").accessibilityIdentifier("car-switch")
             Spacer(minLength: 0)
             Button { app.open(.settings) } label: { Glyph(.gear, size: 22).frame(width: 44, height: 44, alignment: .trailing).contentShape(.rect) }.accessibilityLabel("Settings").accessibilityIdentifier("settings")
         }
         .buttonStyle(Quiet()).foregroundStyle(Look.ink).padding(.leading, Look.side - 10)
+    }
+    private func name(_ text: String, _ icon: String) -> some View {
+        HStack(spacing: 8) {
+            if !textSize.isAccessibilitySize { CarPicture(car: app.car) }
+            Text(text).type(17, 600).lineLimit(1).minimumScaleFactor(0.7)
+            Image(systemName: icon).font(.system(size: 13, weight: .semibold)).foregroundStyle(Look.soft)
+        }
+        .foregroundStyle(Look.ink).frame(minHeight: 44).contentShape(.rect)
     }
     private var lights: some View {
         let signs = app.homeSigns(app.guide), big = textSize.isAccessibilitySize

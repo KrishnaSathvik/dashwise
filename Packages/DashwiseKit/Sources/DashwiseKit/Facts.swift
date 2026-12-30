@@ -29,6 +29,17 @@ extension Advised {
     }
 }
 
+extension Advised {
+    /// The advice sends the driver to someone who can check or fix it, so a repair shop nearby is worth showing.
+    public var needsShop: Bool { Shop.isNeeded(action: action, steps: steps ?? []) && urgency != .info }
+}
+public enum Shop {
+    public static func isNeeded(action: String, steps: [String]) -> Bool {
+        let all = ([action] + steps).joined(separator: " / ").lowercased()
+        return ["checked", "dealer", "a shop", "tire shop", "schedule", "contact tesla", "fixed", "repaired", "replaced", "serviced", "balanced"].contains { all.contains($0) }
+    }
+}
+
 /// Where a fact can be read by the driver.
 public struct Source: Codable, Hashable, Sendable {
     public var car: String?
@@ -276,9 +287,25 @@ public struct Guide: Codable, Sendable, Identifiable {
         for h in hood ?? [] { if let e = h.engine, !out.contains(e) { out.append(e) } }
         return out
     }
+    /// The plan and the parts under the hood differ between engines, so it helps to know which one it is. Asked only there.
+    public var engineMatters: Bool { allService.contains { $0.name.contains(" engine)") } }
+    /// The versions a driver can pick from. Seats have no facts of their own.
+    public var choices: [String] { (versions ?? []).filter { !$0.contains("seats") } }
+    /// The version a car number stands for, when only one fits: "2.5 liter, 4 cylinders" with "All-wheel drive".
+    public func version(engine: String?, drive: String?) -> String? {
+        let liters = engine.map { String($0.prefix(3)) }, wheels = drive.map { $0.lowercased() }
+        let fits = choices.filter { v in
+            let v = v.lowercased()
+            if v.contains("engine"), let liters, !v.hasPrefix(liters) { return false }
+            if v.contains("-wheel drive"), let wheels, !v.contains(wheels) { return false }
+            return true
+        }
+        return fits.count == 1 ? fits[0] : nil
+    }
     /// Service items for one version. Names carry the engine in brackets when it matters.
     public func service(version: String?) -> [ServiceItem] {
         allService.filter { item in
+            if let version, version.contains("front-wheel"), item.name.hasPrefix("All-wheel") { return false }
             guard let open = item.name.lastIndex(of: "("), let version else { return !item.id.hasSuffix("-turbo") }
             return version.contains(String(item.name[item.name.index(after: open)...].prefix(3)))
         }

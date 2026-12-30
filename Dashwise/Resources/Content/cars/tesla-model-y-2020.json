@@ -57,7 +57,7 @@
   },
   {
    "sign": "brakeYellow",
-   "name": "Brake help problem",
+   "name": "Brake assist problem",
    "official": "Brake system indicator (amber), brake booster fault",
    "color": "yellow",
    "colorSure": true,
@@ -69,8 +69,8 @@
      "when": "any",
      "label": "Yellow BRAKE on the screen",
      "urgency": "stop",
-     "title": "Brake help is not working",
-     "meaning": "The part that makes the brake pedal easy to press has a problem. The pedal can feel stiffer and stopping can take longer.",
+     "title": "Brake assist is not working",
+     "meaning": "The brake booster, which makes the pedal easy to press, has a problem. The pedal can feel stiffer and stopping can take longer.",
      "steps": [
       "Press the brake pedal firmly and steadily",
       "Stop when it is safe",
@@ -206,7 +206,7 @@
      "meaning": "Your car can’t check the tire pressure right now, so it may not warn you about a low tire.",
      "steps": [
       "Check your tires with a gauge",
-      "Book service in the Tesla app"
+      "Schedule service in the Tesla app"
      ],
      "with": [],
      "pages": [],
@@ -236,7 +236,7 @@
       "Fasten every seat belt",
       "Take heavy things off empty seats"
      ],
-     "note": "If everyone is buckled and it stays on, book service and don’t use that seat.",
+     "note": "If everyone is buckled and it stays on, schedule service and don’t use that seat.",
      "with": [],
      "pages": [],
      "section": "Car Status",
@@ -684,7 +684,7 @@
      "label": "Blue on the screen",
      "urgency": "info",
      "act": "Turn on the heat in the app",
-     "title": "The big battery is cold",
+     "title": "The high-voltage battery is cold",
      "meaning": "Some of the battery’s energy can’t be used until it warms up. Charging, speeding up and slowing by the motor may be weaker.",
      "steps": [
       "Turn on climate in the Tesla app"
@@ -834,7 +834,7 @@
   },
   {
    "sign": "steeringAssist",
-   "name": "Highway steering help",
+   "name": "Highway steering assist",
    "official": "Autosteer indicator",
    "color": "blue",
    "colorSure": true,
@@ -862,7 +862,7 @@
      "when": "any",
      "label": "Gray wheel on the screen",
      "urgency": "info",
-     "title": "Highway steering help is ready but off",
+     "title": "Highway steering assist is ready but off",
      "meaning": "You can switch it on, but right now you’re steering.",
      "steps": [],
      "with": [],
@@ -889,7 +889,7 @@
      "urgency": "care",
      "act": "Take the wheel now",
      "title": "Your car can’t steer right now",
-     "meaning": "The highway steering help has stopped working. You need to steer.",
+     "meaning": "Highway steering assist has stopped working. You need to steer.",
      "steps": [
       "Take the steering wheel now",
       "Drive the car yourself"
@@ -1233,8 +1233,8 @@
    "text": "Power limited - OK to drive: Vehicle may not restart after this drive",
    "sign": "electric",
    "urgency": "stop",
-   "title": "Problem with the big battery",
-   "meaning": "Your car has seen an electrical problem in the big battery system over several drives. It may not start again once you stop.",
+   "title": "Problem with the high-voltage battery",
+   "meaning": "Your car has seen an electrical problem in the high-voltage battery system over several drives. It may not start again once you stop.",
    "steps": [
     "Pull over somewhere safe",
     "Do not drive any further",
@@ -1256,7 +1256,7 @@
     "Charge the car right away",
     "If you can’t, call Roadside Assistance"
    ],
-   "note": "If it comes back with 5% or more showing, book service.",
+   "note": "If it comes back with 5% or more showing, schedule service.",
    "pages": [],
    "section": "Troubleshooting Alerts, BMS_a069",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -1284,8 +1284,8 @@
    "title": "Problem with the motor system",
    "meaning": "Your car may have less power and speed up more slowly. It may also shut down while you drive.",
    "steps": [
-    "Book service as soon as you can",
-    "Book it even if the message goes"
+    "Schedule service as soon as you can",
+    "Schedule it even if the message goes away"
    ],
    "drive": "Only to get it checked",
    "pages": [],
@@ -1297,13 +1297,13 @@
    "sign": "electric",
    "urgency": "soon",
    "act": "Don’t charge the car",
-   "title": "Problem with the big battery",
-   "meaning": "Your car found an electrical problem in the big battery system while parked. It may not charge or drive.",
+   "title": "Problem with the high-voltage battery",
+   "meaning": "Your car found an electrical problem in the high-voltage battery system while parked. It may not charge or drive.",
    "steps": [
     "Do not charge the car",
     "Stop if anything smells or sounds strange",
     "If so, call Roadside Assistance",
-    "Otherwise book service if it stays"
+    "Otherwise schedule service if it stays"
    ],
    "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "If you notice a strange smell, a strange sound or damage near the battery, stop using the car at once.",
@@ -1316,13 +1316,13 @@
    "sign": "electric",
    "urgency": "soon",
    "act": "Don’t charge the car",
-   "title": "Problem with the big battery",
-   "meaning": "Your car found a problem in the big battery system. It may not charge, drive or start again after you stop.",
+   "title": "Problem with the high-voltage battery",
+   "meaning": "Your car found a problem in the high-voltage battery system. It may not charge, drive or start again after you stop.",
    "steps": [
     "Do not charge the car",
     "Stop if anything smells or sounds strange",
     "If so, call Roadside Assistance",
-    "Otherwise book service if it stays"
+    "Otherwise schedule service if it stays"
    ],
    "drive": "The manual doesn’t say. If in doubt, don’t",
    "note": "Three different problems show these same words. This is the most careful advice for all three.",
@@ -1338,10 +1338,10 @@
    "text": "High voltage battery requires service: Acceleration and charging performance reduced",
    "sign": "electric",
    "urgency": "soon",
-   "title": "The big battery needs service",
+   "title": "The high-voltage battery needs service",
    "meaning": "Your car has less speed, power and range, and charges more slowly, because of a problem inside the battery.",
    "steps": [
-    "Book service as soon as you can",
+    "Schedule service as soon as you can",
     "Keep the battery above 30%"
    ],
    "drive": "Yes, for now",
@@ -1354,10 +1354,10 @@
    "text": "High voltage battery performance limited: OK to drive - Schedule service soon",
    "sign": "electric",
    "urgency": "soon",
-   "title": "The big battery needs service",
+   "title": "The high-voltage battery needs service",
    "meaning": "A problem inside the battery is holding it back. You may get less range and charging may take longer.",
    "steps": [
-    "Book service soon",
+    "Schedule service soon",
     "Keep the battery above 30%"
    ],
    "drive": "Yes, for now",
@@ -1374,7 +1374,7 @@
    "title": "The battery can’t fill up fully",
    "meaning": "A problem inside the battery limits how much it can charge, so you have less range. Charging won’t start above 50%.",
    "steps": [
-    "Book service if the message stays"
+    "Schedule service if the message stays"
    ],
    "drive": "Yes, for now",
    "note": "Tesla says you can keep driving while this shows.",
@@ -1390,7 +1390,7 @@
    "title": "The battery won’t charge past 50%",
    "meaning": "A problem inside the battery stops it from charging above half.",
    "steps": [
-    "Book service if the message stays"
+    "Schedule service if the message stays"
    ],
    "drive": "Yes, for now",
    "note": "Tesla says you can keep driving while this shows.",
@@ -1407,7 +1407,7 @@
    "meaning": "The rear motor keeps the car moving, but you may have less power and speed.",
    "steps": [
     "Drive on to where you’re going",
-    "Book service if it comes back"
+    "Schedule service if it comes back"
    ],
    "drive": "Yes, for now",
    "note": "Tesla says you can keep driving while this shows. If it’s gone on the next drive, you don’t need to do anything.",
@@ -1422,7 +1422,7 @@
    "title": "The transmission oil needs checking",
    "meaning": "Your car has seen something that means the oil in the transmission should be checked.",
    "steps": [
-    "Book service"
+    "Schedule service"
    ],
    "drive": "Yes, for now",
    "note": "Tesla says you can drive for now. Driving for a long time with this message can ruin the transmission.",
@@ -1456,7 +1456,7 @@
    "meaning": "The back tires are more worn than the front ones. This isn’t a flat tire.",
    "steps": [
     "Look at how worn all tires are",
-    "Book service to swap the tires around"
+    "Schedule service to rotate the tires"
    ],
    "drive": "Not on worn out tires",
    "note": "The tires may need replacing if they’re too worn. Worn tires grip less on wet roads.",
@@ -1473,7 +1473,7 @@
    "meaning": "Your car won’t brake by itself in an emergency during this drive. The normal brakes aren’t affected.",
    "steps": [
     "Check again on your next drive",
-    "Book service if it keeps coming back"
+    "Schedule service if it keeps coming back"
    ],
    "drive": "Yes",
    "pages": [],
@@ -1486,11 +1486,11 @@
    "urgency": "care",
    "act": "Drive the car yourself",
    "title": "Driving help is off for now",
-   "meaning": "Highway steering help, cruise control, emergency braking and crash warnings may not work on this drive.",
+   "meaning": "Highway steering assist, cruise control, emergency braking and crash warnings may not work on this drive.",
    "steps": [
     "Drive the car yourself",
     "Look for other messages on the screen",
-    "Book service if it keeps coming back"
+    "Schedule service if it keeps coming back"
    ],
    "drive": "Yes",
    "pages": [],
@@ -1502,8 +1502,8 @@
    "sign": "steeringAssist",
    "urgency": "care",
    "act": "Take the wheel now",
-   "title": "Too fast for highway steering help",
-   "meaning": "Highway steering help has switched off because you went over its speed limit.",
+   "title": "Too fast for highway steering assist",
+   "meaning": "Highway steering assist has switched off because you went over its speed limit.",
    "steps": [
     "Take the steering wheel now",
     "Steer yourself for this whole drive"
@@ -1519,7 +1519,7 @@
    "urgency": "care",
    "act": "Take the wheel now",
    "title": "Your car can’t steer right now",
-   "meaning": "The highway steering help has stopped working. You need to steer.",
+   "meaning": "Highway steering assist has stopped working. You need to steer.",
    "steps": [
     "Take the steering wheel now",
     "Drive the car yourself"
@@ -1535,11 +1535,11 @@
    "urgency": "care",
    "act": "Drive the car yourself",
    "title": "The front camera can’t see well",
-   "meaning": "Cruise control and highway steering help are off because the front camera is blocked or blinded.",
+   "meaning": "Cruise control and highway steering assist are off because the front camera is blocked or blinded.",
    "steps": [
     "Drive the car yourself",
     "Clean the top middle of the windshield",
-    "Book service if it stays"
+    "Schedule service if it stays"
    ],
    "drive": "Yes",
    "note": "Tesla says you can keep driving while this shows.",
@@ -1553,12 +1553,12 @@
    "urgency": "info",
    "act": "Keep driving as normal",
    "title": "The cameras are still learning",
-   "meaning": "Cruise control and highway steering help come on once the cameras are set. This usually takes 20 to 25 miles.",
+   "meaning": "Cruise control and highway steering assist come on once the cameras are set. This usually takes 20 to 25 miles.",
    "steps": [
     "Keep driving as normal"
    ],
    "drive": "Yes",
-   "note": "If it isn’t done after 100 miles, book service.",
+   "note": "If it isn’t done after 100 miles, schedule service.",
    "pages": [],
    "section": "Troubleshooting Alerts, APP_w224",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
@@ -1572,7 +1572,7 @@
    "meaning": "Something is stopping cruise control from working right now.",
    "steps": [
     "Drive the car yourself",
-    "Book service if it keeps coming back"
+    "Schedule service if it keeps coming back"
    ],
    "drive": "Yes",
    "note": "Tesla says you can keep driving while this shows.",
@@ -1590,7 +1590,7 @@
    "steps": [
     "Drive on to where you’re going",
     "Clean the cameras before your next drive",
-    "Book service if it stays"
+    "Schedule service if it stays"
    ],
    "drive": "Yes",
    "note": "Tesla says you can keep driving while this shows.",
@@ -1607,7 +1607,7 @@
    "meaning": "A hazy film on the glass is blocking the front camera, so driving help may be limited.",
    "steps": [
     "Drive on to where you’re going",
-    "Book a cleaning if it comes back"
+    "Schedule a cleaning if it comes back"
    ],
    "drive": "Yes",
    "note": "The spot is inside the camera cover, so Tesla cleans it.",
@@ -1624,7 +1624,7 @@
    "meaning": "Your car won’t hold itself still when you stop.",
    "steps": [
     "Keep the brake pedal pressed when stopped",
-    "Book service if it stays"
+    "Schedule service if it stays"
    ],
    "drive": "Yes",
    "note": "Tesla says you can keep driving while this shows.",
@@ -1659,7 +1659,7 @@
    "meaning": "Something near the inside roof lights is blocking the sensor that looks for people in the seats.",
    "steps": [
     "Remove anything near the roof lights",
-    "Book service if the message stays"
+    "Schedule service if the message stays"
    ],
    "drive": "Do the steps below first",
    "pages": [],
@@ -1677,7 +1677,7 @@
     "Place the key card behind the cup holders",
     "Press the brake pedal again"
    ],
-   "note": "A flat battery in your phone or key fob can cause this. The words on the screen may differ a little.",
+   "note": "A dead battery in your phone or key fob can cause this. The words on the screen may differ a little.",
    "pages": [],
    "section": "Starting and Powering Off",
    "url": "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-E75DB1EC-A705-4784-9983-DE677D1BF7C1.html"
@@ -1873,7 +1873,7 @@
    "title": "Problem with the charging socket",
    "meaning": "Some chargers may not work, like home chargers. Tesla fast chargers should still work.",
    "steps": [
-    "Book service",
+    "Schedule service",
     "Use a Tesla Supercharger until then"
    ],
    "pages": [],
@@ -2087,7 +2087,7 @@
   },
   {
    "id": "lane",
-   "name": "Highway steering help",
+   "name": "Highway steering assist",
    "official": "Autosteer (Beta)",
    "where": "Right stalk",
    "label": "Steering wheel symbol on the screen",
@@ -2123,7 +2123,7 @@
   },
   {
    "id": "recirculate",
-   "name": "Reuse inside air",
+   "name": "Recirculate air",
    "official": "Recirculation",
    "where": "Touchscreen, climate controls",
    "what": "Chooses between outside air and reusing the air in the cabin.",
@@ -2429,7 +2429,7 @@
   {
    "id": "electric-drive",
    "name": "Electric motors",
-   "what": "Move the car using power from the big battery under the floor.",
+   "what": "Move the car using power from the high-voltage battery under the floor.",
    "how": "When you lift off the accelerator, the motor slows the car and puts power back in the battery.",
    "normal": "A soft whine when speeding up, or a click from the floor when you start.",
    "off": "You may have less power, or the car may stop.",
@@ -2445,7 +2445,7 @@
   },
   {
    "id": "battery",
-   "name": "Big battery",
+   "name": "High-voltage battery",
    "what": "Stores the energy that drives the car.",
    "how": "The car heats or cools it to keep it in good shape.",
    "normal": "Fans, humming and pumping sounds while parked or charging.",
@@ -2527,7 +2527,7 @@
   },
   {
    "id": "lane",
-   "name": "Lane help",
+   "name": "Lane assist",
    "what": "Warns you when you drift out of your lane.",
    "how": "It shakes the steering wheel. Set to Assist, it also steers you back a little.",
    "normal": "The steering wheel shakes when you cross a line.",
@@ -2581,7 +2581,7 @@
    "what": "Makes a sound so people walking can hear the car.",
    "how": "It plays below about 19 mph and in Reverse.",
    "normal": "A whirring sound at low speed.",
-   "off": "People may not hear you coming. Book service.",
+   "off": "People may not hear you coming. Schedule service.",
    "limits": "Don’t count on people hearing it.",
    "signs": [],
    "pages": [],
@@ -2616,8 +2616,8 @@
   {
    "id": "coolant",
    "name": "Battery coolant",
-   "what": "The liquid that keeps the big battery at the right temperature.",
-   "never": "Don’t open the cap or add any. If the screen says it’s low, book service.",
+   "what": "The liquid that keeps the high-voltage battery at the right temperature.",
+   "never": "Don’t open the cap or add any. If the screen says it’s low, schedule service.",
    "spot": "The manual’s text doesn’t say where it is",
    "engine": "All versions",
    "pages": [],
@@ -2680,7 +2680,7 @@
   },
   {
    "id": "wheel-nuts",
-   "name": "Wheel nut tightness",
+   "name": "Lug nut tightness",
    "value": "129 lb-ft",
    "note": "For the shop. Uses a 21 mm socket.",
    "pages": [],
@@ -2689,7 +2689,7 @@
   },
   {
    "id": "big-battery",
-   "name": "Big battery",
+   "name": "High-voltage battery",
    "value": "Lithium-ion, about 345 volts",
    "note": "Don’t leave the car above 140°F or below -22°F for more than 24 hours at a time.",
    "pages": [],
@@ -2743,7 +2743,7 @@
   },
   {
    "id": "tow",
-   "name": "Most it can tow",
+   "name": "Towing limit",
    "value": "3,500 lb with up to 3 people",
    "note": "Less with more people or some wheels. With 4 or 5 people it’s 3,300 lb on 19 or 21 inch wheels and 2,300 lb on 20 inch wheels.",
    "pages": [],
@@ -2942,7 +2942,7 @@
  "service": [
   {
    "id": "tire-rotation",
-   "name": "Swap the tires around",
+   "name": "Rotate the tires",
    "everyMiles": 6250,
    "kind": "rotate",
    "hard": "Sooner if the tread differs by 2/32 inch or more between tires",
@@ -3159,7 +3159,7 @@
    "sense": "smell",
    "name": "Strange smell or sound near the battery",
    "urgency": "stop",
-   "title": "The big battery may be damaged",
+   "title": "The high-voltage battery may be damaged",
    "meaning": "With a battery message on the screen, a strange smell, sound or damage near the battery is serious.",
    "steps": [
     "Stop using the car",
@@ -3178,7 +3178,7 @@
    "meaning": "People walking may not hear your car coming.",
    "steps": [
     "Watch out for people walking",
-    "Book service"
+    "Schedule service"
    ],
    "drive": "The manual doesn’t say. If in doubt, don’t",
    "pages": [],
@@ -3190,7 +3190,7 @@
    "sense": "sound",
    "name": "Clunk from the floor at start",
    "urgency": "info",
-   "title": "The big battery is switching on",
+   "title": "The high-voltage battery is switching on",
    "meaning": "This is normal. The car connects the battery when you start and disconnects it when parked.",
    "steps": [],
    "pages": [],

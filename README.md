@@ -21,7 +21,7 @@ GitHub runs the package tests on every push. Its Macs are used only when a commi
 
 ## Cars it knows
 
-2019 Nissan Altima, 2024 Toyota RAV4, 2024 Honda CR-V, 2024 Honda Civic and Tesla Model Y (2020 to 2024). Any other car gets general help, and the app says so on every answer.
+2019 Nissan Altima, 2024 Toyota RAV4, 2024 Honda CR-V, 2024 Honda Civic and Tesla Model Y (2020 to 2024). Any other car gets general advice, and the app says so on every answer.
 
 To add a car: read its official manual, add a file like `research/nissan-altima-2019.json`, run `scripts/content/build.py`, then the package tests. They check that every light has a drawing, an urgency, steps and a source.
 
@@ -39,8 +39,8 @@ For the privacy questions: the app collects nothing. Looking up a car number or 
 
 ## What has been tested
 
-- The app builds on GitHub's Macs with Xcode 26. Sixteen walk-throughs in a simulator cover every flow, also flashing, not sure, setup skipped, the wrong light, words on the screen, no connection, permissions refused and large text. One of them checks that no screen says how the car is. All sixteen passed together in one run on December 30, 2026. Three small changes to the look came after that run: the key pictures at night, short texts under search results, and the photo button above the lights at very large text.
-- Every screen was photographed in light and in dark and looked at one by one. `scripts/screens.txt` lists all 94.
+- The app builds on GitHub's Macs with Xcode 26. Walk-throughs in a simulator cover every flow, starting from a new phone: the first light, adding the car after the answer, a car we have no manual for, flashing, not sure, the wrong light, a message on the screen, needing a tow, just curious, no connection, permissions refused and large text. One of them checks that no screen says how the car is. Sixteen passed together in one run on December 30, 2026. The new start, the My car tab and the nearby search came after that run.
+- Every screen was photographed in light and in dark and looked at one by one. `scripts/screens.txt` lists all 104.
 - The facts and logic have their own tests, which run on every push. One checks that the title of every answer fits its steps and "Can I keep driving?".
 - The photo finder noticed about 7 of 10 lights in 12 real photos kept aside for the test. When it called a match clear, it was right 37 of 38 times with the car known, and 34 of 34 without. The driver confirms every match. See `scripts/finder/README.md`.
 

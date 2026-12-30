@@ -1,9 +1,9 @@
 # name, seconds to wait, what to open (_ is a space), more switches. In the order a driver meets them. Each is taken in light and dark.
-01-first-time 5 -
-02-which-one 4 version:nissan-altima-2019
-03-other-car 4 other
-04-car-number 5 vin
-05-car-number-no-camera 5 vin -dwDenied YES
+01-welcome 5 -
+02-what-do-you-drive 4 add
+03-which-model 4 make:Nissan
+04-vin 5 vin
+05-vin-no-camera 5 vin -dwDenied YES
 06-no-manual-yet 5 notCovered -dwExample YES -dwCar other
 07-home 5 home -dwExample YES
 08-home-no-car 5 home
@@ -93,3 +93,13 @@
 92-symptom-stop 5 symptom:overheating -dwExample YES
 93-message-get-checked 5 message:CVT -dwExample YES
 94-smell 5 symptom:exhaust-smell -dwExample YES
+95-which-year 4 year:tesla-model-y-2020
+96-any-other-car 4 other:Ford
+97-answer-any-car-more 5 answer:abs:0 -dwDown YES
+98-service-which-engine 5 service -dwExample YES -dwCar nissan-altima-2019
+99-my-car-other-car 5 car -dwExample YES -dwCar other
+100-symptom-no-car 5 symptoms
+101-messages-no-car 5 messages
+102-help-no-car 5 help
+103-welcome-large-text 5 - -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
+104-learn-no-car 5 learn

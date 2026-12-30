@@ -30,7 +30,7 @@ enum Example {
         if wanted == "other" { g.incidents = [] }
         g.services = [
             ServiceDone(car: altima.id, item: "engine-oil", name: "Engine oil and filter", date: now - 330 * day, miles: 36_900, cost: 68),
-            ServiceDone(car: altima.id, item: "tire-rotation", name: "Swap the tires around", date: now - 120 * day, miles: 41_300),
+            ServiceDone(car: altima.id, item: "tire-rotation", name: "Rotate the tires", date: now - 120 * day, miles: 41_300),
             ServiceDone(car: altima.id, item: "cabin-filter", name: "Cabin air filter", date: now - 330 * day, miles: 36_900, cost: 32),
         ]
         g.helpName = "My roadside plan"; g.helpNumber = "555-0100"

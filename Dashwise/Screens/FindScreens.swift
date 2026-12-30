@@ -159,10 +159,14 @@ struct MessagesScreen: View {
     var body: some View {
         let all = app.guide.allMessages
         let found = text.plain.isEmpty ? Array(all.indices) : MessageFinder(app.guide).find(text).map(\.index)
-        Screen("What does the screen say?") {
+        Screen("What does your car\u{2019}s screen say?") {
             if all.isEmpty {
-                Blank(icon: "text.alignleft", title: app.garage.car == nil ? "Every car has its own words" : "We don\u{2019}t have this car\u{2019}s messages", text: app.garage.car == nil ? "Choose your car to look up the message it shows." : "We haven\u{2019}t read its manual. If a light is on with the message, look that up instead.").padding(.top, -10)
-                Button(app.garage.car == nil ? "Choose my car" : "Look up a light") { app.garage.car == nil ? (app.cover = .addCar) : app.open(.allLights) }.buttonStyle(.main).padding(.horizontal, 16 - Look.side).padding(.top, 18)
+                Blank(icon: "text.alignleft", title: app.garage.car == nil ? "Every car has its own words" : "We don\u{2019}t have this car\u{2019}s messages", text: app.garage.car == nil ? "Add your car to look up the message it shows. If a light is on too, you can look that up right now." : "We haven\u{2019}t read its manual. If a light is on with the message, look that up instead.").padding(.top, -10)
+                VStack(spacing: 10) {
+                    if app.garage.car == nil { Button("Add my car") { app.cover = .addCar }.buttonStyle(.main).accessibilityIdentifier("messages-add-car") }
+                    Button("Look up a light") { app.open(.allLights) }.buttonStyle(MainButton(kind: app.garage.car == nil ? .tinted : .filled))
+                }
+                .padding(.horizontal, 16 - Look.side).padding(.top, 18)
             } else {
                 Field(hint: "Type the words you see", text: $text, id: "message-field").padding(.bottom, 14)
                 if found.isEmpty {
@@ -199,7 +203,7 @@ struct SymptomsScreen: View {
         let all = app.guide.allSymptoms
         Screen("What do you notice?", page: {
             if all.isEmpty {
-                Para("Sounds and smells differ from car to car, so we only list them for cars whose manual we have read. These steps are for any car.").padding(.bottom, 16)
+                Para("We list sounds and smells only for cars whose manual we have read. These steps work for any car.").padding(.bottom, 16)
                 Card { ForEach(app.guide.allEmergencies) { e in Row { app.open(.emergency(e.id)) } label: { RowLabel(title: e.name) { RowIcon(e.icon) } } } }
             } else {
                 HStack(spacing: 8) {

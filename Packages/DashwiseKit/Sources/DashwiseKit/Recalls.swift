@@ -83,7 +83,7 @@ public struct Recall: Identifiable, Hashable, Sendable {
         return String(component.prefix { $0 != ":" })
     }
     private static let parts: [(String, String)] = [
-        ("back over prevention", "Backup camera"), ("forward collision", "Crash warning and emergency braking"), ("lane departure", "Lane help"), ("stability control", "Skid control"),
+        ("back over prevention", "Backup camera"), ("forward collision", "Crash warning and emergency braking"), ("lane departure", "Lane assist"), ("stability control", "Skid control"),
         ("air bag", "Airbags"), ("seat belt", "Seat belts"), ("child seat", "Child seats"), ("seats", "Seats"), ("fuel pump", "Fuel pump"), ("fuel system", "Fuel system"),
         ("brake light", "Brake lights"), ("headlight", "Headlights"), ("turn signal", "Turn signals"), ("exterior lighting", "Outside lights"), ("interior lighting", "Inside lights"),
         ("parking brake", "Parking brake"), ("brakes", "Brakes"), ("steering", "Steering"), ("suspension", "Suspension"), ("tires", "Tires"), ("wheels", "Wheels"),

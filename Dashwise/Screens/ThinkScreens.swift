@@ -32,6 +32,7 @@ struct TogetherScreen: View {
                 what(link)
                 SectionTitle("What to do")
                 Steps(steps: link.steps)
+                ShopCard(action: link.action, steps: link.steps)
             }
             Color.clear.frame(height: 18)
             Card {
@@ -68,7 +69,7 @@ struct TogetherScreen: View {
                 }
             }
             if t.urgency != .info { ask }
-            if t.urgency == .stop { SaveRow(saved: $saved) { save(t) }.padding(.top, 12) }
+            if t.urgency == .stop { SaveRow(saved: $saved) { save(t) }.padding(.top, 12) } else if t.urgency != .info, let advice { ShopCard(action: advice.action, steps: advice.steps ?? []) }
             if app.guide.isGeneral { GeneralNote().padding(.top, 14) }
         }, foot: {
             if t.urgency == .stop { HelpButtons() } else if t.urgency == .info { Button("Done") { app.home() }.buttonStyle(.main) } else { CallAndSave(saved: $saved) { save(t) } }
@@ -217,6 +218,7 @@ struct NextScreen: View {
             if !isStop { DriveCard(drive: Drive.advice(o.urgency, steps: advice.steps)).padding(.top, 14) }
             SectionTitle(isStop ? "Do this" : "What to do")
             Steps(steps: isWorse ? ["Pull over somewhere safe", "Turn the car off", "Call for help"] : advice.steps, isStop: isStop)
+            if !isStop { ShopCard(action: advice.action, steps: advice.steps) }
             if !o.hints.isEmpty { SectionTitle("Worth knowing"); Card { ForEach(o.hints, id: \.self) { Line($0.text) } } }
             if !o.tells.isEmpty { SectionTitle("Tell the mechanic"); Card { ForEach(o.tells, id: \.self) { Line($0) } } }
             SourceLines(sources: sources(o, t)).padding(.top, 10)

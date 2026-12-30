@@ -33,16 +33,19 @@ import XCTest
     }
     private func fine(_ e: XCUIElement, line: UInt = #line) { XCTAssert(e.waitForExistence(timeout: 20), line: line) }
 
-    /// A light is on right now: skip the setup, tap the light, get the answer, keep it, find it again.
-    func testSkipSetup() {
+    /// A light is on right now, on a new phone: what the app is, straight to the lights, the answer, keep it, find it again.
+    func testFirstTime() {
         let app = start()
-        button("skip", app)
+        see("Find out what it means", app)
+        see("Find out if you can keep driving", app)
+        button("start-app", app)
         button("lamp-engine", app)
         see("Is it this one?", app)
         button("state-0", app)
         see("Get it checked right away", app)
         see("Only to get it checked", app)
-        see("General help", app)
+        fine(app.buttons["nearby-shop"])
+        see("general advice for any car", app)
         button("save", app)
         see("It\u{2019}s here when you talk to a mechanic", app)
         button("done", app)
@@ -53,12 +56,34 @@ import XCTest
         fine(app.buttons["share-report"])
     }
 
-    /// Choose the car first, then a light, a note, and it is still there later.
+    /// The car comes after the first answer, and that answer turns into the one from its own manual.
+    func testAddCarAfterTheAnswer() {
+        let app = start()
+        button("start-app", app)
+        button("lamp-tire", app)
+        button("state-0", app)
+        button("general-note", app)
+        button("make-Nissan", app)
+        button("pick-nissan-altima-2019", app)
+        see("From the 2019 Altima manual", app)
+        see("Pull over and check your tires", app)
+    }
+
+    /// Add the car first, then a light, a note, and it is still there later. The engine is only asked where it matters.
     func testChooseCar() {
         let app = start()
+        button("start-app", app)
+        button("car-switch", app)
+        button("make-Nissan", app)
         button("pick-nissan-altima-2019", app)
-        button("version-unknown", app)
         see("2019 Altima", app)
+        button("tab-car", app)
+        button("service", app)
+        see("Which one do you have?", app)
+        button("version-unknown", app)
+        see("This is for the 2.5 engine", app)
+        button("back", app)
+        button("tab-home", app)
         button("all-lights", app)
         button("light-tire", app)
         see("Is it this one?", app)
@@ -84,6 +109,7 @@ import XCTest
         see("Stop now", app)
         fine(app.buttons["call"])
         fine(app.buttons["send-location"])
+        fine(app.buttons["find-tow"])
         button("call", app)
         see("Emergency, 911", app)
     }
@@ -134,29 +160,34 @@ import XCTest
         button("tab-saved", app); see("ready for when", app); check("Saved")
         button("saved-item", app); check("A saved light")
         button("back", app)
-        button("tab-home", app)
-        button("car-switch", app); see("Look after it", app); check("Your car")
+        button("tab-car", app); see("Service and safety", app); check("My car")
         button("service", app); see("The plan in the manual", app); check("Service")
         button("back", app)
-        button("facts", app); see("What to use", app); check("What to use")
+        button("facts", app); see("Tires, fuel and fluids", app); check("Tires, fuel and fluids")
     }
 
     /// A car whose manual we don't have.
     func testOtherCar() {
         let app = start()
-        button("pick-other", app)
-        type("2017", into: "year", app)
-        button("make", app)
-        app.buttons["Ford"].firstMatch.tap()
+        button("start-app", app)
+        button("tab-car", app)
+        button("add-first", app)
+        button("make-Ford", app)
         type("Escape", into: "model", app)
+        type("2017", into: "year", app)
         button("add-car", app)
         see("manual yet", app)
         button("use-general", app)
+        see("2017 Ford Escape", app)
+        button("service", app)
+        see("don\u{2019}t have this car\u{2019}s plan", app)
+        button("back", app)
+        button("tab-home", app)
         see("2017 Escape", app)
         button("all-lights", app)
         button("light-abs", app)
         button("state-0", app)
-        see("General help", app)
+        see("general advice", app)
     }
 
     /// Words, then nonsense.
@@ -205,10 +236,10 @@ import XCTest
         fine(app.buttons["share-report"])
     }
 
-    /// Behind the car's name: service, what to use, and the driver's own notes about a repair.
+    /// The My car tab: service, tires and fluids, another car, and the driver's own notes about a repair.
     func testCar() {
         let app = start(["-dwExample", "YES"])
-        button("car-switch", app)
+        button("tab-car", app)
         button("service", app)
         button("log-service", app)
         type("New wiper blades", into: "service-name", app)
@@ -220,7 +251,10 @@ import XCTest
         button("back", app)
         button("use-RAV4", app)
         see("2024 Toyota RAV4", app)
-        button("back", app)
+        // Home can switch cars too.
+        button("tab-home", app)
+        button("car-switch", app)
+        saying("2019 Altima", app)
         button("tab-saved", app)
         button("saved-item", app)
         button("add-mechanic", app)
@@ -233,7 +267,7 @@ import XCTest
     /// Learning: the dials, the parts, the buttons, the hood, a question.
     func testLearn() {
         let app = start(["-dwExample", "YES"])
-        button("car-switch", app)
+        button("tab-car", app)
         button("learn", app)
         button("dash", app); button("part-fuel", app); button("back", app)
         button("startup", app); button("back", app)
@@ -274,11 +308,13 @@ import XCTest
         see("microphone is turned off", app)
         button("back", app)
         button("tab-help", app)
+        button("nearby-tow", app)
+        see("No connection right now", app)
+        app.buttons["OK"].firstMatch.tap()
         button("emergency-flat", app)
         see("flat", app)
         button("back", app)
-        button("tab-home", app)
-        button("car-switch", app)
+        button("tab-car", app)
         button("recalls", app)
         see("No connection", app)
     }
@@ -295,13 +331,36 @@ import XCTest
         see("note", app)
     }
 
+    /// Stuck at the side of the road on a new phone: calling, a tow truck and the first steps, all on one tab.
+    func testNeedsATow() {
+        let app = start()
+        button("start-app", app)
+        button("tab-help", app)
+        fine(app.buttons["nearby-tow"]); fine(app.buttons["nearby-shop"])
+        button("call", app)
+        see("Emergency, 911", app)
+        see("Find a tow truck nearby", app)
+    }
+
+    /// No light on, just curious: the lessons are there without a car.
+    func testJustCurious() {
+        let app = start()
+        button("start-app", app)
+        button("tab-car", app)
+        see("Add my car", app)
+        button("learn", app)
+        button("learn-lights", app)
+        button("light-oil", app)
+        see("Is it this one?", app)
+    }
+
     /// Remove it all.
     func testErase() {
         let app = start(["-dwExample", "YES"])
         button("settings", app)
         button("erase", app)
         tap(app.buttons.matching(NSPredicate(format: "label == 'Erase everything' AND identifier != 'erase'")).firstMatch, "the button that confirms", in: app)
-        see("Choose your car", app)
+        see("Add your car", app)
         button("tab-saved", app)
         see("Nothing here yet", app)
     }

@@ -14,7 +14,7 @@ Help for all other cars also uses the NHTSA page on tires and the US rules 49 CF
 ## How they are made
 1. One reader per car wrote the facts from that car's own manual, with the page or section for every entry. Nothing comes from forums or other cars.
 2. The raw facts are in `research/`. The short quotes that backed each entry are not in this public repo, because the manuals are copyrighted.
-3. `scripts/content/build.py` turns them into `Dashwise/Resources/Content/`. Our wording lives in `fixes.py`, the lights in `signs.txt`, and the general help, the links between lights and the questions in their own files. A fix that no longer matches a fact is reported, never skipped silently.
+3. `scripts/content/build.py` turns them into `Dashwise/Resources/Content/`. Our wording lives in `fixes.py`, the lights in `signs.txt`, and the general help, the links between lights and the questions in their own files. `wording.py` goes over all of it last and puts in the words people really use. A fix that no longer matches a fact is reported, never skipped silently.
 4. The same script checks fields, urgency, sign names, forbidden words, step length and that every entry has a page, section or address.
 
 Run it again after any change: `python3 scripts/content/build.py`

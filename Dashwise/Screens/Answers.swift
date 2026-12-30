@@ -137,6 +137,7 @@ struct AdviceScreen<Head: View, More: View>: View {
         SectionTitle("What it means")
         meaning
         if let save { SaveRow(saved: $saved, save: save).padding(.top, 16) }
+        if advice.isGeneral { GeneralNote().padding(.top, 14) }
     }
     @ViewBuilder private var calm: some View {
         Text(advice.action).headline().padding(.top, 14).padding(.bottom, 14).accessibilityAddTraits(.isHeader).accessibilityIdentifier("urgency")
@@ -145,6 +146,8 @@ struct AdviceScreen<Head: View, More: View>: View {
         meaning
         if !advice.steps.isEmpty { SectionTitle("What to do"); Steps(steps: advice.steps) }
         if let n = advice.note { Hint(n).padding(.top, 10) }
+        if advice.urgency != .info { ShopCard(action: advice.action, steps: advice.steps) }
+        if advice.isGeneral { GeneralNote().padding(.top, 16) }
     }
     private var meaning: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -152,7 +155,6 @@ struct AdviceScreen<Head: View, More: View>: View {
             Para(advice.meaning)
             if advice.urgency == .stop, let n = advice.note { Para(n).padding(.top, 6) }
             SourceLines(sources: advice.sources)
-            if advice.isGeneral { GeneralNote() }
         }
     }
     @ViewBuilder private var foot: some View {
@@ -178,25 +180,29 @@ struct CallButton: View {
     @Environment(AppModel.self) private var app
     var kind = MainButton.Kind.tinted
     @State private var isCalling = false
+    @State private var wanted: Nearby?
     var body: some View {
         Button { isCalling = true } label: { IconLabel(.phone, "Call for help") }.buttonStyle(MainButton(kind: kind)).accessibilityIdentifier("call")
             .confirmationDialog("Who do you want to call?", isPresented: $isCalling, titleVisibility: .visible) {
                 Button("Emergency, 911") { Caller.call("911") }
                 if !app.garage.helpNumber.isEmpty { Button("\(app.garage.helpName.isEmpty ? "My helper" : app.garage.helpName), \(app.garage.helpNumber)") { Caller.call(app.garage.helpNumber) } }
-                else { Button("Add my roadside number") { app.open(.settings) } }
+                Button("Find a tow truck nearby") { wanted = .tow }
+                if app.garage.helpNumber.isEmpty { Button("Add my insurance or auto club number") { app.open(.settings) } }
             } message: { Text("Call 911 if anyone is hurt, there is fire, or the car is in the way of traffic.") }
+            .opensMaps($wanted)
     }
 }
 
-/// The two things someone at the side of the road needs.
+/// What someone at the side of the road needs: a call first, then a tow truck or a way to say where they are.
 struct HelpButtons: View {
     var kind = MainButton.Kind.stop
-    var body: some View { VStack(spacing: 10) { CallButton(kind: kind); LocationButton() } }
+    var body: some View { VStack(spacing: 10) { CallButton(kind: kind); Pair { TowButton(); LocationButton(hasIcon: false) } } }
 }
 struct LocationButton: View {
+    var hasIcon = true
     @State private var isSending = false
     var body: some View {
-        Button { isSending = true } label: { IconLabel(.pin, "Send my location") }.buttonStyle(.tinted).accessibilityIdentifier("send-location")
+        Button { isSending = true } label: { if hasIcon { IconLabel(.pin, "Send my location") } else { Text("Send my location") } }.buttonStyle(.tinted).accessibilityIdentifier("send-location")
             .sheet(isPresented: $isSending) { LocationSheet() }
             .task { if Launch.open == "location" { isSending = true } }
     }
@@ -271,7 +277,7 @@ struct CheckScreen: View {
                 }
                 let canTell = app.library.whenFlashing(sign, guide: app.guide) == .stop
                 Row(id: "state-unsure") { app.open(canTell ? .flashing(sign) : states.count > 1 ? .answer(sign, nil) : .allLights) } label: {
-                    RowLabel(title: "Not sure", detail: canTell ? "We\u{2019}ll help you tell" : states.count > 1 ? "You\u{2019}ll get the safer advice" : "Compare it with the other lights") { Glyph(.question, size: 24, color: .white).frame(width: 92, height: 56).background(Look.dash, in: .rect(cornerRadius: Look.Corner.tile)).overlay { RoundedRectangle(cornerRadius: Look.Corner.tile).strokeBorder(Look.dashEdge, lineWidth: 1) } }
+                    RowLabel(title: "Not sure", detail: canTell ? "We\u{2019}ll help you tell" : states.count > 1 ? "You\u{2019}ll get the more careful advice" : "Compare it with the other lights") { Glyph(.question, size: 24, color: .white).frame(width: 92, height: 56).background(Look.dash, in: .rect(cornerRadius: Look.Corner.tile)).overlay { RoundedRectangle(cornerRadius: Look.Corner.tile).strokeBorder(Look.dashEdge, lineWidth: 1) } }
                 }
             }
             VStack(spacing: 6) {
@@ -370,7 +376,7 @@ struct LightAnswer: View {
             let couldFlash = state == nil && s.urgency == .stop && s.when == .flashing
             AdviceScreen(advice: Advice(urgency: s.urgency, action: s.action, title: s.title, meaning: s.meaning, steps: steps, note: s.note, sources: [s.source], isGeneral: found.isGeneral, drive: Drive.advice(s.urgency, steps: steps), stopsIfFlashing: flash, why: couldFlash ? "It may be flashing, and flashing can\u{2019}t wait" : "This can\u{2019}t wait"), subject: light.states.count == 1 && Self.same(light.name, s.title) ? s.title : light.name,
                          save: { app.save(lights: [LitLight(sign, state: state == nil ? nil : i)], urgency: s.urgency) }) {
-                AnswerHead(title: light.name, detail: couldFlash ? "You couldn\u{2019}t tell, so this is the careful advice" : state == nil && light.states.count > 1 ? "Not sure, so this is the safer advice" : light.states.count > 1 ? s.label : nil) { LampTile(art: app.art(sign), color: s.color ?? light.color, beat: s.when.beat) }
+                AnswerHead(title: light.name, detail: couldFlash ? "You couldn\u{2019}t tell, so this is the careful advice" : state == nil && light.states.count > 1 ? "Not sure, so this is the more careful advice" : light.states.count > 1 ? s.label : nil) { LampTile(art: app.art(sign), color: s.color ?? light.color, beat: s.when.beat) }
             } more: {
                 if couldFlash, let n = light.states.firstIndex(where: { $0.when == .steady || $0.when == .any }) {
                     Card { Row(id: "steady-after-all") { app.swap(.answer(sign, n)) } label: { RowLabel(title: "It only stays on", detail: "Open that answer instead") { BeatTile(art: app.art(sign), color: light.color, beat: .steady) } } }.padding(.top, 22)
@@ -392,6 +398,7 @@ struct LightAnswer: View {
             if let id = system { Row(id: "system") { app.open(.system(id)) } label: { RowLabel("How it works") } }
             if let t = light.startupText, light.startup == true { Fact(label: "When you start the car", text: t) }
             if let looks = light.looks { Fact(label: "Looks like", text: looks) }
+            if let name = light.official { Fact(label: "What the manual and repair shops call it", text: name) }
         }
         }
     }

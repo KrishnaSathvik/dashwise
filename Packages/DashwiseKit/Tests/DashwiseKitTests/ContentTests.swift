@@ -47,7 +47,10 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
             for s in g.allSymptoms { all += [s.name, s.title, s.meaning]; all += s.steps ?? [] }
             for e in g.allEmergencies { all += [e.name, e.warn ?? ""]; all += e.steps }
             for t in all {
-                for bad in ["\u{2014}", "\u{2013}", ";", "malfunction", "illuminat", "VDC", "VSA", "TPMS", "catalytic", "alternator", "safe to drive", "MIL "] { #expect(!t.contains(bad), "\(g.id): \(t)") }
+                for bad in ["\u{2014}", "\u{2013}", ";", "malfunction", "illuminat", "VDC", "VSA", "TPMS", "alternator", "safe to drive", "MIL "] { #expect(!t.contains(bad), "\(g.id): \(t)") }
+                // A shop's word only with its meaning beside it.
+                #expect(!t.contains("catalytic") || t.contains("cleans the exhaust"), "\(g.id): \(t)")
+                for odd in ["Swap the tires", "Belt on the engine", "turns a minute", "wheel nut", "Engine pause", "crash help", "teering help", "big battery"] { #expect(!t.contains(odd), "\(g.id): \(t)") }
             }
         }
     }
@@ -203,6 +206,24 @@ private var altima: Guide { library.guide("nissan-altima-2019") }
         }
         #expect(altima.allSymptoms.first { $0.id == "brake-screech" }?.drive == .unsaid)
         #expect(altima.allSymptoms.first { $0.id == "exhaust-smell" }?.drive == .airedOut)
+    }
+    /// "Get it checked" always comes with a way to find someone, and "Fill up soon" doesn't.
+    @Test func shopsWhereTheyHelp() {
+        for g in library.guides + [library.general] {
+            for l in g.lights { for s in l.states where s.urgency == .soon { #expect(s.needsShop, "\(g.id) \(l.sign): \(s.action)") } }
+        }
+        #expect(altima.light("fuel") == nil || altima.light("fuel")!.states[0].needsShop == false)
+        #expect(library.general.light("fuel")!.states[0].needsShop == false)
+        #expect(library.general.light("engine")!.states.first { $0.urgency == .soon }!.needsShop)
+    }
+    /// The engine is only asked for where the manual has other facts for it, and a VIN can answer it.
+    @Test func engineOnlyWhereItMatters() {
+        #expect(library.guides.filter(\.engineMatters).map(\.id) == ["nissan-altima-2019"])
+        #expect(altima.version(engine: "2.5 liter, 4 cylinders", drive: "All-wheel drive") == "2.5 engine, all-wheel drive")
+        #expect(altima.version(engine: "2.0 liter, 4 cylinders", drive: "Front-wheel drive") == "2.0 turbo engine")
+        #expect(altima.version(engine: nil, drive: nil) == nil)
+        #expect(!altima.service(version: "2.5 engine, front-wheel drive").contains { $0.name.hasPrefix("All-wheel") })
+        #expect(altima.service(version: nil).contains { $0.shortName == "Rotate the tires" })
     }
     /// Where a manual says "immediately", the answer says "right away", also with several lights on.
     @Test func asUrgentAsTheManual() {

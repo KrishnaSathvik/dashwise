@@ -3,9 +3,9 @@ import Network
 import SwiftUI
 import UIKit
 
-enum AppTab: String, CaseIterable { case home, saved, help
-    var title: String { rawValue.capitalized }
-    var icon: String { switch self { case .home: "house"; case .saved: "bookmark"; case .help: "lifepreserver" } }
+enum AppTab: String, CaseIterable { case home, car, saved, help
+    var title: String { self == .car ? "My car" : rawValue.capitalized }
+    var icon: String { switch self { case .home: "house"; case .car: "car"; case .saved: "bookmark"; case .help: "lifepreserver" } }
 }
 
 /// Every page that can be opened from another one.
@@ -17,7 +17,7 @@ enum Page: Hashable {
     case roadside, emergency(String)
     case learn, dash, startup, systems, system(String), buttons, button(String), hood, ask(String), gauge(String)
     case saved(UUID, isNew: Bool), report(UUID?)
-    case car, service(UUID), recalls(UUID), reader, facts(UUID), offline
+    case service(UUID), recalls(UUID), reader, facts(UUID), offline
     case source(Source), notCovered(UUID), settings, about
 }
 
@@ -94,7 +94,7 @@ struct PhotoSession: Identifiable {
     /// "From the 2019 Altima manual"
     func from(_ s: Source) -> String {
         let g = s.car.flatMap { id in library.guides.first { $0.id == id } } ?? guide
-        if g.isGeneral { return s.car.flatMap { library.general.sources?[$0]?.title }.map { "From: \($0)" } ?? "What several manuals agree on" }
+        if g.isGeneral { return s.car.flatMap { library.general.sources?[$0]?.title }.map { "From: \($0)" } ?? "From several owner\u{2019}s manuals" }
         let name = car?.guide == g.id ? car.map { "\($0.year) \($0.model)" } : nil
         return "From the \(name ?? "\(g.make ?? "") \(g.model ?? "")") manual"
     }
@@ -105,10 +105,32 @@ struct PhotoSession: Identifiable {
         guard let light = library.light(sign, guide: guide)?.light else { return .answer(sign, nil) }
         return light.states.count > 1 ? .check(sign) : .answer(sign, 0)
     }
-    /// Another car has other answers, so pages about the last one close. Finding a light goes on where it was.
-    func carChanged() {
+    /// Adds or changes the car, or picks another one. It has other answers, so pages about the last one close.
+    /// Finding a light goes on where it was, and an answer about a light becomes this car's own.
+    func changeCar(_ edit: (inout Garage) -> Void) {
+        let old = guide
+        keeper.change(edit)
         photo = nil
-        for (tab, pages) in paths { paths[tab] = Array(pages.prefix { switch $0 { case .check, .allLights, .describe: true; default: false } }) }
+        for (tab, pages) in paths {
+            var kept: [Page] = []
+            for p in pages {
+                switch p {
+                case .check, .allLights, .describe: kept.append(p); continue
+                case let .flashing(sign): if library.whenFlashing(sign, guide: guide) == .stop { kept.append(p) }; continue
+                case .results: continue
+                case .together: kept.append(p)
+                case let .answer(sign, state):
+                    guard let new = guide.light(sign) else { break }
+                    guard let state else { kept.append(p); break }
+                    let before = library.light(sign, guide: old)?.light.states
+                    if new.states.count == 1 { kept.append(.answer(sign, 0)) }
+                    else if let when = before?[safe: state]?.when, let i = new.states.firstIndex(where: { $0.when == when || when == .any && $0.when == .steady || when == .steady && $0.when == .any }) { kept.append(.answer(sign, i)) }
+                default: break
+                }
+                break
+            }
+            paths[tab] = kept
+        }
     }
 
     func miles(_ n: Int) -> String {
