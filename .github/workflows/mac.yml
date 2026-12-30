@@ -68,5 +68,7 @@ jobs:
         run: |
           set -o pipefail
           only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)
+          # With [pictures] it names screens, and then all the walk-throughs run.
+          if [[ "$MESSAGE" == *"[pictures]"* ]]; then only=""; fi
           xcodebuild test-without-building -project Dashwise.xcodeproj -scheme Dashwise -destination "id=$SIM" \
             ${only:+-only-testing:DashwiseUITests/WalkTests/$only} -derivedDataPath build 2>&1 | grep -E "Test Case|error|XCTAssert|Executed" | tail -80
