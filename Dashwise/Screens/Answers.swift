@@ -12,7 +12,7 @@ struct Advice {
     var note: String?
     var sources: [Source]
     var isGeneral = false
-    /// "Can I keep driving?", only where the manual's own steps answer it.
+    /// "Can I keep driving?". Nil where the question makes no sense, as with a parked car.
     var drive: Drive? = nil
     /// Set when the same light means "stop" as soon as it flashes.
     var stopsIfFlashing = false

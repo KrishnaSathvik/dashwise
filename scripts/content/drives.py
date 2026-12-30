@@ -40,7 +40,7 @@ MESSAGES = {
      "High Power": UNSAID, "Headlight System": UNSAID, "Engine Oil Level": STOP, "Parking Brake ON": STOP, "Parking Brake Unavailable": STEPS,
      "Maintenance Required": YES, "Radar Cruise": YES, "A message about": YES, "Parking Brake Temporarily": YES, "Press Brake More": YES, "Stop & Start": YES, "Blind Spot Monitor Unavailable": YES},
  H: {"Tire pressure monitor": FORNOW, "Driver attention level low. Time": STOP, "Driver attention level low": YES, "Some driver assist systems cannot operate: Camera": YES,
-     "Some driver assist systems cannot operate: Clean": STOP, "Blind spot": YES, "Maintenance Due": YES, "Maintenance Past Due": SHOP, "Calibration failed": STEPS, "Lane departure": SELF, "Stopped": YES},
+     "Some driver assist systems cannot operate: Clean": STOP, "Blind spot": YES, "Maintenance Due": YES, "Maintenance Past Due": SHOP, "Calibration failed": STOP, "Lane departure": SELF, "Stopped": YES},
  V: {"Powertrain issue": SHOP,   # the car may have to shut down while driving
      "Unable to charge: Service": UNSAID, "Vehicle may not restart": UNSAID, "Assist for low brake": UNSAID, "Rear tire tread": "Not on worn out tires",
      # Tesla says that the car can be driven
