@@ -36,12 +36,17 @@ struct HomeScreen: View {
     var body: some View {
         Screen(hasBack: false, bar: { bar }, page: {
             Text("What light\ndo you see?").type(40, 720).tracking(-0.9).fixedSize(horizontal: false, vertical: true).padding(.top, 16).padding(.bottom, 22).accessibilityAddTraits(.isHeader)
+            // With very large letters the lights fill the screen, so the photo button comes before them and stays in sight.
+            if textSize.isAccessibilitySize { photo.padding(.bottom, 16) }
             DashPanel { lights }
-            Button { app.cover = .camera } label: { IconLabel(.camera, "Take a photo of your dash") }.buttonStyle(MainButton(height: 60)).accessibilityIdentifier("photo")
-                .padding(.horizontal, 16 - Look.side).padding(.top, 20)
+            if !textSize.isAccessibilitySize { photo.padding(.top, 20) }
             Text("Can\u{2019}t find it, or not a light?").type(15, 540).foregroundStyle(Look.soft).fixedSize(horizontal: false, vertical: true).padding(.top, 20).padding(.bottom, 9).accessibilityAddTraits(.isHeader)
             others.padding(.horizontal, 16 - Look.side)
         })
+    }
+    private var photo: some View {
+        Button { app.cover = .camera } label: { IconLabel(.camera, "Take a photo of your dash") }.buttonStyle(MainButton(height: 60)).accessibilityIdentifier("photo")
+            .padding(.horizontal, 16 - Look.side)
     }
     /// The other ways in: small, but always in sight.
     private var others: some View {
